@@ -9740,7 +9740,13 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    sget-object v2, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
@@ -9876,7 +9882,13 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    sget-object v3, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
 
     invoke-virtual {p0, p1}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -10004,7 +10016,13 @@
 
     move-result-object p1
 
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object p1
+
+    sget-object v2, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, p1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
 
     .line 2907
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
@@ -12130,6 +12148,48 @@
     return-void
 .end method
 
+.method private bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
+    .locals 5
+
+    new-instance v0, Landroid/text/SpannableStringBuilder;
+
+    invoke-direct {v0}, Landroid/text/SpannableStringBuilder;-><init>()V
+
+    const-string v1, "\ud83c\udfe0"
+
+    invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v0
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, p0, v2}, Ljp/melodyfiles/app/MainActivity$BcSpan;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
+
+    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v3
+
+    const/4 v2, 0x0
+
+    const/16 v4, 0x21
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    const-string v1, " > "
+
+    invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method synthetic lambda$buildBrowsePanel$212$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
     .locals 4
 
@@ -13515,6 +13575,37 @@
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
     .line 1402
+    return-void
+.end method
+
+.method private openParentFolderOf(Ljava/io/File;)V
+    .locals 2
+
+    invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :opf_ret
+
+    invoke-virtual {v0}, Ljava/io/File;->isDirectory()Z
+
+    move-result v1
+
+    if-eqz v1, :opf_ret
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
+
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->revealNavigated:Z
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    :opf_ret
     return-void
 .end method
 
@@ -16226,7 +16317,13 @@
 
     const-string v1, "\ud83d\udccd \u30a2\u30d7\u30ea"
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    sget-object v2, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
 
     .line 1551
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
@@ -17876,6 +17973,23 @@
 
     invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    if-eqz v3, :cond_m_noparent
+
+    const-string v3, "\u4fdd\u5b58\u5148\u30d5\u30a9\u30eb\u30c0\u3092\u958b\u304f"
+
+    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/16 v3, 0x69
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_m_noparent
     const-string v3, "zip"
 
     invoke-static {v2}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
@@ -18187,11 +18301,22 @@
     :cond_p_settings
     const/16 v0, 0x68
 
-    if-ne p1, v0, :cond_p_single
+    if-ne p1, v0, :cond_p_parent
 
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$200$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+
+    return-void
+
+    :cond_p_parent
+    const/16 v0, 0x69
+
+    if-ne p1, v0, :cond_p_single
+
+    if-eqz p2, :cond_p_done
+
+    invoke-direct {p0, p2}, Ljp/melodyfiles/app/MainActivity;->openParentFolderOf(Ljava/io/File;)V
 
     return-void
 
@@ -22542,7 +22667,13 @@
 
     move-result-object p1
 
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object p1
+
+    sget-object v2, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, p1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
 
     .line 1450
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
