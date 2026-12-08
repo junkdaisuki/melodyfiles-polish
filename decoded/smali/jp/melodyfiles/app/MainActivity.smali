@@ -12101,10 +12101,32 @@
 .end method
 
 .method public bcSpanOpen(Ljava/io/File;)V
-    .locals 0
+    .locals 2
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isAudioCategory()Z
+
+    move-result v0
+
+    if-eqz v0, :bcso_open
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    if-eqz v0, :bcso_open
+
+    invoke-virtual {p1, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :bcso_return
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioGroup()V
+
+    return-void
+
+    :bcso_open
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
 
+    :bcso_return
     return-void
 .end method
 
