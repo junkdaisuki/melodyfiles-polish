@@ -194,6 +194,8 @@
 
 .field private abTitle:Landroid/widget/TextView;
 
+.field private abBar:Landroid/widget/LinearLayout;
+
 .field private browseKind:I
 
 .field private scrollLocKey:Ljava/lang/String;
@@ -9981,6 +9983,10 @@
     invoke-virtual {v1, v2}, Landroid/app/ActionBar;->setHomeAsUpIndicator(I)V
 
     :cond_ab_on_done
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSelectionBarChrome(Z)V
+
     .line 1887
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
 
@@ -10074,6 +10080,10 @@
     invoke-virtual {v0, v1}, Landroid/app/ActionBar;->setDisplayHomeAsUpEnabled(Z)V
 
     :cond_ab_off_done
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSelectionBarChrome(Z)V
+
     .line 1908
     return-void
 .end method
@@ -25256,6 +25266,8 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
     const-string v3, "☰"
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abBtn(Ljava/lang/String;)Landroid/widget/TextView;
@@ -25345,6 +25357,87 @@
     invoke-virtual {v0, v1, v2}, Landroid/app/ActionBar;->setCustomView(Landroid/view/View;Landroid/app/ActionBar$LayoutParams;)V
 
     :cond_ab_done
+    return-void
+.end method
+
+.method private setSelectionBarChrome(Z)V
+    .locals 4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_chrome_done
+
+    if-eqz p1, :cond_chrome_normal
+
+    const/16 v1, 0x8
+
+    goto :goto_chrome_vis
+
+    :cond_chrome_normal
+    const/4 v1, 0x0
+
+    :goto_chrome_vis
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_chrome_2
+
+    invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_chrome_2
+    const/4 v2, 0x2
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_chrome_3
+
+    invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_chrome_3
+    const/4 v2, 0x3
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_chrome_4
+
+    invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_chrome_4
+    const/4 v2, 0x4
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_chrome_title
+
+    invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_chrome_title
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->abTitle:Landroid/widget/TextView;
+
+    if-eqz v2, :cond_chrome_done
+
+    if-eqz p1, :cond_chrome_center
+
+    const/16 v3, 0x13
+
+    goto :goto_chrome_gravity
+
+    :cond_chrome_center
+    const/16 v3, 0x11
+
+    :goto_chrome_gravity
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
+
+    :cond_chrome_done
     return-void
 .end method
 
