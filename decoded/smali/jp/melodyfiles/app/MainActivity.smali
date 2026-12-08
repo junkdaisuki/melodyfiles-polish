@@ -25937,31 +25937,39 @@
 .end method
 
 .method private showOverflowMenu()V
-    .locals 7
+    .locals 5
 
-    const/4 v0, 0x6
+    new-instance v0, Ljava/util/ArrayList;
 
-    new-array v0, v0, [Ljava/lang/String;
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    const/4 v1, 0x0
+    new-instance v1, Ljava/util/ArrayList;
 
-    const-string v2, "新規フォルダ"
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    aput-object v2, v0, v1
+    const-string v2, "新規作成 ▶"
 
-    const/4 v1, 0x1
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v3, 0x0
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     const-string v2, "ブックマークに追加"
 
-    aput-object v2, v0, v1
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const/4 v1, 0x2
+    const/4 v3, 0x1
 
-    const-string v2, "表示設定"
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    aput-object v2, v0, v1
+    move-result-object v3
 
-    const/4 v1, 0x3
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
 
@@ -25975,33 +25983,452 @@
     const-string v2, "音楽モードへ"
 
     :goto_om_mode
-    aput-object v2, v0, v1
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const/4 v1, 0x4
+    const/4 v3, 0x2
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     const-string v2, "表示切替"
 
-    aput-object v2, v0, v1
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const/4 v1, 0x5
+    const/4 v3, 0x3
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     const-string v2, "更新"
 
-    aput-object v2, v0, v1
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v3, 0x4
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->showOverflowPopup(Ljava/util/List;Ljava/util/List;)V
+
+    return-void
+.end method
+
+.method private showOverflowPopup(Ljava/util/List;Ljava/util/List;)V
+    .locals 10
+
+    new-instance v3, Landroid/widget/LinearLayout;
+
+    invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const v4, -0xd9d9da
+
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    const/4 v4, 0x6
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {v3, v4, v4, v4, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    new-instance v4, Landroid/widget/PopupWindow;
+
+    const/4 v5, -0x2
+
+    const/4 v6, -0x2
+
+    const/4 v7, 0x1
+
+    invoke-direct {v4, v3, v5, v6, v7}, Landroid/widget/PopupWindow;-><init>(Landroid/view/View;IIZ)V
+
+    new-instance v5, Landroid/graphics/drawable/ColorDrawable;
+
+    const/4 v6, 0x0
+
+    invoke-direct {v5, v6}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/PopupWindow;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v5, 0x8
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    int-to-float v5, v5
+
+    invoke-virtual {v4, v5}, Landroid/widget/PopupWindow;->setElevation(F)V
+
+    invoke-interface {p1}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    const/4 v5, 0x0
+
+    :loop_op_rows
+    if-ge v5, v6, :cond_op_show
+
+    new-instance v7, Landroid/widget/TextView;
+
+    invoke-direct {v7, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    invoke-interface {p1, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Ljava/lang/CharSequence;
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/4 v8, -0x1
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v8, 0x41800000    # 16.0f
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/16 v8, 0xe
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    const/16 v9, 0xb
+
+    invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v9
+
+    invoke-virtual {v7, v8, v9, v8, v9}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-interface {p2, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Ljava/lang/Integer;
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda213;
+
+    invoke-direct {v9, p0, v4, v8}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda213;-><init>(Ljp/melodyfiles/app/MainActivity;Landroid/widget/PopupWindow;Ljava/lang/Integer;)V
+
+    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :loop_op_rows
+
+    :cond_op_show
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_op_ret
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x4
+
+    if-gt v1, v2, :cond_op_anchor
+
+    goto :cond_op_ret
+
+    :cond_op_anchor
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_op_ret
+
+    invoke-virtual {v4, v1}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;)V
+
+    :cond_op_ret
+    return-void
+.end method
+
+.method private showCreateSubmenu()V
+    .locals 4
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    const-string v2, "フォルダ"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/16 v3, 0xa
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const-string v2, "ファイル"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/16 v3, 0xb
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->showOverflowPopup(Ljava/util/List;Ljava/util/List;)V
+
+    return-void
+.end method
+
+.method private showNewFileDialog()V
+    .locals 3
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    if-eqz v0, :cond_nf_0
+
+    const-string v0, "フォルダを開いてから作成してください"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    :cond_nf_0
+    new-instance v0, Landroid/widget/EditText;
+
+    invoke-direct {v0, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+
+    const-string v1, "ファイル名"
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
+
+    const v1, -0xdededf
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setTextColor(I)V
 
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda211;
+    const-string v2, "新規ファイル作成"
 
-    invoke-direct {v2, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda211;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    invoke-virtual {v1, v0, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda214;
+
+    invoke-direct {v2, p0, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda214;-><init>(Ljp/melodyfiles/app/MainActivity;Landroid/widget/EditText;)V
+
+    const-string v0, "作成"
+
+    invoke-virtual {v1, v0, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    const-string v1, "キャンセル"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    return-void
+.end method
+
+.method synthetic lambda$overflowPopup$213$jp-melodyfiles-app-MainActivity(I)V
+    .locals 1
+
+    if-nez p1, :cond_opc_not0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showCreateSubmenu()V
+
+    return-void
+
+    :cond_opc_not0
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_opc_bookmark
+
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_opc_mode
+
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_opc_grid
+
+    const/4 v0, 0x4
+
+    if-eq p1, v0, :cond_opc_refresh
+
+    const/16 v0, 0xa
+
+    if-eq p1, v0, :cond_opc_folder
+
+    const/16 v0, 0xb
+
+    if-eq p1, v0, :cond_opc_file
+
+    return-void
+
+    :cond_opc_bookmark
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->addBookmark(Ljava/io/File;)V
+
+    return-void
+
+    :cond_opc_mode
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$11$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+
+    return-void
+
+    :cond_opc_grid
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$13$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+
+    return-void
+
+    :cond_opc_refresh
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
+
+    return-void
+
+    :cond_opc_folder
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showNewFolderDialog()V
+
+    return-void
+
+    :cond_opc_file
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showNewFileDialog()V
+
+    return-void
+.end method
+
+.method synthetic lambda$showNewFileDialog$214$jp-melodyfiles-app-MainActivity(Landroid/widget/EditText;Landroid/content/DialogInterface;I)V
+    .locals 2
+
+    invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_nfc_go
+
+    return-void
+
+    :cond_nfc_go
+    new-instance v0, Ljava/io/File;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    invoke-direct {v0, v1, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_nfc_create
+
+    const-string p1, "同名のファイルが存在します"
+
+    const/4 p3, 0x0
+
+    invoke-static {p0, p1, p3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    :cond_nfc_create
+    :try_start_nfc
+    invoke-virtual {v0}, Ljava/io/File;->createNewFile()Z
+
+    move-result v1
+    :try_end_nfc
+    .catch Ljava/io/IOException; {:try_start_nfc .. :try_end_nfc} :catch_nfc
+
+    if-eqz v1, :cond_nfc_fail
+
+    const-string p1, "作成しました"
+
+    const/4 p3, 0x0
+
+    invoke-static {p0, p1, p3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
+
+    return-void
+
+    :catch_nfc
+    move-exception v1
+
+    :cond_nfc_fail
+    const-string p1, "作成に失敗しました（権限を確認）"
+
+    const/4 p3, 0x1
+
+    invoke-static {p0, p1, p3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
     return-void
 .end method
