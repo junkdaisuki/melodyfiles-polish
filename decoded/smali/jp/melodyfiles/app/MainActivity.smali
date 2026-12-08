@@ -200,6 +200,8 @@
 
 .field private scrollLocKey:Ljava/lang/String;
 
+.field private pendingReveal:Ljava/io/File;
+
 .field private browsePanel:Landroid/widget/LinearLayout;
 
 .field private browseRoot:Landroid/widget/LinearLayout;
@@ -2218,7 +2220,80 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->resetScrollIfLocChanged()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->revealPendingItem()V
+
     .line 1658
+    return-void
+.end method
+
+.method private revealPendingItem()V
+    .locals 4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+
+    if-nez v0, :cond_rv_go
+
+    return-void
+
+    :cond_rv_go
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :goto_rv_loop
+    if-ge v2, v1, :cond_rv_done
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/io/File;
+
+    invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_rv_next
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :cond_rv_grid
+
+    invoke-virtual {v0, v2}, Landroid/widget/ListView;->setSelection(I)V
+
+    :cond_rv_grid
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :cond_rv_done
+
+    invoke-virtual {v0, v2}, Landroid/widget/GridView;->setSelection(I)V
+
+    return-void
+
+    :cond_rv_next
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_rv_loop
+
+    :cond_rv_done
     return-void
 .end method
 
@@ -24471,6 +24546,8 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
+    iput-object p2, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
     goto :goto_0
@@ -26411,6 +26488,8 @@
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
