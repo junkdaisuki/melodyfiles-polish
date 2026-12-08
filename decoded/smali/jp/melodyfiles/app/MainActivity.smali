@@ -202,6 +202,8 @@
 
 .field private pendingReveal:Ljava/io/File;
 
+.field private revealNavigated:Z
+
 .field private browsePanel:Landroid/widget/LinearLayout;
 
 .field private browseRoot:Landroid/widget/LinearLayout;
@@ -2227,20 +2229,62 @@
 .end method
 
 .method private revealPendingItem()V
-    .locals 4
+    .locals 7
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
 
-    if-nez v0, :cond_rv_go
+    if-nez v4, :cond_rv_have
 
     return-void
 
-    :cond_rv_go
-    const/4 v1, 0x0
+    :cond_rv_have
+    invoke-virtual {v4}, Ljava/io/File;->getParent()Ljava/lang/String;
 
-    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+    move-result-object v5
 
-    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+    if-nez v5, :cond_rv_pok
+
+    goto :goto_rv_giveup
+
+    :cond_rv_pok
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+
+    if-nez v3, :cond_rv_bp
+
+    goto :goto_rv_navcheck
+
+    :cond_rv_bp
+    invoke-virtual {v3}, Landroid/widget/LinearLayout;->getVisibility()I
+
+    move-result v3
+
+    if-nez v3, :goto_rv_navcheck
+
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    if-nez v3, :goto_rv_navcheck
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    if-nez v3, :cond_rv_cd
+
+    goto :goto_rv_navcheck
+
+    :cond_rv_cd
+    invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_rv_search
+
+    goto :goto_rv_navcheck
+
+    :cond_rv_search
+    invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v0
 
@@ -2253,7 +2297,7 @@
     const/4 v2, 0x0
 
     :goto_rv_loop
-    if-ge v2, v1, :cond_rv_done
+    if-ge v2, v1, :goto_rv_giveup
 
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
 
@@ -2271,7 +2315,18 @@
 
     move-result v3
 
-    if-eqz v3, :cond_rv_next
+    if-eqz v3, :cond_rv_found
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_rv_loop
+
+    :cond_rv_found
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->revealNavigated:Z
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
@@ -2282,18 +2337,42 @@
     :cond_rv_grid
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
 
-    if-eqz v0, :cond_rv_done
+    if-eqz v0, :cond_rv_ret
 
     invoke-virtual {v0, v2}, Landroid/widget/GridView;->setSelection(I)V
 
+    :cond_rv_ret
     return-void
 
-    :cond_rv_next
-    add-int/lit8 v2, v2, 0x1
+    :goto_rv_navcheck
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->revealNavigated:Z
 
-    goto :goto_rv_loop
+    if-nez v3, :goto_rv_giveup
 
-    :cond_rv_done
+    const/4 v3, 0x1
+
+    iput-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->revealNavigated:Z
+
+    invoke-virtual {v4}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v4
+
+    if-nez v4, :cond_rv_navgo
+
+    goto :goto_rv_giveup
+
+    :cond_rv_navgo
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    return-void
+
+    :goto_rv_giveup
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->revealNavigated:Z
+
     return-void
 .end method
 
@@ -24548,6 +24627,10 @@
 
     iput-object p2, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
 
+    const/4 p3, 0x0
+
+    iput-boolean p3, p0, Ljp/melodyfiles/app/MainActivity;->revealNavigated:Z
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
     goto :goto_0
@@ -26490,6 +26573,10 @@
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
+
+    const/4 p3, 0x0
+
+    iput-boolean p3, p0, Ljp/melodyfiles/app/MainActivity;->revealNavigated:Z
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
