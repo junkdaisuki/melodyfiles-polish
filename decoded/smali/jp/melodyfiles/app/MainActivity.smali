@@ -9633,7 +9633,7 @@
 
     move-result-object v5
 
-    if-eqz v5, :agl_entry_ok
+    if-nez v5, :agl_entry_ok
 
     move-object v5, v2
 
