@@ -617,7 +617,7 @@
     goto :goto_6
 
     :cond_a
-    const v13, -0xe1771b
+    const v13, -0xff7685
 
     :goto_6
     const/high16 v14, 0x41a00000    # 20.0f
