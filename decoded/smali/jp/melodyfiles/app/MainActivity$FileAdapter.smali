@@ -1237,6 +1237,16 @@
 
     invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
 
+    iget-object v12, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const-string v14, "size"
+
+    invoke-static {v12, v14}, Ljp/melodyfiles/app/MainActivity;->access$3800(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Z
+
+    move-result v12
+
+    if-eqz v12, :ext_gate_size_audio_off
+
     invoke-virtual {v2}, Ljava/io/File;->length()J
 
     move-result-wide v15
@@ -1253,6 +1263,12 @@
 
     move-result-object v3
 
+    goto :ext_gate_size_audio_done
+
+    :ext_gate_size_audio_off
+    move-object v3, v11
+
+    :ext_gate_size_audio_done
     new-instance v11, Ljava/util/Date;
 
     invoke-virtual {v2}, Ljava/io/File;->lastModified()J
@@ -1270,6 +1286,19 @@
     move-result-object v2
 
     .line 3167
+    iget-object v3, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const-string v11, "info"
+
+    invoke-static {v3, v11}, Ljp/melodyfiles/app/MainActivity;->access$3800(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :ext_gate_info_on
+
+    move-object v9, v13
+
+    :ext_gate_info_on
     invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -1405,6 +1434,16 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
+    iget-object v11, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const-string v12, "size"
+
+    invoke-static {v11, v12}, Ljp/melodyfiles/app/MainActivity;->access$3800(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Z
+
+    move-result v11
+
+    if-eqz v11, :ext_gate_size_file_off
+
     invoke-virtual {v2}, Ljava/io/File;->length()J
 
     move-result-wide v5
@@ -1421,6 +1460,12 @@
 
     move-result-object v3
 
+    goto :ext_gate_size_file_done
+
+    :ext_gate_size_file_off
+    move-object v3, v4
+
+    :ext_gate_size_file_done
     new-instance v4, Ljava/util/Date;
 
     invoke-virtual {v2}, Ljava/io/File;->lastModified()J

@@ -386,6 +386,10 @@
 
 .field private settingsDialog:Landroid/app/AlertDialog;
 
+.field private extDialog:Landroid/app/AlertDialog;
+
+.field private extModules:Ljava/util/List;
+
 .field private final queue:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -1230,6 +1234,16 @@
     iget-object p0, p0, Ljp/melodyfiles/app/MainActivity;->infoIndex:Ljava/util/Map;
 
     return-object p0
+.end method
+
+.method static synthetic access$3800(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Z
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
 .end method
 
 .method static synthetic access$400(Ljp/melodyfiles/app/MainActivity;)Landroid/widget/SeekBar;
@@ -2462,6 +2476,19 @@
 .method private artworkFor(Ljava/io/File;Ljava/lang/String;)Landroid/graphics/Bitmap;
     .locals 3
 
+    const-string v0, "thumb"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :ext_gate_art_on
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :ext_gate_art_on
     .line 2472
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->artCache:Ljava/util/Map;
 
@@ -19807,6 +19834,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    const-string v1, "拡張機能"
+
+    const-string v2, "›"
+
+    const/4 v3, 0x7
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     new-instance v1, Landroid/widget/ScrollView;
 
     invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
@@ -19884,6 +19923,22 @@
 
     if-eq p1, v0, :cond_sr_silent
 
+    const/4 v0, 0x7
+
+    if-eq p1, v0, :cond_sr_ext
+
+    return-void
+
+    :cond_sr_ext
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :cond_sr_ext_go
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_sr_ext_go
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
+
     return-void
 
     :cond_sr_rec
@@ -19945,6 +20000,1084 @@
     :cond_sr_reshow
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSettingsDialog()V
 
+    return-void
+.end method
+
+.method private extOn(Ljava/lang/String;)Z
+    .locals 3
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "ext_"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method private extSet(Ljava/lang/String;Z)V
+    .locals 3
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "ext_"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1, p2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    return-void
+.end method
+
+.method private buildExtModules()Ljava/util/List;
+    .locals 10
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v3, Ljava/util/HashSet;
+
+    invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
+
+    const/4 v1, 0x4
+
+    new-array v1, v1, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    const-string v9, "thumb"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x1
+
+    const-string v9, "サムネイル表示"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x2
+
+    const-string v9, "一覧とプレイヤーのサムネイル・アートワークを表示する"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x3
+
+    const-string v9, "bundled"
+
+    aput-object v9, v1, v2
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const-string v1, "thumb"
+
+    invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    const/4 v1, 0x4
+
+    new-array v1, v1, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    const-string v9, "size"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x1
+
+    const-string v9, "ファイルサイズ表示"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x2
+
+    const-string v9, "一覧の各行にファイルサイズを表示する"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x3
+
+    const-string v9, "bundled"
+
+    aput-object v9, v1, v2
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const-string v1, "size"
+
+    invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    const/4 v1, 0x4
+
+    new-array v1, v1, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    const-string v9, "info"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x1
+
+    const-string v9, "音源情報表示"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x2
+
+    const-string v9, "音源のスペック・再生時間・アーティストを表示する"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x3
+
+    const-string v9, "bundled"
+
+    aput-object v9, v1, v2
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const-string v1, "info"
+
+    invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    :try_start_extmods
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v2, "ext_repo_defs"
+
+    const-string v9, ""
+
+    invoke-interface {v1, v2, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v9
+
+    if-nez v9, :ext_mods_done
+
+    new-instance v2, Lorg/json/JSONArray;
+
+    invoke-direct {v2, v1}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
+
+    move-result v5
+
+    const/4 v4, 0x0
+
+    :ext_mods_loop
+    if-ge v4, v5, :ext_mods_done
+
+    invoke-virtual {v2, v4}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v6
+
+    const-string v1, "id"
+
+    const-string v9, ""
+
+    invoke-virtual {v6, v1, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v9
+
+    if-nez v9, :ext_mods_next
+
+    invoke-interface {v3, v7}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-nez v9, :ext_mods_next
+
+    const/4 v1, 0x4
+
+    new-array v1, v1, [Ljava/lang/String;
+
+    const/4 v9, 0x0
+
+    aput-object v7, v1, v9
+
+    const-string v8, "name"
+
+    invoke-virtual {v6, v8, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    const/4 v9, 0x1
+
+    aput-object v8, v1, v9
+
+    const-string v8, "desc"
+
+    const-string v9, ""
+
+    invoke-virtual {v6, v8, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    const/4 v9, 0x2
+
+    aput-object v8, v1, v9
+
+    const/4 v9, 0x3
+
+    const-string v8, "repo"
+
+    aput-object v8, v1, v9
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-interface {v3, v7}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    :ext_mods_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :ext_mods_loop
+
+    :ext_mods_done
+    :try_end_extmods
+    return-object v0
+
+    :catch_extmods
+    return-object v0
+
+    .catch Ljava/lang/Exception; {:try_start_extmods .. :try_end_extmods} :catch_extmods
+.end method
+
+.method private extRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+    .locals 9
+
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v2, 0x10
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    const/16 v2, 0x10
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/16 v3, 0xc
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v1, v2, v3, v2, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v3, Landroid/widget/TextView;
+
+    invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v3, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const v4, -0xdededf
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v4, 0x41800000    # 16.0f
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v3, Landroid/widget/TextView;
+
+    invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v3, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const v4, -0x8a8a8b
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v4, 0x41400000    # 12.0f
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v4, 0x0
+
+    const/4 v5, -0x2
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    invoke-direct {v3, v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v2, Landroid/widget/TextView;
+
+    invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const v3, -0xff7685
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v3, 0x41800000    # 16.0f
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda218;
+
+    invoke-direct {v2, p0, p4}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda218;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v1, Landroid/view/View;
+
+    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    const v2, -0x1f1f20
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V
+
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, -0x1
+
+    const/4 v4, 0x1
+
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    return-object v0
+.end method
+
+.method private showExtensionsDialog()V
+    .locals 10
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildExtModules()Ljava/util/List;
+
+    move-result-object v0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->extModules:Ljava/util/List;
+
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/4 v2, -0x1
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :ext_dlg_loop
+    if-ge v3, v2, :ext_dlg_rows_done
+
+    invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, [Ljava/lang/String;
+
+    const/4 v6, 0x0
+
+    aget-object v5, v4, v6
+
+    const/4 v6, 0x1
+
+    aget-object v7, v4, v6
+
+    const/4 v6, 0x2
+
+    aget-object v8, v4, v6
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-eqz v6, :ext_dlg_off
+
+    const-string v6, "ON"
+
+    goto :ext_dlg_val
+
+    :ext_dlg_off
+    const-string v6, "OFF"
+
+    :ext_dlg_val
+    invoke-direct {p0, v7, v8, v6, v3}, Ljp/melodyfiles/app/MainActivity;->extRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :ext_dlg_loop
+
+    :ext_dlg_rows_done
+    const-string v4, "レポジトリを追加"
+
+    const-string v5, "URLからモジュール一覧を取得する"
+
+    const-string v6, "›"
+
+    const/4 v7, -0x1
+
+    invoke-direct {p0, v4, v5, v6, v7}, Ljp/melodyfiles/app/MainActivity;->extRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v2, Landroid/widget/ScrollView;
+
+    invoke-direct {v2, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v2, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    new-instance v3, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v4, "拡張機能"
+
+    invoke-virtual {v3, v4}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v3
+
+    const-string v4, "閉じる"
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v3, v4, v5}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v3
+
+    iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    return-void
+.end method
+
+.method synthetic lambda$extRow$218$jp-melodyfiles-app-MainActivity(I)V
+    .locals 3
+
+    if-gez p1, :ext_row_chkadd
+
+    const/4 v0, -0x1
+
+    if-eq p1, v0, :ext_row_ret
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showRepoAddDialog()V
+
+    return-void
+
+    :ext_row_ret
+    return-void
+
+    :ext_row_chkadd
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->extModules:Ljava/util/List;
+
+    if-eqz v0, :ext_row_ret
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge p1, v1, :ext_row_do
+
+    return-void
+
+    :ext_row_do
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    aget-object v2, v0, v1
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v1
+
+    xor-int/lit8 v1, v1, 0x1
+
+    invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :ext_row_reshow
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :ext_row_reshow
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
+
+    return-void
+.end method
+
+.method private showRepoAddDialog()V
+    .locals 4
+
+    new-instance v0, Landroid/widget/EditText;
+
+    invoke-direct {v0, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+
+    const-string v1, "https://example.com/modules.json"
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
+
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v2, "レポジトリを追加"
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    const-string v2, "追加"
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda219;
+
+    invoke-direct {v3, p0, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda219;-><init>(Ljp/melodyfiles/app/MainActivity;Landroid/widget/EditText;)V
+
+    invoke-virtual {v1, v2, v3}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    const-string v2, "キャンセル"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v2, v3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    return-void
+.end method
+
+.method synthetic lambda$repoAdd$219$jp-melodyfiles-app-MainActivity(Landroid/widget/EditText;Landroid/content/DialogInterface;I)V
+    .locals 4
+
+    invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :ext_ra_go
+
+    const-string v1, "URLを入力してください"
+
+    const/4 v2, 0x0
+
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    :ext_ra_go
+    const-string v1, "レポジトリを取得中"
+
+    const/4 v2, 0x0
+
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+
+    new-instance v1, Ljava/lang/Thread;
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda220;
+
+    invoke-direct {v2, p0, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda220;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)V
+
+    invoke-direct {v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+
+    return-void
+.end method
+
+.method synthetic lambda$extFetch$220$jp-melodyfiles-app-MainActivity(Ljava/lang/String;)V
+    .locals 14
+
+    const-string v0, "レポジトリの取得に失敗しました"
+
+    :try_start_fetch
+    new-instance v1, Ljava/net/URL;
+
+    invoke-direct {v1, p1}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/net/HttpURLConnection;
+
+    const/16 v2, 0x2710
+
+    invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    const/16 v2, 0x2710
+
+    invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v3}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    const/16 v4, 0x1000
+
+    new-array v4, v4, [B
+
+    :ext_fetch_read
+    invoke-virtual {v2, v4}, Ljava/io/InputStream;->read([B)I
+
+    move-result v5
+
+    const/4 v6, -0x1
+
+    if-ne v5, v6, :ext_fetch_chunk
+
+    goto :ext_fetch_read_done
+
+    :ext_fetch_chunk
+    const/4 v6, 0x0
+
+    invoke-virtual {v3, v4, v6, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    goto :ext_fetch_read
+
+    :ext_fetch_read_done
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+
+    const-string v2, "UTF-8"
+
+    invoke-virtual {v3, v2}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Lorg/json/JSONObject;
+
+    invoke-direct {v3, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    const-string v2, "modules"
+
+    invoke-virtual {v3, v2}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v3
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v4, "ext_repo_defs"
+
+    const-string v5, ""
+
+    invoke-interface {v2, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :ext_fetch_defs_empty
+
+    new-instance v4, Lorg/json/JSONArray;
+
+    invoke-direct {v4, v2}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    goto :ext_fetch_defs_ready
+
+    :ext_fetch_defs_empty
+    new-instance v4, Lorg/json/JSONArray;
+
+    invoke-direct {v4}, Lorg/json/JSONArray;-><init>()V
+
+    :ext_fetch_defs_ready
+    new-instance v5, Ljava/util/HashSet;
+
+    invoke-direct {v5}, Ljava/util/HashSet;-><init>()V
+
+    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    :ext_fetch_ids_loop
+    if-ge v7, v6, :ext_fetch_ids_done
+
+    invoke-virtual {v4, v7}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v8
+
+    const-string v9, "id"
+
+    const-string v10, ""
+
+    invoke-virtual {v8, v9, v10}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-interface {v5, v8}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v7, v7, 0x1
+
+    goto :ext_fetch_ids_loop
+
+    :ext_fetch_ids_done
+    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    :ext_fetch_merge_loop
+    if-ge v7, v6, :ext_fetch_merge_done
+
+    invoke-virtual {v3, v7}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v9
+
+    const-string v10, "id"
+
+    const-string v11, ""
+
+    invoke-virtual {v9, v10, v11}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v12
+
+    if-nez v12, :ext_fetch_merge_next
+
+    const-string v11, "name"
+
+    const-string v12, ""
+
+    invoke-virtual {v9, v11, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v12
+
+    if-nez v12, :ext_fetch_merge_next
+
+    invoke-interface {v5, v10}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-nez v12, :ext_fetch_merge_next
+
+    invoke-virtual {v4, v9}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    invoke-interface {v5, v10}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v8, v8, 0x1
+
+    :ext_fetch_merge_next
+    add-int/lit8 v7, v7, 0x1
+
+    goto :ext_fetch_merge_loop
+
+    :ext_fetch_merge_done
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    const-string v3, "ext_repo_defs"
+
+    invoke-virtual {v4}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-interface {v2, v3, v4}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v3, "ext_repos"
+
+    const-string v4, ""
+
+    invoke-interface {v2, v3, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :ext_fetch_msg
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :ext_fetch_repos_join
+
+    move-object v2, p1
+
+    goto :ext_fetch_repos_save
+
+    :ext_fetch_repos_join
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, "\n"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    :ext_fetch_repos_save
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    const-string v4, "ext_repos"
+
+    invoke-interface {v3, v4, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    :ext_fetch_msg
+    if-lez v8, :ext_fetch_nomsg
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "モジュールを追加しました: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "件"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :ext_fetch_post
+
+    :ext_fetch_nomsg
+    const-string v0, "新しいモジュールはありませんでした"
+
+    :ext_fetch_post
+    :try_end_fetch
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda221;
+
+    invoke-direct {v1, p0, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda221;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    return-void
+
+    :catch_fetch
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda221;
+
+    invoke-direct {v1, p0, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda221;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    return-void
+
+    .catch Ljava/lang/Exception; {:try_start_fetch .. :try_end_fetch} :catch_fetch
+.end method
+
+.method synthetic lambda$extFetchDone$221$jp-melodyfiles-app-MainActivity(Ljava/lang/String;)V
+    .locals 3
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :ext_done_ret
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->isShowing()Z
+
+    move-result v1
+
+    if-eqz v1, :ext_done_ret
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
+
+    :ext_done_ret
     return-void
 .end method
 
@@ -20282,6 +21415,19 @@
 .method private thumbFor(Ljava/io/File;)Landroid/graphics/Bitmap;
     .locals 3
 
+    const-string v0, "thumb"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :ext_gate_thumb_on
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :ext_gate_thumb_on
     .line 2941
     invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
