@@ -45,3 +45,9 @@
 - decodeSampled / decodeSampledFile のサンプリング（既に適正）。
 - loadHomeStats のバックグラウンド化（既に適正）。
 - collectAllFiles の上限ガード（p4 による件数上限あり、再帰の深さ制限の形で既に守られている）。
+
+## 候補3の所見（実行回49、2026-12-08）
+
+- loadDir は音楽モード＋再帰ON のとき collectAudioRecursive を UI スレッドで同期実行し、その後段で refreshList へ進む作り。バックグラウンド化には「収集完了後に UI スレッドで refreshList」という非同期境界の新設が必要で、加えて収集中のフォルダ移動・カテゴリ遷移に対する世代管理（古い収集結果が新しい表示を上書きしない仕組み）が要る。loadDir 冒頭の exitSelection、スクロール位置リセットのキー判定、音源カテゴリ側の既存スキャンスレッドとの整合も絡むため、構造変更として大きい。
+- 今回は実装しない。大きなツリーで固まる体感が実機で顕在化したら、単独の回で扱う。
+- 実施状況: 候補1（実行48）、候補2（実行48）、候補4（実行49: LinkedHashMap ベースの LRU 化＝LruThumbCache、アクセス順で上限120件、clear() 全消去を廃止）、候補5（実行49: 検索デバウンス 250ms、Handler.postDelayed＋removeCallbacks）。

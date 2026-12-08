@@ -475,6 +475,8 @@
     .end annotation
 .end field
 
+.field private final searchDebounce:Ljava/lang/Runnable;
+
 .field private final ticker:Ljava/lang/Runnable;
 
 .field private final tileCaptions:Ljava/util/Map;
@@ -773,9 +775,9 @@
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerIndex:I
 
     .line 174
-    new-instance v1, Ljava/util/HashMap;
+    new-instance v1, Ljp/melodyfiles/app/LruThumbCache;
 
-    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+    invoke-direct {v1}, Ljp/melodyfiles/app/LruThumbCache;-><init>()V
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbCache:Ljava/util/Map;
 
@@ -885,6 +887,12 @@
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->ticker:Ljava/lang/Runnable;
 
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda206;
+
+    invoke-direct {v0, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda206;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchDebounce:Ljava/lang/Runnable;
+
     return-void
 .end method
 
@@ -970,9 +978,29 @@
 .end method
 
 .method static synthetic access$1500(Ljp/melodyfiles/app/MainActivity;)V
-    .locals 0
+    .locals 4
 
     .line 84
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->searchDebounce:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->searchDebounce:Ljava/lang/Runnable;
+
+    const-wide/16 v2, 0xfa
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+.end method
+
+.method synthetic lambda$debounceSearch$206$jp-melodyfiles-app-MainActivity()V
+    .locals 0
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyFilter()V
 
     return-void
@@ -24513,23 +24541,7 @@
     .line 2948
     if-eqz v0, :cond_1
 
-    .line 2949
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbCache:Ljava/util/Map;
-
-    invoke-interface {v1}, Ljava/util/Map;->size()I
-
-    move-result v1
-
-    const/16 v2, 0x78
-
-    if-le v1, v2, :cond_0
-
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbCache:Ljava/util/Map;
-
-    invoke-interface {v1}, Ljava/util/Map;->clear()V
-
     .line 2950
-    :cond_0
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbCache:Ljava/util/Map;
 
     invoke-interface {v1, p1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
