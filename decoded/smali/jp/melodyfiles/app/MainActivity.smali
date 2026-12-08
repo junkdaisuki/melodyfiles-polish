@@ -11946,6 +11946,45 @@
     return v0
 .end method
 
+.method private isInternalDir(Ljava/io/File;)Z
+    .locals 3
+
+    move-object v0, p1
+
+    :iid_loop
+    if-eqz v0, :iid_false
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {v0, v1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :iid_true
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->isExtraRoot(Ljava/io/File;)Z
+
+    move-result v1
+
+    if-nez v1, :iid_false
+
+    invoke-virtual {v0}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v0
+
+    goto :iid_loop
+
+    :iid_true
+    const/4 v0, 0x1
+
+    return v0
+
+    :iid_false
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method private goUp()V
     .locals 2
 
@@ -12640,9 +12679,7 @@
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
-    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
-
-    invoke-virtual {v1, v2}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->isInternalDir(Ljava/io/File;)Z
 
     move-result v0
 
