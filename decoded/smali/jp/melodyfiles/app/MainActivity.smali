@@ -3377,16 +3377,18 @@
     invoke-virtual {v1, v4}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
 
     .line 920
-    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->selectionBarScroller:Landroid/widget/HorizontalScrollView;
+    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
 
-    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+    const v2, -0xf0b3a4
 
-    invoke-virtual {v1, v2}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
     .line 921
-    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->selectionBarScroller:Landroid/widget/HorizontalScrollView;
+    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v1, v6}, Landroid/widget/HorizontalScrollView;->setVisibility(I)V
+    const/16 v2, 0x8
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     invoke-direct {v0}, Ljp/melodyfiles/app/MainActivity;->equalizeSelectionBar()V
 
@@ -3639,7 +3641,7 @@
     .line 975
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
 
-    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->selectionBarScroller:Landroid/widget/HorizontalScrollView;
+    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -9368,21 +9370,17 @@
 .end method
 
 .method private equalizeSelectionBar()V
-    .locals 7
+    .locals 8
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBarScroller:Landroid/widget/HorizontalScrollView;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_eq_done
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/widget/HorizontalScrollView;->setFillViewport(Z)V
 
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
-    if-eqz v1, :cond_eq_scr_new
+    if-eqz v1, :cond_eq_bar_new
 
     const/4 v2, -0x1
 
@@ -9390,9 +9388,9 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    goto :cond_eq_bar
+    goto :cond_eq_loop_init
 
-    :cond_eq_scr_new
+    :cond_eq_bar_new
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -9403,24 +9401,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_eq_bar
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
-
-    if-eqz v0, :cond_eq_done
-
-    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_eq_loop
-
-    const/4 v2, -0x1
-
-    iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->width:I
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    :cond_eq_loop
+    :cond_eq_loop_init
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v1
@@ -9430,22 +9411,51 @@
     :loop_eq
     if-ge v2, v1, :cond_eq_done
 
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, 0x0
 
     const/4 v6, -0x2
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    const/high16 v7, 0x3f800000    # 1.0f
 
-    invoke-direct {v4, v5, v6, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v3
+    invoke-direct {v4, v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
+    instance-of v4, v3, Landroid/widget/Button;
+
+    if-eqz v4, :cond_eq_next
+
+    check-cast v3, Landroid/widget/Button;
+
+    const/high16 v4, 0x41400000    # 12.0f
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setMinimumWidth(I)V
+
+    const/4 v4, 0x4
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    const/4 v5, 0x2
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    invoke-virtual {v3, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_eq_next
     add-int/lit8 v2, v2, 0x1
 
     goto :loop_eq
@@ -9497,13 +9507,13 @@
 
     :cond_ab_on_done
     .line 1887
-    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->selectionBarScroller:Landroid/widget/HorizontalScrollView;
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
 
     if-eqz p1, :cond_0
 
     const/4 v0, 0x0
 
-    invoke-virtual {p1, v0}, Landroid/widget/HorizontalScrollView;->setVisibility(I)V
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     .line 1888
     :cond_0
@@ -9535,11 +9545,11 @@
     if-eqz v0, :cond_1
 
     .line 1901
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBarScroller:Landroid/widget/HorizontalScrollView;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0, v1}, Landroid/widget/HorizontalScrollView;->setVisibility(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     .line 1902
     :cond_0
@@ -9557,11 +9567,11 @@
     invoke-interface {v0}, Ljava/util/Set;->clear()V
 
     .line 1906
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBarScroller:Landroid/widget/HorizontalScrollView;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_2
 
-    invoke-virtual {v0, v1}, Landroid/widget/HorizontalScrollView;->setVisibility(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     .line 1907
     :cond_2
@@ -17027,7 +17037,46 @@
     :cond_m_anchor_done
     if-eqz v7, :cond_m_ret
 
-    invoke-virtual {v4, v7}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;)V
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+
+    const/4 v6, 0x0
+
+    if-eqz v5, :cond_m_y_calc
+
+    invoke-virtual {v5}, Landroid/view/View;->getHeight()I
+
+    move-result v6
+
+    :cond_m_y_calc
+    if-gtz v6, :cond_m_y_def
+
+    goto :cond_m_y_ok
+
+    :cond_m_y_def
+    const/16 v5, 0x40
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    :cond_m_y_ok
+    const/16 v5, 0x8
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    add-int/2addr v6, v5
+
+    const/16 v5, 0x8
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    const/16 v8, 0x55
+
+    invoke-virtual {v4, v7, v8, v5, v6}, Landroid/widget/PopupWindow;->showAtLocation(Landroid/view/View;III)V
 
     :cond_m_ret
     return-void
