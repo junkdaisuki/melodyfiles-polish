@@ -12772,7 +12772,7 @@
 
     new-instance v1, Landroid/text/style/ImageSpan;
 
-    const/4 v2, 0x1
+    const/4 v2, 0x2
 
     invoke-direct {v1, v0, v2}, Landroid/text/style/ImageSpan;-><init>(Landroid/graphics/drawable/Drawable;I)V
 
