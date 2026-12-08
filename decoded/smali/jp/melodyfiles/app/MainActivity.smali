@@ -2813,12 +2813,6 @@
 
     invoke-virtual {v11, v13}, Landroid/widget/TextView;->setVisibility(I)V
 
-    new-instance v13, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda212;
-
-    invoke-direct {v13, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda212;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    invoke-virtual {v11, v13}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
     invoke-static {}, Landroid/text/method/LinkMovementMethod;->getInstance()Landroid/text/method/MovementMethod;
 
     move-result-object v13
