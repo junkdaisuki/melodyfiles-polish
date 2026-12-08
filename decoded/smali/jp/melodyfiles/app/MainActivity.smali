@@ -20117,7 +20117,7 @@
 .end method
 
 .method private toggleSelection(Ljava/io/File;)V
-    .locals 1
+    .locals 5
 
     .line 1893
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
@@ -20134,6 +20134,49 @@
 
     .line 1894
     :cond_0
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    if-eqz v0, :cond_ts_rng_done
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    if-gez v0, :cond_ts_rng_done
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v0, v2, :cond_ts_rng_check
+
+    goto :cond_ts_rng_clear
+
+    :cond_ts_rng_check
+    invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    invoke-interface {v4, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ts_rng_done
+
+    :cond_ts_rng_clear
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateRangeBtn()V
+
+    :cond_ts_rng_done
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
 
     invoke-interface {p1}, Ljava/util/Set;->isEmpty()Z
@@ -20160,6 +20203,39 @@
 .method private selectAllDisplayed()V
     .locals 2
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_sa_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v0, v1}, Ljava/util/Set;->containsAll(Ljava/util/Collection;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_sa_add
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
+
+    return-void
+
+    :cond_sa_add
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateRangeBtn()V
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
@@ -20170,6 +20246,70 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
 
+    return-void
+
+    :cond_sa_done
+    return-void
+.end method
+
+.method private updateSelAllIcon()V
+    .locals 6
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abSelAllBtn:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_uai_done
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_uai_notall
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v1, v2}, Ljava/util/Set;->containsAll(Ljava/util/Collection;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_uai_notall
+
+    const-string v1, "ic_sel_none"
+
+    goto :goto_uai_name
+
+    :cond_uai_notall
+    const-string v1, "ic_sel_all"
+
+    :goto_uai_name
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "drawable"
+
+    invoke-virtual {v2, v1, v4, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v4
+
+    if-eqz v4, :cond_uai_done
+
+    invoke-virtual {v2, v4}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v0, v1, v5, v5, v5}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    :cond_uai_done
     return-void
 .end method
 
@@ -21807,6 +21947,8 @@
 
     .line 1921
     :cond_3
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelAllIcon()V
+
     return-void
 .end method
 
