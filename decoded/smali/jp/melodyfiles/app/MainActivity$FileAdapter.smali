@@ -1024,6 +1024,19 @@
 
     if-eqz v9, :cond_18
 
+    iget-object v4, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v4, v2}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v4
+
+    if-eqz v4, :agrp_default
+
+    invoke-virtual {v10, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    goto :agrp_done
+
+    :agrp_default
     .line 3157
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -1057,6 +1070,7 @@
 
     invoke-virtual {v10, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    :agrp_done
     .line 3158
     iget-object v2, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
