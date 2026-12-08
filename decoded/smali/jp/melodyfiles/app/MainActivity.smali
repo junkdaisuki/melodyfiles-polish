@@ -12679,7 +12679,9 @@
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->isInternalDir(Ljava/io/File;)Z
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {v1, v2}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
@@ -13349,6 +13351,79 @@
     goto :bcs_build_done
 
     :bcs_segments
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+
+    if-eqz v6, :bcs_pin_check
+
+    const/4 v6, 0x0
+
+    goto :bcs_seg_begin
+
+    :bcs_pin_check
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->isInternalDir(Ljava/io/File;)Z
+
+    move-result v6
+
+    if-eqz v6, :bcs_seg_begin
+
+    const-string v7, " > "
+
+    invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v6
+
+    const-string v7, "\ufffc"
+
+    invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    const-string v7, "ic_bc_folder"
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
+
+    move-result-object v7
+
+    if-eqz v7, :bcs_pin_icon_done
+
+    add-int/lit8 v4, v6, 0x1
+
+    const/16 v3, 0x21
+
+    invoke-virtual {v5, v7, v6, v4, v3}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    :bcs_pin_icon_done
+    const-string v7, " "
+
+    invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    const-string v7, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    new-instance v7, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    invoke-direct {v7, p0, p1}, Ljp/melodyfiles/app/MainActivity$BcSpan;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
+
+    invoke-virtual {v5}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v3
+
+    const/16 v4, 0x21
+
+    invoke-virtual {v5, v7, v6, v3, v4}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    :bcs_seg_begin
     const/4 v3, 0x0
 
     const/4 v4, 0x4
