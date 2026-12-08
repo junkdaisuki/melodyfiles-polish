@@ -2806,7 +2806,7 @@
     .line 765
     const-string v7, ""
 
-    const/high16 v9, 0x41880000    # 17.0f
+    const/high16 v9, 0x41600000    # 14.0f
 
     const v10, -0xdededf
 
@@ -2841,7 +2841,7 @@
 
     invoke-virtual {v11, v13, v4, v14, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const/16 v14, 0x6
+    const/16 v14, 0x3
 
     invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -12760,7 +12760,7 @@
 
     if-eqz v0, :bcis_null
 
-    const/16 v1, 0x20
+    const/16 v1, 0x17
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
