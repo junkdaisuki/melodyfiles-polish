@@ -9967,7 +9967,7 @@
 
     check-cast v3, Landroid/widget/Button;
 
-    const/high16 v4, 0x41400000    # 12.0f
+    const/high16 v4, 0x41300000    # 11.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
@@ -9975,7 +9975,11 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setMinimumWidth(I)V
 
-    const/4 v4, 0x4
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    const/4 v4, 0x2
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -25717,6 +25721,16 @@
 .method synthetic lambda$abSearch$208$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
     .locals 2
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_as_nav
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
+
+    move-result v1
+
+    if-nez v1, :cond_as_nav
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
 
     if-eqz v0, :cond_as_done
@@ -25738,6 +25752,27 @@
     return-void
 
     :cond_as_show
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
+
+    return-void
+
+    :cond_as_nav
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :cond_as_done
+
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
