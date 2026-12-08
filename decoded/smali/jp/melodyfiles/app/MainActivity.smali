@@ -17803,6 +17803,56 @@
     return-void
 .end method
 
+.method private showSortDialog()V
+    .locals 5
+
+    const/4 v0, 0x3
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, "\u540d\u524d"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x1
+
+    const-string v2, "\u65e5\u4ed8"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x2
+
+    const-string v2, "\u30b5\u30a4\u30ba"
+
+    aput-object v2, v0, v1
+
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v2, "\u4e26\u3073\u66ff\u3048"
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda205;
+
+    invoke-direct {v3, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda205;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v1, v0, v2, v3}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    return-void
+.end method
+
 .method private sortItems(Ljava/util/List;)V
     .locals 2
     .annotation system Ldalvik/annotation/Signature;
@@ -20610,21 +20660,20 @@
 .end method
 
 .method synthetic lambda$buildBrowsePanel$12$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
-    .locals 3
+    .locals 0
 
     .line 805
-    iget p1, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSortDialog()V
 
-    const/4 v0, 0x1
+    return-void
+.end method
 
-    add-int/2addr p1, v0
+.method synthetic lambda$showSortDialog$205$jp-melodyfiles-app-MainActivity(Landroid/content/DialogInterface;I)V
+    .locals 4
 
-    rem-int/lit8 p1, p1, 0x3
+    iput p2, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
-    iput p1, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
-
-    .line 806
-    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->sortButton:Landroid/widget/Button;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sortButton:Landroid/widget/Button;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -20638,37 +20687,39 @@
 
     iget v2, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_sort_0
 
-    const-string v0, "\u540d\u524d"
+    const-string v2, "\u540d\u524d"
 
-    goto :goto_0
+    goto :goto_sort_0
 
-    :cond_0
-    if-ne v2, v0, :cond_1
+    :cond_sort_0
+    const/4 v3, 0x1
 
-    const-string v0, "\u65e5\u4ed8"
+    if-ne v2, v3, :cond_sort_1
 
-    goto :goto_0
+    const-string v2, "\u65e5\u4ed8"
 
-    :cond_1
-    const-string v0, "\u30b5\u30a4\u30ba"
+    goto :goto_sort_0
 
-    :goto_0
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :cond_sort_1
+    const-string v2, "\u30b5\u30a4\u30ba"
 
-    move-result-object v0
+    :goto_sort_0
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v0
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {p1, v0}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    move-result-object v1
 
-    .line 807
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
-    .line 808
+    invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
+
     return-void
 .end method
 
