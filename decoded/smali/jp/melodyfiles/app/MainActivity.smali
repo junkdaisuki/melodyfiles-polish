@@ -2751,6 +2751,10 @@
 
     iput-object v1, v0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
 
+    const/16 v11, 0x8
+
+    invoke-virtual {v1, v11}, Landroid/widget/EditText;->setVisibility(I)V
+
     .line 783
     const-string v10, "\u3053\u306e\u30d5\u30a9\u30eb\u30c0\u5185\u3092\u691c\u7d22"
 
@@ -25329,6 +25333,12 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda207;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda207;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -25375,6 +25385,12 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda208;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda208;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
     const-string v3, "⇅"
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abBtn(Ljava/lang/String;)Landroid/widget/TextView;
@@ -25383,6 +25399,12 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda96;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda96;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
     const-string v3, "⋮"
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abBtn(Ljava/lang/String;)Landroid/widget/TextView;
@@ -25390,6 +25412,12 @@
     move-result-object v3
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda209;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda209;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     const/4 v2, 0x1
 
@@ -25491,6 +25519,417 @@
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
 
     :cond_chrome_done
+    return-void
+.end method
+
+.method private showNavMenu()V
+    .locals 9
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    const-string v2, "ホーム"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x0
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const-string v2, "内部ストレージ"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x1
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sdCardRoot()Ljava/io/File;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_nav_nosd
+
+    const-string v2, "SDカード"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_nav_nosd
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_nav_nousb
+
+    const-string v2, "USBストレージ"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x3
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_nav_nousb
+    const-string v2, "ダウンロード"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x4
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    new-array v2, v2, [Ljava/lang/String;
+
+    invoke-interface {v0, v2}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, [Ljava/lang/String;
+
+    new-instance v3, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda210;
+
+    invoke-direct {v4, p0, v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda210;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/util/List;)V
+
+    invoke-virtual {v3, v2, v4}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    return-void
+.end method
+
+.method private showOverflowMenu()V
+    .locals 7
+
+    const/4 v0, 0x6
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, "新規フォルダ"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x1
+
+    const-string v2, "ブックマークに追加"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x2
+
+    const-string v2, "表示設定"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x3
+
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    if-eqz v2, :cond_om_tomusic
+
+    const-string v2, "ファイルモードへ"
+
+    goto :goto_om_mode
+
+    :cond_om_tomusic
+    const-string v2, "音楽モードへ"
+
+    :goto_om_mode
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x4
+
+    const-string v2, "表示切替"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x5
+
+    const-string v2, "更新"
+
+    aput-object v2, v0, v1
+
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda211;
+
+    invoke-direct {v2, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda211;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v1, v0, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    return-void
+.end method
+
+.method synthetic lambda$abNav$207$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showNavMenu()V
+
+    return-void
+.end method
+
+.method synthetic lambda$abSearch$208$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :cond_as_done
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getVisibility()I
+
+    move-result v1
+
+    if-nez v1, :cond_as_show
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
+
+    const-string v1, ""
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    return-void
+
+    :cond_as_show
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
+
+    :cond_as_done
+    return-void
+.end method
+
+.method synthetic lambda$abOverflow$209$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showOverflowMenu()V
+
+    return-void
+.end method
+
+.method synthetic lambda$navMenuClick$210$jp-melodyfiles-app-MainActivity(Ljava/util/List;Landroid/content/DialogInterface;I)V
+    .locals 3
+
+    invoke-interface {p1, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    if-nez v0, :cond_nm_not0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
+
+    return-void
+
+    :cond_nm_not0
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :cond_nm_internal
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_nm_sd
+
+    const/4 v1, 0x3
+
+    if-eq v0, v1, :cond_nm_usb
+
+    const/4 v1, 0x4
+
+    if-eq v0, v1, :cond_nm_dl
+
+    return-void
+
+    :cond_nm_internal
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    return-void
+
+    :cond_nm_sd
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sdCardRoot()Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_nm_sdnone
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    return-void
+
+    :cond_nm_sdnone
+    const-string p1, "SDカードが見つかりません"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    :cond_nm_usb
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_nm_usbnone
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    return-void
+
+    :cond_nm_usbnone
+    const-string p1, "USBストレージが見つかりません"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    :cond_nm_dl
+    sget-object v0, Landroid/os/Environment;->DIRECTORY_DOWNLOADS:Ljava/lang/String;
+
+    invoke-static {v0}, Landroid/os/Environment;->getExternalStoragePublicDirectory(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homeEntryDir:Ljava/io/File;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    return-void
+.end method
+
+.method synthetic lambda$overflowClick$211$jp-melodyfiles-app-MainActivity(Landroid/content/DialogInterface;I)V
+    .locals 1
+
+    if-nez p2, :cond_oc_not0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showNewFolderDialog()V
+
+    return-void
+
+    :cond_oc_not0
+    const/4 v0, 0x1
+
+    if-eq p2, v0, :cond_oc_bookmark
+
+    const/4 v0, 0x2
+
+    if-eq p2, v0, :cond_oc_settings
+
+    const/4 v0, 0x3
+
+    if-eq p2, v0, :cond_oc_mode
+
+    const/4 v0, 0x4
+
+    if-eq p2, v0, :cond_oc_grid
+
+    const/4 v0, 0x5
+
+    if-eq p2, v0, :cond_oc_refresh
+
+    return-void
+
+    :cond_oc_bookmark
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->addBookmark(Ljava/io/File;)V
+
+    return-void
+
+    :cond_oc_settings
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$200$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+
+    return-void
+
+    :cond_oc_mode
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$11$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+
+    return-void
+
+    :cond_oc_grid
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$13$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+
+    return-void
+
+    :cond_oc_refresh
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
+
     return-void
 .end method
 
