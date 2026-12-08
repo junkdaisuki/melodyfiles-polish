@@ -5593,7 +5593,7 @@
     :goto_8
     const/4 v7, -0x1
 
-    invoke-static {v0, v4, v11, v7, v6}, Ljp/melodyfiles/app/Ui;->badge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/widget/TextView;
+    invoke-static {v0, v4, v11, v7, v6}, Ljp/melodyfiles/app/MainActivity;->tileBadge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/view/View;
 
     move-result-object v4
 
@@ -12733,6 +12733,199 @@
 
     :bcso_return
     return-void
+.end method
+
+.method public static tileBadge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/view/View;
+    .locals 4
+
+    const/4 v0, 0x0
+
+    const-string v1, "\u5185"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n1
+
+    const-string v0, "ic_tile_storage"
+
+    goto :tb_mapped
+
+    :tb_n1
+    const-string v1, "SD"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n2
+
+    const-string v0, "ic_tile_sd"
+
+    goto :tb_mapped
+
+    :tb_n2
+    const-string v1, "\u2193"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n3
+
+    const-string v0, "ic_tile_download"
+
+    goto :tb_mapped
+
+    :tb_n3
+    const-string v1, "\u753b"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n4
+
+    const-string v0, "ic_tile_image"
+
+    goto :tb_mapped
+
+    :tb_n4
+    const-string v1, "\u97f3"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n5
+
+    const-string v0, "ic_tile_audio"
+
+    goto :tb_mapped
+
+    :tb_n5
+    const-string v1, "\u6620"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n6
+
+    const-string v0, "ic_tile_video"
+
+    goto :tb_mapped
+
+    :tb_n6
+    const-string v1, "\u6587"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n7
+
+    const-string v0, "ic_tile_doc"
+
+    goto :tb_mapped
+
+    :tb_n7
+    const-string v1, "\u30a2"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n8
+
+    const-string v0, "ic_tile_app"
+
+    goto :tb_mapped
+
+    :tb_n8
+    const-string v1, "\u65b0"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n9
+
+    const-string v0, "ic_tile_recent"
+
+    goto :tb_mapped
+
+    :tb_n9
+    const-string v1, "\u5927"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n10
+
+    const-string v0, "ic_tile_large"
+
+    goto :tb_mapped
+
+    :tb_n10
+    const-string v1, "PC"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_n11
+
+    const-string v0, "ic_tile_pc"
+
+    goto :tb_mapped
+
+    :tb_n11
+    const-string v1, "USB"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :tb_mapped
+
+    const-string v0, "ic_tile_usb"
+
+    :tb_mapped
+    if-eqz v0, :tb_fallback
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "drawable"
+
+    invoke-virtual {v1, v0, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :tb_fallback
+
+    new-instance v2, Landroid/widget/ImageView;
+
+    invoke-direct {v2, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v2, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    return-object v2
+
+    :tb_fallback
+    invoke-static {p0, p1, p2, p3, p4}, Ljp/melodyfiles/app/Ui;->badge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    return-object v0
 .end method
 
 .method private bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
