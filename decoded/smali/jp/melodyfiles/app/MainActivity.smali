@@ -196,6 +196,14 @@
 
 .field private abBar:Landroid/widget/LinearLayout;
 
+.field private abSelAllBtn:Landroid/widget/TextView;
+
+.field private abSelRangeBtn:Landroid/widget/TextView;
+
+.field private rangeAnchor:I
+
+.field private rangeMode:Z
+
 .field private browseKind:I
 
 .field private scrollLocKey:Ljava/lang/String;
@@ -2639,11 +2647,19 @@
 
     move-result-object v0
 
-    const/4 v1, 0x0
+    const/16 v1, 0x1e
 
-    invoke-virtual {p1, v1, v0, v1, v1}, Landroid/widget/Button;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
-    const/4 v0, 0x2
+    move-result v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v2, v1, v1}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+
+    invoke-virtual {p1, v2, v0, v2, v2}, Landroid/widget/Button;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v0, 0x4
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -10600,7 +10616,7 @@
 
     check-cast v3, Landroid/widget/Button;
 
-    const/high16 v4, 0x41300000    # 11.0f
+    const/high16 v4, 0x41500000    # 13.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
@@ -10618,13 +10634,21 @@
 
     move-result v4
 
-    const/4 v5, 0x2
+    const/4 v5, 0x5
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v5
 
     invoke-virtual {v3, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    const/16 v4, 0x36
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setMinimumHeight(I)V
 
     :cond_eq_next
     add-int/lit8 v2, v2, 0x1
@@ -10656,6 +10680,14 @@
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionMode:Z
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
 
     .line 1886
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
@@ -10732,6 +10764,16 @@
 
     .line 1904
     :cond_1
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateRangeBtn()V
+
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionMode:Z
@@ -13439,6 +13481,15 @@
 
     if-eqz v0, :cond_1
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    if-eqz v0, :cond_click_normal_sel
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->onRangeItemClick(Ljava/io/File;)V
+
+    return-void
+
+    :cond_click_normal_sel
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->toggleSelection(Ljava/io/File;)V
 
     return-void
@@ -19910,6 +19961,217 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
 
     .line 1897
+    return-void
+.end method
+
+.method private selectAllDisplayed()V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v0, v1}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
+
+    return-void
+.end method
+
+.method private updateRangeBtn()V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abSelRangeBtn:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_urb_done
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    if-eqz v1, :cond_urb_off
+
+    const v1, 0x55ffffff
+
+    goto :goto_urb_set
+
+    :cond_urb_off
+    const/4 v1, 0x0
+
+    :goto_urb_set
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :cond_urb_done
+    return-void
+.end method
+
+.method private toggleRangeMode()V
+    .locals 7
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    if-eqz v0, :cond_trm_on
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateRangeBtn()V
+
+    return-void
+
+    :cond_trm_on
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :loop_trm_scan
+    if-ge v3, v2, :cond_trm_scanned
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    invoke-interface {v6, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_trm_next
+
+    iput v3, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    goto :cond_trm_scanned
+
+    :cond_trm_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :loop_trm_scan
+
+    :cond_trm_scanned
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateRangeBtn()V
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    if-gez v0, :cond_trm_toast_end
+
+    const-string v0, "範囲選択：起点をタップしてください"
+
+    goto :goto_trm_toast
+
+    :cond_trm_toast_end
+    const-string v0, "範囲選択：終点をタップしてください"
+
+    :goto_trm_toast
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    return-void
+.end method
+
+.method private onRangeItemClick(Ljava/io/File;)V
+    .locals 7
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
+
+    move-result v0
+
+    if-gez v0, :cond_rng_idx_ok
+
+    return-void
+
+    :cond_rng_idx_ok
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    if-gez v1, :cond_rng_have_anchor
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    invoke-interface {v1, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
+
+    return-void
+
+    :cond_rng_have_anchor
+    if-gt v1, v0, :cond_rng_swap
+
+    move v2, v1
+
+    move v3, v0
+
+    goto :goto_rng_loop_init
+
+    :cond_rng_swap
+    move v2, v0
+
+    move v3, v1
+
+    :goto_rng_loop_init
+    move v4, v2
+
+    :loop_rng_add
+    if-gt v4, v3, :cond_rng_done
+
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v5, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    invoke-interface {v6, v5}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :loop_rng_add
+
+    :cond_rng_done
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeAnchor:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateRangeBtn()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
+
     return-void
 .end method
 
@@ -26606,6 +26868,47 @@
     return-object v0
 .end method
 
+.method private abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
+    .locals 5
+
+    const-string v0, ""
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->abBtn(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "drawable"
+
+    invoke-virtual {v1, p1, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :cond_ab_icon_done
+
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2, v2, v2}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    :cond_ab_icon_done
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    return-object v0
+.end method
+
 .method private buildActionBarCustomView()V
     .locals 8
 
@@ -26723,6 +27026,38 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const-string v3, "ic_sel_all"
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->abSelAllBtn:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda215;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda215;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const-string v3, "ic_sel_range"
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->abSelRangeBtn:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda216;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda216;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Landroid/app/ActionBar;->setDisplayShowCustomEnabled(Z)V
@@ -26796,6 +27131,38 @@
 
     :cond_chrome_4
     const/4 v2, 0x4
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_chrome_selbtns
+
+    invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_chrome_selbtns
+    if-eqz p1, :cond_chrome_selvis_off
+
+    const/4 v1, 0x0
+
+    goto :goto_chrome_selvis
+
+    :cond_chrome_selvis_off
+    const/16 v1, 0x8
+
+    :goto_chrome_selvis
+    const/4 v2, 0x5
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_chrome_5
+
+    invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_chrome_5
+    const/4 v2, 0x6
 
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -27451,6 +27818,22 @@
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    return-void
+.end method
+
+.method synthetic lambda$abSelAll$215$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->selectAllDisplayed()V
+
+    return-void
+.end method
+
+.method synthetic lambda$abSelRange$216$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleRangeMode()V
 
     return-void
 .end method
