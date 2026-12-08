@@ -2870,6 +2870,10 @@
     .line 773
     invoke-virtual {v1, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    const/16 v13, 0x8
+
+    invoke-virtual {v11, v13}, Landroid/widget/Button;->setVisibility(I)V
+
     .line 774
     iget-object v11, v0, Ljp/melodyfiles/app/MainActivity;->chromeBars:Ljava/util/List;
 
@@ -3231,6 +3235,10 @@
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const/16 v10, 0x8
+
+    invoke-virtual {v2, v10}, Landroid/widget/HorizontalScrollView;->setVisibility(I)V
 
     .line 837
     new-instance v1, Landroid/widget/LinearLayout;
@@ -26760,6 +26768,18 @@
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
+    const-string v2, "表示設定"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x5
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v2
@@ -27386,6 +27406,17 @@
 
     move-result v0
 
+    const/4 v1, 0x5
+
+    if-ne v0, v1, :cond_nm_not5
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$200$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+
+    return-void
+
+    :cond_nm_not5
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
