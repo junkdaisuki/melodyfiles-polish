@@ -2415,6 +2415,63 @@
     return-object v0
 .end method
 
+.method private selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
+    .locals 5
+
+    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
+
+    const v1, 0x33ffffff
+
+    invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v0, -0x1
+
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setTextColor(I)V
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "drawable"
+
+    invoke-virtual {v0, p2, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :cond_sel_icon_done
+
+    invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1, v0, v1, v1}, Landroid/widget/Button;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v0, 0x2
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setCompoundDrawablePadding(I)V
+
+    :cond_sel_icon_done
+    return-void
+.end method
+
 .method private btnBlue(Ljava/lang/String;)Landroid/widget/Button;
     .locals 3
 
@@ -3318,6 +3375,10 @@
 
     invoke-virtual {v2, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const-string v5, "ic_sel_copy"
+
+    invoke-direct {v0, v2, v5}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
+
     .line 895
     const-string v5, "\u79fb\u52d5"
 
@@ -3331,6 +3392,10 @@
     invoke-direct {v7, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda84;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v5, v7}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const-string v7, "ic_sel_move"
+
+    invoke-direct {v0, v5, v7}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
 
     .line 897
     const-string v7, "ZIP\u5727\u7e2e"
@@ -3376,6 +3441,10 @@
 
     invoke-virtual {v8, v10}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const-string v10, "ic_sel_delete"
+
+    invoke-direct {v0, v8, v10}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
+
     const-string v13, "\u540d\u524d\u306e\u5909\u66f4"
 
     invoke-direct {v0, v13}, Ljp/melodyfiles/app/MainActivity;->btn(Ljava/lang/String;)Landroid/widget/Button;
@@ -3387,6 +3456,10 @@
     invoke-direct {v14, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda203;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v13, v14}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const-string v14, "ic_sel_rename"
+
+    invoke-direct {v0, v13, v14}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
 
     .line 903
     const-string v10, "\u305d\u306e\u4ed6"
@@ -3402,17 +3475,11 @@
 
     invoke-virtual {v10, v11}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const-string v11, "ic_sel_more"
+
+    invoke-direct {v0, v10, v11}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
+
     iput-object v10, v0, Ljp/melodyfiles/app/MainActivity;->selMoreButton:Landroid/widget/Button;
-
-    .line 906
-    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
-
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 907
-    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
-
-    invoke-interface {v1, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 908
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
@@ -3425,20 +3492,6 @@
     iget-object v11, v0, Ljp/melodyfiles/app/MainActivity;->selShareButton:Landroid/widget/Button;
 
     invoke-interface {v1, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 910
-    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
-
-    invoke-interface {v1, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 911
-    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
-
-    invoke-interface {v1, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
-
-    invoke-interface {v1, v13}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 912
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
