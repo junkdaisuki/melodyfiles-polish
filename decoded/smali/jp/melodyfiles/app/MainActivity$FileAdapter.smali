@@ -40,9 +40,34 @@
 .end method
 
 .method private infoFor(Ljava/io/File;)Ljp/melodyfiles/app/AudioInfo;
-    .locals 1
+    .locals 2
 
     .line 3190
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$3700(Ljp/melodyfiles/app/MainActivity;)Ljava/util/Map;
+
+    move-result-object v0
+
+    const/4 v1, -0x1
+
+    if-eqz v0, :cond_nomap
+
+    invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    if-eqz v0, :cond_nomap
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v1
+
+    goto :goto_haveidx
+
+    :cond_nomap
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
     invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$3400(Ljp/melodyfiles/app/MainActivity;)Ljava/util/List;
@@ -51,10 +76,11 @@
 
     invoke-interface {v0, p1}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
 
-    move-result p1
+    move-result v1
 
     .line 3191
-    if-ltz p1, :cond_0
+    :goto_haveidx
+    if-ltz v1, :cond_0
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -66,7 +92,7 @@
 
     move-result v0
 
-    if-ge p1, v0, :cond_0
+    if-ge v1, v0, :cond_0
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -74,19 +100,19 @@
 
     move-result-object v0
 
-    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object p1
+    move-result-object v0
 
-    check-cast p1, Ljp/melodyfiles/app/AudioInfo;
+    check-cast v0, Ljp/melodyfiles/app/AudioInfo;
 
-    return-object p1
+    return-object v0
 
     .line 3192
     :cond_0
-    const/4 p1, 0x0
+    const/4 v0, 0x0
 
-    return-object p1
+    return-object v0
 .end method
 
 .method private parentOf(Ljava/io/File;)Ljava/io/File;
@@ -233,12 +259,30 @@
 
     .line 3073
     :goto_1
+    move-object/from16 v9, p2
+
+    if-eqz v9, :cond_newrow
+
+    instance-of v10, v9, Landroid/widget/LinearLayout;
+
+    if-eqz v10, :cond_newrow
+
+    move-object v8, v9
+
+    check-cast v8, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v8}, Landroid/view/ViewGroup;->removeAllViews()V
+
+    goto :goto_rowready
+
+    :cond_newrow
     new-instance v8, Landroid/widget/LinearLayout;
 
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
     invoke-direct {v8, v9}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
+    :goto_rowready
     .line 3074
     invoke-virtual {v8, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
