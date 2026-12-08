@@ -2659,11 +2659,17 @@
 
     invoke-virtual {v11, v13}, Landroid/widget/TextView;->setVisibility(I)V
 
-    new-instance v13, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda79;
+    new-instance v13, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda212;
 
-    invoke-direct {v13, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda79;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+    invoke-direct {v13, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda212;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v11, v13}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {}, Landroid/text/method/LinkMovementMethod;->getInstance()Landroid/text/method/MovementMethod;
+
+    move-result-object v13
+
+    invoke-virtual {v11, v13}, Landroid/widget/TextView;->setMovementMethod(Landroid/text/method/MovementMethod;)V
 
     .line 770
     const-string v11, "\u2191 \u4e0a\u3078"
@@ -11967,17 +11973,307 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->breadcrumbText()Ljava/lang/String;
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->breadcrumbSpanned()Ljava/lang/CharSequence;
 
     move-result-object v2
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    sget-object v3, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
 
     .line 1596
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
     .line 1597
     return-void
+.end method
+
+.method public bcSpanHome()V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
+
+    return-void
+.end method
+
+.method public bcSpanOpen(Ljava/io/File;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    return-void
+.end method
+
+.method synthetic lambda$buildBrowsePanel$212$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
+    .locals 4
+
+    const/4 v3, 0x0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/text/Spanned;
+
+    if-eqz v1, :bc212_home
+
+    check-cast v0, Landroid/text/Spanned;
+
+    invoke-interface {v0}, Ljava/lang/CharSequence;->length()I
+
+    move-result v1
+
+    const-class v2, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    invoke-interface {v0, v3, v1, v2}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+
+    move-result-object v3
+
+    array-length v3, v3
+
+    if-nez v3, :bc212_home
+
+    return-void
+
+    :bc212_home
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
+
+    return-void
+.end method
+
+.method private breadcrumbSpanned()Ljava/lang/CharSequence;
+    .locals 8
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    :bcs_loop
+    if-eqz v2, :bcs_done
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {v2, v3}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :bcs_done
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->isExtraRoot(Ljava/io/File;)Z
+
+    move-result v3
+
+    if-nez v3, :bcs_done
+
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    if-eqz v3, :bcs_next
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :bcs_next
+
+    const/4 v4, 0x0
+
+    invoke-interface {v0, v4, v3}, Ljava/util/List;->add(ILjava/lang/Object;)V
+
+    const/4 v4, 0x0
+
+    invoke-interface {v1, v4, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
+
+    :bcs_next
+    invoke-virtual {v2}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v2
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    const/16 v4, 0xc
+
+    if-ge v3, v4, :bcs_done
+
+    goto :bcs_loop
+
+    :bcs_done
+    new-instance v5, Landroid/text/SpannableStringBuilder;
+
+    invoke-direct {v5}, Landroid/text/SpannableStringBuilder;-><init>()V
+
+    const-string v2, "\ud83c\udfe0"
+
+    invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    const/4 v3, 0x0
+
+    invoke-direct {v2, p0, v3}, Ljp/melodyfiles/app/MainActivity$BcSpan;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
+
+    invoke-virtual {v5}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v4
+
+    const/4 v3, 0x0
+
+    const/16 v6, 0x21
+
+    invoke-virtual {v5, v2, v3, v4, v6}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-nez v2, :bcs_segments
+
+    const-string v2, " > \ud83d\udcc1 "
+
+    invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {v2, v3}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :bcs_rn_internal
+
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :bcs_rn_path
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :bcs_rn_path
+
+    goto :bcs_rn_append
+
+    :bcs_rn_path
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v2
+
+    goto :bcs_rn_append
+
+    :bcs_rn_internal
+    const-string v2, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    :bcs_rn_append
+    invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    goto :bcs_build_done
+
+    :bcs_segments
+    const/4 v3, 0x0
+
+    const/4 v4, 0x4
+
+    if-le v2, v4, :bcs_seg_loop
+
+    const-string v3, " > \u2026"
+
+    invoke-virtual {v5, v3}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    add-int/lit8 v3, v2, -0x3
+
+    :bcs_seg_loop
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v3, v2, :bcs_build_done
+
+    const-string v2, " > "
+
+    invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v6
+
+    const-string v2, "\ud83d\udcc1 "
+
+    invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    add-int/lit8 v2, v2, -0x1
+
+    if-ne v3, v2, :bcs_seg_span
+
+    goto :bcs_seg_next
+
+    :bcs_seg_span
+    invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/io/File;
+
+    new-instance v7, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    invoke-direct {v7, p0, v4}, Ljp/melodyfiles/app/MainActivity$BcSpan;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
+
+    invoke-virtual {v5}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v2
+
+    const/16 v4, 0x21
+
+    invoke-virtual {v5, v7, v6, v2, v4}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    :bcs_seg_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :bcs_seg_loop
+
+    :bcs_build_done
+    return-object v5
 .end method
 
 .method private breadcrumbText()Ljava/lang/String;
