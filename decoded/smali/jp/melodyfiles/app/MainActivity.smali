@@ -212,6 +212,8 @@
 
 .field private audioGroupDir:Ljava/io/File;
 
+.field private bcFirstLabel:Ljava/lang/String;
+
 .field private categoryType:I
 
 .field private final chromeBars:Ljava/util/List;
@@ -9672,9 +9674,17 @@
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
+    const-string v2, "\u97f3\u6e90"
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->breadcrumbSpannedFor(Ljava/io/File;)Ljava/lang/CharSequence;
 
     move-result-object v2
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
 
     sget-object v3, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
 
@@ -12432,6 +12442,23 @@
 
     check-cast v2, Ljava/lang/String;
 
+    if-nez v3, :bcs_lbl_done
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    const/4 v7, 0x1
+
+    if-le v4, v7, :bcs_lbl_done
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+
+    if-eqz v4, :bcs_lbl_done
+
+    move-object v2, v4
+
+    :bcs_lbl_done
     invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v5
