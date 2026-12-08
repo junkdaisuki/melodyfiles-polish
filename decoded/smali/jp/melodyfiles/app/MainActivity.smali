@@ -9303,7 +9303,7 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
-    if-eqz v0, :cond_agl_no
+    if-nez v0, :cond_agl_no
 
     new-instance v0, Ljava/util/HashSet;
 
@@ -9355,7 +9355,7 @@
 
     move-result v4
 
-    if-eqz v4, :agl_add
+    if-nez v4, :agl_add
 
     sget-object v4, Ljava/util/Locale;->JAPAN:Ljava/util/Locale;
 
@@ -9540,7 +9540,7 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
-    if-eqz v0, :cond_aglb_no
+    if-nez v0, :cond_aglb_no
 
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
@@ -9552,7 +9552,7 @@
 
     move-result v0
 
-    if-lez v0, :cond_aglb_make
+    if-gtz v0, :cond_aglb_make
 
     :cond_aglb_no
     const/4 v0, 0x0
