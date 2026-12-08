@@ -212,6 +212,8 @@
 
 .field private audioGroupDir:Ljava/io/File;
 
+.field private audioArtistDir:Ljava/io/File;
+
 .field private bcFirstLabel:Ljava/lang/String;
 
 .field private categoryType:I
@@ -1959,13 +1961,32 @@
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
-    if-eqz v1, :rsl_key_done
+    if-eqz v1, :rsl_artist_key
 
     const-string v1, ":G:"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :rsl_key_done
+
+    :rsl_artist_key
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v1, :rsl_key_done
+
+    const-string v1, ":A:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
     invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -2062,6 +2083,12 @@
     .line 1650
     :goto_0
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->buildAudioGroupList(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->buildAudioArtistList(Ljava/lang/String;)Z
 
     move-result v1
 
@@ -9569,6 +9596,10 @@
 
     if-nez v0, :cond_agl_no
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-nez v0, :cond_agl_no
+
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
@@ -9598,7 +9629,16 @@
 
     if-eqz v2, :goto_agl_loop
 
-    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->audioArtistOf(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v5
+
+    if-eqz v5, :agl_entry_ok
+
+    move-object v5, v2
+
+    :agl_entry_ok
+    invoke-virtual {v5}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v3
 
@@ -9634,7 +9674,7 @@
     if-eqz v4, :goto_agl_loop
 
     :agl_add
-    invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v3
 
@@ -9646,7 +9686,7 @@
 
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
 
-    invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v3, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_agl_loop
 
@@ -9659,6 +9699,373 @@
     const/4 v0, 0x0
 
     return v0
+.end method
+
+.method private audioDepthOf(Ljava/io/File;)I
+    .locals 4
+
+    const/4 v0, 0x0
+
+    move-object v1, p1
+
+    :goto_adp_loop
+    if-eqz v1, :cond_adp_done
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {v1, v2}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_adp_done
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->isExtraRoot(Ljava/io/File;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_adp_done
+
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :adp_up
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :adp_up
+
+    add-int/lit8 v0, v0, 0x1
+
+    :adp_up
+    invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v1
+
+    const/16 v2, 0xc
+
+    if-ge v0, v2, :cond_adp_done
+
+    goto :goto_adp_loop
+
+    :cond_adp_done
+    return v0
+.end method
+
+.method private audioArtistOf(Ljava/io/File;)Ljava/io/File;
+    .locals 3
+
+    if-eqz p1, :cond_aao_no
+
+    invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_aao_no
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->audioDepthOf(Ljava/io/File;)I
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    if-lt v1, v2, :cond_aao_no
+
+    return-object v0
+
+    :cond_aao_no
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method private audioArtistAlbums(Ljava/io/File;)Ljava/util/List;
+    .locals 8
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->allItems:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_aal_loop
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_aal_done
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/io/File;
+
+    invoke-virtual {v3}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v3
+
+    if-eqz v3, :goto_aal_loop
+
+    invoke-virtual {v3, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :aal_belongs
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->audioArtistOf(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v4
+
+    if-eqz v4, :goto_aal_loop
+
+    invoke-virtual {v4, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :goto_aal_loop
+
+    :aal_belongs
+    invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-interface {v1, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :goto_aal_loop
+
+    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_aal_loop
+
+    :cond_aal_done
+    return-object v0
+.end method
+
+.method private audioArtistAlbumCount(Ljava/io/File;)I
+    .locals 2
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->audioArtistAlbums(Ljava/io/File;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method private buildAudioArtistList(Ljava/lang/String;)Z
+    .locals 8
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isAudioCategory()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_aal2_no
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    if-nez v0, :cond_aal2_no
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v0, :cond_aal2_no
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->audioArtistAlbums(Ljava/io/File;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_aal2_loop
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_aal2_done
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/io/File;
+
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->showHidden:Z
+
+    if-nez v4, :aal2_q
+
+    const-string v4, "."
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-nez v4, :goto_aal2_loop
+
+    :aal2_q
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :aal2_add
+
+    sget-object v4, Ljava/util/Locale;->JAPAN:Ljava/util/Locale;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v4
+
+    if-eqz v4, :goto_aal2_loop
+
+    :aal2_add
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_aal2_loop
+
+    :cond_aal2_done
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_aal2_no
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private isAudioArtist(Ljava/io/File;)Z
+    .locals 6
+
+    if-eqz p1, :cond_aia_no
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->audioDepthOf(Ljava/io/File;)I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-lt v0, v1, :cond_aia_no
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->allItems:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_aia_loop
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_aia_no
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/io/File;
+
+    invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v1
+
+    if-eqz v1, :goto_aia_loop
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->audioArtistOf(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v1
+
+    if-eqz v1, :goto_aia_loop
+
+    invoke-virtual {v1, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :goto_aia_loop
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_aia_no
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private showAudioArtistView()V
+    .locals 5
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v0, :cond_aav_ret
+
+    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    const-string v2, "\u97f3\u6e90"
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->breadcrumbSpannedFor(Ljava/io/File;)Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+
+    sget-object v3, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
+
+    :cond_aav_ret
+    return-void
+.end method
+
+.method private enterAudioArtist(Ljava/io/File;)V
+    .locals 1
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showAudioArtistView()V
+
+    return-void
 .end method
 
 .method private enterAudioGroup(Ljava/io/File;)V
@@ -9696,11 +10103,42 @@
 .end method
 
 .method private exitAudioGroup()V
-    .locals 4
+    .locals 1
 
     const/4 v0, 0x0
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v0, :eag_top
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showAudioArtistView()V
+
+    return-void
+
+    :eag_top
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showAudioTopList()V
+
+    return-void
+.end method
+
+.method private exitAudioArtist()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showAudioTopList()V
+
+    return-void
+.end method
+
+.method private showAudioTopList()V
+    .locals 4
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->categoryTitle:Ljava/lang/String;
 
@@ -9782,6 +10220,43 @@
 
     if-eqz v0, :cond_aglb_no
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-nez v0, :aglb_count
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->isAudioArtist(Ljava/io/File;)Z
+
+    move-result v0
+
+    if-eqz v0, :aglb_count
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->audioArtistAlbumCount(Ljava/io/File;)I
+
+    move-result v0
+
+    if-lez v0, :cond_aglb_no
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "\u30a2\u30eb\u30d0\u30e0"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :aglb_count
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->audioGroupCount(Ljava/io/File;)I
 
     move-result v0
@@ -9850,6 +10325,8 @@
     const/4 v0, 0x0
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
     const/4 v0, 0x1
 
@@ -9950,6 +10427,8 @@
     const/4 v0, 0x0
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
     .line 2898
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->currentPlaylist:Ljava/lang/String;
@@ -11392,6 +11871,15 @@
     return-void
 
     :agu_pass
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v0, :agu_pass2
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioArtist()V
+
+    return-void
+
+    :agu_pass2
     .line 1678
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
@@ -12139,6 +12627,37 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
+    if-eqz v0, :bcso_artist_screen
+
+    invoke-virtual {p1, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :bcso_return
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v0, :bcso_top
+
+    invoke-virtual {p1, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :bcso_to_artist
+
+    :bcso_top
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioArtist()V
+
+    return-void
+
+    :bcso_to_artist
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioGroup()V
+
+    return-void
+
+    :bcso_artist_screen
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
     if-eqz v0, :bcso_open
 
     invoke-virtual {p1, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
@@ -12147,7 +12666,7 @@
 
     if-nez v0, :bcso_return
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioGroup()V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioArtist()V
 
     return-void
 
@@ -12791,6 +13310,21 @@
 
     if-eqz v0, :agc_pass
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-nez v0, :agc_enter_group
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->isAudioArtist(Ljava/io/File;)Z
+
+    move-result v0
+
+    if-eqz v0, :agc_enter_group
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->enterAudioArtist(Ljava/io/File;)V
+
+    return-void
+
+    :agc_enter_group
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->enterAudioGroup(Ljava/io/File;)V
 
     return-void
@@ -12907,6 +13441,8 @@
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
     .line 1714
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->categoryType:I
@@ -13572,6 +14108,8 @@
     :cond_0
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
     .line 1405
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->categoryType:I
 
@@ -13625,6 +14163,8 @@
     const/4 v1, 0x0
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->pendingReveal:Ljava/io/File;
 
@@ -17376,6 +17916,8 @@
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homeEntryDir:Ljava/io/File;
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->scrollLocKey:Ljava/lang/String;
 
@@ -25494,9 +26036,18 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
-    if-eqz v0, :agb_home
+    if-eqz v0, :agb_artist
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioGroup()V
+
+    return-void
+
+    :agb_artist
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v0, :agb_home
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioArtist()V
 
     return-void
 
