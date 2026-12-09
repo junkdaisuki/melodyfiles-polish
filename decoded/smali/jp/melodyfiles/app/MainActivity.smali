@@ -283,6 +283,8 @@
 
 .field private dapPanel:Landroid/widget/FrameLayout;
 
+.field private dapPortrait:Z
+
 .field private dapPlaceholder:Landroid/widget/TextView;
 
 .field private dapPlayButton:Landroid/widget/Button;
@@ -4959,6 +4961,8 @@
     :dap_ori_set
     invoke-virtual {v4, v13}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    iput-boolean v13, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
     .line 1135
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
@@ -5014,7 +5018,7 @@
 
     if-le v14, v13, :dap_cap_done
 
-    const/16 v14, 0x96
+    const/16 v14, 0xc3
 
     invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -5155,7 +5159,19 @@
     :dap_sub_done
 
     .line 1154
+    iget-boolean v12, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v12, :dap_c_title_land
+
     const/high16 v12, 0x41a00000    # 20.0f
+
+    goto :dap_c_title_done
+
+    :dap_c_title_land
+
+    const/high16 v12, 0x41900000    # 18.0f
+
+    :dap_c_title_done
 
     const v13, -0xd0d0e
 
@@ -5195,7 +5211,19 @@
     invoke-direct {v12, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1161
+    iget-boolean v13, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v13, :dap_c_tm_land
+
     const/16 v13, 0x12
+
+    goto :dap_c_tm_done
+
+    :dap_c_tm_land
+
+    const/4 v13, 0x0
+
+    :dap_c_tm_done
 
     invoke-direct {v0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -5293,7 +5321,19 @@
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     .line 1177
+    iget-boolean v6, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v6, :dap_c_lyh_land
+
     const/16 v6, 0x1a
+
+    goto :dap_c_lyh_done
+
+    :dap_c_lyh_land
+
+    const/16 v6, 0x12
+
+    :dap_c_lyh_done
 
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -5302,7 +5342,19 @@
     invoke-direct {v5, v10, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1178
+    iget-boolean v6, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v6, :dap_c_lym_land
+
     const/4 v6, 0x6
+
+    goto :dap_c_lym_done
+
+    :dap_c_lym_land
+
+    const/4 v6, 0x2
+
+    :dap_c_lym_done
 
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -5352,6 +5404,26 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    iget-boolean v6, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-nez v6, :dap_c_seek_done
+
+    iget-object v5, v0, Ljp/melodyfiles/app/MainActivity;->dapSeek:Landroid/widget/SeekBar;
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v15, 0x20
+
+    invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v15
+
+    invoke-direct {v6, v10, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v6}, Landroid/widget/SeekBar;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :dap_c_seek_done
+
     .line 1193
     const-string v5, "0:00 / 0:00"
 
@@ -5393,7 +5465,19 @@
     invoke-direct {v6, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1203
+    iget-boolean v15, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v15, :dap_c_cm_land
+
     const/16 v15, 0xa
+
+    goto :dap_c_cm_done
+
+    :dap_c_cm_land
+
+    const/4 v15, 0x4
+
+    :dap_c_cm_done
 
     invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -5423,7 +5507,19 @@
     .line 1207
     const-string v6, "\u23ee"
 
+    iget-boolean v14, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v14, :dap_c_pv_land
+
     const/16 v14, 0x32
+
+    goto :dap_c_pv_done
+
+    :dap_c_pv_land
+
+    const/16 v14, 0x2c
+
+    :dap_c_pv_done
 
     const/high16 v15, 0x41880000    # 17.0f
 
@@ -5443,7 +5539,19 @@
 
     const-string v10, "\u25b6"
 
+    iget-boolean v9, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v9, :dap_c_pl_land
+
     const/16 v9, 0x42
+
+    goto :dap_c_pl_done
+
+    :dap_c_pl_land
+
+    const/16 v9, 0x38
+
+    :dap_c_pl_done
 
     invoke-direct {v0, v10, v9, v3, v7}, Ljp/melodyfiles/app/MainActivity;->transportBtn(Ljava/lang/String;IZF)Landroid/widget/Button;
 
@@ -5637,7 +5745,19 @@
     invoke-direct {v5, v11, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1238
+    iget-boolean v6, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v6, :dap_c_km_land
+
     const/16 v6, 0xc
+
+    goto :dap_c_km_done
+
+    :dap_c_km_land
+
+    const/4 v6, 0x4
+
+    :dap_c_km_done
 
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -33334,7 +33454,11 @@
 
     move-result v1
 
-    if-eqz v1, :ccx_cap_dap_done
+    if-eqz v1, :ccx_cap_dap_open
+
+    goto :ccx_cap_dap_done
+
+    :ccx_cap_dap_open
 
     or-int/lit8 v5, v5, 0x4
 
@@ -33359,7 +33483,11 @@
 
     move-result v1
 
-    if-eqz v1, :ccx_cap_img_done
+    if-eqz v1, :ccx_cap_img_open
+
+    goto :ccx_cap_img_done
+
+    :ccx_cap_img_open
 
     or-int/lit8 v5, v5, 0x8
 
@@ -33372,7 +33500,11 @@
 
     move-result v1
 
-    if-eqz v1, :ccx_cap_txt_done
+    if-eqz v1, :ccx_cap_txt_open
+
+    goto :ccx_cap_txt_done
+
+    :ccx_cap_txt_open
 
     or-int/lit8 v5, v5, 0x10
 
@@ -33892,21 +34024,57 @@
     invoke-virtual {v0, v3}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
     :ccx_ov_txt_done
-    and-int/lit16 v1, v5, 0x80
-
-    if-eqz v1, :ccx_dlg_ext_done
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
-
-    goto :ccx_dlg_done
-
-    :ccx_dlg_ext_done
-    and-int/lit16 v1, v5, 0x40
+    and-int/lit16 v1, v5, 0xc0
 
     if-eqz v1, :ccx_dlg_done
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSettingsDialog()V
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda224;
+
+    invoke-direct {v1, p0, v5}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda224;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v2
+
+    if-eqz v2, :ccx_dlg_now
+
+    invoke-virtual {v2}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :ccx_dlg_now
+
+    const-wide/16 v3, 0xc8
+
+    invoke-virtual {v2, v1, v3, v4}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    goto :ccx_dlg_done
+
+    :ccx_dlg_now
+    invoke-virtual {v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda224;->run()V
 
     :ccx_dlg_done
+    return-void
+.end method
+
+.method synthetic lambda$onConfigurationChanged$224$jp-melodyfiles-app-MainActivity(I)V
+    .locals 1
+
+    and-int/lit16 v0, p1, 0x80
+
+    if-eqz v0, :ccxl_ext_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
+
+    goto :ccxl_done
+
+    :ccxl_ext_done
+    and-int/lit16 v0, p1, 0x40
+
+    if-eqz v0, :ccxl_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSettingsDialog()V
+
+    :ccxl_done
     return-void
 .end method
