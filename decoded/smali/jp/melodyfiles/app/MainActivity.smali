@@ -2015,10 +2015,19 @@
 
     move-result-object v4
 
+    instance-of v4, v4, Landroid/widget/TextView;
+
+    if-eqz v4, :dl_bar_next
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
     check-cast v4, Landroid/widget/TextView;
 
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
+    :dl_bar_next
     add-int/lit8 v3, v3, 0x1
 
     goto :dl_bar_loop
@@ -2078,7 +2087,7 @@
 .end method
 
 .method private rebuildHomePanel()V
-    .locals 5
+    .locals 6
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
 
@@ -2102,9 +2111,9 @@
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
 
-    move-result v0
+    move-result v5
 
-    invoke-virtual {v1, p0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildHomePanel()Landroid/widget/LinearLayout;
 
@@ -2112,7 +2121,7 @@
 
     iput-object v4, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     invoke-virtual {v1, v4, v2, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
