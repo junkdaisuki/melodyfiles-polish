@@ -4894,55 +4894,6 @@
 
     invoke-virtual {v4, v5, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1125
-    const-string v5, "\u23f9 \u505c\u6b62"
-
-    invoke-direct {v0, v5}, Ljp/melodyfiles/app/MainActivity;->btn(Ljava/lang/String;)Landroid/widget/Button;
-
-    move-result-object v5
-
-    .line 1126
-    new-instance v10, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda28;
-
-    invoke-direct {v10, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda28;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    invoke-virtual {v5, v10}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 1127
-    const/4 v13, 0x0
-
-    invoke-virtual {v5, v13}, Landroid/widget/Button;->setMinWidth(I)V
-
-    invoke-virtual {v5, v13}, Landroid/widget/Button;->setMinHeight(I)V
-
-    const v13, -0xe4e4e5
-
-    const/high16 v14, 0x41900000    # 18.0f
-
-    invoke-static {v0, v13, v14}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v13
-
-    invoke-virtual {v5, v13}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/16 v14, 0x54
-
-    invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v14
-
-    const/16 v15, 0x24
-
-    invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v15
-
-    invoke-direct {v13, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v4, v5, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
     .line 1128
     const-string v5, "\u2715 \u9589\u3058\u308b"
 
@@ -29537,7 +29488,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "\ud83c\udfb5 "
+    const-string v2, ""
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -34003,7 +33954,7 @@
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "\ud83c\udfb5 "
+    const-string v9, ""
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
