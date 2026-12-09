@@ -19,6 +19,12 @@
 
 
 # static fields
+# Polish build version label, shown as the 「バージョン」 row in the Settings
+# screen. Standing rule: every polish build updates this single definition to
+# its own version label (the v<N> used in the APK file name) as part of the
+# build. See PLAN.md.
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v113"
+
 .field private static final CAT_GENERIC:I = 0x3
 
 .field private static final CAT_LARGEST:I = 0x2
@@ -23383,6 +23389,18 @@
     const-string v2, "›"
 
     const/4 v3, 0x7
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "バージョン"
+
+    sget-object v2, Ljp/melodyfiles/app/MainActivity;->POLISH_VERSION:Ljava/lang/String;
+
+    const/16 v3, 0x9
 
     invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
