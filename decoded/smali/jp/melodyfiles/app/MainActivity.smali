@@ -195,6 +195,8 @@
 
 .field private breadcrumb:Landroid/widget/TextView;
 
+.field private breadcrumbLine:Landroid/view/View;
+
 .field private abTitle:Landroid/widget/TextView;
 
 .field private abBar:Landroid/widget/LinearLayout;
@@ -1984,6 +1986,23 @@
 
     .line 397
     :cond_18
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v1, :run112_bc_skip
+
+    if-eqz v0, :run112_bc_light
+
+    const v4, -0xb2b2b3
+
+    goto :run112_bc_set
+
+    :run112_bc_light
+    const v4, -0x575758
+
+    :run112_bc_set
+    invoke-virtual {v1, v4}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :run112_bc_skip
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
 
     if-eqz v1, :cond_1a
@@ -3649,6 +3668,44 @@
     iget-object v11, v0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
 
     invoke-virtual {v11, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v9, Landroid/view/View;
+
+    invoke-direct {v9, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    iput-object v9, v0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    invoke-direct {v0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v10
+
+    if-eqz v10, :run112_bc_init_light
+
+    const v10, -0xb2b2b3
+
+    goto :run112_bc_init_set
+
+    :run112_bc_init_light
+    const v10, -0x575758
+
+    :run112_bc_init_set
+    invoke-virtual {v9, v10}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/4 v10, 0x1
+
+    invoke-direct {v0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v13, -0x1
+
+    invoke-direct {v11, v13, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    iget-object v13, v0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v13, v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 777
     const v1, -0x8a8a8b
