@@ -3567,7 +3567,7 @@
     .line 765
     const-string v7, ""
 
-    const/high16 v9, 0x41600000    # 14.0f
+    const/high16 v9, 0x41800000    # 16.0f
 
     const v10, -0xdededf
 
@@ -14920,7 +14920,7 @@
 
     if-eqz v0, :bcis_null
 
-    const/16 v1, 0x17
+    const/16 v1, 0x1a
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
