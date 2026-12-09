@@ -1979,5 +1979,41 @@
     invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 3181
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    new-instance v10, Landroid/view/View;
+
+    invoke-direct {v10, v9}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$2500(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v11
+
+    if-eqz v11, :rowdiv_light
+
+    const v12, -0xb2b2b3
+
+    goto :rowdiv_add
+
+    :rowdiv_light
+    const v12, -0x575758
+
+    :rowdiv_add
+    invoke-virtual {v10, v12}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/4 v11, 0x1
+
+    invoke-static {v9, v11}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v11
+
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v13, -0x1
+
+    invoke-direct {v12, v13, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v8, v10, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
     return-object v8
 .end method

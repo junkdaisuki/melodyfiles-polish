@@ -1971,30 +1971,14 @@
     .line 394
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
-    new-instance v4, Landroid/graphics/drawable/ColorDrawable;
-
-    if-eqz v0, :cond_17
-
-    const v5, -0xc2c2c3
-
-    goto :goto_10
-
-    :cond_17
-    const v5, -0x373738
-
-    :goto_10
-    invoke-direct {v4, v5}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    const/4 v4, 0x0
 
     invoke-virtual {v1, v4}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
 
     .line 395
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
-    const/4 v4, 0x1
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
+    const/4 v4, 0x0
 
     invoke-virtual {v1, v4}, Landroid/widget/ListView;->setDividerHeight(I)V
 
@@ -2491,11 +2475,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setBackgroundColor(I)V
 
-    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
-
-    const v2, -0x373738
-
-    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
 
