@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.8"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -3564,7 +3564,7 @@
 
     move-result-object v0
 
-    const/16 v1, 0x1e
+    const/16 v1, 0x22
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -3576,7 +3576,7 @@
 
     invoke-virtual {p1, v2, v0, v2, v2}, Landroid/widget/Button;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v0, 0x4
+    const/4 v0, 0x5
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -3608,6 +3608,32 @@
     const/4 v0, -0x1
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setTextColor(I)V
+
+    const/high16 v0, 0x41700000    # 15.0f
+
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setTextSize(F)V
+
+    const/16 v0, 0xc
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    const/4 v1, 0x6
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {p1, v0, v1, v0, v1}, Landroid/widget/Button;->setPadding(IIII)V
+
+    const/16 v0, 0x30
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setMinimumHeight(I)V
 
     return-void
 .end method
@@ -4542,6 +4568,8 @@
     invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 868
+    const/4 v15, 0x6
+
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
 
     invoke-direct {v0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -4565,7 +4593,7 @@
     .line 869
     const/16 v1, -0x1
 
-    const/high16 v2, 0x41400000    # 12.0f
+    const/high16 v2, 0x41600000    # 14.0f
 
     invoke-direct {v0, v7, v2, v1}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
 
@@ -13159,13 +13187,13 @@
 
     check-cast v3, Landroid/widget/Button;
 
-    const/high16 v4, 0x41500000    # 13.0f
+    const/high16 v4, 0x41700000    # 15.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
     const/16 v4, 0x8
 
-    const/16 v5, 0xd
+    const/16 v5, 0xf
 
     const/4 v6, 0x1
 
@@ -13187,7 +13215,7 @@
 
     move-result v4
 
-    const/4 v5, 0x5
+    const/4 v5, 0x7
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -13195,7 +13223,7 @@
 
     invoke-virtual {v3, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x36
+    const/16 v4, 0x42
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -18307,6 +18335,10 @@
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->homeEntryDir:Ljava/io/File;
 
     :anchor_nav_ok
+    const/4 v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     .line 1713
     const/4 v0, 0x0
 
