@@ -215,6 +215,10 @@
 
 .field private scrollLocKey:Ljava/lang/String;
 
+.field private pendingNavAnim:I
+
+.field private suppressNavAnim:Z
+
 .field private pendingReveal:Ljava/io/File;
 
 .field private revealNavigated:Z
@@ -2584,6 +2588,100 @@
     return-void
 .end method
 
+.method private animateNavView(Landroid/view/View;I)V
+    .locals 7
+
+    if-eqz p1, :nav_anim_ret
+
+    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    int-to-float v0, v0
+
+    const/high16 v1, 0x3e800000    # 0.25f
+
+    mul-float/2addr v0, v1
+
+    int-to-float v1, p2
+
+    mul-float/2addr v0, v1
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationX(F)V
+
+    const/high16 v0, 0x3f000000    # 0.5f
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    const-wide/16 v1, 0xc8
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    new-instance v1, Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-direct {v1}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :nav_anim_ret
+    return-void
+.end method
+
+.method private maybeAnimateNavSwap()V
+    .locals 2
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
+    const/4 v1, 0x0
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
+    if-eqz v0, :mas_ret
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
+
+    if-nez v1, :mas_ret
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    invoke-direct {p0, v1, v0}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    invoke-direct {p0, v1, v0}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    :mas_ret
+    return-void
+.end method
+
 .method private resetScrollIfLocChanged()V
     .locals 4
 
@@ -2695,6 +2793,8 @@
 
     :rsl_do_reset
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->scrollLocKey:Ljava/lang/String;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->maybeAnimateNavSwap()V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
@@ -12304,6 +12404,10 @@
 .method private enterAudioArtist(Ljava/io/File;)V
     .locals 1
 
+    const/4 v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showAudioArtistView()V
@@ -12313,6 +12417,10 @@
 
 .method private enterAudioGroup(Ljava/io/File;)V
     .locals 5
+
+    const/4 v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
@@ -12348,6 +12456,10 @@
 .method private exitAudioGroup()V
     .locals 1
 
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     const/4 v0, 0x0
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
@@ -12368,6 +12480,10 @@
 
 .method private exitAudioArtist()V
     .locals 1
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
     const/4 v0, 0x0
 
@@ -12557,6 +12673,10 @@
     :cond_0
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
 
+    const/4 v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     .line 1416
     const/4 v0, 0x1
 
@@ -12666,6 +12786,10 @@
 
     .line 2897
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
+
+    const/4 v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
     const/4 v0, 0x0
 
@@ -14851,6 +14975,10 @@
 .method private goUp()V
     .locals 2
 
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
     if-eqz v0, :agu_pass
@@ -15660,6 +15788,10 @@
     return-void
 
     :bcso_open
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
 
     :bcso_return
@@ -16749,6 +16881,10 @@
 .method private onItemClick(I)V
     .locals 3
 
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     .line 1704
     if-ltz p1, :cond_7
 
@@ -17614,6 +17750,15 @@
     .line 1406
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
+    if-nez v1, :od_mark_done
+
+    const/4 v1, 0x1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
+    :od_mark_done
     .line 1407
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showBrowse()V
 
@@ -20412,6 +20557,18 @@
     .line 1552
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyBrowseTheme()V
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
+
+    if-nez v0, :sa_anim_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appsListView:Landroid/widget/ListView;
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    :sa_anim_done
+
     .line 1553
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
 
@@ -21424,10 +21581,12 @@
 .end method
 
 .method private showHome()V
-    .locals 2
+    .locals 3
 
     .line 1311
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
 
     const/4 v0, 0x0
 
@@ -21472,6 +21631,23 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
 
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
+    if-eqz v2, :sh_noanim
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
+
+    if-nez v0, :sh_noanim
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    const/4 v1, -0x1
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    :sh_noanim
     .line 1319
     return-void
 .end method
@@ -34687,6 +34863,10 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onConfigurationChanged(Landroid/content/res/Configuration;)V
 
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
+
     const/4 v4, 0x0
 
     const/4 v5, 0x0
@@ -35399,6 +35579,10 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
     :ccx_scan_done
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
+
     return-void
 .end method
 
