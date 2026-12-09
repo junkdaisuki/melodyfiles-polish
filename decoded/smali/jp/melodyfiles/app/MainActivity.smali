@@ -3567,7 +3567,7 @@
     .line 765
     const-string v7, ""
 
-    const/high16 v9, 0x41800000    # 16.0f
+    const/high16 v9, 0x41900000    # 18.0f
 
     const v10, -0xdededf
 
@@ -3602,13 +3602,13 @@
 
     invoke-virtual {v11, v13, v4, v14, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const/16 v14, 0x3
+    const/16 v14, 0x9
 
     invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v14
 
-    invoke-virtual {v11, v13, v14, v13, v14}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v11, v13, v4, v13, v14}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 769
     iget-object v11, v0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
@@ -14920,7 +14920,7 @@
 
     if-eqz v0, :bcis_null
 
-    const/16 v1, 0x1a
+    const/16 v1, 0x1d
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
