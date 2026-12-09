@@ -4935,7 +4935,29 @@
     invoke-direct {v4, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 1134
-    invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v13
+
+    invoke-virtual {v13}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v13
+
+    iget v14, v13, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    iget v13, v13, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    if-gt v14, v13, :dap_ori_land
+
+    move v13, v3
+
+    goto :dap_ori_set
+
+    :dap_ori_land
+    const/4 v13, 0x0
+
+    :dap_ori_set
+    invoke-virtual {v4, v13}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 1135
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
@@ -4978,6 +5000,33 @@
 
     move-result v5
 
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v13
+
+    invoke-virtual {v13}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v13
+
+    iget v14, v13, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    iget v13, v13, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    if-le v14, v13, :dap_cap_done
+
+    const/16 v14, 0x96
+
+    invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v14
+
+    sub-int/2addr v13, v14
+
+    invoke-static {v5, v13}, Ljava/lang/Math;->min(II)I
+
+    move-result v5
+
+    :dap_cap_done
     .line 1140
     new-instance v13, Landroid/widget/FrameLayout;
 
@@ -5058,6 +5107,52 @@
 
     .line 1152
     invoke-virtual {v4, v13, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v13
+
+    invoke-virtual {v13}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v13
+
+    iget v15, v13, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    iget v13, v13, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    if-le v15, v13, :dap_sub_done
+
+    new-instance v13, Landroid/widget/LinearLayout;
+
+    invoke-direct {v13, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v15, 0x1
+
+    invoke-virtual {v13, v15}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    invoke-virtual {v13, v15}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, 0x0
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    invoke-direct {v15, v5, v11, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    const/16 v12, 0x10
+
+    invoke-direct {v0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v12
+
+    iput v12, v15, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    invoke-virtual {v4, v13, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    move-object v4, v13
+
+    :dap_sub_done
 
     .line 1154
     const/high16 v12, 0x41a00000    # 20.0f
@@ -32177,7 +32272,73 @@
 
     if-eqz v1, :cond_op_ret
 
-    invoke-virtual {v4, v1}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;)V
+    const/4 v5, 0x0
+
+    invoke-virtual {v3, v5, v5}, Landroid/view/View;->measure(II)V
+
+    invoke-virtual {v3}, Landroid/view/View;->getMeasuredHeight()I
+
+    move-result v5
+
+    const/4 v6, 0x2
+
+    new-array v6, v6, [I
+
+    invoke-virtual {v1, v6}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v7, 0x1
+
+    aget v7, v6, v7
+
+    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
+
+    move-result v8
+
+    add-int/2addr v7, v8
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v8
+
+    iget v8, v8, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    sub-int/2addr v8, v7
+
+    const/16 v7, 0x8
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    sub-int/2addr v8, v7
+
+    sub-int/2addr v8, v5
+
+    if-gez v8, :cond_op_yoff_floor
+
+    const/4 v8, 0x0
+
+    :cond_op_yoff_floor
+    const/16 v7, 0x40
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    neg-int v7, v7
+
+    if-ge v8, v7, :cond_op_yoff_show
+
+    move v8, v7
+
+    :cond_op_yoff_show
+    const/4 v9, 0x0
+
+    invoke-virtual {v4, v1, v9, v8}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;II)V
 
     :cond_op_ret
     return-void
@@ -33232,6 +33393,36 @@
     aput-object v0, v7, v1
 
     :ccx_cap_txt_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :ccx_cap_set_done
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->isShowing()Z
+
+    move-result v1
+
+    if-eqz v1, :ccx_cap_set_done
+
+    or-int/lit16 v5, v5, 0x40
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    :ccx_cap_set_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :ccx_cap_ext_done
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->isShowing()Z
+
+    move-result v1
+
+    if-eqz v1, :ccx_cap_ext_done
+
+    or-int/lit16 v5, v5, 0x80
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    :ccx_cap_ext_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
     if-eqz v0, :ccx_cap_list_done
@@ -33701,5 +33892,21 @@
     invoke-virtual {v0, v3}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
     :ccx_ov_txt_done
+    and-int/lit16 v1, v5, 0x80
+
+    if-eqz v1, :ccx_dlg_ext_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
+
+    goto :ccx_dlg_done
+
+    :ccx_dlg_ext_done
+    and-int/lit16 v1, v5, 0x40
+
+    if-eqz v1, :ccx_dlg_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSettingsDialog()V
+
+    :ccx_dlg_done
     return-void
 .end method
