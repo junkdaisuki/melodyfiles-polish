@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.7"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -1960,12 +1960,12 @@
     .line 385
     if-eqz v0, :cond_10
 
-    move v8, v6
+    const v8, -0xf0b3a4
 
     goto :goto_b
 
     :cond_10
-    move v8, v7
+    const v8, -0xf0b3a4
 
     :goto_b
     invoke-virtual {v1, v8}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
@@ -1975,12 +1975,12 @@
 
     if-eqz v0, :cond_11
 
-    move v8, v4
+    const v8, -0x1
 
     goto :goto_c
 
     :cond_11
-    move v8, v5
+    const v8, -0x1
 
     :goto_c
     invoke-virtual {v1, v8}, Landroid/widget/TextView;->setTextColor(I)V
@@ -2470,7 +2470,7 @@
 
     if-eqz v0, :mo_skip_paste
 
-    const v2, -0x1f0d0f
+    const v2, -0xf0b3a4
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
@@ -2478,7 +2478,7 @@
 
     if-eqz v0, :mo_skip_paste
 
-    const v2, -0xff96a4
+    const v2, -0x1
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -3588,6 +3588,30 @@
     return-void
 .end method
 
+.method private flatBarBtn(Landroid/widget/Button;)V
+    .locals 3
+
+    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
+
+    const v1, 0x33ffffff
+
+    invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v0, -0x1
+
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setTextColor(I)V
+
+    return-void
+.end method
+
 .method public static matPrimary(I)I
     .locals 1
 
@@ -4508,6 +4532,10 @@
     .line 866
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    const v2, -0xf0b3a4
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
     .line 867
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
 
@@ -4535,7 +4563,7 @@
     invoke-virtual {v1, v2, v8, v10, v11}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 869
-    const/16 v1, -0x4d00
+    const/16 v1, -0x1
 
     const/high16 v2, 0x41400000    # 12.0f
 
@@ -4585,14 +4613,10 @@
     invoke-virtual {v2, v7}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 875
-    iget-object v7, v0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
-
-    invoke-interface {v7, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-direct {v0, v1}, Ljp/melodyfiles/app/MainActivity;->flatBarBtn(Landroid/widget/Button;)V
 
     .line 876
-    iget-object v7, v0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
-
-    invoke-interface {v7, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->flatBarBtn(Landroid/widget/Button;)V
 
     .line 877
     iget-object v7, v0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
@@ -4608,13 +4632,6 @@
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v6}, Landroid/widget/LinearLayout;->setVisibility(I)V
-
-    .line 880
-    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
-
-    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 883
     new-instance v1, Landroid/widget/LinearLayout;
@@ -5113,6 +5130,10 @@
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
 
     iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -20640,6 +20661,8 @@
 
     if-eqz v0, :cond_2
 
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
     :try_start_2
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->stop()V
     :try_end_2
@@ -20648,11 +20671,9 @@
     goto :goto_2
 
     :catch_2
-    move-exception v0
+    move-exception v1
 
     :goto_2
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
-
     :try_start_3
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->release()V
     :try_end_3
@@ -20664,8 +20685,6 @@
     move-exception v0
 
     :goto_3
-    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
-
     .line 2371
     :cond_2
     return-void
@@ -32055,6 +32074,42 @@
 .method synthetic lambda$playAt$87$jp-melodyfiles-app-MainActivity(Ljp/melodyfiles/app/AudioInfo;Landroid/media/MediaPlayer;)V
     .locals 4
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-ne p2, v0, :l87_stale
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-eqz v0, :l87_stale
+
+    goto :l87_current
+
+    :l87_stale
+    :try_start_l87a
+    invoke-virtual {p2}, Landroid/media/MediaPlayer;->stop()V
+    :try_end_l87a
+    .catch Ljava/lang/Exception; {:try_start_l87a .. :try_end_l87a} :catch_l87a
+
+    goto :l87_rel
+
+    :catch_l87a
+    move-exception v0
+
+    :l87_rel
+    :try_start_l87b
+    invoke-virtual {p2}, Landroid/media/MediaPlayer;->release()V
+    :try_end_l87b
+    .catch Ljava/lang/Exception; {:try_start_l87b .. :try_end_l87b} :catch_l87b
+
+    goto :l87_done
+
+    :catch_l87b
+    move-exception v0
+
+    :l87_done
+    return-void
+
+    :l87_current
     .line 2256
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->seekBar:Landroid/widget/SeekBar;
 
@@ -32248,8 +32303,15 @@
 .end method
 
 .method synthetic lambda$playAt$88$jp-melodyfiles-app-MainActivity(Landroid/media/MediaPlayer;)V
-    .locals 0
+    .locals 1
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eq p1, v0, :l88_current
+
+    return-void
+
+    :l88_current
     .line 2278
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->onTrackCompleted()V
 
@@ -32259,6 +32321,15 @@
 .method synthetic lambda$playAt$89$jp-melodyfiles-app-MainActivity(Ljp/melodyfiles/app/AudioInfo;Landroid/media/MediaPlayer;II)Z
     .locals 2
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eq p2, v0, :l89_current
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :l89_current
     .line 2280
     iget-object p1, p1, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
 
