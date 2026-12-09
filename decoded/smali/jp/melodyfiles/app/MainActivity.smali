@@ -1975,12 +1975,12 @@
 
     if-eqz v0, :cond_17
 
-    const v5, -0xd9d9da
+    const v5, -0xc2c2c3
 
     goto :goto_10
 
     :cond_17
-    const v5, -0x1f1f20
+    const v5, -0x373738
 
     :goto_10
     invoke-direct {v4, v5}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
@@ -2493,7 +2493,7 @@
 
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
-    const v2, -0x1f1f20
+    const v2, -0x373738
 
     invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
