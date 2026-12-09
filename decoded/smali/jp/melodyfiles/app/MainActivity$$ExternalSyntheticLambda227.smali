@@ -1,0 +1,34 @@
+.class public final synthetic Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda227;
+.super Ljava/lang/Object;
+.source "D8$$SyntheticClass"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic f$0:Ljp/melodyfiles/app/MainActivity;
+
+
+# direct methods
+.method public synthetic constructor <init>(Ljp/melodyfiles/app/MainActivity;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda227;->f$0:Ljp/melodyfiles/app/MainActivity;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda227;->f$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->lambda$homeSlideStart$227$jp-melodyfiles-app-MainActivity()V
+
+    return-void
+.end method

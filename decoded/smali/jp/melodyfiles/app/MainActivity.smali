@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.6"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -2676,7 +2676,7 @@
 .end method
 
 .method private animateHomeIn()V
-    .locals 5
+    .locals 6
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
 
@@ -2688,9 +2688,23 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    const/4 v1, 0x0
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->widthPixels:I
 
     int-to-float v1, v1
+
+    const/high16 v2, 0x3e800000    # 0.25f
+
+    mul-float/2addr v1, v2
+
+    neg-float v1, v1
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationX(F)V
 
@@ -2698,7 +2712,40 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda227;
+
+    invoke-direct {v1, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda227;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+
+    :ahin_ret
+    return-void
+.end method
+
+.method synthetic lambda$homeSlideStart$227$jp-melodyfiles-app-MainActivity()V
+    .locals 6
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :hss_ret
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
+
+    if-nez v1, :hss_snap
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
+
+    if-nez v1, :hss_snap
+
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
@@ -2724,7 +2771,26 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    :ahin_ret
+    return-void
+
+    :hss_snap
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationX(F)V
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    :hss_ret
     return-void
 .end method
 
@@ -5213,6 +5279,8 @@
     invoke-direct {v10, v0}, Ljp/melodyfiles/app/DapHeaderTouchListener;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v4, v10}, Landroid/widget/LinearLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    invoke-virtual {v1, v10}, Landroid/widget/FrameLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     .line 1133
     new-instance v4, Landroid/widget/LinearLayout;
@@ -13451,7 +13519,7 @@
 
     move-result v1
 
-    if-nez v1, :dst_panel_ok
+    if-eqz v1, :dst_panel_ok
 
     const/4 v1, 0x0
 
@@ -13733,7 +13801,7 @@
 
     move-result v1
 
-    if-eqz v1, :daoc_ret
+    if-nez v1, :daoc_ret
 
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
 
