@@ -2674,3 +2674,31 @@
 - ビルド: MelodyFiles_3.2_polish-v113.4.apk（171,826 bytes、SHA-256 b9d0c7a8f7f2f6fc359692eba56bc9fb3eb08d19bdd28523b01f064a243ac4b6）。上限 5MB 内。不具合時は v113.3 が正常版（その前は v113.2、v113.1、v113、v112.2、v112.1、v112、v111.2、v111.1、v111、v110、v109、v108、v107、v106、v105、v104、v103、v102、v101、v100、v99、v98、v97、v96、v95、v94、v93、v92、v91、v90、v89、v88、v87、v86、v85、v84、v83、v82、v81、v80、v79、v77）。
 - 実機確認ポイント: 選択バーの「その他」を開き、項目をタップするとポップアップがフェード＋少し下へスライドして消え、選んだ操作が1回だけ実行されるか。ポップアップの外側をタップしたときもアニメーションして消えるか。戻るキーで閉じるときもアニメーションして消えるか。素早く開閉を繰り返してもポップアップが画面に残ったり固まったりしないか。出現アニメーション（実行125）が従来通りか。⋮メニューのポップアップは従来通り即時に開閉するか（対象外のため無変更）。設定画面のバージョン行が「v113.4」になっているか。
 - 実行回数カウンタ: 127 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約168KB、上限 5MB 内。次回（実行128）は貼り付け／クリアの下部バー統合。実行129 はライブ通知。
+
+## GitHub 記録（実行127 追記）
+- 実行127 完了後にテキストスナップショットを junkdaisuki/melodyfiles-polish の main へプッシュした。送信前にリモート head が前回記録 34232e58feaaad1c0d1c83892ad6a07b6a359107 のままであることを list_commits で確認し、新しい head は cb78b62387fda3b728b77ed12e2ca1b8c94c73c2。本回から新規ファイル decoded/smali/jp/melodyfiles/app/MorePopupWindow.smali が加わり、対象は 228 パス（マニフェスト melodyfiles-polish-paths.bin も更新済み）。同期記録は ~/workspace/MelodyFiles-polish.muse-github-snapshot-sync.json に追記した（82件目）。
+
+## 実機報告: v113.4 のポップアップ消去が速すぎる（2026-12-10 00:42）
+- ユーザー指摘（録画 ~/workspace/user/media_library/video/34/34534edcdd5ad61e16c0a79bc44764729ca00566be7044f671c300a8b9d86487.mp4）: 実行127 で入れた選択バー「その他」ポップアップの消去アニメーションは動作するが「やっぱり消えるのが早い」。180ms では短すぎるため、実行128 で約300ms へ延長する。出現アニメーションへの不満は無し（無変更）。
+
+## 実機報告: ホーム復帰時の二重描画（2026-12-10 00:40）
+- ユーザー指摘（録画 ~/workspace/user/media_library/video/cc/cc9ced8ce08e17f9f84814c2aa0a3aa8143aa7516098ef4049c87a11215a9692.mp4）: カテゴリからホームへ戻る際、ホームのタイルとストレージカードが遷移中に二重・重なって描かれる。「この挙動をどうにかしたい」。実行120 のホーム復帰アニメーションとホーム再構築の干渉が疑われた。実行128 で対処する。
+
+## 実行128（2026-12-10）: ホーム二重描画の修正＋DAP 下スワイプでミニプレイヤー化＋ポップアップ消去を300msへ → v113.5
+- 版数: ユーザー指定（2026-12-10 00:38「113.4, 113.5でお願い」）に従い v113.5。POLISH_VERSION は恒常ルールに従い "v113.5" へ更新した。
+- 項目1（ホーム二重描画）の診断:
+  - 録画を 30fps で抽出して確認した範囲では、ホーム復帰は homePanel が translationX -270（画面幅25%）・alpha 0.5 から 200ms で滑り込む単独コピーのスライドだった。コード上も homePanel は buildUi で1つだけ生成される単一インスタンスで、showHome() 内のアニメーション呼び出しは1回だけ。二重の実体は複製ビューではない。
+  - 一方で構造的な違いが1つある: フォルダ／カテゴリ側のスライド対象（listView・imageGrid）は表示中のパネル内ですでに可視のビューだが、homePanel は showHome() の同一処理の中で GONE→VISIBLE へ切り替えた直後にアニメーターを開始する唯一の対象。可視化と変形アニメーションの開始が同一フレームに重なる大きなコンテナでは、レイアウト位置（変形なし）の描画と変形後の描画が重なって見えるゴーストが発生しうる。さらに showHome() は同じ処理で updateStorageBar・refreshBookmarks・refreshPlaylists による子ビューの再構築も行っており、半透明（alpha 0.5）で横移動する大きなパネルと相まって二重に見える条件が揃っていた。showApps の appsListView も同型（パネル切替と同時アニメーション）だが、報告はホームのみのため対象外とした（記録として残す）。
+  - 対処: ホーム復帰の遷移は残しつつ、横スライドをやめてフェードのみにした。ずれたコピーは構造的に発生しない形になる。
+- 項目1の変更内容: showHome() の animateNavView(homePanel, -1) 呼び出しを、新規メソッド animateHomeIn() に差し替えた。animateHomeIn() はアニメーターをキャンセルし、translationX を 0 に固定（過去の横移動の残留も消す）、alpha 0.5→1.0 を 200ms・DecelerateInterpolator で再生する。呼び出し位置は従来と同じ（viewMode がホーム以外だった場合のみ、suppressNavAnim 時は無し）。フォルダ／カテゴリ／アプリ側のスライド（animateNavView・maybeAnimateNavSwap）は無変更。
+- 項目2（DAP 下スワイプ、ユーザー要望 2026-12-10 00:37）の変更内容:
+  - 検出領域は DAP ヘッダー行そのもの（横並び LinearLayout）。中身は「DAP PLAYER」ラベル（weight 1 で帯の大部分を占めるプレーンな TextView）と「✕ 閉じる」ボタン。ボタンは子ビューとして自分のタッチを消費するため、行側のリスナーには届かず、ボタンのタップは従来通り。ラベルと余白部分のタッチだけが行側に来る。要望の「ラベルと閉じるボタンの間の帯」と一致する。
+  - 新規クラス DapHeaderTouchListener（View.OnTouchListener 実装、MainActivity への参照のみ保持し handleDapSwipeTouch へ委譲）を追加し、buildDapPanel でヘッダー行へ setOnTouchListener した。回転でパネルが再構築されても新しい行へ付け直される。
+  - handleDapSwipeTouch（新規 public メソッド）: DOWN で開始位置（getRawY/getRawX）とパネルの現在 translationY を記録して武装する（dapClosing 中・パネル非表示では武装しない）。MOVE は 12dp のスロップと方向判定（下方向が横方向より大きい）を過ぎてからドラッグ開始とし、その時点で実行中のアニメーターをキャンセルして変形を引き継ぐ。ドラッグ中は dapPanel が指に追従し（下方向のみ、translationY = 開始位置＋dy、0 未満はクランプ）、alpha は移動量に応じて 1.0→0.5 へ（実行126 の閉じアニメーションの終端状態と一致）。UP/CANCEL で 120dp を超えていれば animateDapOutFromCurrent() で現在位置から閉じ切り、未満なら snapBackDapSwipe() で 150ms かけて元の位置へ戻す。横方向・上方向のジェスチャは武装を解除して無効化する。状態は新規フィールド dapSwipeActive／dapSwipeDragging／dapSwipeDownX／dapSwipeDownY／dapSwipeBaseY で保持する。
+  - animateDapOutFromCurrent()（新規）: 実行126 の animateDapOut と同じ確定機構（dapClosing フラグ、世代カウンタ dapCloseGen、Lambda226 の終了アクション＋500ms 遅延フォールバック、setDapTreeEnabled でのツリー無効化、closeDap と同じ Window フラグ解除）を使い、違いは translationY／alpha を 0／1.0 にリセットせず現在値から始めること。目標は従来と同じ画面高さ25%＋alpha 0.5、所要 150ms。すでに目標以上に引っ張られている場合は現在位置＋画面高さ10% を目標にして沈み込みを続ける。dapClosing 中・パネル非表示では何もしない（ドラッグ中の二重クローズ防止）。
+  - シークバー等の他コントロールには触れていない（リスナーはヘッダー行のみ）。ドラッグ中に別の経路で閉じ処理が始まった場合は UP 側で dapClosing を再確認して何もしない。
+- 項目3（ポップアップ消去の延長）: MorePopupWindow の dismiss() 上書き側の消去アニメーション duration を 180ms（0xb4）から 300ms（0x12c）へ変更した1点のみ。フェード＋下へ8dp の性格、withEndAction＋500ms postDelayed の多重化、2度目 dismiss の即時確定は実行127 のまま（300ms でもフォールバック 500ms の方が後なので順序は保たれる）。出現アニメーションは無変更。
+- 静的検証: apktool ビルド成功（初回は 0.1f の定数を const/high16 で書いて smali エラーになり、const へ直して成功。成果物への影響なし）。apksigner verify OK、署名証明書の SHA-256 は v113.4 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v113.4 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v113.4 との再展開差分は MainActivity.smali（POLISH_VERSION、showHome のアニメーション差し替え、buildDapPanel のリスナー装着、新規フィールド5件、新規メソッド animateHomeIn／handleDapSwipeTouch／animateDapOutFromCurrent／snapBackDapSwipe）と MorePopupWindow.smali（duration のみ）、新規 DapHeaderTouchListener.smali、apktool.yml、署名ファイルのみ。res に差分は無く、カスタムアイコンは本ビルドにも入れていない。実機での動作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v113.5.apk（171,826 bytes、SHA-256 3245158d4538df077071a7da46cdfa30607243b48294bd04986193e5c920dca9）。上限 5MB 内。不具合時は v113.4 が正常版（その前は v113.3、v113.2、v113.1、v113、v112.2、v112.1、v112、v111.2、v111.1、v111、v110、v109、v108、v107、v106、v105、v104、v103、v102、v101、v100、v99、v98、v97、v96、v95、v94、v93、v92、v91、v90、v89、v88、v87、v86、v85、v84、v83、v82、v81、v80、v79、v77）。
+- 実機確認ポイント: カテゴリやフォルダからホームへ戻るとき、タイルとストレージカードが二重にならず、フェードで滑らかに切り替わるか。フォルダ／カテゴリ間のスライド（従来の横移動）が変わっていないか。DAP 画面で「DAP PLAYER」の帯を下へ引っ張るとパネルが指に付いて下がり、短く引いて離すと元の位置に戻るか。長く引いて（120dp 目安）離すと、そのまま沈んでミニプレイヤーになるか。「✕ 閉じる」ボタンのタップが従来通り効くか（スワイプに取られないか）。シークバーや再生ボタンなど他の DAP 操作がスワイプ導入で変わっていないか。選択バー「その他」ポップアップの消え方が 300ms でゆったり読めるか、固着しないか。設定画面のバージョン行が「v113.5」になっているか。
+- 実行回数カウンタ: 128 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約168KB、上限 5MB 内。次回（実行129）は貼り付け／クリアの下部バー統合（v113.6、ユーザー指定の版数）。実行130 はライブ通知（実現可否から）。

@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.5"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -292,6 +292,16 @@
 .field private dapClosing:Z
 
 .field private dapCloseGen:I
+
+.field private dapSwipeActive:Z
+
+.field private dapSwipeBaseY:F
+
+.field private dapSwipeDownX:F
+
+.field private dapSwipeDownY:F
+
+.field private dapSwipeDragging:Z
 
 .field private dapArtist:Landroid/widget/TextView;
 
@@ -2662,6 +2672,59 @@
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
     :nav_anim_ret
+    return-void
+.end method
+
+.method private animateHomeIn()V
+    .locals 5
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :ahin_ret
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationX(F)V
+
+    const/high16 v1, 0x3f000000    # 0.5f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const-wide/16 v2, 0xc8
+
+    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    new-instance v2, Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-direct {v2}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :ahin_ret
     return-void
 .end method
 
@@ -5144,6 +5207,12 @@
 
     .line 1131
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v10, Ljp/melodyfiles/app/DapHeaderTouchListener;
+
+    invoke-direct {v10, v0}, Ljp/melodyfiles/app/DapHeaderTouchListener;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v4, v10}, Landroid/widget/LinearLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     .line 1133
     new-instance v4, Landroid/widget/LinearLayout;
@@ -13368,6 +13437,463 @@
     move-result v2
 
     :dap_out_ret
+    return-void
+.end method
+
+.method public handleDapSwipeTouch(Landroid/view/MotionEvent;)Z
+    .locals 9
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :dst_false
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v1
+
+    if-nez v1, :dst_panel_ok
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeActive:Z
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDragging:Z
+
+    return v1
+
+    :dst_panel_ok
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
+
+    move-result v1
+
+    if-nez v1, :dst_not_down
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    if-nez v1, :dst_false
+
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawY()F
+
+    move-result v1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDownY:F
+
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
+
+    move-result v1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDownX:F
+
+    invoke-virtual {v0}, Landroid/view/View;->getTranslationY()F
+
+    move-result v1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeBaseY:F
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeActive:Z
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDragging:Z
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :dst_not_down
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeActive:Z
+
+    if-eqz v2, :dst_false
+
+    const/4 v2, 0x2
+
+    if-ne v1, v2, :dst_not_move
+
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawY()F
+
+    move-result v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDownY:F
+
+    sub-float/2addr v1, v2
+
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
+
+    move-result v2
+
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDownX:F
+
+    sub-float/2addr v2, v3
+
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDragging:Z
+
+    if-nez v3, :dst_apply_drag
+
+    const/16 v3, 0xc
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    cmpg-float v4, v1, v3
+
+    if-gtz v4, :dst_gate_dir
+
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+
+    move-result v4
+
+    cmpg-float v5, v4, v3
+
+    if-gtz v5, :dst_giveup
+
+    neg-float v4, v3
+
+    cmpg-float v5, v1, v4
+
+    if-ltz v5, :dst_giveup
+
+    goto :dst_stay
+
+    :dst_gate_dir
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+
+    move-result v4
+
+    cmpg-float v5, v1, v4
+
+    if-gtz v5, :dst_start_drag
+
+    goto :dst_stay
+
+    :dst_start_drag
+    const/4 v3, 0x1
+
+    iput-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDragging:Z
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    :dst_apply_drag
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeBaseY:F
+
+    add-float/2addr v3, v1
+
+    const/4 v4, 0x0
+
+    int-to-float v4, v4
+
+    cmpg-float v5, v3, v4
+
+    if-gez v5, :dst_ty_ok
+
+    move v3, v4
+
+    :dst_ty_ok
+    invoke-virtual {v0, v3}, Landroid/view/View;->setTranslationY(F)V
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v4
+
+    iget v4, v4, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    int-to-float v4, v4
+
+    const/high16 v5, 0x3e800000    # 0.25f
+
+    mul-float/2addr v4, v5
+
+    div-float v5, v3, v4
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    cmpg-float v7, v5, v6
+
+    if-gtz v7, :dst_ratio_ok
+
+    move v5, v6
+
+    :dst_ratio_ok
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    mul-float/2addr v5, v7
+
+    sub-float v5, v6, v5
+
+    invoke-virtual {v0, v5}, Landroid/view/View;->setAlpha(F)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :dst_giveup
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeActive:Z
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDragging:Z
+
+    :dst_stay
+    const/4 v0, 0x1
+
+    return v0
+
+    :dst_not_move
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :dst_check_cancel
+
+    goto :dst_up_or_cancel
+
+    :dst_check_cancel
+    const/4 v2, 0x3
+
+    if-ne v1, v2, :dst_consume_other
+
+    goto :dst_up_or_cancel
+
+    :dst_consume_other
+    const/4 v0, 0x1
+
+    return v0
+
+    :dst_up_or_cancel
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawY()F
+
+    move-result v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDownY:F
+
+    sub-float/2addr v1, v2
+
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDragging:Z
+
+    const/4 v3, 0x0
+
+    iput-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeActive:Z
+
+    iput-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->dapSwipeDragging:Z
+
+    if-eqz v2, :dst_done_true
+
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    if-nez v2, :dst_done_true
+
+    const/16 v2, 0x78
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    cmpg-float v3, v2, v1
+
+    if-ltz v3, :dst_complete
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->snapBackDapSwipe()V
+
+    goto :dst_done_true
+
+    :dst_complete
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->animateDapOutFromCurrent()V
+
+    :dst_done_true
+    const/4 v0, 0x1
+
+    return v0
+
+    :dst_false
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private animateDapOutFromCurrent()V
+    .locals 6
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :daoc_ret
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v1
+
+    if-eqz v1, :daoc_ret
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    if-nez v1, :daoc_ret
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    iget v5, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseGen:I
+
+    add-int/lit8 v5, v5, 0x1
+
+    iput v5, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseGen:I
+
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->setDapTreeEnabled(Landroid/view/View;Z)V
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    int-to-float v1, v1
+
+    const/high16 v3, 0x3e800000    # 0.25f
+
+    mul-float v2, v1, v3
+
+    invoke-virtual {v0}, Landroid/view/View;->getTranslationY()F
+
+    move-result v3
+
+    cmpg-float v4, v3, v2
+
+    if-ltz v4, :daoc_animate
+
+    const v4, 0x3dcccccd    # 0.1f
+
+    mul-float/2addr v1, v4
+
+    add-float v2, v3, v1
+
+    :daoc_animate
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    const/high16 v2, 0x3f000000    # 0.5f
+
+    invoke-virtual {v3, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    const-wide/16 v1, 0x96
+
+    invoke-virtual {v3, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    new-instance v1, Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-direct {v1}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
+
+    invoke-virtual {v3, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda226;
+
+    invoke-direct {v1, p0, v5}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda226;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
+
+    invoke-virtual {v3, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    const-wide/16 v2, 0x1f4
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    move-result v2
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object v1
+
+    const/16 v2, 0x80
+
+    invoke-virtual {v1, v2}, Landroid/view/Window;->clearFlags(I)V
+
+    :daoc_ret
+    return-void
+.end method
+
+.method private snapBackDapSwipe()V
+    .locals 4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :dsb_ret
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const-wide/16 v2, 0x96
+
+    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    new-instance v2, Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-direct {v2}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :dsb_ret
     return-void
 .end method
 
@@ -22307,11 +22833,7 @@
 
     if-nez v0, :sh_noanim
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
-
-    const/4 v1, -0x1
-
-    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->animateHomeIn()V
 
     :sh_noanim
     .line 1319
