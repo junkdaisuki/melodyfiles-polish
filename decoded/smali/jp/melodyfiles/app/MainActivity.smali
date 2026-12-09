@@ -2,6 +2,9 @@
 .super Landroid/app/Activity;
 .source "MainActivity.java"
 
+# interfaces
+.implements Landroid/content/DialogInterface$OnDismissListener;
+
 
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
@@ -20271,7 +20274,9 @@
 
     move-result-object v0
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result v0
 
     return-void
 .end method
@@ -21335,6 +21340,14 @@
     return-object v0
 .end method
 
+.method public onDismiss(Landroid/content/DialogInterface;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
+
+    return-void
+.end method
+
 .method private showExtensionsDialog()V
     .locals 10
 
@@ -21453,6 +21466,8 @@
     invoke-virtual {v3}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object v3
+
+    invoke-virtual {v3, p0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
     iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
 
