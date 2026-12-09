@@ -39,6 +39,107 @@
     return-void
 .end method
 
+.method private gridName(Ljava/lang/String;)Ljava/lang/String;
+    .locals 4
+
+    if-eqz p1, :gn_done
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/16 v1, 0xf
+
+    if-gt v0, v1, :gn_long
+
+    return-object p1
+
+    :gn_long
+    const/16 v0, 0x2e
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v0
+
+    if-gtz v0, :gn_split
+
+    return-object p1
+
+    :gn_split
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/16 v2, 0xf
+
+    if-gt v0, v2, :gn_trunc
+
+    goto :gn_join
+
+    :gn_trunc
+    const/4 v0, 0x0
+
+    const/16 v2, 0xe
+
+    invoke-virtual {v1, v0, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "\u2026"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    :gn_join
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    :gn_done
+    return-object p1
+.end method
+
 
 # virtual methods
 .method public getCount()I
@@ -235,52 +336,45 @@
     goto :goto_name
 
     :cond_emoji
+    new-instance v4, Landroid/widget/ImageView;
+
+    invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v5, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    invoke-static {v0, v1}, Ljp/melodyfiles/app/MainActivity;->access$3900(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_icon_text
+
+    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v5, 0x50
+
+    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v5
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v6, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    goto :goto_name
+
+    :cond_icon_text
     new-instance v4, Landroid/widget/TextView;
 
     invoke-direct {v4, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v1}, Ljava/io/File;->isDirectory()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_e_audio
-
-    const-string v5, "\ud83d\udcc1"
-
-    goto :goto_e_set
-
-    :cond_e_audio
-    invoke-static {v1}, Ljp/melodyfiles/app/AudioUtil;->isAudio(Ljava/io/File;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_e_image
-
-    const-string v5, "\ud83c\udfb5"
-
-    goto :goto_e_set
-
-    :cond_e_image
-    sget-object v5, Ljp/melodyfiles/app/MainActivity;->IMAGE_EXTS:Ljava/util/Set;
-
-    invoke-static {v1}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-interface {v5, v6}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_e_file
-
-    const-string v5, "\ud83d\uddbc"
-
-    goto :goto_e_set
-
-    :cond_e_file
     const-string v5, "\ud83d\udcc4"
 
-    :goto_e_set
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/high16 v5, 0x42000000    # 32.0f
@@ -301,6 +395,10 @@
     invoke-direct {v4, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->gridName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 

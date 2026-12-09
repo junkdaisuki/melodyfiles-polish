@@ -924,7 +924,7 @@
 
     move-result v10
 
-    if-eqz v10, :cond_14
+    if-eqz v10, :cond_apkchk
 
     .line 3135
     new-instance v10, Landroid/widget/ImageView;
@@ -957,15 +957,65 @@
     move-result-object v9
 
     .line 3139
-    if-eqz v9, :cond_13
+    if-eqz v9, :cond_13a
 
     invoke-virtual {v10, v9}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+
+    goto :cond_13
+
+    :cond_13a
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v9, v2}, Ljp/melodyfiles/app/MainActivity;->access$3900(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_13
+
+    invoke-virtual {v10, v9}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 3140
     :cond_13
     invoke-virtual {v1, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 3141
+    goto :goto_b
+
+    :cond_apkchk
+    invoke-static {v2}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v11, "apk"
+
+    invoke-virtual {v11, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_14
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v9, v2}, Ljp/melodyfiles/app/MainActivity;->access$4000(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_14
+
+    new-instance v10, Landroid/widget/ImageView;
+
+    iget-object v11, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-direct {v10, v11}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v11, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v10, v11}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    invoke-virtual {v10, v9}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v1, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
     goto :goto_b
 
     .line 3142

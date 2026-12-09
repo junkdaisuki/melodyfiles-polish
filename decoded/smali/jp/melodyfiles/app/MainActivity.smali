@@ -510,6 +510,37 @@
     .end annotation
 .end field
 
+.field private final apkIconCache:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Landroid/graphics/drawable/Drawable;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final apkIconLoading:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final apkIconFailed:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private final searchDebounce:Ljava/lang/Runnable;
 
 .field private final ticker:Ljava/lang/Runnable;
@@ -822,6 +853,24 @@
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
+
+    new-instance v1, Ljp/melodyfiles/app/LruThumbCache;
+
+    invoke-direct {v1}, Ljp/melodyfiles/app/LruThumbCache;-><init>()V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->apkIconCache:Ljava/util/Map;
+
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->apkIconLoading:Ljava/util/Set;
+
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->apkIconFailed:Ljava/util/Set;
 
     .line 181
     new-instance v1, Ljava/util/HashMap;
@@ -1253,6 +1302,26 @@
     move-result p0
 
     return p0
+.end method
+
+.method static synthetic access$3900(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->fileIconDrawable(Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$4000(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->apkIconFor(Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method static synthetic access$400(Ljp/melodyfiles/app/MainActivity;)Landroid/widget/SeekBar;
@@ -2429,12 +2498,6 @@
     if-eqz v0, :dlgshape_done
 
     if-eqz p1, :dlgshape_done
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v0
-
-    if-nez v0, :dlgshape_done
 
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
@@ -12177,11 +12240,30 @@
 
     move-result p1
 
-    if-eqz p1, :cond_6
+    if-eqz p1, :cond_pdf
 
     const-string p1, "A"
 
     const v0, -0xff7685
+
+    invoke-static {p0, p1, v0, v1, p2}, Ljp/melodyfiles/app/Ui;->badge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/widget/TextView;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_pdf
+    const-string p1, "pdf"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_6
+
+    const-string p1, "PDF"
+
+    const v0, -0x212bd1
 
     invoke-static {p0, p1, v0, v1, p2}, Ljp/melodyfiles/app/Ui;->badge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/widget/TextView;
 
@@ -12271,6 +12353,498 @@
     move-result-object p1
 
     return-object p1
+.end method
+
+.method private fileTypeOf(Ljava/io/File;)I
+    .locals 2
+
+    invoke-static {p1}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p1}, Ljp/melodyfiles/app/AudioUtil;->isAudio(Ljava/io/File;)Z
+
+    move-result v1
+
+    if-eqz v1, :ft_image
+
+    const/4 v0, 0x2
+
+    return v0
+
+    :ft_image
+    sget-object v1, Ljp/melodyfiles/app/MainActivity;->IMAGE_EXTS:Ljava/util/Set;
+
+    invoke-interface {v1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :ft_video
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :ft_video
+    sget-object v1, Ljp/melodyfiles/app/MainActivity;->VIDEO_EXTS:Ljava/util/Set;
+
+    invoke-interface {v1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :ft_pdf
+
+    const/4 v0, 0x3
+
+    return v0
+
+    :ft_pdf
+    const-string v1, "pdf"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :ft_apk
+
+    const/4 v0, 0x4
+
+    return v0
+
+    :ft_apk
+    const-string v1, "apk"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :ft_archive
+
+    const/4 v0, 0x7
+
+    return v0
+
+    :ft_archive
+    const-string v1, "zip"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :ft_archive_yes
+
+    const-string v1, "rar"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :ft_archive_yes
+
+    const-string v1, "7z"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :ft_archive_yes
+
+    const-string v1, "gz"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :ft_archive_yes
+
+    const-string v1, "tar"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :ft_archive_yes
+
+    const-string v1, "bz2"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :ft_archive_yes
+
+    const-string v1, "xz"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :ft_archive_yes
+
+    const-string v1, "lzh"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :ft_doc
+
+    :ft_archive_yes
+    const/4 v0, 0x6
+
+    return v0
+
+    :ft_doc
+    sget-object v1, Ljp/melodyfiles/app/MainActivity;->DOC_EXTS:Ljava/util/Set;
+
+    invoke-interface {v1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :ft_doc_yes
+
+    sget-object v1, Ljp/melodyfiles/app/MainActivity;->TEXT_EXTS:Ljava/util/Set;
+
+    invoke-interface {v1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :ft_other
+
+    :ft_doc_yes
+    const/4 v0, 0x5
+
+    return v0
+
+    :ft_other
+    const/16 v0, 0x8
+
+    return v0
+.end method
+
+.method private namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+    .locals 3
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "drawable"
+
+    invoke-virtual {v0, p1, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :nd_null
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    return-object v0
+
+    :nd_null
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method private fileIconDrawable(Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+    .locals 3
+
+    invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
+
+    move-result v0
+
+    if-eqz v0, :fid_file
+
+    const-string v0, "ic_file_folder"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    return-object v0
+
+    :fid_file
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->fileTypeOf(Ljava/io/File;)I
+
+    move-result v0
+
+    const/4 v1, 0x7
+
+    if-ne v0, v1, :fid_typed
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->apkIconFor(Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :fid_apk_generic
+
+    return-object v1
+
+    :fid_apk_generic
+    const-string v0, "ic_file_apk"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    return-object v0
+
+    :fid_typed
+    packed-switch v0, :fid_pswitch
+
+    const-string v0, "ic_file_file"
+
+    goto :fid_load
+
+    :fid_p_image
+    const-string v0, "ic_file_image"
+
+    goto :fid_load
+
+    :fid_p_audio
+    const-string v0, "ic_file_audio"
+
+    goto :fid_load
+
+    :fid_p_video
+    const-string v0, "ic_file_video"
+
+    goto :fid_load
+
+    :fid_p_pdf
+    const-string v0, "ic_file_pdf"
+
+    goto :fid_load
+
+    :fid_p_doc
+    const-string v0, "ic_file_doc"
+
+    goto :fid_load
+
+    :fid_p_archive
+    const-string v0, "ic_file_archive"
+
+    :fid_load
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :fid_fallback
+
+    return-object v0
+
+    :fid_fallback
+    const-string v0, "ic_file_file"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    return-object v0
+
+    :fid_pswitch
+    .packed-switch 0x1
+        :fid_p_image
+        :fid_p_audio
+        :fid_p_video
+        :fid_p_pdf
+        :fid_p_doc
+        :fid_p_archive
+    .end packed-switch
+.end method
+
+.method private apkIconFor(Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+    .locals 4
+
+    invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object p1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->apkIconCache:Ljava/util/Map;
+
+    invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/drawable/Drawable;
+
+    if-eqz v0, :aif_check
+
+    return-object v0
+
+    :aif_check
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->apkIconFailed:Ljava/util/Set;
+
+    invoke-interface {v0, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :aif_start
+
+    return-object v1
+
+    :aif_start
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->apkIconLoading:Ljava/util/Set;
+
+    monitor-enter v0
+
+    :try_start_aif
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->apkIconLoading:Ljava/util/Set;
+
+    invoke-interface {v2, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :aif_add
+
+    monitor-exit v0
+
+    return-object v1
+
+    :aif_add
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->apkIconLoading:Ljava/util/Set;
+
+    invoke-interface {v2, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    monitor-exit v0
+    :try_end_aif
+    .catchall {:try_start_aif .. :try_end_aif} :aif_catchall
+
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda222;
+
+    invoke-direct {v2, p0, p1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda222;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)V
+
+    invoke-direct {v0, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    return-object v1
+
+    :aif_catchall
+    move-exception p1
+
+    :try_start_aif2
+    monitor-exit v0
+    :try_end_aif2
+    .catchall {:try_start_aif2 .. :try_end_aif2} :aif_catchall
+
+    throw p1
+.end method
+
+.method synthetic lambda$apkIconFor$226$jp-melodyfiles-app-MainActivity(Ljava/lang/String;)V
+    .locals 5
+
+    const/4 v0, 0x0
+
+    :try_start_ail
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, p1, v2}, Landroid/content/pm/PackageManager;->getPackageArchiveInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object v2
+
+    if-eqz v2, :ail_done
+
+    iget-object v2, v2, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
+
+    if-eqz v2, :ail_done
+
+    iput-object p1, v2, Landroid/content/pm/ApplicationInfo;->sourceDir:Ljava/lang/String;
+
+    iput-object p1, v2, Landroid/content/pm/ApplicationInfo;->publicSourceDir:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Landroid/content/pm/PackageManager;->getApplicationIcon(Landroid/content/pm/ApplicationInfo;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+    :try_end_ail
+    .catch Ljava/lang/Throwable; {:try_start_ail .. :try_end_ail} :ail_catch
+
+    goto :ail_done
+
+    :ail_catch
+    move-exception v1
+
+    const/4 v0, 0x0
+
+    :ail_done
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->apkIconLoading:Ljava/util/Set;
+
+    monitor-enter v1
+
+    :try_start_ail2
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->apkIconLoading:Ljava/util/Set;
+
+    invoke-interface {v2, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+
+    monitor-exit v1
+    :try_end_ail2
+    .catchall {:try_start_ail2 .. :try_end_ail2} :ail_catchall
+
+    if-eqz v0, :ail_failed
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->apkIconCache:Ljava/util/Map;
+
+    invoke-interface {v1, p1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    new-instance p1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda223;
+
+    invoke-direct {p1, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda223;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    return-void
+
+    :ail_failed
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->apkIconFailed:Ljava/util/Set;
+
+    invoke-interface {v1, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    return-void
+
+    :ail_catchall
+    move-exception p1
+
+    :try_start_ail3
+    monitor-exit v1
+    :try_end_ail3
+    .catchall {:try_start_ail3 .. :try_end_ail3} :ail_catchall
+
+    throw p1
+.end method
+
+.method synthetic lambda$apkIconFor$227$jp-melodyfiles-app-MainActivity()V
+    .locals 1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->adapter:Ljp/melodyfiles/app/MainActivity$FileAdapter;
+
+    if-eqz v0, :ain_next
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity$FileAdapter;->notifyDataSetChanged()V
+
+    :ain_next
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGridAdapter:Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;
+
+    if-eqz v0, :ain_done
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->notifyDataSetChanged()V
+
+    :ain_done
+    return-void
 .end method
 
 .method private folderIcon()Landroid/widget/FrameLayout;
