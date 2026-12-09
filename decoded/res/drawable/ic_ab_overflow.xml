@@ -4,12 +4,12 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M12,4 A2,2 0 1,1 12,8 A2,2 0 1,1 12,4 Z"
+        android:pathData="M12,5 A2,2 0 1,1 12,9 A2,2 0 1,1 12,5 Z"
         android:fillColor="#FFFFFF" />
     <path
         android:pathData="M12,10 A2,2 0 1,1 12,14 A2,2 0 1,1 12,10 Z"
         android:fillColor="#FFFFFF" />
     <path
-        android:pathData="M12,16 A2,2 0 1,1 12,20 A2,2 0 1,1 12,16 Z"
+        android:pathData="M12,15 A2,2 0 1,1 12,19 A2,2 0 1,1 12,15 Z"
         android:fillColor="#FFFFFF" />
 </vector>
