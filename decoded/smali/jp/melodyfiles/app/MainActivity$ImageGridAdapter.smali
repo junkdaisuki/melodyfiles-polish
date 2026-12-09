@@ -667,6 +667,24 @@
     return v0
 
 .end method
+
+.method private gridNormExt(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    if-eqz p1, :gne_done
+
+    const-string v0, "( \\(\\d+\\))+$"
+
+    const-string v1, ""
+
+    invoke-virtual {p1, v0, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    :gne_done
+    return-object p1
+.end method
+
 .method private gridExt(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
@@ -849,6 +867,10 @@
     .line 2965
     :try_start_icon
     invoke-static {v1}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->gridNormExt(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v7
 

@@ -134,6 +134,379 @@
 
 
 # virtual methods
+
+.method private listNormExt(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    if-eqz p1, :lne_done
+
+    const-string v0, "( \\(\\d+\\))+$"
+
+    const-string v1, ""
+
+    invoke-virtual {p1, v0, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    :lne_done
+    return-object p1
+.end method
+
+
+.method private listPngIdFor(Ljava/lang/String;)I
+    .locals 2
+
+    const-string v0, "apk"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_apk
+
+    const-string v0, "mp4"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "mkv"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "avi"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "mov"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "webm"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "3gp"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "wmv"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "flv"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "m4v"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_video
+
+    const-string v0, "pdf"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_pdf
+
+    const-string v0, "zip"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_archive
+
+    const-string v0, "rar"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_archive
+
+    const-string v0, "7z"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_archive
+
+    const-string v0, "gz"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_archive
+
+    const-string v0, "tar"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_archive
+
+    const-string v0, "bz2"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_archive
+
+    const-string v0, "xz"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_archive
+
+    const-string v0, "lzh"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_archive
+
+    const-string v0, "doc"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "docx"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "xls"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "xlsx"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "ppt"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "pptx"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "txt"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "md"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "csv"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "rtf"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "odt"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "ods"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "odp"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "epub"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "lrc"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "m3u"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "m3u8"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "log"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "json"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "xml"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const-string v0, "ini"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lid_doc
+
+    const v0, 0x7f020023
+
+    return v0
+
+    :lid_apk
+    const/4 v0, 0x0
+
+    return v0
+
+    :lid_video
+    const v0, 0x7f020027
+
+    return v0
+
+    :lid_pdf
+    const v0, 0x7f020026
+
+    return v0
+
+    :lid_archive
+    const v0, 0x7f020020
+
+    return v0
+
+    :lid_doc
+    const v0, 0x7f020022
+
+    return v0
+
+.end method
+
 .method public getCount()I
     .locals 1
 
@@ -920,6 +1293,10 @@
 
     move-result-object v11
 
+    invoke-direct {v0, v11}, Ljp/melodyfiles/app/MainActivity$FileAdapter;->listNormExt(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
     invoke-interface {v10, v11}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v10
@@ -986,6 +1363,10 @@
 
     move-result-object v10
 
+    invoke-direct {v0, v10}, Ljp/melodyfiles/app/MainActivity$FileAdapter;->listNormExt(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
     const-string v11, "apk"
 
     invoke-virtual {v11, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1020,6 +1401,45 @@
 
     .line 3142
     :cond_14
+    invoke-static {v2}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-direct {v0, v10}, Ljp/melodyfiles/app/MainActivity$FileAdapter;->listNormExt(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-direct {v0, v10}, Ljp/melodyfiles/app/MainActivity$FileAdapter;->listPngIdFor(Ljava/lang/String;)I
+
+    move-result v11
+
+    if-eqz v11, :cond_14_badge
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v9, v11}, Ljp/melodyfiles/app/MainActivity;->access$4020(Ljp/melodyfiles/app/MainActivity;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_14_badge
+
+    new-instance v10, Landroid/widget/ImageView;
+
+    iget-object v11, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-direct {v10, v11}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v11, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v10, v11}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    invoke-virtual {v10, v9}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v1, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_b
+
+    :cond_14_badge
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
     invoke-static {v9, v2, v3}, Ljp/melodyfiles/app/MainActivity;->access$3300(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;Z)Landroid/widget/TextView;
