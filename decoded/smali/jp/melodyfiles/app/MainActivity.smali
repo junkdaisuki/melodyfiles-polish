@@ -1324,6 +1324,26 @@
     return-object p0
 .end method
 
+.method static synthetic access$4010(Ljp/melodyfiles/app/MainActivity;)Landroid/graphics/drawable/Drawable;
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->gridFallbackIcon()Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$4020(Ljp/melodyfiles/app/MainActivity;I)Landroid/graphics/drawable/Drawable;
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->iconById(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static synthetic access$400(Ljp/melodyfiles/app/MainActivity;)Landroid/widget/SeekBar;
     .locals 0
 
@@ -12553,6 +12573,49 @@
     return-object v0
 .end method
 
+.method private iconById(I)Landroid/graphics/drawable/Drawable;
+    .locals 2
+
+    :try_start_ibid
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    return-object v0
+    :try_end_ibid
+    .catch Ljava/lang/Throwable; {:try_start_ibid .. :try_end_ibid} :ibid_catch
+
+    :ibid_catch
+    move-exception v0
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method private iconFor(ILjava/lang/String;)Landroid/graphics/drawable/Drawable;
+    .locals 2
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->iconById(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :if_named
+
+    return-object v0
+
+    :if_named
+    invoke-direct {p0, p2}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method private fileIconDrawable(Ljava/io/File;)Landroid/graphics/drawable/Drawable;
     .locals 3
 
@@ -12562,9 +12625,22 @@
 
     if-eqz v0, :fid_file
 
-    const-string v0, "ic_file_folder"
+    const v0, 0x7f020024
 
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->iconById(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :fid_folder_vec
+
+    return-object v0
+
+    :fid_folder_vec
+    const v0, 0x7f020007
+
+    const-string v1, "ic_file_folder"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->iconFor(ILjava/lang/String;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
@@ -12588,9 +12664,22 @@
     return-object v1
 
     :fid_apk_generic
-    const-string v0, "ic_file_apk"
+    const v0, 0x7f02001f
 
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->iconById(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :fid_apk_vec
+
+    return-object v0
+
+    :fid_apk_vec
+    const v0, 0x7f020002
+
+    const-string v1, "ic_file_apk"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->iconFor(ILjava/lang/String;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
@@ -12599,40 +12688,77 @@
     :fid_typed
     packed-switch v0, :fid_pswitch
 
-    const-string v0, "ic_file_file"
+    const v0, 0x7f020006
+
+    const-string v1, "ic_file_file"
+
+    const v2, 0x7f020023
 
     goto :fid_load
 
     :fid_p_image
-    const-string v0, "ic_file_image"
+    const v0, 0x7f020008
+
+    const-string v1, "ic_file_image"
+
+    const v2, 0x7f020025
 
     goto :fid_load
 
     :fid_p_audio
-    const-string v0, "ic_file_audio"
+    const v0, 0x7f020004
+
+    const-string v1, "ic_file_audio"
+
+    const v2, 0x7f020021
 
     goto :fid_load
 
     :fid_p_video
-    const-string v0, "ic_file_video"
+    const v0, 0x7f02000a
+
+    const-string v1, "ic_file_video"
+
+    const v2, 0x7f020027
 
     goto :fid_load
 
     :fid_p_pdf
-    const-string v0, "ic_file_pdf"
+    const v0, 0x7f020009
+
+    const-string v1, "ic_file_pdf"
+
+    const v2, 0x7f020026
 
     goto :fid_load
 
     :fid_p_doc
-    const-string v0, "ic_file_doc"
+    const v0, 0x7f020005
+
+    const-string v1, "ic_file_doc"
+
+    const v2, 0x7f020022
 
     goto :fid_load
 
     :fid_p_archive
-    const-string v0, "ic_file_archive"
+    const v0, 0x7f020003
+
+    const-string v1, "ic_file_archive"
+
+    const v2, 0x7f020020
 
     :fid_load
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->iconById(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    if-eqz v2, :fid_vec_load
+
+    return-object v2
+
+    :fid_vec_load
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->iconFor(ILjava/lang/String;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
@@ -12641,9 +12767,11 @@
     return-object v0
 
     :fid_fallback
-    const-string v0, "ic_file_file"
+    const v0, 0x7f020006
 
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+    const-string v1, "ic_file_file"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->iconFor(ILjava/lang/String;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
@@ -12658,6 +12786,31 @@
         :fid_p_doc
         :fid_p_archive
     .end packed-switch
+.end method
+
+.method private gridFallbackIcon()Landroid/graphics/drawable/Drawable;
+    .locals 2
+
+    const v0, 0x7f020023
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->iconById(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :gfb_vec
+
+    return-object v0
+
+    :gfb_vec
+    const v0, 0x7f020006
+
+    const-string v1, "ic_file_file"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->iconFor(ILjava/lang/String;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    return-object v0
 .end method
 
 .method private apkIconFor(Ljava/io/File;)Landroid/graphics/drawable/Drawable;

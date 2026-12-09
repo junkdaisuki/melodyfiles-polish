@@ -114,30 +114,596 @@
     move-result-object v1
 
     :gn_join
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "\n"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
+    return-object v1
 
     :gn_done
     return-object p1
+.end method
+
+.method private gridPngIdFor(Ljava/lang/String;)I
+    .locals 2
+
+    const-string v0, "flac"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "wav"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "mp3"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "m4a"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "aac"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "ogg"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "opus"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "aif"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "aiff"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "alac"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "mka"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "wma"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "dsf"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "dff"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_audio
+
+    const-string v0, "jpg"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "jpeg"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "png"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "gif"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "bmp"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "webp"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "heic"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "heif"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "svg"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_image
+
+    const-string v0, "mp4"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "mkv"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "avi"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "mov"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "webm"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "3gp"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "wmv"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "flv"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "m4v"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_video
+
+    const-string v0, "pdf"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_pdf
+
+    const-string v0, "apk"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_apk
+
+    const-string v0, "zip"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_archive
+
+    const-string v0, "rar"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_archive
+
+    const-string v0, "7z"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_archive
+
+    const-string v0, "gz"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_archive
+
+    const-string v0, "tar"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_archive
+
+    const-string v0, "bz2"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_archive
+
+    const-string v0, "xz"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_archive
+
+    const-string v0, "lzh"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_archive
+
+    const-string v0, "doc"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "docx"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "xls"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "xlsx"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "ppt"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "pptx"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "txt"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "md"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "csv"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "rtf"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "odt"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "ods"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "odp"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "epub"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "lrc"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "m3u"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "m3u8"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "log"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "json"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "xml"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const-string v0, "ini"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :gid_doc
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :gid_audio
+    const v0, 0x7f020021
+
+    return v0
+
+    :gid_image
+    const v0, 0x7f020025
+
+    return v0
+
+    :gid_video
+    const v0, 0x7f020027
+
+    return v0
+
+    :gid_pdf
+    const v0, 0x7f020026
+
+    return v0
+
+    :gid_apk
+    const v0, 0x7f02001f
+
+    return v0
+
+    :gid_archive
+    const v0, 0x7f020020
+
+    return v0
+
+    :gid_doc
+    const v0, 0x7f020022
+
+    return v0
+
+.end method
+.method private gridExt(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    if-eqz p1, :ge_null
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/16 v1, 0xf
+
+    if-gt v0, v1, :ge_long
+
+    goto :ge_null
+
+    :ge_long
+    const/16 v0, 0x2e
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v0
+
+    if-gtz v0, :ge_has
+
+    goto :ge_null
+
+    :ge_has
+    invoke-virtual {p1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    return-object p1
+
+    :ge_null
+    const/4 v0, 0x0
+
+    return-object v0
 .end method
 
 
@@ -282,32 +848,32 @@
 
     .line 2965
     :try_start_icon
+    invoke-static {v1}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->gridPngIdFor(Ljava/lang/String;)I
+
+    move-result v6
+
     const/4 v3, 0x0
 
     invoke-virtual {v1}, Ljava/io/File;->isDirectory()Z
 
     move-result v4
 
-    if-nez v4, :cond_icon_done
+    if-nez v4, :cond_gicon_thumb_done
 
-    sget-object v4, Ljp/melodyfiles/app/MainActivity;->IMAGE_EXTS:Ljava/util/Set;
+    const v4, 0x7f020025
 
-    invoke-static {v1}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-interface {v4, v5}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_icon_done
+    if-ne v6, v4, :cond_gicon_thumb_done
 
     invoke-static {v0, v1}, Ljp/melodyfiles/app/MainActivity;->access$2200(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/Bitmap;
 
     move-result-object v3
 
-    :cond_icon_done
-    if-eqz v3, :cond_emoji
+    :cond_gicon_thumb_done
+    if-eqz v3, :cond_gicon_drawable
 
     new-instance v4, Landroid/widget/ImageView;
 
@@ -335,20 +901,55 @@
 
     goto :goto_name
 
-    :cond_emoji
-    new-instance v4, Landroid/widget/ImageView;
+    :cond_gicon_drawable
+    const/4 v5, 0x0
 
-    invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v1}, Ljava/io/File;->isDirectory()Z
 
-    sget-object v5, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+    move-result v4
 
-    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    if-eqz v4, :cond_gicon_file
 
     invoke-static {v0, v1}, Ljp/melodyfiles/app/MainActivity;->access$3900(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v5
 
+    goto :cond_gicon_have
+
+    :cond_gicon_file
+    const-string v4, "apk"
+
+    invoke-virtual {v4, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_gicon_byid
+
+    invoke-static {v0, v1}, Ljp/melodyfiles/app/MainActivity;->access$4000(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_gicon_byid
+
+    goto :cond_gicon_have
+
+    :cond_gicon_byid
+    if-eqz v6, :cond_gicon_have
+
+    invoke-static {v0, v6}, Ljp/melodyfiles/app/MainActivity;->access$4020(Ljp/melodyfiles/app/MainActivity;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
+    :cond_gicon_have
     if-eqz v5, :cond_icon_text
+
+    new-instance v4, Landroid/widget/ImageView;
+
+    invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v6, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v4, v6}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
@@ -369,6 +970,39 @@
     goto :goto_name
 
     :cond_icon_text
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$4010(Ljp/melodyfiles/app/MainActivity;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_icon_emoji
+
+    new-instance v4, Landroid/widget/ImageView;
+
+    invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v6, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v4, v6}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v5, 0x50
+
+    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v5
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v6, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    goto :goto_name
+
+    :cond_icon_emoji
     new-instance v4, Landroid/widget/TextView;
 
     invoke-direct {v4, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -386,7 +1020,6 @@
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-
     :try_end_icon
     .line 2970
     :goto_name
@@ -412,10 +1045,25 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/4 v5, 0x2
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
 
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setMaxLines(I)V
+    move-result-object v5
 
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->gridExt(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    if-eqz v6, :gn_ext_empty
+
+    goto :gn_single
+
+    :gn_ext_empty
+    const-string v6, ""
+
+    :gn_single
+    invoke-virtual {v4}, Landroid/widget/TextView;->setSingleLine()V
+
+    :gn_ellipsize
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
@@ -426,17 +1074,43 @@
 
     if-eqz v5, :cond_name_light
 
-    const/4 v5, -0x1
+    const/4 v7, -0x1
 
     goto :goto_name_color
 
     :cond_name_light
-    const/high16 v5, -0x1000000
+    const/high16 v7, -0x1000000
 
     :goto_name_color
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-direct {v4, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/high16 v5, 0x41400000    # 12.0f
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/16 v5, 0x11
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
+
+    invoke-virtual {v4}, Landroid/widget/TextView;->setSingleLine()V
+
+    sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    :gn_ext_done
 
     .line 2974
     invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2300(Ljp/melodyfiles/app/MainActivity;)Z
@@ -488,6 +1162,39 @@
     :catch_icon
     move-exception v3
 
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$4010(Ljp/melodyfiles/app/MainActivity;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
+    if-eqz v5, :catch_icon_emoji
+
+    new-instance v4, Landroid/widget/ImageView;
+
+    invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v6, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v4, v6}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v5, 0x50
+
+    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v5
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v6, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    goto :goto_name
+
+    :catch_icon_emoji
     new-instance v4, Landroid/widget/TextView;
 
     invoke-direct {v4, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V

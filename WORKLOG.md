@@ -1887,3 +1887,89 @@
 - ビルド: MelodyFiles_3.2_polish-v81.apk（121,588 bytes、SHA-256 84da7e0bbf13837da41d61a127e4613a29f66dcd946d448c12cc9b11c58d4744）。上限 5MB 内。不具合時は v80 が正常版（その前は v79、v77。v78 はクラッシュ版のため正常版に数えない）。
 - 実機確認ポイント: 起動するか。グリッド表示で、長いファイル名が「ベース名／.拡張子」の2行になり、拡張子が途中で割れないか（例: CRTube-v2.4.3.pkg、MangaPDF-v1.1.apk）。グリッドで種類ごとに違うアイコンが出るか（フォルダ=黄色フォルダ、画像=写真、音源=音符、動画=赤い再生、PDF=赤い文書、書類=青い文書、zip=橙の箱、その他=灰色の文書）。APK ファイルにそのアプリ自身のアイコンが出るか（最初は汎用アイコンや「A」バッジで、少し後に実アイコンへ切り替わる形で良い）。リスト表示でも APK に実アイコンが出て、PDF が赤い「PDF」バッジになるか。画像のサムネイルがある場合は従来通りサムネイル優先か。スクロールが重くなっていないか。音楽モード（暗い UI）でもアイコンが見えるか。音楽モード＋Material で設定ダイアログが角丸カードになるか（追加修正分）。現行モードと音楽モードの従来表示が壊れていないか（回帰確認）。拡張機能「サムネイル表示」OFF で実サムネイルが消え、種類アイコンは残るか。
 - 実行回数カウンタ: 87 / 128。フェーズ進捗: P0 完了、P1 完了、P2 進行中（グリッドの名前表示と種類別アイコンを実施。既知残件はほぼ消化）、P3 完了、P4 完了、P5 進行中（候補1・2・4・5 を実施、候補3 は所見のみで見送り＝実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約119KB、上限 5MB 内。次回（実行88）は実機確認の結果を踏まえて決める（キューには検索アイコンの差し替え、レポジトリ追加へのファイル対応が残っている）。
+
+## 実機確認: v81 一部正常・グリッドに2点の不具合（2026-12-09）
+- ユーザー確認: 「音楽モード時でもMaterialデザインが維持されていた♪」→ 実行87の追加修正（applyDialogShape の暗い UI ガード除去）は実機で正常。音楽モード＋Material でダイアログの角丸カード化が効いている。
+- ユーザー確認: 「リスト表示だとちゃんとAPKのアイコンが表示できていた」→ リスト側の APK 実アイコン（FileAdapter の access$4000 分岐）は実機で正常。apkIconFor と PackageManager 経由の取得自体は機能している。
+- 不具合1: グリッドでは APK のアイコンがしっかり出てこない。スクリーンショット（12:53、Download のグリッド）では APK を含む全ファイルが汎用の書類アイコン表示で、汎用 APK アイコン（緑の Android ヘッド）すら出ていない。フォルダは新しい黄色フォルダアイコンが正しく出ている。→ 対応は実行88。
+- 不具合2: グリッドで長い名前の一部は拡張子が見えない。「niconico-movian-plugin-v1.6.zip」「OTORA-0.99.96.1-....apk」等で2行目が「……」だけになる。一方「MelodyFiles_3.…／.apk」は正しく出ている。→ 対応は実行88。
+- 最新の正常系は v81（ただしグリッドのアイコンと名前表示に上記2点の欠陥あり）。
+
+## 実行88（2026-12-09）: グリッドのアイコン解決の堅牢化＋長い名前の拡張子を別行に分離 → v82
+- 対象は実機報告の2点のみ（グリッド側）。リスト表示は無変更。USB 対応も無変更。
+- 不具合2（拡張子が消える）の原因と修正:
+  - 原因: 実行87の gridName は、ベース名が15文字を超えると先頭14文字＋「…」（計15文字）に切り詰め、改行して拡張子を2行目に置く方式だった。しかし名前 TextView（12sp、最大2行、末尾省略あり）で、切り詰めた15文字がセルの幅に収まらない名前（グリフの広い名前）では1行目が折り返し、「…」が2行目に回る。明示改行した拡張子の行は3行目になり、最大2行＋末尾省略で押し出され、2行目は「……」だけになっていた。幅に収まる名前（MelodyFiles_3.…）だけが正しく出ていたのはこのため。
+  - 修正（ImageGridAdapter）: gridName は分割ケースでベース名だけを返すように変更（切り詰め規則は従来通り）。拡張子だけを返す新規メソッド gridExt を追加（分割条件は gridName と同一: 16文字以上かつ最後の "." が先頭以外）。getViewInner の名前部は、分割ケースでのみ名前 TextView を setSingleLine＋末尾省略にし（折り返しが構造的に起きない）、拡張子は同じ文字サイズ・寄せ・色の別 TextView（単一行）に分けて直下に表示する。分割しない名前（15文字以下、拡張子なし、フォルダ）は従来と完全に同じ表示経路。レジスタは、拡張子文字列に v6、文字色に v7 を使用し、後続の選択背景処理が使う v4 は再代入されるため干渉しないことを確認済み。
+- 不具合1（グリッドでファイルアイコンが出ない）の切り分けと修正:
+  - スクリーンショットの画素確認: フォルダセルは ic_file_folder ベクターが 80dp で描画されている。一方ファイルセル（apk/zip/txt/md/json/log/pkg）は全て 📄 絵文字（約32sp 相当）で、グリッドのフォールバック（fileIconDrawable が null を返したか、try 内で例外が出た場合の :cond_icon_text / catch 経路）に落ちている。汎用の種類別ベクターすら出ていない。
+  - 静的検証で正常を確認した範囲: decoded ソースと出荷 v81 の再展開・dex ダンプで、fileTypeOf / fileIconDrawable / namedDrawable / apkIconFor / ブリッジ access$3900・access$4000 / ImageGridAdapter の分岐オフセット・文字列・try 範囲は全て正しい。aapt では9件のドローアブル全てが登録され（public.xml 固定 ID）、コンパイル済みベクター XML も妥当。getIdentifier＋getDrawable の流儀自体はパンくず・ホームタイル・選択バーで実機動作している。リストの APK 実アイコンが動くため apkIconFor と PackageManager も正常。静的には欠陥を特定できず、残る可能性は「実行時に名前引き（getIdentifier）で新規ドローアブルだけ解決に失敗している」か「fileIconDrawable 内で実行時例外が出てグリッドの catch に落ちている」のいずれか。
+  - 修正（MainActivity）: アイコン解決を名前引き依存から外し、public.xml で固定されたリソース ID で直接読み込む方式に切り替えた。新規メソッド iconById(int)（getResources().getDrawable(ID) を try/catch で包み、失敗時は null）と iconFor(int, String)（ID で取れなければ従来の namedDrawable にフォールバック）を追加。fileIconDrawable は種類ごとに固定 ID（folder 0x7f020007 / apk 0x7f020002 / image 0x7f020008 / audio 0x7f020004 / video 0x7f02000a / pdf 0x7f020009 / doc 0x7f020005 / archive 0x7f020003 / file 0x7f020006）を iconFor 経由で引く形に書き換えた。判定ロジック（fileTypeOf）と APK の実アイコン優先（apkIconFor、取得完了で両アダプタ再描画）は従来通り。リストの FileAdapter は無変更（画像フォールバック経由で fileIconDrawable を使うため、そちらも自動的に堅牢化される）。
+  - レジスタ安全性（v78 の教訓）: fileIconDrawable の書き換えでは v0=ID/種類の int、v1=名前文字列または Drawable の一時変数として経路ごとに用途を固定し、合流点（:fid_load）では v0=int・v1=String で型が揃うことを確認した。iconById の catch は move-exception 後に v0 を null 化して返す形で、例外時も型が崩れない。
+- 変更ファイル: MainActivity.smali（iconById / iconFor 追加、fileIconDrawable 書き換え）、MainActivity$ImageGridAdapter.smali（gridName 変更、gridExt 追加、名前部の2 TextView 化）。FileAdapter は無変更。ドローアブル・Manifest は無変更。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v81 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v81 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。サイズ 121,588 bytes で上限 5MB 内。v81 との再展開差分は MainActivity.smali と MainActivity$ImageGridAdapter.smali の2件のみ（他は署名ファイルと apktool.yml）。出荷 dex の再展開で iconById / iconFor / gridExt の存在と、gridName から改行連結が消えていることを確認した。実機での見た目は未確認。
+- ビルド: MelodyFiles_3.2_polish-v82.apk（121,588 bytes、SHA-256 19012a5b58d6047c38857a4a2f0f315de30e56e14ecd9ac0a0174f8eb870fe76）。上限 5MB 内。不具合時は v81 が正常版（グリッドの2点を除く。その前は v80、v79、v77。v78 はクラッシュ版のため正常版に数えない）。
+- 実機確認ポイント: グリッド表示で、APK ファイルに最初は汎用の緑 Android ヘッドが出て、少し後に各アプリ自身の実アイコンへ切り替わるか。zip に橙の箱、txt/md/json/log に青い文書、その他に灰色の文書など、種類別アイコンがグリッドでも出るか。フォルダの黄色フォルダが従来通り出ているか。長い名前（niconico-movian-plugin-v1.6.zip、OTORA-0.99.96.1-....apk 等）で、1行目が1行に収まり、2行目に拡張子（.zip / .apk）が必ず見えるか。短い名前とフォルダ名の表示が従来通りか。リスト表示が従来通り（APK 実アイコン、PDF バッジ）か。スクロールが重くなっていないか。
+- 実行回数カウンタ: 88 / 128。フェーズ進捗: P0 完了、P1 完了、P2 進行中（グリッドのアイコン解決と名前表示の修正を実施。既知残件はほぼ消化）、P3 完了、P4 完了、P5 進行中（候補1・2・4・5 を実施、候補3 は所見のみで見送り＝実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約119KB、上限 5MB 内。次回（実行89）は実機確認の結果を踏まえて決める（キューには検索アイコンの差し替え、レポジトリ追加へのファイル対応が残っている）。
+
+## ユーザー依頼キュー追加: ホーム画面のプレイリスト欄・お気に入り欄を ☰ メニューへ移動（2026-12-09、記録のみ）
+
+- ユーザー指示（2026-12-09 15:23）: 「ホーム画面のプレイリスト欄とお気に入り欄を、左上の ☰（ハンバーガー）メニューの中に入れる」
+- 想定形: ☰ ダイアログに「プレイリスト」「お気に入り」の項目を追加し、タップでそれぞれの一覧ダイアログが開く。ホーム画面のプレイリスト欄・お気に入り欄は取り除く。
+- 実行順: 既存キュー（検索アイコンの差し替え、レポジトリ追加へのファイル対応）の後。実行89では実装しない（本節は記録のみ）。
+- 現在のキュー順序: (1) 検索アイコンの差し替え、(2) レポジトリ追加へのファイル対応、(3) 本件（プレイリスト欄・お気に入り欄の ☰ メニューへの移動）。
+
+## 実機確認: v82 名前は概ね改善・グリッドのファイルアイコンは依然全て汎用（2026-12-09）
+- ユーザーが v82 を実機確認し、スクリーンショット6枚（Download のグリッド／リスト、12:53 は v81 分、15:14〜15:15 が v82 分）を送付。「動いたけど、こんな感じになっている」。
+- 名前: 大半のファイルで拡張子が2行目に出るようになった（.json / .pkg / .apk / .zip / .txt を確認）。ただし一部の長い名前（YouTube-20.26.46-spoofed-21.49.124.apk、youtube-movian-plugin-v1.0.zip 等）で拡張子行が欠けたり断片化したりしている物がある。セル高さが不揃いで、短いセルの下に白い隙間が出る箇所もある。
+- アイコン: グリッドのファイルアイコンは依然として全部「汎用の白い書類」のまま。種類別アイコン（zip の橙箱、文書の青、APK の緑ヘッド等）も APK 実アイコンも出ない。フォルダの黄色アイコンだけ正常。リスト表示は正常（APK 実アイコン・種類バッジとも）。
+- スクリーンショットの拡大画素確認: ファイルセルのアイコンは Samsung の 📄 絵文字そのもの（多数の細い罫線と左上の短い太線、下部の淡いグラデーション）。ic_file_file ベクター（太い横バー3本）ではない。つまり v82 でもグリッドのフォールバック（fileIconDrawable が null を返すか、アイコン区間内で例外）に落ちている。
+- 最新の正常系は v82（ただしグリッドのファイルアイコンと、一部の長い名前の拡張子行に欠陥あり）。
+
+## 実行89（2026-12-09）: グリッドアイコン経路の切り分けと PNG 化による置き換え＋名前部の高さ統一 → v83
+- 切り分け（推測で直さず、出荷 v82 の dex 再展開とバイナリリソースを実測）:
+  1. ベクター drawable 9件の精査: ソース XML・出荷 APK 内のコンパイル済みバイナリ XML（aapt dump xmltree で実測）とも文法・属性・型は全て正常。pathData は対応コマンドのみで短い。フォルダ（viewport 24）以外の8件は viewport 48 という差はあるが、ホームタイルの ic_tile_app（viewport 48、アーク命令使用）も実機で描画できているため、viewport やアークは原因ではない。
+  2. 経路の追跡: 出荷 dex で ImageGridAdapter.getViewInner → access$3900 → fileIconDrawable → fileTypeOf / iconFor / iconById / namedDrawable / AudioUtil.extOf / isAudio / 各 EXT セットの <clinit> 初期化まで全て読み、静的には欠陥が無いことを確認した。作業ツリー decoded/ と出荷 v82 の当該メソッド群はラベル名を除き一致。dex は単一（classes.dex のみ）で、別アダプタの混入も無い。public.xml の固定 ID（apk 0x7f020002 等）と smali の定数も一致。
+  3. 実機で描画できているベクターの読み方: ホームタイルは getIdentifier → ImageView.setImageResource で描画できている。パンくず・選択バーのベクターも表示されている。グリッドのフォルダだけは fileIconDrawable 経由でも描画できている。
+  - 結論: 静的検査では原因を一点に特定できなかった（実行88の結論を、より深い範囲で再確認した形）。フォルダ分岐より後ろ（fileTypeOf 以降のファイル専用区間）のどこかで、実機でのみ null／例外になっているとしか言えない。そのため今回は、失敗区間を共有しない方式へ経路そのものを置き換えた。
+- 置き換えの内容（アイコン）:
+  1. 種類別アイコン9件を PNG 化した（gicon_folder / gicon_apk / gicon_archive / gicon_audio / gicon_doc / gicon_file / gicon_image / gicon_pdf / gicon_video、288×288、計43KB）。絵柄は ic_file_* ベクターと同じ配色・図柄を PIL で描き起こした物。配置は res/drawable-nodpi/。PNG のデコードはベクターの inflate と全く別の経路で、サムネイル表示で実績のある Bitmap 系の経路に寄せた。
+  2. リソース ID の固定: decoded の public.xml は従来 app_name しか固定しておらず、drawable の ID は aapt の名前順割当に依存していた。新規 drawable（gicon_*、名前順では先頭）を足すと既存 ID がずれて smali の定数と食い違うため、v82 の全 drawable ID（0x7f020000〜0x7f02001e）を public.xml に明記して固定し、gicon_* には末尾の 0x7f02001f〜0x7f020027 を割り当てた。出荷 v83 の再展開で、全 ID が意図通りであることを確認済み。
+  3. fileIconDrawable の書き換え（MainActivity）: 全分岐で PNG（iconById）を最初に試し、取れたらそれを返す。取れなければ従来のベクター経路（iconFor）に落ちる。APK は従来通り実アイコン（apkIconFor）を最優先し、次に PNG の汎用 APK、次にベクター。フォルダも PNG → ベクターの順。:fid_load では PNG 用 ID を v2 に載せ、合流点の型（v2=int）が揃うことを確認した。
+  4. グリッドのフォールバック置き換え（ImageGridAdapter）: fileIconDrawable が null の場合（:cond_icon_text）とアイコン区間の例外時（:catch_icon）の両方で、まず新規ブリッジ access$4010（MainActivity.gridFallbackIcon: 汎用 PNG → 汎用ベクター）で ImageView（80dp、FIT_CENTER）を出すようにした。絵文字 📄 は、汎用アイコンすら取れない場合の最終保険としてだけ残した。
+  5. リスト表示のコードには触れていない（画像行のフォールバックが fileIconDrawable を共用するため、そちらの画像アイコンも自動的に PNG 優先になる。絵柄は同一）。
+- 名前の修正（ImageGridAdapter）:
+  - 欠けの再現条件: 拡張子行（2つ目の TextView）があるセルと無いセルで高さが変わり、行の高さが最大セルに引きずられる一方、拡張子行のあるセル自体が後続行に重なって見える／欠けるケースがあった。セル高さの不揃い（短いセルの下の白い隙間）も同じ原因。
+  - 修正: 名前 TextView は常時 setSingleLine＋末尾省略に統一し（従来の「分割しない名前は最大2行で折り返し」を廃止）、拡張子 TextView は分割しない名前でも空文字で常時追加するようにした。全セルが「アイコン80dp＋名前1行＋拡張子行1行」の同構造になり、セル高さが均一になる。分割ケースでは従来通り1行目=ベース名（gridName）、2行目=拡張子（gridExt）が常に出る。多ドット名（YouTube-20.26.46-...apk 等）でも gridExt は最後の "." 以降を返すため、拡張子は欠けない。
+  - 副作用: 拡張子の無い長い名前・フォルダ名は、従来の2行折り返しではなく1行＋末尾省略になる（リスト表示と同じ流儀）。
+- 変更ファイル: MainActivity.smali（fileIconDrawable の PNG 優先化、gridFallbackIcon と access$4010 の追加）、MainActivity$ImageGridAdapter.smali（フォールバック置き換え、名前部の常時1行＋拡張子行常時追加）、res/values/public.xml（全 drawable ID の固定＋gicon 追加）、res/drawable-nodpi/gicon_*.png（新規9件）。ベクター XML・Manifest・FileAdapter は無変更。USB 対応・音楽モード・Material（色は現行のまま形だけ）には触れていない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v82 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v82 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v82 との再展開差分は smali 2件と public.xml、新規 PNG 9件、署名ファイル、apktool.yml のみ。出荷 dex の再展開で、fileIconDrawable 内の PNG ID（folder 0x7f020024、apk 0x7f02001f、定型 v2 群）、gridFallbackIcon と access$4010 の存在、アダプタ側の access$4010 呼び出し2箇所と setMaxLines の消滅を確認した。実機での見た目は未確認。
+- ビルド: MelodyFiles_3.2_polish-v83.apk（163,264 bytes、SHA-256 58f19198c61f047a281ef9fe60b988e96c04f88c5e86fc610214a2709892fc43）。上限 5MB 内。不具合時は v82 が正常版（グリッドの2点を除く。その前は v81、v80、v79、v77。v78 はクラッシュ版のため正常版に数えない）。
+- 実機確認ポイント: グリッド表示で種類別アイコンが出るか（フォルダ=黄色フォルダ、APK=緑の Android ヘッド→少し後に実アイコン、zip=橙の箱、txt/md/log=青い文書、json/pkg 等=灰色の文書、pdf=赤い文書、画像=写真、音源=音符、動画=赤い再生）。APK の実アイコンがグリッドでも切り替わるか。長い名前（niconico-movian-plugin-v1.6.zip、OTORA-0.99.96.1-....apk、YouTube-20.26.46-spoofed-21.49.124.apk）で2行目に拡張子が常に見えるか。セルの高さが揃い、短い名前のセルの下に白い隙間が出ないか。リスト表示が従来通り（APK 実アイコン、PDF バッジ）か。スクロールが重くなっていないか。音楽モード（暗い UI）でもアイコンが見えるか。
+- 実行回数カウンタ: 89 / 128。フェーズ進捗: P0 完了、P1 完了、P2 進行中（グリッドのアイコン経路を PNG 化で置き換え、名前部の高さを統一。既知残件はほぼ消化）、P3 完了、P4 完了、P5 進行中（候補1・2・4・5 を実施、候補3 は所見のみで見送り＝実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約160KB、上限 5MB 内。次回（実行90）は実機確認の結果を踏まえて決める（キューには検索アイコンの差し替え、レポジトリ追加へのファイル対応、プレイリスト欄・お気に入り欄の ☰ メニューへの移動が残っている）。
+
+## 実機確認: v83 名前とセル高さは解決、グリッドのファイルアイコンは依然全て汎用（2026-12-09）
+- ユーザーが v83 を実機確認し、スクリーンショット2枚（Download のリスト／グリッド）を送付。「動いたが、まだ少しおかしい」。
+- 解決を確認: グリッドの長い名前は2行目に拡張子が常に出る。セル高さは均一。リスト表示は正常（APK 実アイコン、文/P/Z の種類バッジとも）。
+- 未解決: グリッドでは全ファイルが同一の汎用書類アイコン（白いページ＋グレーのバー）のまま。.apk（MangaPDF-v1.1.apk、MelodyFiles_3.2_polish-*.apk）は緑の Android ヘッド PNG にも実アイコンにもならない。.pkg / .json も同じ汎用ページ（この2つは種類判定上も汎用が正解だが、apk は明確な欠陥）。フォルダセルは黄色フォルダ PNG が正常に出る。
+- 最新の正常系は v83（グリッドのファイルアイコンのみ欠陥）。
+
+## 実行90（2026-12-09）: 両アダプタのアイコン設定部の差分実測と、グリッドのファイルアイコン経路をリスト方式で再構築 → v84
+- 方針転換: 実行88・89 と同じ経路の静的検証は繰り返さず、出荷 v83 の dex で「実機で動くリスト（FileAdapter）」と「動かないグリッド（ImageGridAdapter）」のアイコン設定部を1行ずつ比較した。
+- 実測した具体的な差分:
+  1. リストは種類判定をアダプタ内で直接行う（AudioUtil.isAudio を直接呼ぶ、AudioUtil.extOf と "apk" の String.equals、画像集合は access$3200 経由）。グリッドは全てを MainActivity.fileIconDrawable への単一ブリッジ access$3900 に委譲していた。
+  2. リストの種類別表示はそもそも fileIconDrawable に依存していない。音源=♪バッジ＋アートワーク（access$3100）、APK=アダプタから直接 access$4000（apkIconFor）、その他=fileBadge の色丸文字 TextView（access$3300）。fileIconDrawable はリストでは画像サムネイルが取れなかった時の予備でしかない。つまり「リストが動く」ことは fileIconDrawable のファイル分岐が動く証拠にはなっていなかった。
+  3. グリッドではフォルダもファイルも access$3900 経由。フォルダ分岐（isDirectory → iconById で gicon_folder）は実機で動く。一方、isDirectory チェックより後ろのファイル専用区間（fileTypeOf の連鎖）全体が、実機では全ファイルについて null か例外に終わり、グリッド側の catch とフォールバック（access$4010 = gicon_file PNG）が実際に描画していた。これが「フォルダだけ正常・ファイルは全部同じ汎用ページ」の正体。
+  4. グリッドのアイコン区間は try/catch(Throwable) で包まれており、失敗が全て汎用アイコンに化けるため、欠陥が表面化しにくかった。リストのアイコン構築にはそのような一括 catch は無い。
+  5. APK の非同期再描画: 取得完了 lambda（lambda$apkIconFor$226→227）は両アダプタへ notifyDataSetChanged する共有機構で問題なし。ただしグリッドは apkIconFor を自分では呼ばず、fileIconDrawable の type==7 分岐に依存していたため、グリッドのバインドからは取得開始すらされなかった。
+- 再構築の内容（ImageGridAdapter.getViewInner のアイコン区間のみ）:
+  1. 種類判定をアダプタ内の新設プライベートメソッド gridPngIdFor(String) に移した。AudioUtil.extOf の戻り値に対する素の String.equals 比較だけ（63件）で gicon_* のリソース ID を返す。MainActivity の EXT 集合（IMAGE_EXTS 等）や AudioUtil の EXTENSIONS 配列の初期化には依存しない。判定順と対象拡張子は fileTypeOf と同一（音源14種=AudioUtil.EXTENSIONS と同じ並び、画像9種、動画9種、pdf、apk、書庫8種、文書/テキスト21種=DOC_EXTS∪TEXT_EXTS から pdf/zip を除いたもの）。
+  2. フォルダは従来通り access$3900（実機で実証済みのフォルダ分岐）に委ねた。変更なし。
+  3. APK はリストと全く同じ呼び方にした: アダプタ内で "apk".equals(extOf) を判定し access$4000（apkIconFor）を直接呼ぶ。実アイコンが返ればそれを表示、読み込み中・失敗で null の間は gridPngIdFor の ID で gicon_apk PNG を出す。取得完了時は共有 lambda が両アダプタを notify するので、グリッドでも実アイコンに切り替わる。
+  4. その他の種類は gridPngIdFor の ID を新規ブリッジ access$4020（MainActivity.iconById への単一ホップ。フォルダ分岐が内部で使うのと全く同じ getResources().getDrawable 呼び出し）で PNG 化して表示する。fileTypeOf / fileIconDrawable の連鎖はグリッドから切り離した（メソッド自体はリストの画像予備用に残置）。
+  5. 画像ファイルのサムネイル試行（access$2200）は、対象判定を IMAGE_EXTS 集合から gridPngIdFor の画像 ID 一致に替えた以外は従来通り。取れなければ gicon_image PNG。
+  6. フォールバックは従来通り（access$4010 の ImageView → 絵文字は最終保険）。try/catch の構造、名前・拡張子のレイアウト（実行89）、セル高さ、リスト表示、フォルダアイコン、音楽モード、Material、USB には触れていない。
+- 変更ファイル: MainActivity$ImageGridAdapter.smali（アイコン区間の再構築、gridPngIdFor 追加）、MainActivity.smali（access$4020 ブリッジ追加のみ）。リソース・Manifest・FileAdapter は無変更。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v83 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v83 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v83 との再展開差分は smali 2件と署名ファイル、apktool.yml のみ。出荷 dex の再展開で、gridPngIdFor の存在（拡張子比較63件、返す ID は gicon 7種と一致）、access$4020 の存在、アダプタからの access$4000 / access$4020 呼び出しを確認した。実機での見た目は未確認。
+- ビルド: MelodyFiles_3.2_polish-v84.apk（163,264 bytes、SHA-256 d129ec09aaa819ccea0bf434c93ac39cfa8d71c938c6ebb62d0370227c00388c）。上限 5MB 内。不具合時は v83 が正常版（グリッドのファイルアイコンを除く。その前は v82、v81、v80、v79、v77）。
+- 実機確認ポイント: グリッド表示で種類別アイコンが出るか（APK=緑の Android ヘッド→少し後に実アイコン、zip=橙の箱、txt/md/log/json=青い文書、pdf=赤い文書、画像=写真、音源=音符、動画=赤い再生、pkg 等の不明種=灰色の文書）。APK の実アイコンがグリッドでも自動で切り替わるか。フォルダの黄色アイコンが従来通りか。リスト表示が従来通りか。音楽モード（暗い UI）でもアイコンが見えるか。
+- 実行回数カウンタ: 90 / 128。フェーズ進捗: P0 完了、P1 完了、P2 進行中（グリッドのファイルアイコン経路をリスト方式で再構築。既知残件はほぼ消化）、P3 完了、P4 完了、P5 進行中（候補1・2・4・5 を実施、候補3 は所見のみで見送り＝実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約160KB、上限 5MB 内。次回（実行91）は実機確認の結果を踏まえて決める（キューには検索アイコンの差し替え、レポジトリ追加へのファイル対応、プレイリスト欄・お気に入り欄の ☰ メニューへの移動、DAP/設定欄の設定メニューへの移動が残っている）。
