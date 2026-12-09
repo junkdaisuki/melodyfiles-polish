@@ -298,6 +298,10 @@
     :cond_2
     const v10, -0x4d2025
 
+    invoke-static {v10}, Ljp/melodyfiles/app/MainActivity;->matSecContainer(I)I
+
+    move-result v10
+
     goto :goto_2
 
     .line 3076
@@ -618,6 +622,10 @@
 
     :cond_a
     const v13, -0xff7685
+
+    invoke-static {v13}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v13
 
     :goto_6
     const/high16 v14, 0x41a00000    # 20.0f

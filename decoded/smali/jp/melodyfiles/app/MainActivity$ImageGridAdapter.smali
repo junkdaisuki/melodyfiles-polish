@@ -359,6 +359,10 @@
 
     const v4, -0xd95966
 
+    invoke-static {v4}, Ljp/melodyfiles/app/MainActivity;->matSecContainer(I)I
+
+    move-result v4
+
     invoke-virtual {v2, v4}, Landroid/view/View;->setBackgroundColor(I)V
 
     goto :goto_return

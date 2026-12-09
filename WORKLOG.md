@@ -1790,3 +1790,34 @@
 ## ユーザー指示変更: 総実行回数 96 → 128 (2026-12-09)
 - ユーザー指示で総実行回数を 96 から 128 に変更した。カウンタ表記は 83/128 として扱う。PLAN.md の進め方（目安回数）も更新済み。
 - 増えた残り回数分は、最終検証（P8）を厚くする配分とする前提。実行83の作業内容（容量方針変更の後片付け）自体は変更しない。
+
+## 実行84（2026-12-09）: Material デザインをアプリ標準機能として組み込み（現行デザインと共存する切り替え） → v78
+- 経緯: 当初は P8 最終検証の予定だったが、ユーザーの最新指示「新しく入れたスキルで Material デザインにする（拡張機能ではなくアプリの機能として。今のデザインと共存できるように）」が優先され、本実行はその実装に充てた。指針は material-expressive-skill（Material 3 / M3 Expressive: シード色からのカラースキーム、セマンティックな色ロール、形状スケール、状態表現）に従った。
+- 切り替えの置き場所と保存先:
+  - 設定画面（⋮ポップアップ／選択モードのその他 → 設定）の項目列に「デザイン」行を追加した。拡張機能行の直前。値表示は「現行」／「Material」。タップで即切り替えし、設定ダイアログは従来通り再表示される。
+  - 保存先は prefs（melody）の boolean キー "material_mode"。既定は false（現行デザイン）。切り替え時は commit() で同期保存し、再起動後も保持される（実行82の extSet commit 化と同じ教訓）。
+  - 反映はその場: 切り替えハンドラ（設定行コード 8）が toggleMaterialDesign() を呼び、静的フラグ matDesign へも同期した上で applyDesignLive() が上部バー、閲覧系サーフェス（applyBrowseTheme 経由）、ホーム（パネル再構築）を即時に塗り直す。戻す操作も同じ経路で従来の見た目に復元される。
+- 実装方式: 色は従来コード生成 UI の定数色を、静的ヘルパー（matPrimary / matOnSurface / matOnSurfaceVar / matSurface / matSurfaceContLow / matSurfaceCont / matSurfaceContHigh / matSecContainer / matOnSecContainer / matOutlineVar / matMenuRadius）で「Material モード時のみ M3 値に差し替える」形にした。現行モードでは引数をそのまま返すため、従来の見た目はバイト単位で従来通り。パレットは現行アクセント #00897B をシードとする M3 ライトスキーム（primary #006A60、surface #F2F8F5、surfaceContainer #E4ECE9、surfaceContainerHigh #DEE6E2、secondaryContainer #CDE8E1、onSurface #171D1B、onSurfaceVariant #3F4946、outlineVariant #BEC9C5）。
+- 適用した Material 要素:
+  - 上部バー: 背景を surfaceContainer に、タイトルとボタンの文字を onSurface に、全選択／範囲選択アイコンに onSurface のティント（戻す時はティント解除）。
+  - パンくず・モード表示: 文字色を onSurface / onSurfaceVariant に。
+  - 検索ボックス: surfaceContainerHigh の塗り＋角丸 28dp（M3 の検索バーの形状）、文字 onSurface、ヒント onSurfaceVariant。
+  - クロームボタン（フォルダへ戻る等）: surfaceContainerHigh の角丸 20dp（トーナルボタンの形状）＋文字 onSurface。
+  - チェックボックス（隠しファイル／サブフォルダ）: ティントを primary、文字を onSurface に。
+  - ペーストバー: secondaryContainer の塗り＋ onSecondaryContainer の文字（M3 のコンテナ色ペア）。
+  - 選択モードの下部バー: 背景 surfaceContainer、件数とボタンの文字・アイコンを onSurface に。
+  - 一覧: 背景 surface、区切り線 outlineVariant。選択行のハイライトを secondaryContainer に（リスト行・グリッドセル共通）。選択チェック印の色を primary に。
+  - ホーム: 背景 surface、ストレージカードとタイルカードを surfaceContainerLow の塗り＋ outlineVariant の枠線＋角丸 16dp（M3 のカード形状）に。ストレージ％表示・タイル状態色・プレイリスト ♪ バッジのアクセントを primary に。
+  - ダイアログとポップアップ: 自前描画の設定ダイアログと拡張機能ダイアログは、内容を surface の角丸 28dp（M3 ダイアログの形状）にし、ウィンドウ背景を透明化して角丸が実際に見えるようにした。⋮ポップアップと選択モード「その他」ポップアップは surfaceContainer の塗り＋角丸 16dp（M3 メニューの形状）に。
+  - 設定・拡張機能の行: 値テキストのアクセント色を primary に。btnBlue（青ボタン系）の色を primary に。
+- 適用しなかった要素（正直な記録）:
+  - フレームワーク標準の AlertDialog（☰ナビゲーションメニュー、並び替え、プロパティ、削除確認など）は従来テーマ（Theme.Material.Light）のまま。自前描画の設定・拡張機能ダイアログだけ形状を変えた。
+  - 音楽モードと DAP の暗い UI: レイアウト・動作はもちろん、色も触っていない。Material 上書き（applyMaterialOverrides）は暗い UI の間は丸ごと無効になるようガードした（上部バーだけは全モード共通の chrome として従来も同一色だったため、デザイン設定に従う。音楽モードのコンテンツ側は従来通り暗いまま）。
+  - ダイナミックカラー（壁紙連動）は未実装。固定のティールシード配色のみ。
+  - 形状の細部: btnBlue の角丸（10dp）、ポップアップ項目の文字色、範囲選択ボタンのアクティブ時背景（半透明白）、ホームのセクション見出し色、fileBadge のカテゴリ色は従来のまま（色ロールの置換対象外とした）。
+  - 設定・拡張機能の行のラベル色と区切り線色は従来値と M3 値がほぼ同値のため無変更。
+- 変更ファイルは MainActivity.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali の3件のみ。他の動作（再生、USB、拡張機能、プラグイン読み込み等）は無変更。未確認の変更はこのデザイン切り替えの1系統だけ。
+- 静的検証: apktool ビルド成功（dex 検証通過）。apksigner verify OK、署名証明書の SHA-256 は v77 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v77 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v77 との再展開差分は上記 smali 3件と apktool.yml、署名ファイルのみ（再展開同士の差分には apktool のラベル振り直しノイズを含む）。出荷 dex 内に material_mode キー、新規メソッド群（toggleMaterialDesign / applyDesignLive / applyMaterialOverrides / applyDialogShape / rebuildHomePanel / tintAbIcon / mat* ヘルパー）、設定画面のデザイン行（コード 8）が入っていることを再展開で確認した。aapt の icon 属性警告は v1 以来の既存のもの。実機での見た目と切り替え動作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v78.apk（112,716 bytes、SHA-256 0f939f1ddcfedf9375623678729f136d574f10d8982e88a0633ce7bcd08f4b3d）。上限 5MB 内。不具合時は v77 が正常版（その前は v76、v75）。
+- 実機確認ポイント: 起動するか。設定を開くと「デザイン」行があり、既定が「現行」表示で従来通りの見た目か。タップして「Material」に切り替えると、その場で上部バー・パンくず・ホーム・一覧の色と角丸が変わるか。設定ダイアログ自体が角丸のカード状になるか。⋮ポップアップと選択モードのバー・その他ポップアップの見た目が変わるか。グリッド表示の選択セルとリストの選択行のハイライトが変わるか。「現行」に戻すと従来の見た目に完全に戻るか。切り替えた状態でアプリを再起動しても設定が保持されているか。音楽モードと DAP は従来通り（暗い UI のまま）か。ホームのストレージ表示・ブックマーク・プレイリストが再構築後も正しく表示されるか（切り替え時にホームを作り直すため）。通常フォルダ・カテゴリ・音源・拡張機能が従来通りか（回帰確認）。
+- 実行回数カウンタ: 84 / 128。フェーズ進捗: P0 完了、P1 完了、P2 進行中（既知残件はほぼ消化）、P3 完了、P4 完了、P5 進行中（候補1・2・4・5 を実施、候補3 は所見のみで見送り＝実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。今回はフェーズ外のユーザー指示（Material デザインの標準機能化）を実施し、P8 は次回以降に繰り越した。容量は約110KB、上限 5MB 内。次回（実行85）は実機確認の結果を踏まえて P8 最終検証か、Material 適用範囲の調整かを決める。

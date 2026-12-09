@@ -319,6 +319,10 @@
 
 .field private gridMode:Z
 
+.field private materialMode:Z
+
+.field public static matDesign:Z
+
 .field private gridToggleButton:Landroid/widget/Button;
 
 .field private groupButton:Landroid/widget/Button;
@@ -1937,6 +1941,497 @@
 
     .line 400
     :cond_1c
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyMaterialOverrides()V
+
+    return-void
+.end method
+
+.method private toggleMaterialDesign()V
+    .locals 3
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v0, :cond_tmd_on
+
+    const/4 v0, 0x0
+
+    goto :goto_tmd_set
+
+    :cond_tmd_on
+    const/4 v0, 0x1
+
+    :goto_tmd_set
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    sput-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    if-eqz v1, :cond_tmd_live
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "material_mode"
+
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    :cond_tmd_live
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDesignLive()V
+
+    return-void
+.end method
+
+.method private applyDesignLive()V
+    .locals 5
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :dl_bar_done
+
+    const/4 v1, -0x1
+
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->matOnSurface(I)I
+
+    move-result v1
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :dl_bar_loop
+    if-ge v3, v2, :dl_bar_done
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/widget/TextView;
+
+    invoke-virtual {v4, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :dl_bar_loop
+
+    :dl_bar_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abSelAllBtn:Landroid/widget/TextView;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->tintAbIcon(Landroid/widget/TextView;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abSelRangeBtn:Landroid/widget/TextView;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->tintAbIcon(Landroid/widget/TextView;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyBrowseTheme()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebuildHomePanel()V
+
+    return-void
+.end method
+
+.method private tintAbIcon(Landroid/widget/TextView;)V
+    .locals 3
+
+    if-eqz p1, :tai_done
+
+    invoke-virtual {p1}, Landroid/widget/TextView;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    aget-object v0, v0, v1
+
+    if-eqz v0, :tai_done
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v1, :tai_clear
+
+    const v1, -0xe8e2e5
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setTint(I)V
+
+    goto :tai_done
+
+    :tai_clear
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setTintList(Landroid/content/res/ColorStateList;)V
+
+    :tai_done
+    return-void
+.end method
+
+.method private rebuildHomePanel()V
+    .locals 5
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :rhp_done
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    if-eqz v1, :rhp_done
+
+    check-cast v1, Landroid/view/ViewGroup;
+
+    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
+
+    move-result v0
+
+    invoke-virtual {v1, p0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildHomePanel()Landroid/widget/LinearLayout;
+
+    move-result-object v4
+
+    iput-object v4, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    invoke-virtual {v1, v4, v2, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateStorageBar()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshBookmarks()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshPlaylists()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadHomeStats()V
+
+    :rhp_done
+    return-void
+.end method
+
+.method private applyMaterialOverrides()V
+    .locals 9
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v0, :mo_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v0
+
+    if-nez v0, :mo_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :mo_skip_root
+
+    const v1, -0xd070b
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    :mo_skip_root
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->chromeBars:Ljava/util/List;
+
+    if-eqz v0, :mo_bars_done
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :mo_bar_loop
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :mo_bars_done
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/view/View;
+
+    const v2, -0x1b1317
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V
+
+    goto :mo_bar_loop
+
+    :mo_bars_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->chromeBtns:Ljava/util/List;
+
+    if-eqz v0, :mo_btns_done
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :mo_btn_loop
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :mo_btns_done
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/Button;
+
+    const v3, -0x21191e
+
+    const/high16 v4, 0x41a00000    # 20.0f
+
+    invoke-static {p0, v3, v4}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const v3, -0xe8e2e5
+
+    invoke-virtual {v1, v3}, Landroid/widget/Button;->setTextColor(I)V
+
+    goto :mo_btn_loop
+
+    :mo_btns_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :mo_skip_crumb
+
+    const v2, -0xe8e2e5
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :mo_skip_crumb
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
+
+    if-eqz v0, :mo_skip_mode
+
+    const v2, -0xc0b6ba
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :mo_skip_mode
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :mo_skip_search
+
+    const v2, -0x21191e
+
+    const/high16 v3, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v2, v3}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const v2, -0xe8e2e5
+
+    invoke-virtual {v0, v2}, Landroid/widget/EditText;->setTextColor(I)V
+
+    const v2, -0xc0b6ba
+
+    invoke-virtual {v0, v2}, Landroid/widget/EditText;->setHintTextColor(I)V
+
+    :mo_skip_search
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->hiddenCheck:Landroid/widget/CheckBox;
+
+    if-eqz v0, :mo_skip_hidden
+
+    const v2, -0xff95a0
+
+    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/CheckBox;->setButtonTintList(Landroid/content/res/ColorStateList;)V
+
+    const v2, -0xe8e2e5
+
+    invoke-virtual {v0, v2}, Landroid/widget/CheckBox;->setTextColor(I)V
+
+    :mo_skip_hidden
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->recursiveCheck:Landroid/widget/CheckBox;
+
+    if-eqz v0, :mo_skip_rec
+
+    const v2, -0xff95a0
+
+    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/CheckBox;->setButtonTintList(Landroid/content/res/ColorStateList;)V
+
+    const v2, -0xe8e2e5
+
+    invoke-virtual {v0, v2}, Landroid/widget/CheckBox;->setTextColor(I)V
+
+    :mo_skip_rec
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :mo_skip_paste
+
+    const v2, -0x32171f
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pasteLabel:Landroid/widget/TextView;
+
+    if-eqz v0, :mo_skip_paste
+
+    const v2, -0xf4dfe5
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :mo_skip_paste
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :mo_skip_selbar
+
+    const v2, -0x1b1317
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->selectionBarScroller:Landroid/widget/HorizontalScrollView;
+
+    if-eqz v1, :mo_skip_scroller
+
+    invoke-virtual {v1, v2}, Landroid/widget/HorizontalScrollView;->setBackgroundColor(I)V
+
+    :mo_skip_scroller
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->selectionCountLabel:Landroid/widget/TextView;
+
+    if-eqz v1, :mo_skip_count
+
+    const v2, -0xe8e2e5
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :mo_skip_count
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    :mo_sel_loop
+    if-ge v4, v3, :mo_skip_selbar
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    instance-of v6, v5, Landroid/widget/Button;
+
+    if-eqz v6, :mo_sel_next
+
+    check-cast v5, Landroid/widget/Button;
+
+    const v6, -0xe8e2e5
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setTextColor(I)V
+
+    invoke-virtual {v5}, Landroid/widget/Button;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
+
+    move-result-object v6
+
+    const/4 v5, 0x1
+
+    aget-object v6, v6, v5
+
+    if-eqz v6, :mo_sel_next
+
+    invoke-virtual {v6}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v6
+
+    const v5, -0xe8e2e5
+
+    invoke-virtual {v6, v5}, Landroid/graphics/drawable/Drawable;->setTint(I)V
+
+    :mo_sel_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :mo_sel_loop
+
+    :mo_skip_selbar
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :mo_skip_list
+
+    const v1, -0xd070b
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setBackgroundColor(I)V
+
+    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
+
+    const v2, -0x41363b
+
+    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
+
+    :mo_skip_list
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :mo_done
+
+    const v1, -0xd070b
+
+    invoke-virtual {v0, v1}, Landroid/widget/GridView;->setBackgroundColor(I)V
+
+    :mo_done
+    return-void
+.end method
+
+.method private applyDialogShape(Landroid/app/AlertDialog;)V
+    .locals 2
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v0, :dlgshape_done
+
+    if-eqz p1, :dlgshape_done
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :dlgshape_done
+
+    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
+
+    const/4 p1, 0x0
+
+    invoke-direct {v1, p1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    :dlgshape_done
     return-void
 .end method
 
@@ -2705,6 +3200,149 @@
     return-void
 .end method
 
+.method public static matPrimary(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_primary_keep
+
+    const p0, -0xff95a0
+
+    :mat_primary_keep
+    return p0
+.end method
+
+.method public static matOnSurface(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_onsurface_keep
+
+    const p0, -0xe8e2e5
+
+    :mat_onsurface_keep
+    return p0
+.end method
+
+.method public static matOnSurfaceVar(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_onsurfacevar_keep
+
+    const p0, -0xc0b6ba
+
+    :mat_onsurfacevar_keep
+    return p0
+.end method
+
+.method public static matSurface(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_surface_keep
+
+    const p0, -0xd070b
+
+    :mat_surface_keep
+    return p0
+.end method
+
+.method public static matSurfaceContLow(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_sc_low_keep
+
+    const p0, -0x150d12
+
+    :mat_sc_low_keep
+    return p0
+.end method
+
+.method public static matSurfaceCont(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_sc_keep
+
+    const p0, -0x1b1317
+
+    :mat_sc_keep
+    return p0
+.end method
+
+.method public static matSurfaceContHigh(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_sc_high_keep
+
+    const p0, -0x21191e
+
+    :mat_sc_high_keep
+    return p0
+.end method
+
+.method public static matSecContainer(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_seccont_keep
+
+    const p0, -0x32171f
+
+    :mat_seccont_keep
+    return p0
+.end method
+
+.method public static matOnSecContainer(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_onseccont_keep
+
+    const p0, -0xf4dfe5
+
+    :mat_onseccont_keep
+    return p0
+.end method
+
+.method public static matOutlineVar(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_outlinevar_keep
+
+    const p0, -0x41363b
+
+    :mat_outlinevar_keep
+    return p0
+.end method
+
+.method public static matMenuRadius(F)F
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v0, :mat_menuradius_keep
+
+    const/high16 p0, 0x41800000    # 16.0f
+
+    :mat_menuradius_keep
+    return p0
+.end method
+
 .method private btnBlue(Ljava/lang/String;)Landroid/widget/Button;
     .locals 3
 
@@ -2714,6 +3352,10 @@
     const/4 v1, 0x0
 
     const v2, -0xff7685
+
+    invoke-static {v2}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v2
 
     invoke-static {p0, p1, v2, v0, v1}, Ljp/melodyfiles/app/Ui;->button(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/Button;
 
@@ -4933,6 +5575,10 @@
     .line 579
     const v4, -0x80807
 
+    invoke-static {v4}, Ljp/melodyfiles/app/MainActivity;->matSurface(I)I
+
+    move-result v4
+
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
     .line 582
@@ -4978,10 +5624,28 @@
     .line 590
     const/4 v9, -0x1
 
+    invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->matSurfaceContLow(I)I
+
+    move-result v9
+
     const v10, -0x1f1f20
 
+    invoke-static {v10}, Ljp/melodyfiles/app/MainActivity;->matOutlineVar(I)I
+
+    move-result v10
+
+    sget-boolean v11, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v11, :mat_card1_legacy
+
+    const/high16 v11, 0x41800000    # 16.0f
+
+    goto :mat_card1_done
+
+    :mat_card1_legacy
     const/high16 v11, 0x41600000    # 14.0f
 
+    :mat_card1_done
     const/high16 v12, 0x3f800000    # 1.0f
 
     invoke-static {v0, v9, v10, v11, v12}, Ljp/melodyfiles/app/Ui;->roundedStroke(Landroid/content/Context;IIFF)Landroid/graphics/drawable/GradientDrawable;
@@ -5061,6 +5725,10 @@
     const-string v13, ""
 
     const v15, -0xff7685
+
+    invoke-static {v15}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v15
 
     invoke-direct {v0, v13, v11, v15}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
 
@@ -5229,6 +5897,10 @@
     if-eqz v2, :cond_1
 
     const v15, -0xff7685
+
+    invoke-static {v15}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v15
 
     goto :goto_1
 
@@ -5463,6 +6135,10 @@
 
     const v8, -0xff7685
 
+    invoke-static {v8}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v8
+
     goto :goto_4
 
     :cond_4
@@ -5596,10 +6272,28 @@
     .line 646
     const/4 v6, -0x1
 
+    invoke-static {v6}, Ljp/melodyfiles/app/MainActivity;->matSurfaceContLow(I)I
+
+    move-result v6
+
     const v7, -0x1f1f20
 
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->matOutlineVar(I)I
+
+    move-result v7
+
+    sget-boolean v8, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v8, :mat_card2_legacy
+
+    const/high16 v8, 0x41800000    # 16.0f
+
+    goto :mat_card2_done
+
+    :mat_card2_legacy
     const/high16 v8, 0x41600000    # 14.0f
 
+    :mat_card2_done
     const/high16 v9, 0x3f800000    # 1.0f
 
     invoke-static {v0, v6, v7, v8, v9}, Ljp/melodyfiles/app/Ui;->roundedStroke(Landroid/content/Context;IIFF)Landroid/graphics/drawable/GradientDrawable;
@@ -16106,6 +16800,10 @@
     .line 2828
     const v6, -0xff7685
 
+    invoke-static {v6}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v6
+
     const/high16 v10, 0x41700000    # 15.0f
 
     const-string v12, "\u266a"
@@ -19308,7 +20006,15 @@
 
     const/4 v4, -0x1
 
+    invoke-static {v4}, Ljp/melodyfiles/app/MainActivity;->matSurfaceCont(I)I
+
+    move-result v4
+
     const/high16 v5, 0x41000000    # 8.0f
+
+    invoke-static {v5}, Ljp/melodyfiles/app/MainActivity;->matMenuRadius(F)F
+
+    move-result v5
 
     invoke-static {p0, v4, v5}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
@@ -19809,6 +20515,10 @@
 
     const v3, -0xff7685
 
+    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v3
+
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 v3, 0x41800000    # 16.0f
@@ -19857,10 +20567,30 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    sget-boolean v1, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v1, :cond_setdlg_legacy
+
+    const v1, -0xd070b
+
+    const/high16 v2, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    goto :cond_setdlg_bgdone
+
+    :cond_setdlg_legacy
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
+    :cond_setdlg_bgdone
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->showHidden:Z
 
     if-eqz v1, :cond_set_h_off
@@ -20042,6 +20772,28 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v1, :cond_set_mat_off
+
+    const-string v2, "Material"
+
+    goto :goto_set_mat
+
+    :cond_set_mat_off
+    const-string v2, "現行"
+
+    :goto_set_mat
+    const-string v1, "デザイン"
+
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     const-string v1, "拡張機能"
 
     const-string v2, "›"
@@ -20087,6 +20839,10 @@
     move-result-object v2
 
     iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
@@ -20134,6 +20890,10 @@
     const/4 v0, 0x7
 
     if-eq p1, v0, :cond_sr_ext
+
+    const/16 v0, 0x8
+
+    if-eq p1, v0, :cond_sr_design
 
     return-void
 
@@ -20195,6 +20955,11 @@
 
     :cond_sr_silent
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleSilentDap()V
+
+    goto :goto_sr_refresh
+
+    :cond_sr_design
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleMaterialDesign()V
 
     goto :goto_sr_refresh
 
@@ -21303,6 +22068,10 @@
 
     const v3, -0xff7685
 
+    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v3
+
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 v3, 0x41800000    # 16.0f
@@ -21365,9 +22134,30 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    sget-boolean v2, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v2, :cond_extdlg_legacy
+
+    const v2, -0xd070b
+
+    const/high16 v3, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v2, v3}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v2, 0x0
+
+    goto :cond_extdlg_bgdone
+
+    :cond_extdlg_legacy
     const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    :cond_extdlg_bgdone
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -21470,6 +22260,10 @@
     invoke-virtual {v3, p0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
     iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
@@ -22873,6 +23667,18 @@
     const/4 v5, 0x0
 
     invoke-virtual {v0, v1, v5, v5, v5}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    sget-boolean v5, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v5, :cond_uai_done
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    const v5, -0xe8e2e5
+
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
     :cond_uai_done
     return-void
@@ -29670,6 +30476,18 @@
 
     iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->gridMode:Z
 
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "material_mode"
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    sput-boolean p1, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
     .line 272
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
@@ -29726,6 +30544,10 @@
 
     const v2, -0xf0b3a4
 
+    invoke-static {v2}, Ljp/melodyfiles/app/MainActivity;->matSurfaceCont(I)I
+
+    move-result v2
+
     invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/app/ActionBar;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
@@ -29744,6 +30566,10 @@
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/4 v1, -0x1
+
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->matOnSurface(I)I
+
+    move-result v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -29801,6 +30627,18 @@
 
     invoke-virtual {v0, v1, v2, v2, v2}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
+    sget-boolean v2, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v2, :cond_ab_icon_done
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    const v2, -0xe8e2e5
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
+
     :cond_ab_icon_done
     const/16 v1, 0x8
 
@@ -29853,6 +30691,10 @@
     iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->abTitle:Landroid/widget/TextView;
 
     const/4 v4, -0x1
+
+    invoke-static {v4}, Ljp/melodyfiles/app/MainActivity;->matOnSurface(I)I
+
+    move-result v4
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -30318,7 +31160,15 @@
 
     const/4 v4, -0x1
 
+    invoke-static {v4}, Ljp/melodyfiles/app/MainActivity;->matSurfaceCont(I)I
+
+    move-result v4
+
     const/high16 v5, 0x41000000    # 8.0f
+
+    invoke-static {v5}, Ljp/melodyfiles/app/MainActivity;->matMenuRadius(F)F
+
+    move-result v5
 
     invoke-static {p0, v4, v5}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
