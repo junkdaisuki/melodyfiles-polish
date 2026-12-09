@@ -30856,6 +30856,13 @@
     invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->notifyDataSetChanged()V
 
     :cond_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->adapter:Ljp/melodyfiles/app/MainActivity$FileAdapter;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity$FileAdapter;->notifyDataSetChanged()V
+
+    :cond_1
     return-void
 .end method
 
