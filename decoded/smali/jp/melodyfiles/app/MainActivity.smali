@@ -2071,7 +2071,7 @@
 
     if-eqz v1, :tai_clear
 
-    const v1, -0xe8e2e5
+    const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
@@ -2154,7 +2154,7 @@
 
     if-eqz v0, :mo_skip_root
 
-    const v1, -0xd070b
+    const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
@@ -2180,7 +2180,7 @@
 
     check-cast v1, Landroid/view/View;
 
-    const v2, -0x1b1317
+    const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V
 
@@ -2208,17 +2208,21 @@
 
     check-cast v1, Landroid/widget/Button;
 
-    const v3, -0x21191e
+    const/4 v3, -0x1
 
-    const/high16 v4, 0x41a00000    # 20.0f
+    const v4, -0x1f1f20
 
-    invoke-static {p0, v3, v4}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+    const/high16 v5, 0x41a00000    # 20.0f
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    invoke-static {p0, v3, v4, v5, v6}, Ljp/melodyfiles/app/Ui;->roundedStroke(Landroid/content/Context;IIFF)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v3
 
     invoke-virtual {v1, v3}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const v3, -0xe8e2e5
+    const v3, -0xbdbdbe
 
     invoke-virtual {v1, v3}, Landroid/widget/Button;->setTextColor(I)V
 
@@ -2229,7 +2233,7 @@
 
     if-eqz v0, :mo_skip_crumb
 
-    const v2, -0xe8e2e5
+    const v2, -0xdededf
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2238,7 +2242,7 @@
 
     if-eqz v0, :mo_skip_mode
 
-    const v2, -0xc0b6ba
+    const v2, -0x8a8a8b
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2247,7 +2251,7 @@
 
     if-eqz v0, :mo_skip_search
 
-    const v2, -0x21191e
+    const v2, -0xf0f0e
 
     const/high16 v3, 0x41e00000    # 28.0f
 
@@ -2257,11 +2261,11 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const v2, -0xe8e2e5
+    const v2, -0xdededf
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setTextColor(I)V
 
-    const v2, -0xc0b6ba
+    const v2, -0x616162
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setHintTextColor(I)V
 
@@ -2270,7 +2274,7 @@
 
     if-eqz v0, :mo_skip_hidden
 
-    const v2, -0xff95a0
+    const v2, -0xff7685
 
     invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
@@ -2278,7 +2282,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/CheckBox;->setButtonTintList(Landroid/content/res/ColorStateList;)V
 
-    const v2, -0xe8e2e5
+    const v2, -0xdededf
 
     invoke-virtual {v0, v2}, Landroid/widget/CheckBox;->setTextColor(I)V
 
@@ -2287,7 +2291,7 @@
 
     if-eqz v0, :mo_skip_rec
 
-    const v2, -0xff95a0
+    const v2, -0xff7685
 
     invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
@@ -2295,7 +2299,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/CheckBox;->setButtonTintList(Landroid/content/res/ColorStateList;)V
 
-    const v2, -0xe8e2e5
+    const v2, -0xdededf
 
     invoke-virtual {v0, v2}, Landroid/widget/CheckBox;->setTextColor(I)V
 
@@ -2304,7 +2308,7 @@
 
     if-eqz v0, :mo_skip_paste
 
-    const v2, -0x32171f
+    const v2, -0x1f0d0f
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
@@ -2312,7 +2316,7 @@
 
     if-eqz v0, :mo_skip_paste
 
-    const v2, -0xf4dfe5
+    const v2, -0xff96a4
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2321,7 +2325,7 @@
 
     if-eqz v0, :mo_skip_selbar
 
-    const v2, -0x1b1317
+    const v2, -0xf0b3a4
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
@@ -2336,7 +2340,7 @@
 
     if-eqz v1, :mo_skip_count
 
-    const v2, -0xe8e2e5
+    const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2360,7 +2364,7 @@
 
     check-cast v5, Landroid/widget/Button;
 
-    const v6, -0xe8e2e5
+    const/4 v6, -0x1
 
     invoke-virtual {v5, v6}, Landroid/widget/Button;->setTextColor(I)V
 
@@ -2378,7 +2382,7 @@
 
     move-result-object v6
 
-    const v5, -0xe8e2e5
+    const/4 v5, -0x1
 
     invoke-virtual {v6, v5}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
@@ -2392,13 +2396,13 @@
 
     if-eqz v0, :mo_skip_list
 
-    const v1, -0xd070b
+    const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setBackgroundColor(I)V
 
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
-    const v2, -0x41363b
+    const v2, -0x1f1f20
 
     invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
@@ -2409,7 +2413,7 @@
 
     if-eqz v0, :mo_done
 
-    const v1, -0xd070b
+    const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setBackgroundColor(I)V
 
@@ -2418,7 +2422,7 @@
 .end method
 
 .method private applyDialogShape(Landroid/app/AlertDialog;)V
-    .locals 2
+    .locals 3
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
@@ -2426,17 +2430,25 @@
 
     if-eqz p1, :dlgshape_done
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v0
+
+    if-nez v0, :dlgshape_done
+
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
     if-eqz v0, :dlgshape_done
 
-    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
+    const/4 v1, -0x1
 
-    const/4 p1, 0x0
+    const/high16 v2, 0x41e00000    # 28.0f
 
-    invoke-direct {v1, p1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
@@ -3216,8 +3228,6 @@
 
     if-eqz v0, :mat_primary_keep
 
-    const p0, -0xff95a0
-
     :mat_primary_keep
     return p0
 .end method
@@ -3228,8 +3238,6 @@
     sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
     if-eqz v0, :mat_onsurface_keep
-
-    const p0, -0xe8e2e5
 
     :mat_onsurface_keep
     return p0
@@ -3242,8 +3250,6 @@
 
     if-eqz v0, :mat_onsurfacevar_keep
 
-    const p0, -0xc0b6ba
-
     :mat_onsurfacevar_keep
     return p0
 .end method
@@ -3254,8 +3260,6 @@
     sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
     if-eqz v0, :mat_surface_keep
-
-    const p0, -0xd070b
 
     :mat_surface_keep
     return p0
@@ -3268,8 +3272,6 @@
 
     if-eqz v0, :mat_sc_low_keep
 
-    const p0, -0x150d12
-
     :mat_sc_low_keep
     return p0
 .end method
@@ -3280,8 +3282,6 @@
     sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
     if-eqz v0, :mat_sc_keep
-
-    const p0, -0x1b1317
 
     :mat_sc_keep
     return p0
@@ -3294,8 +3294,6 @@
 
     if-eqz v0, :mat_sc_high_keep
 
-    const p0, -0x21191e
-
     :mat_sc_high_keep
     return p0
 .end method
@@ -3306,8 +3304,6 @@
     sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
     if-eqz v0, :mat_seccont_keep
-
-    const p0, -0x32171f
 
     :mat_seccont_keep
     return p0
@@ -3320,8 +3316,6 @@
 
     if-eqz v0, :mat_onseccont_keep
 
-    const p0, -0xf4dfe5
-
     :mat_onseccont_keep
     return p0
 .end method
@@ -3332,8 +3326,6 @@
     sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
     if-eqz v0, :mat_outlinevar_keep
-
-    const p0, -0x41363b
 
     :mat_outlinevar_keep
     return p0
@@ -9874,6 +9866,10 @@
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     .line 1962
     return-void
@@ -18179,6 +18175,10 @@
     .line 2894
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
     .line 2895
     return-void
 .end method
@@ -18734,6 +18734,10 @@
 
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
     .line 2722
     return-void
 .end method
@@ -18864,6 +18868,10 @@
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     .line 2167
     return-void
@@ -19226,6 +19234,10 @@
 
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
     .line 2690
     return-void
 
@@ -19372,6 +19384,10 @@
 
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
     .line 2140
     return-void
 .end method
@@ -19428,6 +19444,10 @@
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     .line 2866
     return-void
@@ -19667,6 +19687,10 @@
 
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
     .line 2198
     return-void
 .end method
@@ -19738,6 +19762,10 @@
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     .line 2156
     return-void
@@ -20449,6 +20477,10 @@
     .line 1732
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
     .line 1733
     return-void
 .end method
@@ -20580,7 +20612,7 @@
 
     if-eqz v1, :cond_setdlg_legacy
 
-    const v1, -0xd070b
+    const/4 v1, -0x1
 
     const/high16 v2, 0x41e00000    # 28.0f
 
@@ -22147,7 +22179,7 @@
 
     if-eqz v2, :cond_extdlg_legacy
 
-    const v2, -0xd070b
+    const/4 v2, -0x1
 
     const/high16 v3, 0x41e00000    # 28.0f
 
@@ -22404,6 +22436,10 @@
     move-result-object v1
 
     invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
@@ -22898,6 +22934,10 @@
     move-result-object v1
 
     invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
@@ -23685,7 +23725,7 @@
 
     move-result-object v1
 
-    const v5, -0xe8e2e5
+    const/4 v5, -0x1
 
     invoke-virtual {v1, v5}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
@@ -28703,6 +28743,10 @@
 
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
     .line 1536
     const/4 p1, 0x1
 
@@ -28916,6 +28960,10 @@
 
     .line 2848
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     .line 2849
     const/4 p1, 0x1
@@ -30644,7 +30692,7 @@
 
     move-result-object v1
 
-    const v2, -0xe8e2e5
+    const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
@@ -31055,6 +31103,10 @@
 
     invoke-virtual {v3}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
+    move-result-object v3
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
     return-void
 .end method
 
@@ -31415,6 +31467,10 @@
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
