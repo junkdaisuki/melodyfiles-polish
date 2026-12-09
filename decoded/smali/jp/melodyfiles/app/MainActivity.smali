@@ -29439,18 +29439,25 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    if-eqz p2, :pd70_refresh
-
-    if-nez p1, :pd70_clear
-
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->pasteCancel:Z
 
-    if-eqz v0, :pd70_refresh
+    if-eqz v0, :pd70_proceed
+
+    if-eqz p2, :pd70_refresh
+
+    goto :pd70_clear
+
+    :pd70_proceed
+    if-eqz p1, :pd70_refresh
 
     :pd70_clear
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->clipboardFiles:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->clipboardCut:Z
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
 
