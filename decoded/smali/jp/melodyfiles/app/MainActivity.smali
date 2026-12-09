@@ -28371,6 +28371,31 @@
     .line 1450
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "\u30b9\u30ad\u30e3\u30f3\u4e2d\u3067\u3059\u3002\u5927\u304d\u306a\u30b9\u30c8\u30ec\u30fc\u30b8\u3067\u306f\u5c11\u3057\u6642\u9593\u304c\u304b\u304b\u308a\u307e\u3059"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :scan_notice_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+
+    :scan_notice_done
     .line 1451
     return-void
 .end method
@@ -34061,6 +34086,34 @@
     invoke-virtual {v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda224;->run()V
 
     :ccx_dlg_done
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :ccx_scan_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->scanning:Z
+
+    if-eqz v1, :ccx_scan_hide
+
+    const-string v1, "\u30b9\u30ad\u30e3\u30f3\u4e2d\u3067\u3059\u3002\u5927\u304d\u306a\u30b9\u30c8\u30ec\u30fc\u30b8\u3067\u306f\u5c11\u3057\u6642\u9593\u304c\u304b\u304b\u308a\u307e\u3059"
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+
+    goto :ccx_scan_done
+
+    :ccx_scan_hide
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+
+    :ccx_scan_done
     return-void
 .end method
 
