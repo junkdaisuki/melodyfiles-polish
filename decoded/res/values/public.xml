@@ -42,4 +42,7 @@
     <public type="drawable" name="gicon_pdf" id="0x7f020026" />
     <public type="drawable" name="gicon_video" id="0x7f020027" />
     <public type="drawable" name="ic_ab_search" id="0x7f020028" />
+    <public type="drawable" name="ic_ab_menu" id="0x7f020029" />
+    <public type="drawable" name="ic_ab_sort" id="0x7f02002a" />
+    <public type="drawable" name="ic_ab_overflow" id="0x7f02002b" />
 </resources>

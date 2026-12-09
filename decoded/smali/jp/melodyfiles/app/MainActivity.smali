@@ -31468,9 +31468,9 @@
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
 
-    const-string v3, "☰"
+    const-string v3, "ic_ab_menu"
 
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abBtn(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -31481,6 +31481,10 @@
     invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda207;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
     new-instance v3, Landroid/widget/TextView;
 
@@ -31542,9 +31546,9 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
-    const-string v3, "⇅"
+    const-string v3, "ic_ab_sort"
 
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abBtn(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -31556,9 +31560,13 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    const-string v3, "⋮"
+    const/4 v4, 0x0
 
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abBtn(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
+
+    const-string v3, "ic_ab_overflow"
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -31569,6 +31577,10 @@
     invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda209;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
     const-string v3, "ic_sel_all"
 
