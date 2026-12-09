@@ -1513,6 +1513,14 @@
 
     move-result-object v10
 
+    const/4 v14, 0x2
+
+    invoke-virtual {v10, v14}, Landroid/widget/TextView;->setMaxLines(I)V
+
+    sget-object v14, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v10, v14}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
     .line 3151
     invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
