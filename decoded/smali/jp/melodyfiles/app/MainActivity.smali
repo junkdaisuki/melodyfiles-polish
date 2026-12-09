@@ -11465,7 +11465,7 @@
     :pud_pct_cap
     const/16 v7, 0x2710
 
-    if-gt v6, v7, :pud_pct_done
+    if-le v6, v7, :pud_pct_done
 
     move v6, v7
 
