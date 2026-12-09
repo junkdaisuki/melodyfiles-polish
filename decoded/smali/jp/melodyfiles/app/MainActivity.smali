@@ -390,6 +390,8 @@
 
 .field private extModules:Ljava/util/List;
 
+.field private pluginClasses:Ljava/util/Map;
+
 .field private final queue:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -11985,6 +11987,43 @@
     return v0
 .end method
 
+.method private downloadRootOf(Ljava/io/File;)Ljava/io/File;
+    .locals 3
+
+    sget-object v0, Landroid/os/Environment;->DIRECTORY_DOWNLOADS:Ljava/lang/String;
+
+    invoke-static {v0}, Landroid/os/Environment;->getExternalStoragePublicDirectory(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :dro_null
+
+    move-object v1, p1
+
+    :dro_loop
+    if-eqz v1, :dro_null
+
+    invoke-virtual {v1, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :dro_found
+
+    invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v1
+
+    goto :dro_loop
+
+    :dro_found
+    return-object v0
+
+    :dro_null
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
 .method private goUp()V
     .locals 2
 
@@ -13156,7 +13195,7 @@
 .end method
 
 .method private breadcrumbSpannedFor(Ljava/io/File;)Ljava/lang/CharSequence;
-    .locals 8
+    .locals 9
 
     new-instance v0, Ljava/util/ArrayList;
 
@@ -13165,6 +13204,8 @@
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    const/4 v8, 0x0
 
     move-object v2, p1
 
@@ -13366,6 +13407,31 @@
 
     if-eqz v6, :bcs_seg_begin
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->downloadRootOf(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v6
+
+    if-eqz v6, :bcs_pin_append
+
+    const/4 v7, 0x0
+
+    invoke-interface {v1, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Ljava/io/File;
+
+    invoke-virtual {v7, v6}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :bcs_seg_begin
+
+    const/4 v8, 0x1
+
+    goto :bcs_seg_begin
+
+    :bcs_pin_append
     const-string v7, " > "
 
     invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
@@ -13425,6 +13491,8 @@
 
     :bcs_seg_begin
     const/4 v3, 0x0
+
+    if-eqz v8, :bcs_seg_loop
 
     const/4 v4, 0x4
 
@@ -13539,6 +13607,31 @@
     invoke-virtual {v5, v7, v6, v2, v4}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     :bcs_seg_next
+    if-eqz v8, :bcs_next_incr
+
+    if-nez v3, :bcs_next_incr
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    add-int/lit8 v6, v4, -0x1
+
+    const/4 v7, 0x4
+
+    if-le v6, v7, :bcs_next_incr
+
+    const-string v6, " > \u2026"
+
+    invoke-virtual {v5, v6}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
+    add-int/lit8 v3, v4, -0x4
+
+    const/4 v8, 0x0
+
+    :bcs_next_incr
     add-int/lit8 v3, v3, 0x1
 
     goto :bcs_seg_loop
@@ -20183,6 +20276,575 @@
     return-void
 .end method
 
+.method private pluginDir()Ljava/io/File;
+    .locals 3
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getFilesDir()Ljava/io/File;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/io/File;
+
+    const-string v2, "plugins"
+
+    invoke-direct {v1, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
+
+    move-result v0
+
+    return-object v1
+.end method
+
+.method private pluginJarFor([Ljava/lang/String;)Ljava/io/File;
+    .locals 8
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->pluginDir()Ljava/io/File;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    aget-object v2, p1, v1
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, ".jar"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v1, Ljava/io/File;
+
+    invoke-direct {v1, v0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    const/4 v2, 0x5
+
+    aget-object v2, p1, v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v7
+
+    if-nez v7, :pjf_done
+
+    :try_start_pjf
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result v7
+
+    if-eqz v7, :pjf_extract
+
+    invoke-virtual {v1}, Ljava/io/File;->delete()Z
+
+    move-result v7
+
+    :pjf_extract
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getAssets()Landroid/content/res/AssetManager;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+
+    move-result-object v3
+
+    new-instance v4, Ljava/io/FileOutputStream;
+
+    invoke-direct {v4, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    const/16 v5, 0x1000
+
+    new-array v5, v5, [B
+
+    :pjf_copy_loop
+    invoke-virtual {v3, v5}, Ljava/io/InputStream;->read([B)I
+
+    move-result v6
+
+    const/4 v7, -0x1
+
+    if-ne v6, v7, :pjf_copy_chunk
+
+    goto :pjf_copy_done
+
+    :pjf_copy_chunk
+    const/4 v7, 0x0
+
+    invoke-virtual {v4, v5, v7, v6}, Ljava/io/FileOutputStream;->write([BII)V
+
+    goto :pjf_copy_loop
+
+    :pjf_copy_done
+    invoke-virtual {v3}, Ljava/io/InputStream;->close()V
+
+    invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
+
+    invoke-virtual {v1}, Ljava/io/File;->setReadOnly()Z
+
+    move-result v7
+
+    :try_end_pjf
+
+    :pjf_done
+    return-object v1
+
+    :catch_pjf
+    return-object v1
+
+    .catch Ljava/lang/Exception; {:try_start_pjf .. :try_end_pjf} :catch_pjf
+.end method
+
+.method private loadPluginClass([Ljava/lang/String;)Ljava/lang/Class;
+    .locals 9
+
+    const/4 v0, 0x0
+
+    aget-object v1, p1, v0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pluginClasses:Ljava/util/Map;
+
+    if-eqz v0, :lpc_initmap
+
+    invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-eqz v2, :lpc_load
+
+    check-cast v2, Ljava/lang/Class;
+
+    return-object v2
+
+    :lpc_initmap
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pluginClasses:Ljava/util/Map;
+
+    :lpc_load
+    const/4 v2, 0x4
+
+    aget-object v3, p1, v2
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :lpc_fail
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->pluginJarFor([Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/io/File;->exists()Z
+
+    move-result v4
+
+    if-eqz v4, :lpc_fail
+
+    :try_start_lpc
+    invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getCodeCacheDir()Ljava/io/File;
+
+    move-result-object v4
+
+    new-instance v6, Ljava/io/File;
+
+    const-string v7, "plugin_opt"
+
+    invoke-direct {v6, v4, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v6}, Ljava/io/File;->mkdirs()Z
+
+    move-result v4
+
+    invoke-virtual {v6}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v4
+
+    new-instance v7, Ldalvik/system/DexClassLoader;
+
+    const/4 v8, 0x0
+
+    invoke-direct {v7, v5, v6, v8, v4}, Ldalvik/system/DexClassLoader;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)V
+
+    invoke-virtual {v7, v3}, Ldalvik/system/DexClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v7
+
+    invoke-interface {v0, v1, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    return-object v7
+
+    :try_end_lpc
+
+    :lpc_fail
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :catch_lpc
+    const/4 v0, 0x0
+
+    return-object v0
+
+    .catch Ljava/lang/Throwable; {:try_start_lpc .. :try_end_lpc} :catch_lpc
+.end method
+
+.method private pluginString(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
+    .locals 4
+
+    :try_start_pstr
+    const/4 v0, 0x0
+
+    new-array v1, v0, [Ljava/lang/Class;
+
+    invoke-virtual {p1, p2, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v1
+
+    new-array v2, v0, [Ljava/lang/Object;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    return-object v1
+
+    :try_end_pstr
+
+    :catch_pstr
+    const/4 v0, 0x0
+
+    return-object v0
+
+    .catch Ljava/lang/Throwable; {:try_start_pstr .. :try_end_pstr} :catch_pstr
+.end method
+
+.method private fillPluginMeta([Ljava/lang/String;)V
+    .locals 4
+
+    const/4 v0, 0x3
+
+    aget-object v1, p1, v0
+
+    const-string v2, "plugin"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :pfm_done
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->loadPluginClass([Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    if-eqz v1, :pfm_done
+
+    const-string v2, "pluginName"
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->pluginString(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :pfm_desc
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :pfm_desc
+
+    const/4 v3, 0x1
+
+    aput-object v2, p1, v3
+
+    :pfm_desc
+    const-string v2, "pluginDesc"
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->pluginString(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :pfm_done
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :pfm_done
+
+    const/4 v3, 0x2
+
+    aput-object v2, p1, v3
+
+    :pfm_done
+    return-void
+.end method
+
+.method private callPluginOnEnabled([Ljava/lang/String;)V
+    .locals 8
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->loadPluginClass([Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    if-eqz v0, :cpo_fail
+
+    :try_start_cpo
+    const-class v1, Landroid/content/Context;
+
+    const/4 v2, 0x1
+
+    new-array v2, v2, [Ljava/lang/Class;
+
+    const/4 v3, 0x0
+
+    aput-object v1, v2, v3
+
+    const-string v1, "onEnabled"
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    new-array v2, v2, [Ljava/lang/Object;
+
+    const/4 v3, 0x0
+
+    aput-object p0, v2, v3
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    if-eqz v1, :cpo_done
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cpo_done
+
+    const/4 v2, 0x1
+
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+
+    :cpo_done
+    :try_end_cpo
+    return-void
+
+    :cpo_fail
+    const-string v0, "プラグインの読み込みに失敗しました"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    :catch_cpo
+    const-string v0, "プラグインの読み込みに失敗しました"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    .catch Ljava/lang/Throwable; {:try_start_cpo .. :try_end_cpo} :catch_cpo
+.end method
+
+.method private fetchPluginJar(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 10
+
+    :try_start_fpj
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->pluginDir()Ljava/io/File;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ".jar.tmp"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/io/File;
+
+    invoke-direct {v2, v0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v3, ".jar"
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v3, Ljava/io/File;
+
+    invoke-direct {v3, v0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    new-instance v1, Ljava/net/URL;
+
+    invoke-direct {v1, p2}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/net/HttpURLConnection;
+
+    const/16 v4, 0x2710
+
+    invoke-virtual {v1, v4}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    const/16 v4, 0x7530
+
+    invoke-virtual {v1, v4}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v1
+
+    new-instance v4, Ljava/io/FileOutputStream;
+
+    invoke-direct {v4, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    const/16 v5, 0x1000
+
+    new-array v5, v5, [B
+
+    :fpj_loop
+    invoke-virtual {v1, v5}, Ljava/io/InputStream;->read([B)I
+
+    move-result v6
+
+    const/4 v7, -0x1
+
+    if-ne v6, v7, :fpj_chunk
+
+    goto :fpj_copied
+
+    :fpj_chunk
+    const/4 v7, 0x0
+
+    invoke-virtual {v4, v5, v7, v6}, Ljava/io/FileOutputStream;->write([BII)V
+
+    goto :fpj_loop
+
+    :fpj_copied
+    invoke-virtual {v1}, Ljava/io/InputStream;->close()V
+
+    invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
+
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    if-eqz v1, :fpj_rename
+
+    invoke-virtual {v3}, Ljava/io/File;->delete()Z
+
+    move-result v1
+
+    :fpj_rename
+    invoke-virtual {v2, v3}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+
+    move-result v1
+
+    if-eqz v1, :fpj_cleanup
+
+    invoke-virtual {v3}, Ljava/io/File;->setReadOnly()Z
+
+    move-result v1
+
+    :try_end_fpj
+    return-void
+
+    :fpj_cleanup
+    invoke-virtual {v2}, Ljava/io/File;->delete()Z
+
+    move-result v1
+
+    return-void
+
+    :catch_fpj
+    return-void
+
+    .catch Ljava/lang/Exception; {:try_start_fpj .. :try_end_fpj} :catch_fpj
+.end method
+
 .method private buildExtModules()Ljava/util/List;
     .locals 10
 
@@ -20194,7 +20856,7 @@
 
     invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
 
-    const/4 v1, 0x4
+    const/4 v1, 0x6
 
     new-array v1, v1, [Ljava/lang/String;
 
@@ -20222,13 +20884,25 @@
 
     aput-object v9, v1, v2
 
+    const/4 v2, 0x4
+
+    const-string v9, ""
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x5
+
+    const-string v9, ""
+
+    aput-object v9, v1, v2
+
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     const-string v1, "thumb"
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    const/4 v1, 0x4
+    const/4 v1, 0x6
 
     new-array v1, v1, [Ljava/lang/String;
 
@@ -20256,13 +20930,25 @@
 
     aput-object v9, v1, v2
 
+    const/4 v2, 0x4
+
+    const-string v9, ""
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x5
+
+    const-string v9, ""
+
+    aput-object v9, v1, v2
+
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     const-string v1, "size"
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    const/4 v1, 0x4
+    const/4 v1, 0x6
 
     new-array v1, v1, [Ljava/lang/String;
 
@@ -20290,9 +20976,69 @@
 
     aput-object v9, v1, v2
 
+    const/4 v2, 0x4
+
+    const-string v9, ""
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x5
+
+    const-string v9, ""
+
+    aput-object v9, v1, v2
+
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     const-string v1, "info"
+
+    invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    const/4 v1, 0x6
+
+    new-array v1, v1, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    const-string v9, "sample"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x1
+
+    const-string v9, "サンプルプラグイン"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x2
+
+    const-string v9, "同梱サンプル（読み込み前の仮表示）"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x3
+
+    const-string v9, "plugin"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x4
+
+    const-string v9, "jp.melodyfiles.plugin.sample.SamplePlugin"
+
+    aput-object v9, v1, v2
+
+    const/4 v2, 0x5
+
+    const-string v9, "plugins/sample.jar"
+
+    aput-object v9, v1, v2
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->fillPluginMeta([Ljava/lang/String;)V
+
+    const-string v1, "sample"
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
@@ -20350,7 +21096,7 @@
 
     if-nez v9, :ext_mods_next
 
-    const/4 v1, 0x4
+    const/4 v1, 0x6
 
     new-array v1, v1, [Ljava/lang/String;
 
@@ -20380,13 +21126,63 @@
 
     aput-object v8, v1, v9
 
+    const-string v8, "entry"
+
+    const-string v9, ""
+
+    invoke-virtual {v6, v8, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    const/4 v9, 0x4
+
+    aput-object v8, v1, v9
+
+    const-string v8, "plugin"
+
+    const-string v9, ""
+
+    invoke-virtual {v6, v8, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v9
+
+    if-nez v9, :ext_mods_src_repo
+
+    const/4 v9, 0x4
+
+    aget-object v8, v1, v9
+
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v9
+
+    if-nez v9, :ext_mods_src_repo
+
+    const-string v8, "plugin"
+
+    goto :ext_mods_src_fill
+
+    :ext_mods_src_repo
+    const-string v8, "repo"
+
+    :ext_mods_src_fill
     const/4 v9, 0x3
 
-    const-string v8, "repo"
+    aput-object v8, v1, v9
+
+    const/4 v9, 0x5
+
+    const-string v8, ""
 
     aput-object v8, v1, v9
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->fillPluginMeta([Ljava/lang/String;)V
 
     invoke-interface {v3, v7}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
@@ -20670,7 +21466,7 @@
 
     const/4 v0, -0x1
 
-    if-eq p1, v0, :ext_row_ret
+    if-ne p1, v0, :ext_row_ret
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showRepoAddDialog()V
 
@@ -20688,7 +21484,7 @@
 
     move-result v1
 
-    if-ge p1, v1, :ext_row_do
+    if-lt p1, v1, :ext_row_do
 
     return-void
 
@@ -20711,6 +21507,23 @@
 
     invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
 
+    if-eqz v1, :ext_row_plugin_done
+
+    const/4 v1, 0x3
+
+    aget-object v1, v0, v1
+
+    const-string v2, "plugin"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :ext_row_plugin_done
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->callPluginOnEnabled([Ljava/lang/String;)V
+
+    :ext_row_plugin_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
@@ -21021,6 +21834,34 @@
     invoke-interface {v5, v10}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     add-int/lit8 v8, v8, 0x1
+
+    const-string v11, "plugin"
+
+    const-string v12, ""
+
+    invoke-virtual {v9, v11, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v12
+
+    if-nez v12, :ext_fetch_merge_next
+
+    const-string v12, "entry"
+
+    invoke-virtual {v9, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v12
+
+    if-nez v12, :ext_fetch_merge_next
+
+    invoke-direct {p0, v10, v11}, Ljp/melodyfiles/app/MainActivity;->fetchPluginJar(Ljava/lang/String;Ljava/lang/String;)V
 
     :ext_fetch_merge_next
     add-int/lit8 v7, v7, 0x1
