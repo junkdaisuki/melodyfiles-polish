@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.3"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -290,6 +290,8 @@
 .field private dapArtFile:Ljava/io/File;
 
 .field private dapClosing:Z
+
+.field private dapCloseGen:I
 
 .field private dapArtist:Landroid/widget/TextView;
 
@@ -9541,7 +9543,7 @@
 
     move-result v1
 
-    if-eqz v1, :cd_gone
+    if-nez v1, :cd_gone
 
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
 
@@ -13279,7 +13281,7 @@
 .end method
 
 .method private animateDapOut()V
-    .locals 5
+    .locals 6
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
 
@@ -13288,6 +13290,12 @@
     const/4 v1, 0x1
 
     iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    iget v5, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseGen:I
+
+    add-int/lit8 v5, v5, 0x1
+
+    iput v5, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseGen:I
 
     const/4 v1, 0x0
 
@@ -13345,15 +13353,38 @@
 
     invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
-    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda225;
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda226;
 
-    invoke-direct {v1, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda225;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+    invoke-direct {v1, p0, v5}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda226;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
 
     invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->start()V
 
+    const-wide/16 v3, 0x1f4
+
+    invoke-virtual {v0, v1, v3, v4}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    move-result v2
+
     :dap_out_ret
+    return-void
+.end method
+
+.method private finishDapCloseGen(I)V
+    .locals 1
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseGen:I
+
+    if-ne p1, v0, :fcg_ret
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    if-eqz v0, :fcg_ret
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->finishDapCloseNow()V
+
+    :fcg_ret
     return-void
 .end method
 
@@ -18289,6 +18320,12 @@
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
 
     if-eqz v1, :od_was_state
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseGen:I
+
+    add-int/lit8 v1, v1, 0x1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseGen:I
 
     const/4 v1, 0x0
 
@@ -28960,6 +28997,14 @@
     .locals 0
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->finishDapClose()V
+
+    return-void
+.end method
+
+.method synthetic lambda$dapCloseGuard$226$jp-melodyfiles-app-MainActivity(I)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->finishDapCloseGen(I)V
 
     return-void
 .end method
