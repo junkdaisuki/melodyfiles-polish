@@ -33083,3 +33083,623 @@
 
     return-void
 .end method
+
+.method public onConfigurationChanged(Landroid/content/res/Configuration;)V
+    .locals 12
+
+    invoke-super {p0, p1}, Landroid/app/Activity;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v1, 0x4
+
+    new-array v6, v1, [I
+
+    new-array v7, v1, [Ljava/lang/CharSequence;
+
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abTitle:Landroid/widget/TextView;
+
+    if-eqz v0, :ccx_cap_title_done
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    aput-object v0, v7, v1
+
+    :ccx_cap_title_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :ccx_cap_bc_done
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    aput-object v0, v7, v1
+
+    :ccx_cap_bc_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :ccx_cap_search_done
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getVisibility()I
+
+    move-result v1
+
+    if-eqz v1, :ccx_cap_search_open
+
+    goto :ccx_cap_search_done
+
+    :ccx_cap_search_open
+    or-int/lit8 v5, v5, 0x1
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x2
+
+    aput-object v0, v7, v1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->isFocused()Z
+
+    move-result v1
+
+    if-eqz v1, :ccx_cap_search_done
+
+    or-int/lit8 v5, v5, 0x2
+
+    :ccx_cap_search_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :ccx_cap_dap_done
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v1
+
+    if-eqz v1, :ccx_cap_dap_done
+
+    or-int/lit8 v5, v5, 0x4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapKeepOn:Landroid/widget/CheckBox;
+
+    if-eqz v0, :ccx_cap_dap_done
+
+    invoke-virtual {v0}, Landroid/widget/CheckBox;->isChecked()Z
+
+    move-result v1
+
+    if-eqz v1, :ccx_cap_dap_done
+
+    or-int/lit8 v5, v5, 0x20
+
+    :ccx_cap_dap_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :ccx_cap_img_done
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v1
+
+    if-eqz v1, :ccx_cap_img_done
+
+    or-int/lit8 v5, v5, 0x8
+
+    :ccx_cap_img_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :ccx_cap_txt_done
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v1
+
+    if-eqz v1, :ccx_cap_txt_done
+
+    or-int/lit8 v5, v5, 0x10
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textEditorEdit:Landroid/widget/EditText;
+
+    if-eqz v0, :ccx_cap_txt_done
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x3
+
+    aput-object v0, v7, v1
+
+    :ccx_cap_txt_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :ccx_cap_list_done
+
+    invoke-virtual {v0}, Landroid/widget/AbsListView;->getFirstVisiblePosition()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    aput v1, v6, v2
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :ccx_cap_list_done
+
+    invoke-virtual {v3}, Landroid/view/View;->getTop()I
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    aput v1, v6, v2
+
+    :ccx_cap_list_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :ccx_cap_grid_done
+
+    invoke-virtual {v0}, Landroid/widget/AbsListView;->getFirstVisiblePosition()I
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    aput v1, v6, v2
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :ccx_cap_grid_done
+
+    invoke-virtual {v3}, Landroid/view/View;->getTop()I
+
+    move-result v1
+
+    const/4 v2, 0x3
+
+    aput v1, v6, v2
+
+    :ccx_cap_grid_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildUi()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildActionBarCustomView()V
+
+    const/4 v1, 0x2
+
+    if-ne v4, v1, :ccx_scr_not_apps
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showApps()V
+
+    goto :ccx_scr_done
+
+    :ccx_scr_not_apps
+    if-eqz v4, :ccx_scr_home
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showBrowse()V
+
+    goto :ccx_scr_done
+
+    :ccx_scr_home
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
+
+    :ccx_scr_done
+    const/4 v11, 0x0
+
+    aget-object v3, v7, v11
+
+    if-eqz v3, :ccx_ttl_done
+
+    invoke-virtual {p0, v3}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
+
+    :ccx_ttl_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :ccx_bc_done
+
+    const/4 v11, 0x1
+
+    aget-object v3, v7, v11
+
+    if-eqz v3, :ccx_bc_done
+
+    sget-object v10, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, v3, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
+
+    :ccx_bc_done
+    const/4 v1, 0x1
+
+    if-eq v4, v1, :ccx_browse_start
+
+    goto :ccx_browse_done
+
+    :ccx_browse_start
+    and-int/lit8 v1, v5, 0x1
+
+    if-eqz v1, :ccx_br_search_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :ccx_br_search_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
+
+    const/4 v11, 0x2
+
+    aget-object v3, v7, v11
+
+    if-eqz v3, :ccx_br_search_focus
+
+    invoke-virtual {v0, v3}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    :ccx_br_search_focus
+    and-int/lit8 v1, v5, 0x2
+
+    if-eqz v1, :ccx_br_search_done
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
+
+    :ccx_br_search_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :ccx_br_scroll1_done
+
+    const/4 v11, 0x0
+
+    aget v1, v6, v11
+
+    const/4 v11, 0x1
+
+    aget v2, v6, v11
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/AbsListView;->setSelectionFromTop(II)V
+
+    :ccx_br_scroll1_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :ccx_br_scroll2_done
+
+    const/4 v11, 0x2
+
+    aget v1, v6, v11
+
+    const/4 v11, 0x3
+
+    aget v2, v6, v11
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/AbsListView;->setSelectionFromTop(II)V
+
+    :ccx_br_scroll2_done
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->selectionMode:Z
+
+    if-eqz v1, :ccx_br_sel_done
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->setSelectionBarChrome(Z)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
+
+    :ccx_br_sel_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
+
+    :ccx_browse_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePlayerVisibility()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-eqz v0, :ccx_pl_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateDapInfo()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->nowPlaying:Landroid/widget/TextView;
+
+    if-eqz v0, :ccx_pl_spec
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "\ud83c\udfb5 "
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    iget-object v9, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    invoke-virtual {v9}, Ljp/melodyfiles/app/AudioInfo;->displayTitle()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    iget-object v9, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    iget-object v9, v9, Ljp/melodyfiles/app/AudioInfo;->artist:Ljava/lang/String;
+
+    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :ccx_pl_title_set
+
+    const-string v9, " \u2014 "
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    iget-object v9, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    iget-object v9, v9, Ljp/melodyfiles/app/AudioInfo;->artist:Ljava/lang/String;
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    :ccx_pl_title_set
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v0, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :ccx_pl_spec
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/AudioInfo;->specLine()Ljava/lang/String;
+
+    move-result-object v8
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/AudioInfo;->isHiRes()Z
+
+    move-result v1
+
+    if-eqz v1, :ccx_pl_spec_bitrate
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    const-string v8, " \u2605Hi-Res"
+
+    invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    :ccx_pl_spec_bitrate
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    iget v1, v0, Ljp/melodyfiles/app/AudioInfo;->bitrate:I
+
+    if-lez v1, :ccx_pl_spec_set
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    const-string v8, "  "
+
+    invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    div-int/lit16 v1, v1, 0x3e8
+
+    invoke-virtual {v9, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    const-string v8, "kbps"
+
+    invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    :ccx_pl_spec_set
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->nowSpec:Landroid/widget/TextView;
+
+    if-eqz v0, :ccx_pl_seek
+
+    invoke-virtual {v0, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :ccx_pl_seek
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v0, :ccx_pl_done
+
+    :try_start_ccx
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->getDuration()I
+
+    move-result v1
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->seekBar:Landroid/widget/SeekBar;
+
+    if-eqz v3, :ccx_dur2
+
+    invoke-virtual {v3, v1}, Landroid/widget/SeekBar;->setMax(I)V
+
+    :ccx_dur2
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->dapSeek:Landroid/widget/SeekBar;
+
+    if-eqz v3, :ccx_pos
+
+    invoke-virtual {v3, v1}, Landroid/widget/SeekBar;->setMax(I)V
+
+    :ccx_pos
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->getCurrentPosition()I
+
+    move-result v1
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->seekBar:Landroid/widget/SeekBar;
+
+    if-eqz v3, :ccx_pos2
+
+    invoke-virtual {v3, v1}, Landroid/widget/SeekBar;->setProgress(I)V
+
+    :ccx_pos2
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->dapSeek:Landroid/widget/SeekBar;
+
+    if-eqz v3, :ccx_playing
+
+    invoke-virtual {v3, v1}, Landroid/widget/SeekBar;->setProgress(I)V
+
+    :ccx_playing
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
+    :try_end_ccx
+    .catch Ljava/lang/Exception; {:try_start_ccx .. :try_end_ccx} :ccx_catch
+
+    goto :ccx_pl_done
+
+    :ccx_catch
+    move-exception v0
+
+    :ccx_pl_done
+    and-int/lit8 v1, v5, 0x4
+
+    if-eqz v1, :ccx_ov_dap_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :ccx_ov_dap_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    and-int/lit8 v1, v5, 0x20
+
+    if-eqz v1, :ccx_ov_dap_sync
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapKeepOn:Landroid/widget/CheckBox;
+
+    if-eqz v0, :ccx_ov_dap_sync
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/CheckBox;->setChecked(Z)V
+
+    :ccx_ov_dap_sync
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyKeepScreenOn()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateDapInfo()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSignalPath()V
+
+    :ccx_ov_dap_done
+    and-int/lit8 v1, v5, 0x8
+
+    if-eqz v1, :ccx_ov_img_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :ccx_ov_img_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
+
+    :ccx_ov_img_done
+    and-int/lit8 v1, v5, 0x10
+
+    if-eqz v1, :ccx_ov_txt_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :ccx_ov_txt_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textEditorName:Landroid/widget/TextView;
+
+    if-eqz v0, :ccx_ov_txt_edit
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->textEditorFile:Ljava/io/File;
+
+    if-eqz v1, :ccx_ov_txt_edit
+
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :ccx_ov_txt_edit
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textEditorEdit:Landroid/widget/EditText;
+
+    if-eqz v0, :ccx_ov_txt_done
+
+    const/4 v11, 0x3
+
+    aget-object v3, v7, v11
+
+    if-eqz v3, :ccx_ov_txt_done
+
+    invoke-virtual {v0, v3}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    :ccx_ov_txt_done
+    return-void
+.end method
