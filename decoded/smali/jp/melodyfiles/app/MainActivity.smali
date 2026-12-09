@@ -14996,6 +14996,51 @@
 
     move-result-object v0
 
+    const-string v1, "\ud83d\udccd"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :bcl_append_all
+
+    const-string v2, "ic_bc_pin"
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
+
+    move-result-object v2
+
+    if-eqz v2, :bcl_append_all
+
+    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v1
+
+    const-string v3, "\ufffc"
+
+    invoke-virtual {v0, v3}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v0
+
+    add-int/lit8 v3, v1, 0x1
+
+    const/16 v4, 0x21
+
+    invoke-virtual {v0, v2, v1, v3, v4}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    const/4 v1, 0x2
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v0
+
+    return-object v0
+
+    :bcl_append_all
     invoke-virtual {v0, p1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v0
