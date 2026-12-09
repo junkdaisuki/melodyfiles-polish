@@ -4909,7 +4909,39 @@
     invoke-virtual {v5, v10}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1127
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/4 v13, 0x0
+
+    invoke-virtual {v5, v13}, Landroid/widget/Button;->setMinWidth(I)V
+
+    invoke-virtual {v5, v13}, Landroid/widget/Button;->setMinHeight(I)V
+
+    const v13, -0xe4e4e5
+
+    const/high16 v14, 0x41900000    # 18.0f
+
+    invoke-static {v0, v13, v14}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v13
+
+    invoke-virtual {v5, v13}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v14, 0x54
+
+    invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v14
+
+    const/16 v15, 0x24
+
+    invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v15
+
+    invoke-direct {v13, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v5, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1128
     const-string v5, "\u2715 \u9589\u3058\u308b"
@@ -4926,7 +4958,47 @@
     invoke-virtual {v5, v10}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1130
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/4 v13, 0x0
+
+    invoke-virtual {v5, v13}, Landroid/widget/Button;->setMinWidth(I)V
+
+    invoke-virtual {v5, v13}, Landroid/widget/Button;->setMinHeight(I)V
+
+    const v13, -0xe4e4e5
+
+    const/high16 v14, 0x41900000    # 18.0f
+
+    invoke-static {v0, v13, v14}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v13
+
+    invoke-virtual {v5, v13}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v14, 0x54
+
+    invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v14
+
+    const/16 v15, 0x24
+
+    invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v15
+
+    invoke-direct {v13, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/16 v14, 0x8
+
+    invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v14
+
+    iput v14, v13, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    invoke-virtual {v4, v5, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1131
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
@@ -4986,7 +5058,7 @@
 
     iget v5, v5, Landroid/util/DisplayMetrics;->widthPixels:I
 
-    const/16 v13, 0x38
+    const/16 v13, 0x48
 
     invoke-direct {v0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -4994,7 +5066,7 @@
 
     sub-int/2addr v5, v13
 
-    const/16 v13, 0x14a
+    const/16 v13, 0x118
 
     invoke-direct {v0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -5037,7 +5109,7 @@
     invoke-direct {v13, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     .line 1141
-    const/high16 v14, 0x40800000    # 4.0f
+    const/high16 v14, 0x41400000    # 12.0f
 
     const v15, -0xf5f5f6
 
@@ -5404,10 +5476,6 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    iget-boolean v6, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
-
-    if-nez v6, :dap_c_seek_done
-
     iget-object v5, v0, Ljp/melodyfiles/app/MainActivity;->dapSeek:Landroid/widget/SeekBar;
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
@@ -5504,6 +5572,54 @@
 
     invoke-virtual {v6, v14}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/4 v14, 0x0
+
+    invoke-virtual {v6, v14}, Landroid/widget/Button;->setMinWidth(I)V
+
+    invoke-virtual {v6, v14}, Landroid/widget/Button;->setMinHeight(I)V
+
+    const/high16 v14, 0x41300000    # 11.0f
+
+    invoke-virtual {v6, v14}, Landroid/widget/Button;->setTextSize(F)V
+
+    const/16 v14, 0x6
+
+    invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v14
+
+    const/4 v15, 0x0
+
+    invoke-virtual {v6, v14, v15, v14, v15}, Landroid/widget/Button;->setPadding(IIII)V
+
+    const v14, -0xe4e4e5
+
+    const/high16 v15, 0x41400000    # 12.0f
+
+    invoke-static {v0, v14, v15}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v14
+
+    invoke-virtual {v6, v14}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v14, 0x40
+
+    invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v14
+
+    const/16 v15, 0x30
+
+    invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v15
+
+    invoke-direct {v10, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v6, v10}, Landroid/widget/Button;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
     .line 1207
     const-string v6, "\u23ee"
 
@@ -5511,7 +5627,7 @@
 
     if-eqz v14, :dap_c_pv_land
 
-    const/16 v14, 0x32
+    const/16 v14, 0x30
 
     goto :dap_c_pv_done
 
@@ -5543,13 +5659,13 @@
 
     if-eqz v9, :dap_c_pl_land
 
-    const/16 v9, 0x42
+    const/16 v9, 0x38
 
     goto :dap_c_pl_done
 
     :dap_c_pl_land
 
-    const/16 v9, 0x38
+    const/16 v9, 0x34
 
     :dap_c_pl_done
 
@@ -5596,6 +5712,36 @@
 
     invoke-virtual {v10, v15}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/4 v8, 0x0
+
+    invoke-virtual {v10, v8}, Landroid/widget/Button;->setMinWidth(I)V
+
+    invoke-virtual {v10, v8}, Landroid/widget/Button;->setMinHeight(I)V
+
+    const/high16 v8, 0x41300000    # 11.0f
+
+    invoke-virtual {v10, v8}, Landroid/widget/Button;->setTextSize(F)V
+
+    const/16 v8, 0x6
+
+    invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    const/4 v15, 0x0
+
+    invoke-virtual {v10, v8, v15, v8, v15}, Landroid/widget/Button;->setPadding(IIII)V
+
+    const v8, -0xe4e4e5
+
+    const/high16 v15, 0x41400000    # 12.0f
+
+    invoke-static {v0, v8, v15}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v8
+
+    invoke-virtual {v10, v8}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
     .line 1215
     iget-object v10, v0, Ljp/melodyfiles/app/MainActivity;->dapShuffleButton:Landroid/widget/Button;
 
@@ -5640,7 +5786,7 @@
     invoke-direct {v6, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1220
-    const/16 v8, 0xc
+    const/16 v8, 0x8
 
     invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -5678,7 +5824,19 @@
     .line 1224
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v11, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/16 v7, 0x40
+
+    invoke-direct {v0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    const/16 v8, 0x30
+
+    invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    invoke-direct {v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1226
     const/16 v7, 0x8
@@ -7570,7 +7728,7 @@
     .line 997
     const v9, -0xe4e4e5
 
-    const/high16 v10, 0x40c00000    # 6.0f
+    const/high16 v10, 0x41400000    # 12.0f
 
     invoke-static {v0, v9, v10}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
@@ -8224,6 +8382,62 @@
     iget-object v5, v0, Ljp/melodyfiles/app/MainActivity;->nowSpec:Landroid/widget/TextView;
 
     invoke-virtual {v5, v8}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v5, 0x3
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/widget/Button;
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setMinWidth(I)V
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setMinHeight(I)V
+
+    invoke-virtual {v5, v6, v6, v6, v6}, Landroid/widget/Button;->setPadding(IIII)V
+
+    const/high16 v6, 0x41800000    # 16.0f
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setTextSize(F)V
+
+    const v6, -0xe4e4e5
+
+    const/high16 v7, 0x41400000    # 12.0f
+
+    invoke-static {v0, v6, v7}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v7, 0x2c
+
+    invoke-direct {v0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    const/16 v8, 0x2c
+
+    invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    invoke-direct {v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/16 v7, 0x8
+
+    invoke-direct {v0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    iput v7, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1107
     return-object v1
