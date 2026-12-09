@@ -3760,7 +3760,9 @@
 
     move-result v11
 
-    invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    const/16 v13, 0x5
+
+    invoke-direct {v0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v13
 
@@ -3768,11 +3770,23 @@
 
     move-result v2
 
-    invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    const/16 v9, 0x5
+
+    invoke-direct {v0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v9
 
     invoke-virtual {v1, v11, v13, v2, v9}, Landroid/widget/EditText;->setPadding(IIII)V
+
+    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    const v11, 0x800013
+
+    invoke-virtual {v1, v11}, Landroid/widget/EditText;->setGravity(I)V
+
+    invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v9
 
     .line 787
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
