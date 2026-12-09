@@ -32672,7 +32672,7 @@
 
     sub-int/2addr v8, v5
 
-    if-gez v8, :cond_op_yoff_floor
+    if-ltz v8, :cond_op_yoff_floor
 
     const/4 v8, 0x0
 
