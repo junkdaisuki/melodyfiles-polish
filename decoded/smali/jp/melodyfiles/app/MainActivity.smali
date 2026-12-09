@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.2"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -288,6 +288,8 @@
 .field private dapArt:Landroid/widget/ImageView;
 
 .field private dapArtFile:Ljava/io/File;
+
+.field private dapClosing:Z
 
 .field private dapArtist:Landroid/widget/TextView;
 
@@ -5305,6 +5307,12 @@
 
     invoke-virtual {v13, v12, v15}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    const/4 v12, 0x0
+
+    iput-object v12, v0, Ljp/melodyfiles/app/MainActivity;->dapArtFile:Ljava/io/File;
+
+    iput-boolean v12, v0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
     .line 1150
     new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -7922,6 +7930,10 @@
 
     invoke-virtual {v8, v9, v12}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    const/4 v9, 0x0
+
+    iput-object v9, v0, Ljp/melodyfiles/app/MainActivity;->playerArtFile:Ljava/io/File;
+
     .line 1006
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -9512,16 +9524,47 @@
 .end method
 
 .method private closeDap()V
-    .locals 2
+    .locals 3
 
-    .line 2427
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
 
-    const/16 v1, 0x8
+    if-eqz v0, :cd_flags
 
-    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
 
-    .line 2428
+    if-eqz v1, :cd_check_vis
+
+    goto :cd_instant
+
+    :cd_check_vis
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v1
+
+    if-eqz v1, :cd_gone
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    if-eqz v1, :cd_start
+
+    goto :cd_instant
+
+    :cd_start
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->animateDapOut()V
+
+    goto :cd_flags
+
+    :cd_gone
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    goto :cd_flags
+
+    :cd_instant
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->finishDapCloseNow()V
+
+    :cd_flags
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
@@ -9530,7 +9573,6 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
 
-    .line 2429
     return-void
 .end method
 
@@ -13233,6 +13275,228 @@
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
 
     :dap_anim_ret
+    return-void
+.end method
+
+.method private animateDapOut()V
+    .locals 5
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :dap_out_ret
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->setDapTreeEnabled(Landroid/view/View;Z)V
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    int-to-float v1, v1
+
+    const/high16 v2, 0x3e800000    # 0.25f
+
+    mul-float/2addr v1, v2
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    const/high16 v1, 0x3f000000    # 0.5f
+
+    invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    const-wide/16 v3, 0xc8
+
+    invoke-virtual {v2, v3, v4}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    new-instance v1, Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-direct {v1}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
+
+    invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda225;
+
+    invoke-direct {v1, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda225;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
+
+    invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :dap_out_ret
+    return-void
+.end method
+
+.method private finishDapClose()V
+    .locals 1
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    if-eqz v0, :fdc_ret
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->finishDapCloseNow()V
+
+    :fdc_ret
+    return-void
+.end method
+
+.method private finishDapCloseNow()V
+    .locals 3
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v1, :fdcn_ret
+
+    invoke-virtual {v1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/16 v0, 0x8
+
+    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    const/4 v0, 0x0
+
+    int-to-float v0, v0
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setTranslationY(F)V
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setAlpha(F)V
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v1, v0}, Ljp/melodyfiles/app/MainActivity;->setDapTreeEnabled(Landroid/view/View;Z)V
+
+    :fdcn_ret
+    return-void
+.end method
+
+.method private setDapTreeEnabled(Landroid/view/View;Z)V
+    .locals 3
+
+    if-eqz p1, :sdte_ret
+
+    invoke-virtual {p1, p2}, Landroid/view/View;->setEnabled(Z)V
+
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :sdte_ret
+
+    check-cast p1, Landroid/view/ViewGroup;
+
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    :sdte_loop
+    if-ge v1, v0, :sdte_ret
+
+    invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-direct {p0, v2, p2}, Ljp/melodyfiles/app/MainActivity;->setDapTreeEnabled(Landroid/view/View;Z)V
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :sdte_loop
+
+    :sdte_ret
+    return-void
+.end method
+
+.method private animatePopupIn(Landroid/view/View;)V
+    .locals 4
+
+    if-eqz p1, :pop_anim_ret
+
+    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/16 v0, 0x8
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationY(F)V
+
+    const/high16 v0, 0x3f000000    # 0.5f
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    const-wide/16 v2, 0xc8
+
+    invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    new-instance v1, Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-direct {v1}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :pop_anim_ret
     return-void
 .end method
 
@@ -18022,6 +18286,27 @@
 
     move-result v2
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    if-eqz v1, :od_was_state
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapClosing:Z
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->setDapTreeEnabled(Landroid/view/View;Z)V
+
+    const/16 v2, 0x8
+
+    :od_was_state
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
@@ -22516,18 +22801,6 @@
 
     invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const-string v3, "\u5168\u9078\u629e"
-
-    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const/16 v3, 0x64
-
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v3
-
-    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
 
     invoke-interface {v3}, Ljava/util/Set;->size()I
@@ -22893,6 +23166,8 @@
     const/16 v8, 0x55
 
     invoke-virtual {v4, v7, v8, v5, v6}, Landroid/widget/PopupWindow;->showAtLocation(Landroid/view/View;III)V
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->animatePopupIn(Landroid/view/View;)V
 
     :cond_m_ret
     return-void
@@ -28681,6 +28956,14 @@
 
 
 # virtual methods
+.method synthetic lambda$animateDapOut$225$jp-melodyfiles-app-MainActivity()V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->finishDapClose()V
+
+    return-void
+.end method
+
 .method synthetic lambda$artworkFor$90$jp-melodyfiles-app-MainActivity()V
     .locals 2
 
@@ -33745,16 +34028,6 @@
     const/4 v6, -0x2
 
     invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    const/16 v5, 0x12
-
-    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v5
-
-    neg-int v5, v5
-
-    iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 

@@ -2610,3 +2610,28 @@
 - ビルド: MelodyFiles_3.2_polish-v113.1.apk（171,826 bytes、SHA-256 307709aa8ebbafc3f806d57e087067b55ebf6966a416442d9ec6a1dac28dd4da）。上限 5MB 内。不具合時は v113 が正常版（その前は v112.2、v112.1、v112、v111.2、v111.1、v111、v110、v109、v108、v107、v106、v105、v104、v103、v102、v101、v100、v99、v98、v97、v96、v95、v94、v93、v92、v91、v90、v89、v88、v87、v86、v85、v84、v83、v82、v81、v80、v79、v77）。
 - 実機確認ポイント: 曲をタップして再生が始まると、ミニプレイヤーが下からスライド＋フェードで出現するか。ミニプレイヤーをタップして DAP 画面へ展開するとき、下からスライド＋フェードで開くか。DAP の「閉じる」や戻るでミニプレイヤーへ戻る動作が従来通り即時で問題ないか。曲の切り替え（次へ／前へ、自動送り）でミニプレイヤーが再アニメーションしないか。ミニプレイヤーの ✕ で停止すると従来通り即座に消えるか。再生中に画面を回転してもアニメーションせず従来通り再表示されるか。設定画面のバージョン行が「v113.1」になっているか。
 - 実行回数カウンタ: 124 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約168KB、上限 5MB 内。次回（実行125）は貼り付け／クリアの下部バー統合＋「その他」ポップアップのアニメーション＋ポップアップ内「全選択」の削除。実行126 はライブ通知。
+
+## GitHub 記録（実行124 追記）
+- 実行124 完了後にテキストスナップショットを junkdaisuki/melodyfiles-polish の main へプッシュした。送信前にリモート head が前回記録 10e717641072e1c3769aad75e07fa747d53748e5 のままであることを list_commits で確認し、新しい head は 7547635d1097cd1eccb882a4bcd93b3d873a18dd（対象 225 パス）。同期記録は ~/workspace/MelodyFiles-polish.muse-github-snapshot-sync.json に追記済み（79件目）。
+
+## 実機報告: v113.1 の指摘2件（2026-12-10 00:09、録画あり）
+- ユーザー録画（workspace/user/media_library/video/40/40091354f369face8a7197bd557a5e0ff18fbbd47a651a9370e416da5ae1557d.mp4、29.4秒）を 3fps で抽出して確認した。
+- 指摘1: DAP 展開のアニメーションは効いているが、DAP からミニプレイヤーへ戻るとき（閉じる遷移）は即時のまま。実行124 で見送った closeDap のアニメーション化を、ユーザーが明示的に求めた形。
+- 指摘2: 横画面にすると DAP のジャケットが消える。フレーム確認: 縦画面の再生開始直後（0:01 時点）は実ジャケットが表示されているが、横画面（約22秒時点）では ♪ プレースホルダになり、縦に戻した後（約28.7秒、1:56 時点）も ♪ のまま戻らない。アート自体は存在する（同録画の一覧サムネイルにも出ている）。
+
+## 実行125（2026-12-10）: DAP復帰アニメーション＋横画面ジャケット修正＋その他ポップアップ3件 → v113.2
+- 版数: 修正と補足のみのため v113.2（ユーザー版数ルール）。POLISH_VERSION は恒常ルールに従い "v113.2" へ更新した。
+- 項目1（DAP→ミニプレイヤー復帰のアニメーション）:
+  - closeDap を作り替えた。通常経路は新規メソッド animateDapOut() で dapPanel を下方向（画面高さの25%）へスライド＋フェード（alpha 1.0→0.5、200ms・DecelerateInterpolator、実行124 の animateDapIn と対）させ、終了アクション（withEndAction）で GONE にする。終了アクションは新規の ExternalSyntheticLambda225（Runnable）→ lambda$animateDapOut$225 → finishDapClose() で、再入ガード用の新規フィールド dapClosing を見てから確定させる。
+  - 再入ガード: (a) openDap は dapClosing 中なら、フラグを先に下ろしてからアニメータを cancel し（終了アクションはフラグを見て無動作）、入力を復帰させ、閉じていたものとして出現アニメーションからやり直す。(b) 閉じかけの間の2度目の closeDap（戻るキーの高速2度押し等）は finishDapCloseNow() で即時確定させる。onBackPressed はパネルが VISIBLE の間は closeDap を呼んで戻るだけなので、二重に戻ることはない。(c) suppressNavAnim 中（回転復元経路）は従来通り即時 GONE。(d) 閉じるアニメーション中は setDapTreeEnabled() でパネル配下の全ビューを無効化し、DAP の操作ボタンがタップを拾わないようにした（アプリ内で View の setEnabled を使うのは audiofx のみで、DAP 配下に無効状態を前提とするビューは無いことを確認済み）。確定時・再オープン時に有効へ戻す。戻るキーは Activity 側の処理でパネルの表示状態に影響されない。
+  - ミニプレイヤー初回出現の再点検: 再生開始は playAt が唯一の入口で、その内部で updatePlayerVisibility() を呼ぶ（曲タップ・次/前・buildQueueAndPlay の全経路がここを通る）。停止は stopPlayback、回転復元も同じメソッドを通り、playerPanel の表示を直接切り替える経路は他に無い。実行124 のフックで全経路をカバーできており、追加の穴は無かった（showAudioDetails の currentInfo 一時差し替えは再生開始ではない）。
+- 項目2（横画面で DAP ジャケットが消える）:
+  - 根本原因: 回転時の onConfigurationChanged は buildUi() で全ビューを作り直し（buildDapPanel が新しい dapArt ImageView＝ビットマップ無し・dapPlaceholder 表示で生成）、その後に updateDapInfo() を呼ぶ。しかし updateDapInfo は dapArtFile が再生中ファイルと一致するとアート適用を丸ごとスキップする。dapArtFile は回転前から残っているため、新しいビューには二度と適用されず ♪ のままになる。縦に戻しても再構築＋同スキップで同じ。ミニプレイヤー側も updatePlayerArt/playerArtFile で同型だった（こちらは今回あわせて修正）。
+  - 修正: ビュー生成側でキャッシュを無効化した。buildDapPanel が新しい dapArt を作る箇所で dapArtFile=null と dapClosing=false（項目1の取り残し対策も兼ねる）を、buildPlayerPanel が新しい playerArt を作る箇所で playerArtFile=null を、それぞれ追加。復元経路の updateDapInfo()/updatePlayerArt() が artCache のビットマップを同期で再適用する。アートの無い曲は従来通り artworkFor の非同期取得→無ければプレースホルダ表示で不変。
+- 項目3（「その他」ポップアップの出現アニメーション）: showSelectionMore の PopupWindow に対象を限定し、showAtLocation の直後に新規メソッド animatePopupIn(内容ビュー) を呼ぶ形にした（translationY +8dp→0、alpha 0.5→1.0、200ms・DecelerateInterpolator）。⋮側の showOverflowPopup は別の表示経路のため対象外（従来通り即時）。
+- 項目4（ポップアップ内の「全選択」を削除）: showSelectionMore の項目構築から「全選択」ラベルとコード 0x64 の追加を取り除いた。ハンドラ lambda$selectionMorePopup$204 の 0x64 分岐は到達不能になるが無害なため残置した。上部バーの全選択トグル（abSelAllBtn）は無変更。成果物 APK の再展開で「全選択」文字列が消えていることを確認済み。
+- 項目5（範囲選択ボタンの位置ずれ）: 原因は buildActionBarCustomView で abSelRangeBtn にだけ LayoutParams の rightMargin=-18dp（負マージン）が付いていたこと。隣の abSelAllBtn はマージン無しで追加されており、範囲ボタンだけ右端へ18dp押し出され、範囲モード時のハイライト背景がバーの右上角に張り付いてはみ出していた（ユーザー撮影 2026-12-10 00:02 のスクリーンショットで確認）。負マージンを取り除き、abSelAllBtn と同じインセットに揃えた。通常時 ⋮ ボタンの負マージンは対象外として無変更。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v113.1 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v113.1 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34（icon 属性の警告は従来通り元 APK 由来の既存のもの）。v113.1 との再展開差分は MainActivity.smali と新規 MainActivity$$ExternalSyntheticLambda225.smali、apktool.yml、署名ファイルのみ。成果物の再展開で POLISH_VERSION = "v113.2" と各新規メソッド・呼び出しが入っていることを確認した。カスタムアイコンは本ビルドにも入れていない。実機での見た目は未確認。
+- ビルド: MelodyFiles_3.2_polish-v113.2.apk（171,826 bytes、SHA-256 2d3f55a56422b0c7f122c2b68d6209a7df46c8a7004397984bdcedffa8c1e716）。上限 5MB 内。不具合時は v113.1 が正常版（その前は v113、v112.2、v112.1、v112、v111.2、v111.1、v111、v110、v109、v108、v107、v106、v105、v104、v103、v102、v101、v100、v99、v98、v97、v96、v95、v94、v93、v92、v91、v90、v89、v88、v87、v86、v85、v84、v83、v82、v81、v80、v79、v77）。
+- 実機確認ポイント: DAP の「閉じる」や戻るキーでミニプレイヤーへ戻るとき、パネルが下へスライド＋フェードで閉じるか。閉じる途中でミニプレイヤーをタップして DAP を開き直しても、表示が固まったり半分開いたままになったりしないか。戻るキーを素早く2度押しても、閉じきるだけで階層が余分に戻らないか。横画面に回転しても DAP のジャケットが表示されるか（縦に戻しても表示されるか）。アートの無い曲では ♪ プレースホルダのままか。選択バーの「その他」を押すとポップアップがフェード＋少しスライドして出るか。ポップアップ内に「全選択」が無いか（上部バーの全選択は従来通り使えるか）。選択状態の上部バー右上で、範囲選択ボタンが全選択ボタンと揃って表示されるか（右端にはみ出さないか）。設定画面のバージョン行が「v113.2」になっているか。
+- 実行回数カウンタ: 125 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約168KB、上限 5MB 内。次回（実行126）は貼り付け／クリアの下部バー統合。実行127 はライブ通知。
