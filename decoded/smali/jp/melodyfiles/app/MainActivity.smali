@@ -13017,7 +13017,7 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    const/16 v1, 0x18
+    const/16 v1, 0x8
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -13058,58 +13058,6 @@
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
 
     :sel_anim_ab
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
-
-    if-eqz v0, :sel_anim_lists
-
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
-
-    const/16 v1, 0x6
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v1
-
-    neg-int v1, v1
-
-    int-to-float v1, v1
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
-
-    const/high16 v1, 0x3f000000    # 0.5f
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
-
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const/4 v2, 0x0
-
-    int-to-float v2, v2
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
-
-    const-wide/16 v2, 0xc8
-
-    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    new-instance v2, Landroid/view/animation/DecelerateInterpolator;
-
-    invoke-direct {v2}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
-
     :sel_anim_lists
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
@@ -13230,6 +13178,8 @@
     .line 1889
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->animateSelectionEntry()V
 
     .line 1890
@@ -13296,6 +13246,8 @@
     .line 1907
     :cond_2
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->savedTitle:Ljava/lang/CharSequence;
 
@@ -17043,6 +16995,86 @@
 
     .line 1913
     :cond_1
+    return-void
+.end method
+
+.method private rebindVisibleRows()V
+    .locals 7
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :rvb_grid
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->adapter:Ljp/melodyfiles/app/MainActivity$FileAdapter;
+
+    if-eqz v1, :rvb_grid
+
+    invoke-virtual {v0}, Landroid/widget/AbsListView;->getFirstVisiblePosition()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    :rvb_list_loop
+    if-ge v4, v3, :rvb_grid
+
+    invoke-virtual {v0, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    if-eqz v5, :rvb_list_next
+
+    add-int v6, v2, v4
+
+    invoke-virtual {v1, v6, v5, v0}, Ljp/melodyfiles/app/MainActivity$FileAdapter;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
+
+    :rvb_list_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :rvb_list_loop
+
+    :rvb_grid
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :rvb_done
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imageGridAdapter:Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;
+
+    if-eqz v1, :rvb_done
+
+    invoke-virtual {v0}, Landroid/widget/AbsListView;->getFirstVisiblePosition()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    :rvb_grid_loop
+    if-ge v4, v3, :rvb_done
+
+    invoke-virtual {v0, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    if-eqz v5, :rvb_grid_next
+
+    add-int v6, v2, v4
+
+    invoke-virtual {v1, v6, v5, v0}, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
+
+    :rvb_grid_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :rvb_grid_loop
+
+    :rvb_done
     return-void
 .end method
 
@@ -26115,6 +26147,8 @@
     .line 1896
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
+
     .line 1897
     return-void
 .end method
@@ -26164,6 +26198,8 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
 
     return-void
 
@@ -26385,6 +26421,8 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
+
     return-void
 
     :cond_rng_have_anchor
@@ -26435,6 +26473,8 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
 
     return-void
 .end method
@@ -35402,6 +35442,15 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :ccx_br_selbar_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :ccx_br_selbar_done
     :ccx_br_sel_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
 

@@ -1045,6 +1045,139 @@
     :try_end_icon
     .line 2970
     :goto_name
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2300(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v3
+
+    if-eqz v3, :gridbadge_done
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2400(Ljp/melodyfiles/app/MainActivity;)Ljava/util/Set;
+
+    move-result-object v3
+
+    invoke-interface {v3, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :gridbadge_done
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :gridbadge_done
+
+    invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    new-instance v5, Landroid/widget/FrameLayout;
+
+    invoke-direct {v5, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    const/16 v3, 0x50
+
+    invoke-static {v0, v3}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v3
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v6, v3, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v7, -0x1
+
+    invoke-direct {v6, v7, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v4, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2500(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v3
+
+    if-eqz v3, :gridbadge_light
+
+    const/16 v6, -0x4d00
+
+    const/high16 v7, -0x1000000
+
+    goto :gridbadge_colors
+
+    :gridbadge_light
+    const v6, -0xff7685
+
+    invoke-static {v6}, Ljp/melodyfiles/app/MainActivity;->matPrimary(I)I
+
+    move-result v6
+
+    const/4 v7, -0x1
+
+    :gridbadge_colors
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-direct {v4, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v8, "\u2713"
+
+    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v8, 0x41500000    # 13.0f
+
+    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/16 v8, 0x11
+
+    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setGravity(I)V
+
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v8, v3}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
+
+    invoke-virtual {v8, v6}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v8, 0x16
+
+    invoke-static {v0, v8}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v8
+
+    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v6, v8, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v8, 0x35
+
+    iput v8, v6, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    const/4 v8, 0x2
+
+    invoke-static {v0, v8}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v8
+
+    iput v8, v6, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    iput v8, v6, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+
+    invoke-virtual {v5, v4, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v5, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
+
+    :gridbadge_done
     new-instance v4, Landroid/widget/TextView;
 
     invoke-direct {v4, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
