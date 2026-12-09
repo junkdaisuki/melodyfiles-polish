@@ -2303,3 +2303,19 @@
 - ビルド: MelodyFiles_3.2_polish-v101.apk（167,658 bytes、SHA-256 9ea5dfb1276ef6b456584046be7a5130e37a5a4d87e35f6ecacfc79e40440c31）。上限 5MB 内。不具合時は v100 が正常版（その前は v99、v98、v97、v96、v95、v94、v93、v92、v91、v90、v89、v88、v87、v86、v85、v84、v83、v82、v81、v80、v79、v77）。
 - 実機確認ポイント: DAP 画面のヘッダーから「停止」が消え、「閉じる」だけが右端に残っているか。閉じるでパネルが閉じて再生が続くか。ミニプレイヤーの ✕ で従来通り再生が完全に止まるか（ミニプレイヤーが消えるか）。ミニプレイヤーのタイトルに 🎵 が付かず「曲名 — アーティスト」だけになっているか。回転してもタイトルに 🎵 が戻らないか。タイトル／アートワークのタップで DAP が開くか。横画面 DAP の右カラムが従来通り収まっているか。
 - 実行回数カウンタ: 107 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約164KB、上限 5MB 内。
+- GitHub 記録（実行107 追記）: テキストスナップショット（221件）を push した。送信前にリモート head が前回記録 2bbb01830186233838c3909b1929095492c7b252 のままであることを list_commits で確認し、新しい head は 8612fa3c00ad44dcf875264e3c4f999c0803190d。sync 記録にも追記済み（本行は次回スナップショットに含まれる）。
+
+## 実機確認: v101 問題なし（2026-12-09）
+- ユーザー確認「ちゃんと動いていたよ♪」。実行107 の DAP「停止」ボタン削除とミニプレイヤータイトルの 🎵 マーク削除は実機で正常動作が確認できた。
+
+## 実行108（2026-12-09）: 新アプリアイコンの組み込み → v102
+- ユーザー要望（2026-12-09 18:59）: 「アプリアイコンをそろそろ作ってほしい。写真の送ったのでこれを参考にしてやって下さい。」参考写真（workspace/user/files/1000016364_9_7i2k.jpg）は、白い角丸正方形のプレートに橙黄フォルダ＋緑／青／白の書類、前面中央に白バッジ＋濃灰の文字という構成。承認済みドラフト（icon-design/media-generation-the-first-image-is-a-reference-0-4832facd-cec6-4af3-af05-a5a8cad65a00.webp、バッジ文字は「M」、ユーザーから変更指示なし）をランチャーアイコン化した。
+- 従来のアイコン: AndroidManifest の android:icon は "@android:drawable/sym_def_app_icon"（Android 標準の汎用アイコン）で、プロジェクト内にアイコンリソースは存在しなかった。
+- ドラフトの切り出し: ドラフト画像（1632×1568）は白背景の上に角丸プレート＋落ち影を描いた構図のため、そのまま使うと「背景付きの絵」になる。非白ピクセルの範囲（x 95–1519、y 75–1489）からプレート位置を推定し、中心 (807, 785)・一辺 1330px でプレート内側だけを切り出し、角丸（半径 23.5%）のアルファマスクで四隅を透明化したものを原画とした（icon-design/ic_launcher_master.png に保存）。切り出し後の見た目はドラフトと同一構成（白プレート＋橙フォルダ＋書類＋Mバッジ）で、プレートの輪郭はマスク側で定義される。
+- 生成したリソース: mipmap-mdpi/hdpi/xhdpi/xxhdpi/xxxhdpi に ic_launcher.png（48/72/96/144/192px、原画を全面配置したレガシー用）と ic_launcher_foreground.png（108/162/216/324/432px、原画を 78% に縮小して中央配置した適応型前景）。mipmap-anydpi-v26/ic_launcher.xml は適応型アイコン（背景は白 @android:color/white、前景は ic_launcher_foreground）。minSdk 26 のため全端末で適応型が使われ、aapt dump badging でも全密度で application-icon が適応型 XML を指すことを確認した。適応型の合成プレビュー（白背景＋前景）でもドラフト通りの見た目になることを確認済み。
+- Manifest 変更: android:icon を "@mipmap/ic_launcher" に変更し、android:roundIcon="@mipmap/ic_launcher" を追加。パッケージ・バージョン・ラベル（Melody Files）は無変更。
+- リソースID固定: 初回ビルドで mipmap 種別に 0x7f03 が割り当てられ、ic_launcher=0x7f030000 / ic_launcher_foreground=0x7f030001 となったため、public.xml に2件を固定して再ビルドし、ID が変わらないことを確認した（既存の string=0x7f01 / drawable=0x7f02 と競合なし）。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v101 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v101 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v101 との再展開差分は AndroidManifest.xml（icon／roundIcon のみ）、res/values/public.xml（mipmap 固定2件）、新規 res/mipmap-* 一式、apktool.yml、署名ファイルのみ。smali・他リソースは無変更。アイコン PNG の追加で容量は 167,658 → 471,682 bytes（上限 5MB 内）。
+- ビルド: MelodyFiles_3.2_polish-v102.apk（471,682 bytes、SHA-256 b777756d7ff72a6bc0f686a90bf5ab43f62c41e5000777a19cb84681786cc8d4）。上限 5MB 内。不具合時は v101 が正常版（その前は v100、v99、v98、v97、v96、v95、v94、v93、v92、v91、v90、v89、v88、v87、v86、v85、v84、v83、v82、v81、v80、v79、v77）。
+- 実機確認ポイント: ホーム画面／アプリ一覧で Melody Files のアイコンが新しい絵（白地に橙フォルダと M バッジ）になっているか。ランチャーのマスク形状（丸・角丸など）でフォルダや M の文字が欠けていないか。アプリ内の動作が v101 と変わらないか。
+- 実行回数カウンタ: 108 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約461KB、上限 5MB 内。
