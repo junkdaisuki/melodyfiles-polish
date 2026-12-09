@@ -41,4 +41,5 @@
     <public type="drawable" name="gicon_image" id="0x7f020025" />
     <public type="drawable" name="gicon_pdf" id="0x7f020026" />
     <public type="drawable" name="gicon_video" id="0x7f020027" />
+    <public type="drawable" name="ic_ab_search" id="0x7f020028" />
 </resources>

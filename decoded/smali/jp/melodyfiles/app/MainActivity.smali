@@ -31510,9 +31510,9 @@
 
     invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string v3, "🔍"
+    const-string v3, "ic_ab_search"
 
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abBtn(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -31523,6 +31523,10 @@
     invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda208;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
     const-string v3, "⇅"
 
