@@ -3769,3 +3769,37 @@
 - ビルド: MelodyFiles_3.2_polish-v118.apk（180,018 bytes、SHA-256 63ac0978d0244ae702b98f515de8045220654bcee7eb198ababfae3016174b95）。上限 5MB 内。不具合時は v117.5 が正常版（実機確認済）。
 - 実機確認ポイント: DAP機能の中に「横画面」の ON／OFF があるか。OFF で DAP画面が縦に固定されるか（横画面の状態で開いても縦に収まるか）。DAPを閉じたら通常の回転に戻るか。ON で従来通り横になるか。再起動しても設定が保たれるか。設定画面のバージョン行が「v118」になっているか。
 - 実行回数カウンタ: 173 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約176KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行173分）: 送信前にリモート head が実行172の 1dea874bc7efbb818804fcaba75d88c321b64bf8 のままであることを list_commits で確認して push した。新 head は 2d992a05a221d02c970402d2fce7bbae26efd8c9（238パス、新規ファイルなし）。同期記録は129件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機確認: v118（2026-12-10 22:38）
+- ユーザー報告（2026-12-10 22:38）: 「ちゃんと動いたよ」。v118 は実機確認済みとなり、実機確認済は v118 へ前進する。
+
+## 実行174（2026-12-10）: ライブ通知（再生中の通知を操作可能にし、Live Update 形式へ対応） → v119
+- 版数: 新機能のため整数を上げて v119。POLISH_VERSION は恒常ルールに従い "v119" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 実現可否の確認（実装前に調査し、結果をそのまま記録する）:
+  - 通知権限: targetSdk 34 のため POST_NOTIFICATIONS は実行時権限だが、既存の requestBasicPermissions() が起動時にメディア権限とまとめて要求済みだった。初回起動の流れは変えず、再生開始時の追加要求も入れていない。権限が拒否されている場合は通知が出ないだけで、再生とフォアグラウンドサービス自体は従来通り続く。
+  - バックグラウンド再生: 再生は MainActivity の MediaPlayer が担い、既存の PlaybackService（mediaPlayback 型フォアグラウンドサービス、POST_NOTIFICATIONS／FOREGROUND_SERVICE／FOREGROUND_SERVICE_MEDIA_PLAYBACK 宣言済み）が保持していた。ただし従来の通知は「Melody Files／曲名」だけの静的表示で、操作ボタン・進捗・アーティスト・ジャケット・MediaSession のいずれも無かった。一時停止中も通知は残り、曲が変わるたびにサービスを止めて再起動していたため通知がちらつく構造だった。
+  - ライブ通知（Android 16 の Live Updates／promoted ongoing）: 公式仕様では対象は Android 16（API 36）以降で、対象スタイルは標準／BigText／Call／Progress／Metric のみ。MediaStyle は昇格対象外のため、通常のメディア通知のままではライブ通知にならない。必要条件は POST_PROMOTED_NOTIFICATIONS 権限（実行時権限ではない）、ongoing、タイトルあり、カスタム RemoteViews なし、グループ集約でない、色付けなし、チャンネル重要度が IMPORTANCE_MIN でないこと。昇格は extra を付けても保証されず、端末の OS・ユーザーのライブ通知設定・メーカー実装で決まる。
+  - targetSdk 34 のままでは API 36 の Builder メソッド（setRequestPromotedOngoing 等）を直接呼べないため、公式 extra（android.requestPromotedOngoing／android.shortCriticalText）を Bundle で渡す互換方式にした。古い OS では無害に無視される。進捗は標準テンプレートの setProgress で表し、API 36 専用の ProgressStyle は使っていない。
+  - Samsung の Now Bar は MediaSession／メディア通知経路でも再生操作を拾うため、通知本体は昇格可能な標準形式にしつつ、並行して MediaSession を維持する二本立てにした。Now Bar／ロック画面への実際の表示は端末側の条件で決まるため、静的検証では保証できない。
+- 実装した形:
+  - 再生開始で通知が出る。タイトルは曲名、本文はアーティスト — アルバム（無い場合は「再生中／一時停止中」）、副文に再生状態、ジャケットがあれば大アイコン（最大512pxへ縮小してキャッシュし、Binder のサイズ制限を避ける。非同期読み込みで後から届いた場合は定期更新で拾う）。
+  - 操作は前へ／再生・一時停止（状態で切替）／次への3件。通知をタップするとアプリへ戻り、再生中の曲があれば DAP画面を開く（onNewIntent の open_dap 経由。プロセスが死んでいた場合は通常起動でアプリが開く）。
+  - 進捗バーは再生位置／曲長。再生中は既存の信号経路ティッカー（約2秒周期）から1秒スロットルで更新し、ジャケットの遅着もここで反映される。一時停止中は定期更新を止め、通知は一時停止状態のまま残る。
+  - ライブ通知への昇格要求（requestPromotedOngoing＋残り時間の shortCriticalText）は実際に再生中の時だけ付ける。一時停止中は進行中の活動ではないため昇格要求を外し、通常の継続通知として残す。
+  - 曲が変わる時は、旧プレイヤーを解放する前に次曲のメタデータで通知を更新し、遷移中はサービスを止めない（keepAliveTransition）。通知の消滅・再出現のちらつきを無くした。初回再生では準備完了まで通知を出さない。同期的な準備失敗では遷移を解除して通知を消す。
+  - 停止（ミニプレイヤーの✕、キュー終端、MediaSession の停止）でサービスごと通知が消える。何も再生していない時は通知を出さない。ユーザーが通知を消した場合は deleteIntent で記録し、定期更新で即座に再投稿しない（再生・一時停止・曲変更などの明示操作で再び出る）。
+  - 更新は、サービスが既に動いている場合は同一プロセス内の直接更新（refreshNotification）で行い、バックグラウンドで startForegroundService が拒否される経路を避けた。サービス未起動の時だけ startForegroundService で開始する。API 29 以降は mediaPlayback 型を明示して startForeground する。
+  - MediaSession をサービス側に新設し、メタデータ（曲名・アーティスト・アルバム・曲長・ジャケット）と再生状態（再生／一時停止・位置・速度・対応操作）を同期する。コールバック（再生・一時停止・次へ・前へ・停止・シーク）は MainActivity の既存操作へ接続した。ただし通知本体には MediaStyle を付けていない（昇格対象外になるため）。
+  - サイレントDAPとの関係: サイレントDAPは通知／着信／アラーム音量を下げる機能で、音楽再生自体は止めない。通知は既存の低重要度・無音チャンネル「再生」のまま、再生状態をそのまま反映する選択にした。サイレントDAPの意味論は変えていない。
+- 変更内容（差分詳細）:
+  - AndroidManifest.xml: uses-permission を1件追加した（android.permission.POST_PROMOTED_NOTIFICATIONS）。既存の POST_NOTIFICATIONS／FOREGROUND_SERVICE／FOREGROUND_SERVICE_MEDIA_PLAYBACK と PlaybackService 宣言（exported=false、foregroundServiceType=mediaPlayback）は無変更。サービス宣言の追加・変更は無い。
+  - PlaybackService.smali: 全面書き換え。静的状態（sTitle／sArtist／sAlbum／sPlaying／sPositionMs／sDurationMs／sArtwork／sDismissed）、registerActivity／unregisterActivity（WeakReference）、refreshNotification／postNotification、ensureChannel、ensureMediaSession、buildNotification、servicePendingIntent、updateMediaSession、scaledArtwork、formatTime、nonEmpty、onCreate／onStartCommand／onDestroy を持つ。アクションは UPDATE／TOGGLE／NEXT／PREVIOUS／STOP／DISMISSED の6種で、PendingIntent は immutable＋update-current。
+  - PlaybackService$1.smali: 新規ファイル1件。MediaSession.Callback の匿名クラス（onPlay／onPause／onSkipToNext／onSkipToPrevious／onStop／onSeekTo）。
+  - MainActivity.smali: POLISH_VERSION を "v119" へ。新規フィールド keepAliveTransition:Z と lastLiveNotificationUpdate:J。新規メソッド maybeUpdateLiveNotification、notificationTogglePlay（遷移中は無効）、notificationNext、notificationPrevious、notificationStop、notificationSeekTo、onNewIntent。startKeepAlive を曲名のみの保持開始から、メタデータ・状態・位置・ジャケットを集めて通知を更新する処理へ書き換えた。stopKeepAlive は遷移中だけ停止を見送る。setPlayUi は再生・一時停止の両方で通知を更新する（停止時は currentInfo が先に消えるため再生成しない）。playAt は旧プレイヤー解放前に遷移を開始して次曲表示へ切り替え、準備失敗時は遷移解除と通知消去を行う。stopPlayback と onDestroy は遷移を解除してから解放し、onDestroy は Activity 登録も外す。onCreate で Activity を登録する。updateSignalPath の末尾から定期更新を呼ぶ。
+  - 新規ファイルは PlaybackService$1.smali の1件のみ。新規クラスはその1件（MediaSession.Callback）。リソース・アイコン・設定画面の行構成は無変更。
+- 変更しなかったもの: ミニプレイヤーと DAP画面の見た目・操作、再生エンジン（MediaPlayer の所有とキュー／リピート／シャッフル／シークの意味論）、サイレントDAPの音量制御、表示オプション、アニメーション周り、ホーム構築、設定の保存キー。カスタムアイコンは本ビルドにも入れていない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v118 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v118 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。aapt の権限一覧で POST_PROMOTED_NOTIFICATIONS の追加を確認した。zipalign 検証 OK。ビルド済み v119 の再展開と v118 の再展開のツリー全体 diff は、AndroidManifest.xml（POST_PROMOTED_NOTIFICATIONS の1行追加のみ）、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（上記の変更のみ）、PlaybackService.smali（全面書き換え）、新規 PlaybackService$1.smali で、本回の変更と完全一致することを確認した。実機での通知表示・Now Bar／ライブ通知への昇格は未確認で、端末側の条件に依存する。
+- ビルド: MelodyFiles_3.2_polish-v119.apk（184,114 bytes、SHA-256 4ffbf497c47f634e8822c2cf8a768528be559ef25699eafcfc6dadbbffd5d5fa）。上限 5MB 内。上書き元は v118（実機確認済）。不具合時は v118 が正常版。
+- 実機確認ポイント: 再生中に通知が出るか。通知の再生・一時停止・次へ・前へが効くか。曲が変わると通知も変わるか。停止で通知が消えるか。設定画面のバージョン行が「v119」になっているか。あわせて、通知にジャケットと進捗が出るか、タップで DAP画面へ戻るか、ロック画面／Now Bar に出るか。
+- 実行回数カウンタ: 174 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約180KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。

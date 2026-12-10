@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v118"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v119"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -402,6 +402,10 @@
 .field private lastLyricIndex:I
 
 .field private lastSignalUpdate:J
+
+.field private keepAliveTransition:Z
+
+.field private lastLiveNotificationUpdate:J
 
 .field private listView:Landroid/widget/ListView;
 
@@ -20917,6 +20921,17 @@
 
     .line 2252
     :cond_2
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v0, :mf_no_transition
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    :mf_no_transition
     :try_start_0
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
 
@@ -20976,6 +20991,12 @@
     .line 2290
     :catch_0
     move-exception p1
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->stopKeepAlive()V
 
     .line 2291
     new-instance v0, Ljava/lang/StringBuilder;
@@ -21898,51 +21919,138 @@
 .end method
 
 .method private startKeepAlive()V
-    .locals 3
+    .locals 8
 
-    :try_start_ka0
+    :try_start_0
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->registerActivity(Ljp/melodyfiles/app/MainActivity;)V
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
 
-    if-eqz v0, :cond_ka_title_done
-
-    iget-object v1, v0, Ljp/melodyfiles/app/AudioInfo;->title:Ljava/lang/String;
-
-    if-eqz v1, :cond_ka_file
-
-    invoke-virtual {v1}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    if-nez v2, :cond_ka_set
-
-    :cond_ka_file
-    iget-object v0, v0, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
-
-    if-eqz v0, :cond_ka_title_done
-
-    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_ka_title_done
-
-    :cond_ka_set
-    sput-object v1, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
-
-    :cond_ka_title_done
-    new-instance v0, Landroid/content/Intent;
-
-    const-class v1, Ljp/melodyfiles/app/PlaybackService;
-
-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
-    :try_end_ka0
-    .catch Ljava/lang/Exception; {:try_start_ka0 .. :try_end_ka0} :catch_ka0
+    if-nez v0, :cond_info
 
     return-void
 
-    :catch_ka0
+    :cond_info
+    invoke-virtual {v0}, Ljp/melodyfiles/app/AudioInfo;->displayTitle()Ljava/lang/String;
+
+    move-result-object v1
+
+    sput-object v1, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
+
+    iget-object v1, v0, Ljp/melodyfiles/app/AudioInfo;->artist:Ljava/lang/String;
+
+    sput-object v1, Ljp/melodyfiles/app/PlaybackService;->sArtist:Ljava/lang/String;
+
+    iget-object v1, v0, Ljp/melodyfiles/app/AudioInfo;->album:Ljava/lang/String;
+
+    sput-object v1, Ljp/melodyfiles/app/PlaybackService;->sAlbum:Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    iget-object v1, v0, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
+
+    if-eqz v1, :cond_art_done
+
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->artworkFor(Ljava/io/File;Ljava/lang/String;)Landroid/graphics/Bitmap;
+
+    move-result-object v2
+
+    :cond_art_done
+    sput-object v2, Ljp/melodyfiles/app/PlaybackService;->sArtwork:Landroid/graphics/Bitmap;
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    iget-wide v6, v0, Ljp/melodyfiles/app/AudioInfo;->durationMs:J
+
+    long-to-int v5, v6
+
+    if-gtz v5, :cond_duration_ok
+
+    const/4 v5, 0x0
+
+    :cond_duration_ok
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
+    if-nez v6, :cond_state_done
+
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v6, :cond_state_done
+
+    :try_start_player
+    invoke-virtual {v6}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v3
+
+    invoke-virtual {v6}, Landroid/media/MediaPlayer;->getCurrentPosition()I
+
+    move-result v4
+
+    invoke-virtual {v6}, Landroid/media/MediaPlayer;->getDuration()I
+
+    move-result v6
+
+    if-lez v6, :cond_player_done
+
+    move v5, v6
+    :try_end_player
+    .catch Ljava/lang/Exception; {:try_start_player .. :try_end_player} :catch_player
+
+    goto :cond_state_done
+
+    :catch_player
+    move-exception v6
+
+    :cond_player_done
+    :cond_state_done
+    sput-boolean v3, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    sput v4, Ljp/melodyfiles/app/PlaybackService;->sPositionMs:I
+
+    sput v5, Ljp/melodyfiles/app/PlaybackService;->sDurationMs:I
+
+    const/4 v6, 0x0
+
+    sput-boolean v6, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->refreshNotification()Z
+
+    move-result v6
+
+    if-nez v6, :cond_notification_updated
+
+    new-instance v7, Landroid/content/Intent;
+
+    const-class v6, Ljp/melodyfiles/app/PlaybackService;
+
+    invoke-direct {v7, p0, v6}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const-string v6, "jp.melodyfiles.app.action.UPDATE_PLAYBACK"
+
+    invoke-virtual {v7, v6}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v7
+
+    invoke-virtual {p0, v7}, Landroid/content/Context;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
+
+    :cond_notification_updated
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Ljp/melodyfiles/app/MainActivity;->lastLiveNotificationUpdate:J
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
     move-exception v0
 
     return-void
@@ -21951,6 +22059,14 @@
 .method private stopKeepAlive()V
     .locals 2
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
+    if-eqz v0, :cond_stop_service
+
+    return-void
+
+    :cond_stop_service
+    .line 2688
     :try_start_ks0
     new-instance v0, Landroid/content/Intent;
 
@@ -21966,6 +22082,185 @@
 
     :catch_ks0
     move-exception v0
+
+    return-void
+.end method
+
+.method private maybeUpdateLiveNotification()V
+    .locals 5
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-nez v0, :cond_info
+
+    return-void
+
+    :cond_info
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
+
+    if-eqz v0, :cond_not_dismissed
+
+    return-void
+
+    :cond_not_dismissed
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-nez v0, :cond_player
+
+    return-void
+
+    :cond_player
+    :try_start_0
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    if-nez v0, :cond_playing
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+
+    :cond_playing
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    iget-wide v2, p0, Ljp/melodyfiles/app/MainActivity;->lastLiveNotificationUpdate:J
+
+    sub-long v0, v0, v2
+
+    const-wide/16 v2, 0x3e8
+
+    cmp-long v4, v0, v2
+
+    if-gtz v4, :cond_due
+
+    return-void
+
+    :cond_due
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    return-void
+.end method
+
+.method public notificationTogglePlay()V
+    .locals 1
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
+    if-eqz v0, :cond_toggle
+
+    return-void
+
+    :cond_toggle
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->togglePlay()V
+
+    return-void
+.end method
+
+.method public notificationNext()V
+    .locals 2
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->playRelative(IZ)V
+
+    return-void
+.end method
+
+.method public notificationPrevious()V
+    .locals 2
+
+    const/4 v0, -0x1
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->playRelative(IZ)V
+
+    return-void
+.end method
+
+.method public notificationStop()V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->stopPlayback()V
+
+    return-void
+.end method
+
+.method public notificationSeekTo(J)V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-nez v0, :cond_player
+
+    return-void
+
+    :cond_player
+    :try_start_0
+    long-to-int v1, p1
+
+    if-gez v1, :cond_position_ok
+
+    const/4 v1, 0x0
+
+    :cond_position_ok
+    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->seekTo(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method protected onNewIntent(Landroid/content/Intent;)V
+    .locals 2
+
+    invoke-super {p0, p1}, Landroid/app/Activity;->onNewIntent(Landroid/content/Intent;)V
+
+    invoke-virtual {p0, p1}, Landroid/app/Activity;->setIntent(Landroid/content/Intent;)V
+
+    if-nez p1, :cond_intent
+
+    return-void
+
+    :cond_intent
+    const-string v0, "jp.melodyfiles.app.extra.OPEN_DAP"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-nez v0, :cond_open
+
+    return-void
+
+    :cond_open
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-nez v0, :cond_current
+
+    return-void
+
+    :cond_current
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openDap()V
 
     return-void
 .end method
@@ -22787,11 +23082,14 @@
 .method private setPlayUi(Z)V
     .locals 4
 
-    if-eqz p1, :mf_keepalive_skip
+    if-eqz p1, :mf_keepalive_update
 
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
+    :mf_keepalive_update
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
-
-    :mf_keepalive_skip
     .line 2296
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->playButton:Landroid/widget/Button;
 
@@ -29310,6 +29608,10 @@
     .locals 5
 
     .line 2321
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
 
     .line 2322
@@ -31670,7 +31972,10 @@
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 2413
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->maybeUpdateLiveNotification()V
+
     return-void
+
 .end method
 
 .method private updateSilentButton()V
@@ -36991,6 +37296,8 @@
     .line 268
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->registerActivity(Ljp/melodyfiles/app/MainActivity;)V
+
     .line 269
     const-string p1, "melody"
 
@@ -38932,7 +39239,13 @@
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
     .line 2727
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->unregisterActivity(Ljp/melodyfiles/app/MainActivity;)V
 
     .line 2728
     invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
