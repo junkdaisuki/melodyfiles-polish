@@ -1251,6 +1251,18 @@
     invoke-virtual {p1, p3, p2}, Landroid/media/MediaMetadata$Builder;->putBitmap(Ljava/lang/String;Landroid/graphics/Bitmap;)Landroid/media/MediaMetadata$Builder;
 
     :cond_1
+    const-string p3, "android.media.metadata.USER_RATING"
+
+    sget-boolean p2, Ljp/melodyfiles/app/PlaybackService;->sFavorite:Z
+
+    invoke-static {p2}, Landroid/media/Rating;->newHeartRating(Z)Landroid/media/Rating;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p3, p2}, Landroid/media/MediaMetadata$Builder;->putRating(Ljava/lang/String;Landroid/media/Rating;)Landroid/media/MediaMetadata$Builder;
+
+    move-result-object p1
+
     iget-object p2, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
 
     invoke-virtual {p1}, Landroid/media/MediaMetadata$Builder;->build()Landroid/media/MediaMetadata;
@@ -1259,7 +1271,7 @@
 
     invoke-virtual {p2, p1}, Landroid/media/session/MediaSession;->setMetadata(Landroid/media/MediaMetadata;)V
 
-    const-wide/32 p1, 0x60337
+    const-wide/32 p1, 0xc03b7
 
     new-instance p3, Landroid/media/session/PlaybackState$Builder;
 
