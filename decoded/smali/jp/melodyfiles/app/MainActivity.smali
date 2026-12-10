@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.1"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -8133,311 +8133,6 @@
     .line 677
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 698
-    const-string v2, "DAP / \u8a2d\u5b9a"
-
-    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->sectionHeaderL(Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 699
-    const/high16 v2, -0x1000000
-
-    const/16 v3, -0x4d00
-
-    const-string v4, "DAP\u518d\u751f\u753b\u9762\u3092\u958b\u304f"
-
-    const/4 v5, 0x0
-
-    invoke-static {v0, v4, v2, v3, v5}, Ljp/melodyfiles/app/Ui;->button(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/Button;
-
-    move-result-object v2
-
-    .line 700
-    const/high16 v3, 0x41600000    # 14.0f
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setTextSize(F)V
-
-    .line 701
-    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda51;
-
-    invoke-direct {v3, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda51;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 702
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    .line 703
-    const/16 v4, 0x30
-
-    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    const/4 v5, -0x1
-
-    invoke-direct {v3, v5, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 702
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 705
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 706
-    const/4 v3, 0x0
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 707
-    const/16 v3, 0x10
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 708
-    const/high16 v3, 0x41400000    # 12.0f
-
-    const v4, -0x1f1f20
-
-    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->darkStroke(I)I
-
-    move-result v4
-
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    invoke-static {v0, v5, v4, v3, v6}, Ljp/melodyfiles/app/Ui;->roundedStroke(Landroid/content/Context;IIFF)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v4
-
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 709
-    const/16 v3, 0xc
-
-    invoke-direct {v0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    const/16 v6, 0xa
-
-    invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v7
-
-    invoke-direct {v0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v3
-
-    invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v8
-
-    invoke-virtual {v2, v4, v7, v3, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 710
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x2
-
-    invoke-direct {v3, v5, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 712
-    const/16 v4, 0x8
-
-    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v5
-
-    iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 713
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 714
-    new-instance v3, Landroid/widget/LinearLayout;
-
-    invoke-direct {v3, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 715
-    const/4 v4, 0x1
-
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 716
-    const-string v4, "\u30b5\u30a4\u30ec\u30f3\u30c8DAP\u30e2\u30fc\u30c9"
-
-    const v5, -0xdededf
-
-    const/high16 v6, 0x41600000    # 14.0f
-
-    invoke-direct {v0, v4, v6, v5}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 717
-    const/high16 v4, 0x41300000    # 11.0f
-
-    const v5, -0x8a8a8b
-
-    invoke-direct {v0, v13, v4, v5}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    iput-object v4, v0, Ljp/melodyfiles/app/MainActivity;->silentDesc:Landroid/widget/TextView;
-
-    .line 718
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 719
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const/4 v6, -0x2
-
-    const/4 v7, 0x0
-
-    invoke-direct {v4, v7, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 720
-    new-instance v3, Landroid/widget/TextView;
-
-    invoke-direct {v3, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v3, v0, Ljp/melodyfiles/app/MainActivity;->silentChip:Landroid/widget/TextView;
-
-    .line 721
-    const/high16 v4, 0x41400000    # 12.0f
-
-    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 722
-    iget-object v3, v0, Ljp/melodyfiles/app/MainActivity;->silentChip:Landroid/widget/TextView;
-
-    const/16 v4, 0x11
-
-    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 723
-    iget-object v3, v0, Ljp/melodyfiles/app/MainActivity;->silentChip:Landroid/widget/TextView;
-
-    const/16 v4, 0xa
-
-    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v5
-
-    const/4 v6, 0x4
-
-    invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v7
-
-    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v6
-
-    invoke-virtual {v3, v5, v7, v4, v6}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 724
-    iget-object v3, v0, Ljp/melodyfiles/app/MainActivity;->silentChip:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 725
-    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda52;
-
-    invoke-direct {v3, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda52;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 726
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 727
-    invoke-direct/range {p0 .. p0}, Ljp/melodyfiles/app/MainActivity;->updateSilentButton()V
-
-    .line 728
-    const-string v2, "\u30db\u30fc\u30e0\u30a2\u30d7\u30ea\u3068\u3057\u3066\u8a2d\u5b9a (DAP\u30e2\u30fc\u30c9)"
-
-    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->btnLight(Ljava/lang/String;)Landroid/widget/Button;
-
-    move-result-object v2
-
-    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->darkBtnStroke(Landroid/widget/Button;)V
-
-    .line 729
-    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda53;
-
-    invoke-direct {v3, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda53;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 730
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x1
-
-    const/4 v5, -0x2
-
-    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 732
-    const/16 v4, 0x8
-
-    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 733
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 734
-    const-string v2, "\u3053\u306e\u30a2\u30d7\u30ea\u306f\u30db\u30fc\u30e0\u30a2\u30d7\u30ea\u3068\u3057\u3066\u3082\u9078\u3079\u307e\u3059\u3002\u7aef\u672b\u3092DAP\u5c02\u7528\u6a5f\u306e\u3088\u3046\u306b\u4f7f\u3044\u305f\u3044\u3068\u304d\u306b\u3069\u3046\u305e\u3002"
-
-    const/high16 v3, 0x41300000    # 11.0f
-
-    const v4, -0x8a8a8b
-
-    invoke-direct {v0, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    .line 735
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x1
-
-    const/4 v5, -0x2
-
-    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 737
-    const/4 v4, 0x6
-
-    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 738
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 740
     new-instance v2, Landroid/widget/ScrollView;
@@ -25333,6 +25028,30 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    const-string v1, "DAP再生画面を開く"
+
+    const-string v2, "›"
+
+    const/16 v3, 0xb
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "ホームアプリとして設定 (DAPモード)"
+
+    const-string v2, "›"
+
+    const/16 v3, 0xc
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
     if-eqz v1, :cond_set_mat_off
@@ -25505,6 +25224,14 @@
 
     if-eq p1, v0, :cond_sr_color
 
+    const/16 v0, 0xb
+
+    if-eq p1, v0, :cond_sr_dap
+
+    const/16 v0, 0xc
+
+    if-eq p1, v0, :cond_sr_homeapp
+
     return-void
 
     :cond_sr_ext
@@ -25577,6 +25304,30 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleColorMode()V
 
     goto :goto_sr_refresh
+
+    :cond_sr_dap
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :cond_sr_dap_go
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_sr_dap_go
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openDap()V
+
+    return-void
+
+    :cond_sr_homeapp
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :cond_sr_homeapp_go
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_sr_homeapp_go
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openHomeSettings()V
+
+    return-void
 
     :goto_sr_refresh
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
