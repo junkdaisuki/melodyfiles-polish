@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v117.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v117.5"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -6586,7 +6586,7 @@
     goto :dap_top_done
 
     :dap_top_land
-    const/16 v6, 0x14
+    const/4 v6, 0x6
 
     :dap_top_done
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -6691,8 +6691,28 @@
 
     move-result v14
 
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v10
+
+    iget v15, v10, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    iget v10, v10, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    if-gt v15, v10, :dap_c_clh_land
+
     const/16 v15, 0x24
 
+    goto :dap_c_clh_done
+
+    :dap_c_clh_land
+    const/16 v15, 0x1e
+
+    :dap_c_clh_done
     invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v15
@@ -6909,7 +6929,7 @@
     goto :dap_art_top_done
 
     :dap_art_top_land
-    const/16 v5, 0x10
+    const/16 v5, 0xa
 
     :dap_art_top_done
     invoke-direct {v0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -7217,8 +7237,18 @@
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
+    iget-boolean v15, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v15, :dap_c_seekh_land
+
     const/16 v15, 0x20
 
+    goto :dap_c_seekh_done
+
+    :dap_c_seekh_land
+    const/16 v15, 0x18
+
+    :dap_c_seekh_done
     invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v15
@@ -7280,7 +7310,7 @@
 
     :dap_c_cm_land
 
-    const/4 v15, 0x4
+    const/4 v15, 0x2
 
     :dap_c_cm_done
 
@@ -7341,13 +7371,25 @@
 
     new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
+    iget-boolean v14, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v14, :dap_c_sh_land
+
     const/16 v14, 0x40
 
+    const/16 v15, 0x30
+
+    goto :dap_c_sh_done
+
+    :dap_c_sh_land
+    const/16 v14, 0x3c
+
+    const/16 v15, 0x2a
+
+    :dap_c_sh_done
     invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v14
-
-    const/16 v15, 0x30
 
     invoke-direct {v0, v15}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -7370,7 +7412,7 @@
 
     :dap_c_pv_land
 
-    const/16 v14, 0x2c
+    const/16 v14, 0x26
 
     :dap_c_pv_done
 
@@ -7402,7 +7444,7 @@
 
     :dap_c_pl_land
 
-    const/16 v9, 0x34
+    const/16 v9, 0x2c
 
     :dap_c_pl_done
 
@@ -7561,13 +7603,25 @@
     .line 1224
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
+    iget-boolean v7, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v7, :dap_c_rp_land
+
     const/16 v7, 0x40
 
+    const/16 v8, 0x30
+
+    goto :dap_c_rp_done
+
+    :dap_c_rp_land
+    const/16 v7, 0x3c
+
+    const/16 v8, 0x2a
+
+    :dap_c_rp_done
     invoke-direct {v0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v7
-
-    const/16 v8, 0x30
 
     invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -7650,7 +7704,7 @@
 
     :dap_c_km_land
 
-    const/4 v6, 0x4
+    const/4 v6, 0x2
 
     :dap_c_km_done
 
@@ -7714,13 +7768,25 @@
     .line 1248
     iget-object v3, v0, Ljp/melodyfiles/app/MainActivity;->dapSignal:Landroid/widget/TextView;
 
+    iget-boolean v4, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
+
+    if-eqz v4, :dap_c_sig_land
+
     const/16 v4, 0x8
 
+    const/16 v5, 0xa
+
+    goto :dap_c_sig_done
+
+    :dap_c_sig_land
+    const/4 v4, 0x4
+
+    const/4 v5, 0x6
+
+    :dap_c_sig_done
     invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v4
-
-    const/16 v5, 0xa
 
     invoke-direct {v0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
