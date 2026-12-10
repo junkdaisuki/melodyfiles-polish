@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.4"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -2208,6 +2208,23 @@
     const p1, -0xe0e0e1
 
     :dmc_done
+    return p1
+.end method
+
+.method private darkStroke(I)I
+    .locals 1
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v0, :ds_keep
+
+    const v0, -0x1f1f20
+
+    if-ne p1, v0, :ds_keep
+
+    const p1, -0xb2b2b3
+
+    :ds_keep
     return p1
 .end method
 
@@ -6828,6 +6845,10 @@
 
     move-result v10
 
+    invoke-direct {v0, v10}, Ljp/melodyfiles/app/MainActivity;->darkStroke(I)I
+
+    move-result v10
+
     sget-boolean v11, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
     if-eqz v11, :mat_card1_legacy
@@ -7476,6 +7497,10 @@
 
     move-result v7
 
+    invoke-direct {v0, v7}, Ljp/melodyfiles/app/MainActivity;->darkStroke(I)I
+
+    move-result v7
+
     sget-boolean v8, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
     if-eqz v8, :mat_card2_legacy
@@ -7922,6 +7947,10 @@
     const/high16 v3, 0x41400000    # 12.0f
 
     const v4, -0x1f1f20
+
+    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->darkStroke(I)I
+
+    move-result v4
 
     const/high16 v6, 0x3f800000    # 1.0f
 
@@ -20354,6 +20383,10 @@
     .line 1507
     const v6, -0x1f1f20
 
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->darkStroke(I)I
+
+    move-result v6
+
     const/4 v7, -0x1
 
     const/high16 v8, 0x3f800000    # 1.0f
@@ -20774,6 +20807,10 @@
 
     .line 2822
     const v6, -0x1f1f20
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->darkStroke(I)I
+
+    move-result v6
 
     const/4 v7, -0x1
 

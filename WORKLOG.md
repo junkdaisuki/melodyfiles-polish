@@ -2889,3 +2889,30 @@
 - ビルド: MelodyFiles_3.2_polish-v114.3.apk（171,826 bytes、SHA-256 f23660e5ab137ead5742f757ab179b9c9be4772f8866a3833598705cc3c0e881）。上限 5MB 内。不具合時は v114.2 が正常版。
 - 実機確認ポイント: 名前の非常に長いファイルをコピー（または切り取り）して、貼り付けバーの高さとボタン位置が短い名前のときと変わらないか。長い名前が1行で省略表示されるか。短い名前のときの見た目が従来通りか。貼り付けとクリアが従来通り効くか。設定画面のバージョン行が「v114.3」になっているか。
 - 実行回数カウンタ: 136 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約168KB、上限 5MB 内。次回（実行137）はライブ通知（実現可否から）。実行138・139 は検索改善。
+- GitHub スナップショット: junkdaisuki/melodyfiles-polish（main）へ push 済み。コミット 3f8720378c9cdaa4ff9c0c3aabe2fcac63ee304b（親 e1606acf0cb2a0c2b4f364fc780a596b158a3a2d、送信前に head 一致を確認）。230パス、新規ファイルなし。同期記録は91件目として追記した。
+
+## 実機報告: v114.3 確認OK＋ダーク時の枠線が強い（2026-12-10 10:11、スクリーンショットあり）
+- ユーザー確認「機能はすべて問題なかった」: 実行136 の貼り付けバーの長名ずれ修正は解消。実機確認済は v114.3 になった。
+- 新規指摘（同報告、スクリーンショット workspace/user/files/1000018965_0_y9lv.jpg）: ダークモード時に枠の輪郭がしっかりし過ぎている。ホームのタイルとストレージカードの枠線が明るい白／薄色で描かれ、暗い背景に対して硬く浮いて見える。
+
+## 実行137（2026-12-10）: ダークモードの枠線を弱める → v114.4
+- 版数: 修正のみのため v114.4。POLISH_VERSION は恒常ルールに従い "v114.4" へ更新した。
+- 機構の特定:
+  - ホームのタイル／ストレージカード／下段ボタン行カード／ブックマーク行／プレイリスト行は、いずれも Ui.roundedStroke（fill 白 #FFFFFF、stroke #E0E0E0=-0x1f1f20、幅 1dp、角丸 12〜14dp）で生成される GradientDrawable を背景に持つ。生成は常時ライト色で行われ、ダーク化は表示後に applyDarkTree() が走査して行う。
+  - applyDarkTree() は GradientDrawable の塗り色（setColor）と TextView の文字色を darkMappedColor() で対応付けるが、枠線色（stroke）には一切触れない。GradientDrawable には API 29 未満で stroke 色の getter が無く、走査側では元の枠色を読めないため、#E0E0E0 の明るい枠だけが変換されずに残っていた。これが「輪郭が強すぎる」の実体。
+- 修正（MainActivity.smali のみ）:
+  - 新規ヘルパー darkStroke(I)I を追加した。darkMode のときだけ、入力色が #E0E0E0（-0x1f1f20）なら #4D4D4D（-0xb2b2b3、ダーク時の区切り線と同系で darkMappedColor の #E0E0E0 対応先と同値）へ置き換え、それ以外とライト時は入力をそのまま返す。塗り色・文字色・角丸・枠の幅は一切変更していない。
+  - 適用箇所は枠を持つカードの生成点5か所: (1) buildHomePanel のストレージカード（matOutlineVar の直後）、(2) buildHomePanel のカテゴリタイル（同）、(3) buildHomePanel の下段ボタン行カード、(4) refreshBookmarks のブックマーク行、(5) refreshPlaylists のプレイリスト行。いずれも roundedStroke へ渡す stroke 引数を darkStroke() 経由にした。ホームは再構築（起動時・回転・モード切替時の applyDesignLive 経由）で生成し直されるため、生成時判定で切替にも追従する。
+  - 新しいダーク枠色は #4D4D4D。枠は消さず、カードの分離は保たれる。
+- 点検した他の面（同型の枠の有無）:
+  - 設定／拡張機能ダイアログの枠: applyDarkDialogFrame／applyDialogShape は Ui.rounded（stroke 無し）か ColorDrawable で枠線自体が無い。変更なし。
+  - ポップアップ（⋮オーバーフロー／選択バー「その他」）: コンテナ背景は Ui.rounded（stroke 無し）で、ダーク時は塗りを #1F1F1F へ差し替える既存分岐のみ。枠線は無い。変更なし。
+  - 閲覧の chrome ボタン（styleChromeButton）: ダーク分岐（isDarkUi 時）は塗り #1B1B1B＋アンバー文字で Ui.rounded（stroke 無し）を使う。明るい枠は無い。変更なし。
+  - 一覧／グリッド行（FileAdapter）: roundedStroke の使用はアンバー #FFB300 のバッジのみ（意図したアクセント色で、ダークでも従来通り）。行の区切り線は既存のダーク対応済み。変更なし。
+  - DAP パネル（buildDapPanel）: 枠色は元々 #262626 の暗色で両モード共通の専用画面。変更なし。
+  - テキストパネル（buildTextPanel）の入力欄: 塗り #FAFAFA＋枠 #E0E0E0 で、パネル自体が両モードともライト基調の面であり、面の中で色が整合している。変更なし。
+  - Material 用 applyMaterialOverrides の roundedStroke: ダーク時は従来通り適用されない経路で、ライト時の枠は従来通り。変更なし。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v114.3 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.3 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v114.3 との再展開差分は MainActivity.smali と apktool.yml、署名ファイルのみで、差分内容は本回の変更（POLISH_VERSION、新規 darkStroke、生成点5か所への darkStroke 経由の挿入）と完全一致することを確認した。カスタムアイコンは本ビルドにも入れていない。実機での見た目は未確認。
+- ビルド: MelodyFiles_3.2_polish-v114.4.apk（171,826 bytes、SHA-256 14ce7bd1330ee0c8436e7a37619ebe40f0134976cd3e249a4baa4008de9e1bce）。上限 5MB 内。不具合時は v114.3 が正常版。
+- 実機確認ポイント: ダークモードのホームで、タイルとストレージカードの枠線が弱くなってもカードとして分かれて見えるか。ブックマーク／プレイリスト行と下段ボタン行カードの枠も同様に弱くなっているか。ライトモードの枠線が従来通りか。設定画面のバージョン行が「v114.4」になっているか。
+- 実行回数カウンタ: 137 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約168KB、上限 5MB 内。次回（実行138）はライブ通知（実現可否から）。実行139・140 は検索改善。
