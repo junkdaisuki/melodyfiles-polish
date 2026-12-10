@@ -4275,3 +4275,30 @@
 - ビルド: MelodyFiles_3.2_polish-v122.2.apk（192,717 bytes、SHA-256 51241b80c098eae15e92a403a78e9620fad682f9f2aa2799be40888ed7006cb5）。上限 5MB 内。上書き元は v122.1。不具合時は v122.1 が正常版（実機確認済）。
 - 実機確認ポイント: モジュール行を長押しすると「「<名前>」を削除しますか？」の画面が出るか。削除すると一覧から消えて、再起動しても戻らないか。サンプルプラグインも消せるか。通常タップの ON/OFF は従来通りか。設定画面のバージョン行が「v122.2」になっているか。
 - 実行回数カウンタ: 194 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約188KB、上限 5MB 内。本回は実機報告への割り込み対応。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行194分）: 送信前にリモート head が実行193の f869caac0506468a4813c8b202b212b9da789c12 のままであることを list_commits で確認して push した。新 head は a581a7f4fc4cdb6c656799b0301290f3a4938e36（247パス、新規 ExtDeleteListener を含む）。同期記録は150件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機確認: v122.2 拡張機能の長押し削除（2026-12-11 01:31）
+- ユーザー報告: 「ちゃんと動いたよ♪」。v122.2 は実機確認済みとする（実機確認済は v122.1 から v122.2 へ前進）。あわせて「じゃあおやすみ、6時40分から再開お願い」。
+
+## 実行195（2026-12-11）: MangaPDFをプラグイン化 → v123
+- 版数: 新機能のため v123。POLISH_VERSION は恒常ルールに従い "v123" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- プラグイン形式の決定:
+  - 従来の仕組みは、定義JSON（id/name/desc/plugin/entry）＋jar（classes.dex入り、DexClassLoaderで読み、pluginName/pluginDesc/onEnabledだけを呼ぶ）で、jarの入手経路は同梱assetsかURL取得のみだった。ファイルから追加（実行192）は定義JSONしか受け付けず、コード入りのプラグインをファイルで渡す経路が無かった。入口（画面を開く約束事）も無かった。
+  - そこで形式を次のように定めた。プラグインファイルは1ファイルのjar（zip）で、ルートに classes.dex と plugin.json（{id,name,desc,entry,version}）を含む。「ファイルから追加」はzip形式を判別して plugin.json を読み、jarを pluginDir/<id>.jar へ保存（tmp＋rename＋読み取り専用化、Android 14以降の制約対応）し、定義を plugin="local" で ext_repo_defs へ登録する。同idの再追加は定義とjarを置き換え、読み込み済みクラスキャッシュを捨てる（更新用）。idに / \ .. を含むものと予約id（thumb/size/info）は形式エラーとして何も追加しない。
+  - 約束事へ任意メソッド2件を追加した。public static void onOpen(Activity) は画面を開く入口で、持つプラグインはモジュール配列の [6]="open" として判定される。ONの間、拡張機能画面の行に「開く」ボタンが出て、⋮メニューにもプラグイン名の項目が並ぶ。public static boolean onActivityResult(Activity,int,int,Intent) は保存先フォルダ選択などの結果を受け取る（ホストが有効なプラグインへ順に渡し、trueを返した時点で止める）。
+  - 読み込みと呼び出しは全て Throwable 捕捉付きで、壊れたプラグインでアプリは落ちない（読み込み失敗・開けない場合はトースト）。
+- MangaPDFプラグイン（out/MangaPDF-plugin-v1.0.jar、12,282 bytes、SHA-256 53894e1c3694f8d560aea2d8179dc5d8114396704f0f2ca2b3bc56f809bc06d7）:
+  - ソース: plugins-src/mangapdf/jp/melodyfiles/plugin/mangapdf/MangaPdfPlugin.java。単体アプリ MangaPDF v1.4（jp.mangapdf）の変換処理を移植した。単体アプリ側は変更していない。
+  - pluginName は「MangaPDF（PDF化）」。onOpen でダイアログ画面を開く（URL貼り付け欄、開始／停止、保存先表示と選択／標準に戻す、進捗バー、状態、ログ）。保存先の選択結果は onActivityResult（要求コード 0x4D50）で受け取り、保存先はプラグイン専用の SharedPreferences（mangapdf_plugin）に保持する。
+  - 変換は v1.4 と同等: 貼った文章全体からURLを抽出して重複を除く、作品ページは momon-ga.la を先に試し画像が無ければもう一方、最大のギャラリーを選ぶ、WebPを落としてJPEG化しストリーミングPDF（1ページ1JPEG）を書く、保存先フォルダ（SAF）か標準Download（MediaStore、IS_PENDING公開）へ保存し、読み戻してサイズを確認する。ファイル名は doujin-images-moXXXX.pdf。
+  - ビルド: javac（android-34 android.jar）→ d8（--min-api 26）→ classes.dex と plugin.json を zip 化。dexdump で pluginName/pluginDesc/onEnabled/onOpen/onActivityResult が public static で入っていることを確認した。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v122.2" → "v123"）。新規フィールド overflowPlugins。モジュール配列を String[6] → String[7] に拡張（[6] は onOpen の有無）。fillPluginMeta へ onOpen 判定を追加。extRow へ ON 時の「開く」ボタンを追加。showOverflowMenu 末尾で appendPluginMenuItems を呼び、lambda$overflowPopup$213 へ 0x100 以上のコード分岐を追加。onActivityResult で dispatchPluginActivityResult へ渡す分岐を追加。importRepoFile で zip 判別を追加。showExtensionsDialog の「ファイルから追加」の説明文を変更。新規メソッド5件（appendPluginMenuItems、dispatchPluginActivityResult、extOpenByIndex、extOpenModule、importPluginPackage）。
+  - 新規ファイル: MainActivity$ExtOpenListener.smali（「開く」ボタンの受け口）、plugins-src/mangapdf/jp/melodyfiles/plugin/mangapdf/MangaPdfPlugin.java（プラグインソース）。
+  - AndroidManifest.xml は無変更（INTERNET権限は既存）。リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。プラグインjarはAPKへ同梱せず、out/ に別ファイルとして置いた。
+- 変更しなかったもの: 共有構築コード（buildBrowsePanel、buildActionBarCustomView、buildHomePanel、onCreate、buildUi）、拡張機能の追加（URL／JSONファイル）とON/OFF・長押し削除、検索モード、通知と再生、DAP画面、上部バーとステータスバーの色、単体アプリ MangaPDF。
+- 検証（オフライン）: プラグインjarの取り込み判定を再現し、plugin.json の解析、id検証、定義登録（plugin="local" で kind="plugin" になること）を通した。不正なzipは形式エラーになることも確認した。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v122.2 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v122.2 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。d8 での dex 検証 OK。再展開した v123 と v122.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、新規 ExtOpenListener のみ。メソッド単位の正規化 diff では、新規メソッド5件と、変更は buildExtModules、extRow、fillPluginMeta、importRepoFile、showExtensionsDialog、showOverflowMenu、onActivityResult、lambda$overflowPopup$213、POLISH_VERSION 行と新規フィールドのみで、本回の変更と完全一致することを確認した。実機でのプラグイン追加と変換は未確認。
+- ビルド: MelodyFiles_3.2_polish-v123.apk（192,717 bytes、SHA-256 ccaa2761750367c3a26a3022869c4a09a0dada560667b0e406fa77f1a8e64f33）。上限 5MB 内。上書き元は v122.2。不具合時は v122.2 が正常版（実機確認済）。プラグインは MangaPDF-plugin-v1.0.jar（12,282 bytes、SHA-256 53894e1c3694f8d560aea2d8179dc5d8114396704f0f2ca2b3bc56f809bc06d7）。
+- 実機確認ポイント: プラグインをファイルから追加できるか。PDF化の入口が出るか（拡張機能の「開く」と⋮メニュー）。URLからPDFができるか。設定画面のバージョン行が「v123」になっているか。
+- 実行回数カウンタ: 195 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約188KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
