@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v117.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v117.2"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -6486,6 +6486,55 @@
     return-void
 .end method
 
+.method private enableMarquee(Landroid/widget/TextView;)V
+    .locals 1
+
+    if-eqz p1, :enable_marquee_done
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    sget-object v0, Landroid/text/TextUtils$TruncateAt;->MARQUEE:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    const/4 v0, -0x1
+
+    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setMarqueeRepeatLimit(I)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setSelected(Z)V
+
+    :enable_marquee_done
+    return-void
+.end method
+
+.method private setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
+    .locals 1
+
+    if-eqz p1, :set_marquee_done
+
+    if-nez p2, :set_marquee_ready
+
+    const-string p2, ""
+
+    :set_marquee_ready
+    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setSelected(Z)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setSelected(Z)V
+
+    :set_marquee_done
+    return-void
+.end method
+
 .method private buildDapPanel()Landroid/widget/FrameLayout;
     .locals 16
 
@@ -6831,8 +6880,18 @@
     invoke-direct {v12, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1151
-    const/16 v5, 0x8
+    iget-boolean v5, v0, Ljp/melodyfiles/app/MainActivity;->dapPortrait:Z
 
+    if-eqz v5, :dap_art_top_land
+
+    const/16 v5, 0x18
+
+    goto :dap_art_top_done
+
+    :dap_art_top_land
+    const/16 v5, 0x10
+
+    :dap_art_top_done
     invoke-direct {v0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v15
@@ -6931,9 +6990,7 @@
     .line 1158
     iget-object v12, v0, Ljp/melodyfiles/app/MainActivity;->dapTitle:Landroid/widget/TextView;
 
-    sget-object v13, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v12, v13}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-direct {v0, v12}, Ljp/melodyfiles/app/MainActivity;->enableMarquee(Landroid/widget/TextView;)V
 
     .line 1159
     new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
@@ -6990,14 +7047,16 @@
     .line 1166
     iget-object v12, v0, Ljp/melodyfiles/app/MainActivity;->dapArtist:Landroid/widget/TextView;
 
-    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v12, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-direct {v0, v12}, Ljp/melodyfiles/app/MainActivity;->enableMarquee(Landroid/widget/TextView;)V
 
     .line 1167
     iget-object v6, v0, Ljp/melodyfiles/app/MainActivity;->dapArtist:Landroid/widget/TextView;
 
-    invoke-virtual {v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v12, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1168
     const/high16 v6, 0x41400000    # 12.0f
@@ -9114,14 +9173,20 @@
     .line 1013
     iget-object v12, v0, Ljp/melodyfiles/app/MainActivity;->nowPlaying:Landroid/widget/TextView;
 
-    sget-object v13, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v12, v13}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-direct {v0, v12}, Ljp/melodyfiles/app/MainActivity;->enableMarquee(Landroid/widget/TextView;)V
 
     .line 1014
     iget-object v12, v0, Ljp/melodyfiles/app/MainActivity;->nowPlaying:Landroid/widget/TextView;
 
-    invoke-virtual {v6, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v14, -0x1
+
+    const/4 v15, -0x2
+
+    invoke-direct {v13, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v6, v12, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1015
     const-string v12, ""
@@ -29117,7 +29182,7 @@
 
     const-string v4, "\u518d\u751f\u4e2d\u306e\u66f2\u306f\u3042\u308a\u307e\u305b\u3093"
 
-    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v3, v4}, Ljp/melodyfiles/app/MainActivity;->setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 2330
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->nowSpec:Landroid/widget/TextView;
@@ -30507,12 +30572,12 @@
 
     const-string v4, "\u518d\u751f\u4e2d\u306e\u66f2\u306f\u3042\u308a\u307e\u305b\u3093"
 
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v0, v4}, Ljp/melodyfiles/app/MainActivity;->setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 2442
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapArtist:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v0, v3}, Ljp/melodyfiles/app/MainActivity;->setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 2443
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapSpec:Landroid/widget/TextView;
@@ -30543,7 +30608,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v4, v0}, Ljp/melodyfiles/app/MainActivity;->setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 2450
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapArtist:Landroid/widget/TextView;
@@ -30620,7 +30685,7 @@
 
     .line 2450
     :goto_1
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v0, v3}, Ljp/melodyfiles/app/MainActivity;->setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 2452
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
@@ -34607,7 +34672,7 @@
     move-result-object v1
 
     .line 2258
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 2260
     invoke-virtual {p1}, Ljp/melodyfiles/app/AudioInfo;->specLine()Ljava/lang/String;
@@ -39194,7 +39259,7 @@
 
     move-result-object v8
 
-    invoke-virtual {v0, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0, v0, v8}, Ljp/melodyfiles/app/MainActivity;->setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     :ccx_pl_spec
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
