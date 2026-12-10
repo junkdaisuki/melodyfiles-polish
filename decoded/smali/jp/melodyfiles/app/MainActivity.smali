@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.6"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -2203,9 +2203,18 @@
     :dmc_5
     const v0, -0xf0f0e
 
-    if-ne p1, v0, :dmc_done
+    if-ne p1, v0, :dmc_6
 
     const p1, -0xe0e0e1
+
+    return p1
+
+    :dmc_6
+    const v0, -0xbdbdbe
+
+    if-ne p1, v0, :dmc_done
+
+    const p1, -0x111112
 
     :dmc_done
     return p1
@@ -2226,6 +2235,92 @@
 
     :ds_keep
     return p1
+.end method
+
+.method private darkBtnStroke(Landroid/widget/Button;)V
+    .locals 3
+
+    if-eqz p1, :dbs_done
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v0, :dbs_done
+
+    invoke-virtual {p1}, Landroid/widget/Button;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/graphics/drawable/GradientDrawable;
+
+    if-eqz v1, :dbs_done
+
+    check-cast v0, Landroid/graphics/drawable/GradientDrawable;
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    const v2, -0xb2b2b3
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    :dbs_done
+    return-void
+.end method
+
+.method private applyDarkInputs(Landroid/view/View;)V
+    .locals 4
+
+    if-eqz p1, :adi_done
+
+    instance-of v0, p1, Landroid/widget/EditText;
+
+    if-eqz v0, :adi_kids
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/widget/EditText;
+
+    const v1, -0x111112
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setTextColor(I)V
+
+    const v1, -0x555556
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHintTextColor(I)V
+
+    :adi_kids
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :adi_done
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :adi_loop
+    if-ge v2, v1, :adi_done
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDarkInputs(Landroid/view/View;)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :adi_loop
+
+    :adi_done
+    return-void
 .end method
 
 .method private applyDarkTree(Landroid/view/View;)V
@@ -2946,11 +3041,114 @@
 
     move-result-object v0
 
-    if-eqz v0, :ddf_done
+    if-eqz v0, :ddf_btn_pos
 
     const v1, -0x111112
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
+
+    :ddf_btn_pos
+    const/4 v0, -0x1
+
+    invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v0
+
+    if-eqz v0, :ddf_btn_neu
+
+    const v1, -0x111112
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
+
+    :ddf_btn_neu
+    const/4 v0, -0x3
+
+    invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v0
+
+    if-eqz v0, :ddf_msg
+
+    const v1, -0x111112
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
+
+    :ddf_msg
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v1, "message"
+
+    const-string v2, "id"
+
+    const-string v3, "android"
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :ddf_msg_legacy
+
+    invoke-virtual {p1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/widget/TextView;
+
+    if-eqz v1, :ddf_custom
+
+    check-cast v0, Landroid/widget/TextView;
+
+    const v1, -0x111112
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    goto :ddf_custom
+
+    :ddf_msg_legacy
+    const v0, 0x102000b
+
+    invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/widget/TextView;
+
+    if-eqz v1, :ddf_custom
+
+    check-cast v0, Landroid/widget/TextView;
+
+    const v1, -0x111112
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :ddf_custom
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v1, "custom"
+
+    const-string v2, "id"
+
+    const-string v3, "android"
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :ddf_done
+
+    invoke-virtual {p1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :ddf_done
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkInputs(Landroid/view/View;)V
 
     :ddf_done
     return-void
@@ -7862,6 +8060,8 @@
 
     move-result-object v2
 
+    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->darkBtnStroke(Landroid/widget/Button;)V
+
     .line 685
     new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda50;
 
@@ -8159,6 +8359,8 @@
     invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->btnLight(Ljava/lang/String;)Landroid/widget/Button;
 
     move-result-object v2
+
+    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->darkBtnStroke(Landroid/widget/Button;)V
 
     .line 729
     new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda53;
@@ -11287,6 +11489,8 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
     .line 1962
     return-void
 .end method
@@ -12187,6 +12391,8 @@
     iput-object v5, p0, Ljp/melodyfiles/app/MainActivity;->pasteDialog:Landroid/app/AlertDialog;
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteDialog()V
 
@@ -22853,6 +23059,8 @@
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
     .line 2722
     return-void
 .end method
@@ -22987,6 +23195,8 @@
     move-result-object p1
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     .line 2167
     return-void
@@ -23353,6 +23563,8 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
     .line 2690
     return-void
 
@@ -23527,6 +23739,8 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
     .line 2140
     return-void
 .end method
@@ -23587,6 +23801,8 @@
     move-result-object v0
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     .line 2866
     return-void
@@ -23830,6 +24046,8 @@
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
     .line 2198
     return-void
 .end method
@@ -23905,6 +24123,8 @@
     move-result-object p1
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     .line 2156
     return-void
@@ -24634,6 +24854,8 @@
     move-result-object p1
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     .line 1733
     return-void
@@ -26659,6 +26881,8 @@
     move-result-object v1
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
@@ -33157,6 +33381,8 @@
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
     .line 1536
     const/4 p1, 0x1
 
@@ -33444,6 +33670,10 @@
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     .line 2888
     goto :goto_0
@@ -36063,6 +36293,8 @@
     move-result-object v0
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
