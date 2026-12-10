@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v119.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v120"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -529,6 +529,14 @@
 .field private scanning:Z
 
 .field private searchBox:Landroid/widget/EditText;
+
+.field private searchRow:Landroid/widget/LinearLayout;
+
+.field private searchHistBox:Landroid/widget/LinearLayout;
+
+.field private abSearchBtn:Landroid/view/View;
+
+.field private searchMode:Z
 
 .field private seekBar:Landroid/widget/SeekBar;
 
@@ -1189,6 +1197,8 @@
     .locals 0
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyFilter()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSearchHistory()V
 
     return-void
 .end method
@@ -5468,7 +5478,109 @@
 
     iget-object v10, v0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
 
-    invoke-virtual {v2, v10, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v5, Landroid/widget/LinearLayout;
+
+    invoke-direct {v5, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v5, v0, Ljp/melodyfiles/app/MainActivity;->searchRow:Landroid/widget/LinearLayout;
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v7, 0x10
+
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    const/16 v7, 0x8
+
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    new-instance v7, Landroid/widget/TextView;
+
+    invoke-direct {v7, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v11, "\u2190"
+
+    invoke-virtual {v7, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/high16 v11, 0x41a00000    # 20.0f
+
+    invoke-virtual {v7, v11}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const v11, -0xff6978
+
+    invoke-virtual {v7, v11}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/16 v11, 0xc
+
+    invoke-direct {v0, v11}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v11
+
+    const/16 v13, 0x8
+
+    invoke-direct {v0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v13
+
+    invoke-virtual {v7, v11, v13, v11, v13}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    new-instance v11, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda231;
+
+    invoke-direct {v11, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda231;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v7, v11}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v10, v7}, Landroid/widget/EditText;->setVisibility(I)V
+
+    const/4 v7, 0x3
+
+    invoke-virtual {v10, v7}, Landroid/widget/EditText;->setImeOptions(I)V
+
+    new-instance v7, Ljp/melodyfiles/app/MainActivity$SearchEditorAction;
+
+    invoke-direct {v7, v0}, Ljp/melodyfiles/app/MainActivity$SearchEditorAction;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v10, v7}, Landroid/widget/TextView;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V
+
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v11, 0x0
+
+    const/4 v13, -0x2
+
+    const/high16 v15, 0x3f800000    # 1.0f
+
+    invoke-direct {v7, v11, v13, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v5, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v2, v5, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v5, Landroid/widget/LinearLayout;
+
+    invoke-direct {v5, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v5, v0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    const/4 v7, 0x1
+
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v7, 0x8
+
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v7, v3, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 798
     new-instance v1, Landroid/widget/LinearLayout;
@@ -24122,6 +24234,15 @@
     .line 1327
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyBrowseTheme()V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abSearchBtn:Landroid/view/View;
+
+    if-eqz v0, :sb_search_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :sb_search_done
     .line 1328
     return-void
 .end method
@@ -24640,17 +24761,15 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abSearchBtn:Landroid/view/View;
 
     if-eqz v0, :sh_search_reset_done
 
-    const-string v1, ""
-
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
-
     const/16 v1, 0x8
 
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     :sh_search_reset_done
 
@@ -37001,6 +37120,15 @@
 .method public onBackPressed()V
     .locals 2
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    if-eqz v0, :bp_search_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
+
+    return-void
+
+    :bp_search_done
     .line 1685
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
 
@@ -37750,7 +37878,9 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    const/4 v4, 0x0
+    iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->abSearchBtn:Landroid/view/View;
+
+    const/16 v4, 0x8
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
@@ -38799,32 +38929,16 @@
 
     if-nez v1, :cond_as_nav
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
 
-    if-eqz v0, :cond_as_done
+    if-nez v0, :cond_as_exit
 
-    invoke-virtual {v0}, Landroid/widget/EditText;->getVisibility()I
-
-    move-result v1
-
-    if-nez v1, :cond_as_show
-
-    const/16 v1, 0x8
-
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
-
-    const-string v1, ""
-
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->enterSearchMode()V
 
     return-void
 
-    :cond_as_show
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
-
-    invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
+    :cond_as_exit
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
 
     return-void
 
@@ -38837,17 +38951,8 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->enterSearchMode()V
 
-    if-eqz v0, :cond_as_done
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
-
-    invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
-
-    :cond_as_done
     return-void
 .end method
 
@@ -39448,11 +39553,9 @@
 
     if-eqz v0, :ccx_cap_search_done
 
-    invoke-virtual {v0}, Landroid/widget/EditText;->getVisibility()I
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
 
-    move-result v1
-
-    if-eqz v1, :ccx_cap_search_open
+    if-nez v1, :ccx_cap_search_open
 
     goto :ccx_cap_search_done
 
@@ -39711,9 +39814,7 @@
 
     if-eqz v0, :ccx_br_search_done
 
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->enterSearchMode()V
 
     const/4 v11, 0x2
 
@@ -39722,6 +39823,8 @@
     if-eqz v3, :ccx_br_search_focus
 
     invoke-virtual {v0, v3}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSearchHistory()V
 
     :ccx_br_search_focus
     and-int/lit8 v1, v5, 0x2
@@ -40392,4 +40495,713 @@
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     return-void
+.end method
+
+.method private enterSearchMode()V
+    .locals 3
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchRow:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :esm_row_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :esm_row_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :esm_box_done
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$SearchFocusRun;
+
+    invoke-direct {v1, p0}, Ljp/melodyfiles/app/MainActivity$SearchFocusRun;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->post(Ljava/lang/Runnable;)Z
+
+    :esm_box_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSearchHistory()V
+
+    return-void
+.end method
+
+.method exitSearchMode()V
+    .locals 2
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->saveSearchHistory()V
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :xsm_box_done
+
+    const-string v1, ""
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    :xsm_box_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchRow:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :xsm_row_done
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :xsm_row_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :xsm_hist_done
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :xsm_hist_done
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchDim(Z)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->hideSearchKeyboard()V
+
+    return-void
+.end method
+
+.method private setSearchDim(Z)V
+    .locals 2
+
+    if-eqz p1, :ssd_full
+
+    const v0, 0x3eb33333    # 0.35f
+
+    goto :ssd_apply
+
+    :ssd_full
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    :ssd_apply
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v1, :ssd_list_done
+
+    invoke-virtual {v1, v0}, Landroid/widget/ListView;->setAlpha(F)V
+
+    :ssd_list_done
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v1, :ssd_grid_done
+
+    invoke-virtual {v1, v0}, Landroid/widget/GridView;->setAlpha(F)V
+
+    :ssd_grid_done
+    return-void
+.end method
+
+.method private hideSearchKeyboard()V
+    .locals 3
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :hsk_done
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getWindowToken()Landroid/os/IBinder;
+
+    move-result-object v0
+
+    if-eqz v0, :hsk_done
+
+    const-string v1, "input_method"
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/view/inputmethod/InputMethodManager;
+
+    if-eqz v1, :hsk_done
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v0, v2}, Landroid/view/inputmethod/InputMethodManager;->hideSoftInputFromWindow(Landroid/os/IBinder;I)Z
+
+    :hsk_done
+    return-void
+.end method
+
+.method searchSubmit()Z
+    .locals 1
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->saveSearchHistory()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->hideSearchKeyboard()V
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method private saveSearchHistory()V
+    .locals 7
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :ssh_done
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :ssh_done
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    if-eqz v1, :ssh_done
+
+    const-string v2, "search_history"
+
+    const-string v3, ""
+
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    const-string v4, "\n"
+
+    invoke-virtual {v1, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v1
+
+    array-length v4, v1
+
+    const/4 v5, 0x0
+
+    :ssh_loop
+    if-ge v5, v4, :ssh_save
+
+    const/16 v6, 0x14
+
+    if-ge v3, v6, :ssh_save
+
+    aget-object v6, v1, v5
+
+    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :ssh_next
+
+    aget-object v6, v1, v5
+
+    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-nez v6, :ssh_next
+
+    const-string v6, "\n"
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    aget-object v6, v1, v5
+
+    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    add-int/lit8 v3, v3, 0x1
+
+    :ssh_next
+    add-int/lit8 v5, v5, 0x1
+
+    goto :ssh_loop
+
+    :ssh_save
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "search_history"
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    :ssh_done
+    return-void
+.end method
+
+.method searchHistTap(Ljava/lang/String;Z)V
+    .locals 7
+
+    if-eqz p2, :sht_tap
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    if-eqz v0, :sht_done
+
+    const-string v1, "search_history"
+
+    const-string v2, ""
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
+    array-length v2, v0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    :sht_loop
+    if-ge v3, v2, :sht_save
+
+    aget-object v5, v0, v3
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :sht_next
+
+    invoke-virtual {v5, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-nez v6, :sht_next
+
+    if-eqz v4, :sht_first
+
+    const-string v6, "\n"
+
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    :sht_first
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const/4 v4, 0x1
+
+    :sht_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :sht_loop
+
+    :sht_save
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v2, "search_history"
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSearchHistory()V
+
+    goto :sht_done
+
+    :sht_tap
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :sht_done
+
+    invoke-virtual {v0, p1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSelection(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->saveSearchHistory()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSearchHistory()V
+
+    :sht_done
+    return-void
+.end method
+
+.method private refreshSearchHistory()V
+    .locals 12
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :rsh_done
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    if-nez v1, :rsh_mode
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->setSearchDim(Z)V
+
+    goto :rsh_done
+
+    :rsh_mode
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v1, :rsh_empty_q
+
+    invoke-virtual {v1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :rsh_empty_q
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->setSearchDim(Z)V
+
+    goto :rsh_done
+
+    :rsh_empty_q
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->setSearchDim(Z)V
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v1, :rsh_light_bg
+
+    const v1, -0xdededf
+
+    goto :rsh_bg
+
+    :rsh_light_bg
+    const/4 v1, -0x1
+
+    :rsh_bg
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    if-eqz v1, :rsh_none
+
+    const-string v2, "search_history"
+
+    const-string v3, ""
+
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :rsh_none
+
+    const-string v2, "\n"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v1
+
+    array-length v2, v1
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    :rsh_loop
+    if-ge v3, v2, :rsh_after
+
+    aget-object v5, v1, v3
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :rsh_next
+
+    new-instance v6, Landroid/widget/LinearLayout;
+
+    invoke-direct {v6, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v7, 0x10
+
+    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    const/16 v7, 0x10
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    const/16 v8, 0xa
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    invoke-virtual {v6, v7, v8, v7, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    new-instance v7, Landroid/widget/TextView;
+
+    invoke-direct {v7, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v8, "◷ "
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/high16 v8, 0x41600000    # 14.0f
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v8, :rsh_clock_light
+
+    const v8, -0x111112
+
+    goto :rsh_clock_color
+
+    :rsh_clock_light
+    const v8, -0x616162
+
+    :rsh_clock_color
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v7, Landroid/widget/TextView;
+
+    invoke-direct {v7, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v7, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/high16 v8, 0x41600000    # 14.0f
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/4 v8, 0x1
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v8, :rsh_label_light
+
+    const v8, -0x111112
+
+    goto :rsh_label_color
+
+    :rsh_label_light
+    const v8, -0xdededf
+
+    :rsh_label_color
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    new-instance v8, Ljp/melodyfiles/app/MainActivity$SearchHistClick;
+
+    const/4 v9, 0x0
+
+    invoke-direct {v8, p0, v5, v9}, Ljp/melodyfiles/app/MainActivity$SearchHistClick;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;Z)V
+
+    invoke-virtual {v7, v8}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v9, 0x0
+
+    const/4 v10, -0x2
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    const/4 v11, -0x2
+
+    invoke-direct {v8, v9, v11, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v6, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v7, Landroid/widget/TextView;
+
+    invoke-direct {v7, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v8, "✕"
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/high16 v8, 0x41600000    # 14.0f
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v8, :rsh_x_light
+
+    const v8, -0x111112
+
+    goto :rsh_x_color
+
+    :rsh_x_light
+    const v8, -0x616162
+
+    :rsh_x_color
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/16 v8, 0xc
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v7, v8, v9, v9, v9}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    new-instance v8, Ljp/melodyfiles/app/MainActivity$SearchHistClick;
+
+    const/4 v9, 0x1
+
+    invoke-direct {v8, p0, v5, v9}, Ljp/melodyfiles/app/MainActivity$SearchHistClick;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;Z)V
+
+    invoke-virtual {v7, v8}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    add-int/lit8 v4, v4, 0x1
+
+    :rsh_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :rsh_loop
+
+    :rsh_after
+    if-eqz v4, :rsh_none
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    goto :rsh_done
+
+    :rsh_none
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :rsh_done
+    return-void
+.end method
+
+.method searchBoxForFocus()Landroid/widget/EditText;
+    .locals 1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    return-object v0
 .end method
