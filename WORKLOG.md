@@ -2916,3 +2916,32 @@
 - ビルド: MelodyFiles_3.2_polish-v114.4.apk（171,826 bytes、SHA-256 14ce7bd1330ee0c8436e7a37619ebe40f0134976cd3e249a4baa4008de9e1bce）。上限 5MB 内。不具合時は v114.3 が正常版。
 - 実機確認ポイント: ダークモードのホームで、タイルとストレージカードの枠線が弱くなってもカードとして分かれて見えるか。ブックマーク／プレイリスト行と下段ボタン行カードの枠も同様に弱くなっているか。ライトモードの枠線が従来通りか。設定画面のバージョン行が「v114.4」になっているか。
 - 実行回数カウンタ: 137 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約168KB、上限 5MB 内。次回（実行138）はライブ通知（実現可否から）。実行139・140 は検索改善。
+- GitHub スナップショット: junkdaisuki/melodyfiles-polish（main）へ push 済み。コミット f4fcf551fdffdf99c41b66a7e088e8d0f6c59a53（親 3f8720378c9cdaa4ff9c0c3aabe2fcac63ee304b、送信前に head 一致を確認）。230パス、新規ファイルなし。同期記録は92件目として追記した。
+
+## 実機報告: v114.4 確認OK＋☰メニューがダーク化されていない（2026-12-10 10:43、スクリーンショットあり）
+- ユーザー報告（スクリーンショット workspace/user/files/1000018968_0_3fyr.jpg）: 実行137 で弱めたダーク時の枠線がスクリーンショットで確認でき、枠線への指摘は無かった。実機確認済は v114.4 になった。
+- 新規不具合（同スクリーンショット）: 左上 ☰ メニューのポップアップ（項目: ホーム／内部ストレージ／ダウンロード）がダークモードでも白背景＋黒文字のまま。実行133 でダーク化した ⋮ オーバーフローと選択バー「その他」とは別経路で作られている。
+
+## 実行138（2026-12-10）: ☰メニュー等のリストメニューをカラーモードへ追従 → v114.5
+- 版数: 修正のみのため v114.5。POLISH_VERSION は恒常ルールに従い "v114.5" へ更新した。
+- ☰ メニューの構築経路（特定）:
+  - showNavMenu() が AlertDialog.Builder の setItems（項目配列＋クリックリスナー）で構築し、show() の後に applyDialogShape() だけを適用していた。PopupWindow ではなくテーマ駆動の AlertDialog（Theme.Material.Light）であり、自前コンテナを持つ ⋮／「その他」ポップアップ（実行133でダーク分岐を追加した経路）とは無関係に白背景＋黒文字で描かれていた。これが未対応の実体。
+- 監査（ポップアップ／リストメニュー全件）:
+  - ☰ ナビメニュー（showNavMenu、AlertDialog setItems）: 白背景＋黒文字の残存あり → 本回で修正。
+  - 並び替えダイアログ（showSortDialog、AlertDialog setSingleChoiceItems＋タイトル「並び替え」）: 同型の残存あり → 本回で修正。
+  - プレイリストに追加ダイアログ（showAddToPlaylistDialog、AlertDialog setItems＋タイトル）: 同型の残存あり → 本回で修正。
+  - プレイリスト長押しメニュー（lambda$refreshPlaylists$97、AlertDialog setItems＋タイトル）: 同型の残存あり → 本回で修正。
+  - ⋮ オーバーフローメニュー（showOverflowPopup、PopupWindow）: 実行133で背景 #1F1F1F＋文字 #EEEEEE の分岐あり。残存なし、変更なし。
+  - 新規作成サブメニュー（showCreateSubmenu）: showOverflowPopup と同一経路。残存なし、変更なし。
+  - 選択バー「その他」ポップアップ（MorePopupWindow）: 実行133でダーク分岐あり。残存なし、変更なし。
+  - 長押しコンテキストメニュー（onCreateContextMenu）: フレームワークがアプリテーマで描くシステムメニューで、アプリ側の構築物ではないため対象外（従来通り）。
+  - その他のダイアログ（名前変更・新規フォルダ・プロパティ・削除確認等）: リストメニューではなく、実行134／135の判断通りテーマ駆動のライト表示で面として整合しているため対象外。
+- 修正（MainActivity.smali＋新規クラス1件）:
+  - 新規ヘルパー applyDarkListMenu(AlertDialog) を追加。darkMode のときだけ、(1) 実行134の applyDarkDialogFrame() を流用してウィンドウ背景を #1F1F1F（Material 時は28dp角丸、それ以外は ColorDrawable）へ、タイトル文字と閉じる系ボタン文字を #EEEEEE へ、(2) ダイアログの ListView の区切り線を #4D4D4D（-0xb2b2b3、実行137のダーク区切りと同系）へ差し替え、(3) 新規クラス DarkListLayoutListener（ViewTreeObserver.OnGlobalLayoutListener）を ListView へ登録し、初回レイアウト後に項目ビューを再帰走査して全 TextView（CheckedTextView を含む）の文字色を #EEEEEE へ変えたうえでリスナーを自己解除する。項目の生成はフレームワーク側でレイアウト時に行われるため、show() 直後ではなくレイアウト完了時点で色を付ける構成にした。
+  - 適用箇所は上記4件の show() 直後（applyDialogShape の直後）: showNavMenu、showSortDialog、showAddToPlaylistDialog、lambda$refreshPlaylists$97。
+  - ライト時は applyDarkListMenu が無処理で、見た目・項目・順序・動作・表示位置は全て従来通り。ポップアップの出現／消滅アニメーション（実行127〜128）には触れていない。⋮／「その他」ポップアップは無変更。
+  - 注意点（静的には未確認）: 並び替えダイアログの選択ラジオ印はフレームワークのテーマ描画のままで、色は変更していない。実機確認ポイントに含める。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v114.4 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.4 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v114.4 との再展開差分は MainActivity.smali（POLISH_VERSION、新規 applyDarkListMenu、呼び出し4か所）と apktool.yml（ファイル名のみ）、署名ファイル、および新規ファイル DarkListLayoutListener.smali のみで、本回の変更と完全一致することを確認した。挿入位置が正しい4メソッド内にあることも再展開側で確認した。カスタムアイコンは本ビルドにも入れていない。実機での見た目は未確認。
+- ビルド: MelodyFiles_3.2_polish-v114.5.apk（175,922 bytes、SHA-256 fa2d7eaa0e1eae3130a1c3f03b8f43dec8de3e697fcef36400c8739dc3f791d9）。新規クラス追加で dex が伸び、従来比 +4,096 bytes。上限 5MB 内。不具合時は v114.4 が正常版。
+- 実機確認ポイント: ダークモードで ☰ メニューを開くと、暗い背景に明るい文字で項目が読めるか。同時に直した並び替え／プレイリストに追加／プレイリスト長押しの各メニューも同様にダークになっているか（並び替えのラジオ印が見えるかも含む）。ライトモードのポップアップ類が全て従来通りか。ポップアップの出現／消滅アニメーションが従来通りか。設定画面のバージョン行が「v114.5」になっているか。
+- 実行回数カウンタ: 138 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行139）はライブ通知（実現可否から）。実行140・141 は検索改善。

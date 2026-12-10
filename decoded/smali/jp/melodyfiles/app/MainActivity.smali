@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.5"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -2953,6 +2953,45 @@
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
 
     :ddf_done
+    return-void
+.end method
+
+.method private applyDarkListMenu(Landroid/app/AlertDialog;)V
+    .locals 3
+
+    if-eqz p1, :dlm_done
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v0, :dlm_done
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
+
+    move-result-object v0
+
+    if-eqz v0, :dlm_done
+
+    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
+
+    const v2, -0xb2b2b3
+
+    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
+
+    new-instance v1, Ljp/melodyfiles/app/DarkListLayoutListener;
+
+    invoke-direct {v1, v0}, Ljp/melodyfiles/app/DarkListLayoutListener;-><init>(Landroid/widget/ListView;)V
+
+    invoke-virtual {v0}, Landroid/widget/ListView;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    :dlm_done
     return-void
 .end method
 
@@ -22241,6 +22280,8 @@
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
+
     .line 2895
     return-void
 .end method
@@ -27116,6 +27157,8 @@
     move-result-object v1
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
@@ -33332,6 +33375,8 @@
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
+
     .line 2849
     const/4 p1, 0x1
 
@@ -35560,6 +35605,8 @@
     move-result-object v3
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
