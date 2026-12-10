@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.2"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -470,6 +470,8 @@
 .field private prefs:Landroid/content/SharedPreferences;
 
 .field private settingsDialog:Landroid/app/AlertDialog;
+
+.field private dapSettingsDialog:Landroid/app/AlertDialog;
 
 .field private extDialog:Landroid/app/AlertDialog;
 
@@ -7809,7 +7811,9 @@
 
     move-result v7
 
-    invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    const/16 v8, 0x8
+
+    invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v8
 
@@ -7819,7 +7823,7 @@
 
     move-object/from16 v19, v9
 
-    const/16 v6, 0xa
+    const/16 v6, 0x8
 
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -7890,13 +7894,13 @@
     .line 648
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/16 v7, 0x32
+    const/16 v7, 0x2a
 
     invoke-direct {v0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v7
 
-    const/16 v8, 0x32
+    const/16 v8, 0x2a
 
     invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -7930,7 +7934,7 @@
     invoke-direct {v4, v6, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 653
-    const/4 v6, 0x7
+    const/4 v6, 0x5
 
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -7978,14 +7982,14 @@
 
     const/high16 v6, 0x3f800000    # 1.0f
 
-    const/4 v7, -0x2
+    const/4 v7, -0x1
 
     const/4 v8, 0x0
 
     invoke-direct {v4, v8, v7, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 665
-    const/4 v6, 0x4
+    const/4 v6, 0x3
 
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -8061,7 +8065,7 @@
     invoke-direct {v5, v8, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 671
-    const/4 v6, 0x4
+    const/4 v6, 0x3
 
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -8091,7 +8095,17 @@
 
     .line 674
     :cond_8
-    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, -0x1
+
+    const/4 v6, 0x0
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    invoke-direct {v4, v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v1, v10, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 634
     move v15, v3
@@ -8133,33 +8147,6 @@
     .line 677
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-
-    .line 740
-    new-instance v2, Landroid/widget/ScrollView;
-
-    invoke-direct {v2, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
-
-    .line 741
-    const v3, -0x80807
-
-    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->setBackgroundColor(I)V
-
-    .line 742
-    invoke-virtual {v2, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
-
-    .line 743
-    new-instance v1, Landroid/widget/LinearLayout;
-
-    invoke-direct {v1, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 744
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x1
-
-    invoke-direct {v3, v4, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 746
     return-object v1
@@ -25006,45 +24993,11 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->silentDap:Z
-
-    if-eqz v1, :cond_set_d_off
-
-    const-string v2, "ON"
-
-    goto :goto_set_d
-
-    :cond_set_d_off
-    const-string v2, "OFF"
-
-    :goto_set_d
-    const-string v1, "サイレントDAPモード"
-
-    const/4 v3, 0x6
-
-    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const-string v1, "DAP再生画面を開く"
+    const-string v1, "DAP機能"
 
     const-string v2, "›"
 
-    const/16 v3, 0xb
-
-    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const-string v1, "ホームアプリとして設定 (DAPモード)"
-
-    const-string v2, "›"
-
-    const/16 v3, 0xc
+    const/16 v3, 0xd
 
     invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
@@ -25172,6 +25125,139 @@
     return-void
 .end method
 
+.method private showDapSettingsDialog()V
+    .locals 7
+
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    sget-boolean v1, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v1, :cond_dapdlg_legacy
+
+    const/4 v1, -0x1
+
+    const/high16 v2, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    goto :cond_dapdlg_bgdone
+
+    :cond_dapdlg_legacy
+    const/4 v1, -0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    :cond_dapdlg_bgdone
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->silentDap:Z
+
+    if-eqz v1, :cond_dap_d_off
+
+    const-string v2, "ON"
+
+    goto :goto_dap_d
+
+    :cond_dap_d_off
+    const-string v2, "OFF"
+
+    :goto_dap_d
+    const-string v1, "サイレントDAPモード"
+
+    const/4 v3, 0x6
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "DAP再生画面を開く"
+
+    const-string v2, "›"
+
+    const/16 v3, 0xb
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "ホームアプリとして設定 (DAPモード)"
+
+    const-string v2, "›"
+
+    const/16 v3, 0xc
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v1, :cond_dapdlg_nodark
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    :cond_dapdlg_nodark
+    new-instance v1, Landroid/widget/ScrollView;
+
+    invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    new-instance v2, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v3, "DAP機能"
+
+    invoke-virtual {v2, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    const-string v3, "閉じる"
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v2, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v2
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    return-void
+.end method
+
 .method synthetic lambda$settingsRow$217$jp-melodyfiles-app-MainActivity(I)V
     .locals 2
 
@@ -25231,6 +25317,10 @@
     const/16 v0, 0xc
 
     if-eq p1, v0, :cond_sr_homeapp
+
+    const/16 v0, 0xd
+
+    if-eq p1, v0, :cond_sr_dapfunc
 
     return-void
 
@@ -25293,7 +25383,15 @@
     :cond_sr_silent
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleSilentDap()V
 
-    goto :goto_sr_refresh
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :goto_sr_refresh
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDapSettingsDialog()V
+
+    return-void
 
     :cond_sr_design
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleMaterialDesign()V
@@ -25306,6 +25404,13 @@
     goto :goto_sr_refresh
 
     :cond_sr_dap
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :cond_sr_dap_main
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_sr_dap_main
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
 
     if-eqz v1, :cond_sr_dap_go
@@ -25318,6 +25423,13 @@
     return-void
 
     :cond_sr_homeapp
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :cond_sr_homeapp_main
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_sr_homeapp_main
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
 
     if-eqz v1, :cond_sr_homeapp_go
@@ -25326,6 +25438,11 @@
 
     :cond_sr_homeapp_go
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openHomeSettings()V
+
+    return-void
+
+    :cond_sr_dapfunc
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDapSettingsDialog()V
 
     return-void
 
