@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.7"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -2291,6 +2291,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHintTextColor(I)V
 
+    const v1, -0x111112
+
+    invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
+
     :adi_kids
     instance-of v0, p1, Landroid/view/ViewGroup;
 
@@ -2320,6 +2328,100 @@
     goto :adi_loop
 
     :adi_done
+    return-void
+.end method
+
+.method private alignDialogInputs(Landroid/app/AlertDialog;)V
+    .locals 4
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v1, "custom"
+
+    const-string v2, "id"
+
+    const-string v3, "android"
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :alin_done
+
+    invoke-virtual {p1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :alin_done
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->alignInputTree(Landroid/view/View;)V
+
+    :alin_done
+    return-void
+.end method
+
+.method private alignInputTree(Landroid/view/View;)V
+    .locals 5
+
+    if-eqz p1, :ait2_done
+
+    instance-of v0, p1, Landroid/widget/EditText;
+
+    if-eqz v0, :ait2_kids
+
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v1, :ait2_kids
+
+    check-cast v0, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    const/16 v1, 0x14
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    iput v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :ait2_kids
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :ait2_done
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :ait2_loop
+    if-ge v2, v1, :ait2_done
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->alignInputTree(Landroid/view/View;)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :ait2_loop
+
+    :ait2_done
     return-void
 .end method
 
@@ -2948,6 +3050,8 @@
     .locals 4
 
     if-eqz p1, :ddf_done
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->alignDialogInputs(Landroid/app/AlertDialog;)V
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
