@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v121.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v122"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -26848,6 +26848,20 @@
 
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    const-string v4, "\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0"
+
+    const-string v5, "JSON\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u8ffd\u52a0\u3059\u308b"
+
+    const-string v6, "\u203a"
+
+    const/4 v7, -0x2
+
+    invoke-direct {p0, v4, v5, v6, v7}, Ljp/melodyfiles/app/MainActivity;->extRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v2, :cond_3
@@ -28215,6 +28229,469 @@
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     return-void
+.end method
+
+
+.method private launchRepoFilePicker()V
+    .locals 3
+
+    :try_start_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.intent.action.OPEN_DOCUMENT"
+
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v1, "android.intent.category.OPENABLE"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+
+    const-string v1, "*/*"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
+
+    const/16 v1, 0x1267
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->startActivityForResult(Landroid/content/Intent;I)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    const-string v0, "\u30d5\u30a1\u30a4\u30eb\u9078\u629e\u3092\u958b\u3051\u307e\u305b\u3093\u3067\u3057\u305f"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    return-void
+.end method
+
+.method protected onActivityResult(IILandroid/content/Intent;)V
+    .locals 3
+
+    const/16 v0, 0x1267
+
+    if-eq p1, v0, :cond_0
+
+    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
+
+    return-void
+
+    :cond_0
+    const/4 v0, -0x1
+
+    if-ne p2, v0, :cond_1
+
+    if-eqz p3, :cond_1
+
+    invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    new-instance v1, Ljava/lang/Thread;
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda231;
+
+    invoke-direct {v2, p0, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda231;-><init>(Ljp/melodyfiles/app/MainActivity;Landroid/net/Uri;)V
+
+    invoke-direct {v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+
+    :cond_1
+    return-void
+.end method
+
+.method synthetic lambda$repoFile$231$jp-melodyfiles-app-MainActivity(Landroid/net/Uri;)V
+    .locals 2
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->importRepoFile(Landroid/net/Uri;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda221;
+
+    invoke-direct {v1, p0, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda221;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method private importRepoFile(Landroid/net/Uri;)Ljava/lang/String;
+    .locals 8
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    const-string v1, "\u30d5\u30a1\u30a4\u30eb\u306e\u8aad\u307f\u8fbc\u307f\u306b\u5931\u6557\u3057\u307e\u3057\u305f"
+
+    return-object v1
+
+    :cond_0
+    new-instance v1, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    const/16 v2, 0x1000
+
+    new-array v2, v2, [B
+
+    const/4 v3, 0x0
+
+    :goto_0
+    invoke-virtual {v0, v2}, Ljava/io/InputStream;->read([B)I
+
+    move-result v4
+
+    const/4 v5, -0x1
+
+    if-ne v4, v5, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    add-int/2addr v3, v4
+
+    const v5, 0x1e8480
+
+    if-le v3, v5, :cond_2
+
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+
+    const-string v1, "\u30d5\u30a1\u30a4\u30eb\u304c\u5927\u304d\u3059\u304e\u307e\u3059"
+
+    return-object v1
+
+    :cond_2
+    const/4 v5, 0x0
+
+    invoke-virtual {v1, v2, v5, v4}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    goto :goto_0
+
+    :goto_1
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+
+    const-string v0, "UTF-8"
+
+    invoke-virtual {v1, v0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->importRepoJson(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    const-string v0, "\u30d5\u30a1\u30a4\u30eb\u306e\u8aad\u307f\u8fbc\u307f\u306b\u5931\u6557\u3057\u307e\u3057\u305f"
+
+    return-object v0
+.end method
+
+.method private importRepoJson(Ljava/lang/String;)Ljava/lang/String;
+    .locals 14
+
+    :try_start_0
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "["
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_obj
+
+    new-instance v3, Lorg/json/JSONArray;
+
+    invoke-direct {v3, v1}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    goto :goto_modules
+
+    :cond_obj
+    new-instance v2, Lorg/json/JSONObject;
+
+    invoke-direct {v2, v1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    const-string v3, "modules"
+
+    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_single
+
+    const-string v3, "modules"
+
+    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v3
+
+    goto :goto_modules
+
+    :cond_single
+    const-string v3, "id"
+
+    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_wrap
+
+    const-string v0, "\u30d5\u30a1\u30a4\u30eb\u306e\u5f62\u5f0f\u304c\u6b63\u3057\u304f\u3042\u308a\u307e\u305b\u3093"
+
+    return-object v0
+
+    :cond_wrap
+    new-instance v3, Lorg/json/JSONArray;
+
+    invoke-direct {v3}, Lorg/json/JSONArray;-><init>()V
+
+    invoke-virtual {v3, v2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    :goto_modules
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v4, "ext_repo_defs"
+
+    const-string v5, ""
+
+    invoke-interface {v2, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_existing
+
+    new-instance v4, Lorg/json/JSONArray;
+
+    invoke-direct {v4, v2}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    goto :goto_existing
+
+    :cond_existing
+    new-instance v4, Lorg/json/JSONArray;
+
+    invoke-direct {v4}, Lorg/json/JSONArray;-><init>()V
+
+    :goto_existing
+    new-instance v5, Ljava/util/HashSet;
+
+    invoke-direct {v5}, Ljava/util/HashSet;-><init>()V
+
+    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    :goto_seen
+    if-ge v7, v6, :cond_seen_done
+
+    invoke-virtual {v4, v7}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v8
+
+    const-string v9, "id"
+
+    const-string v10, ""
+
+    invoke-virtual {v8, v9, v10}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-interface {v5, v8}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_seen
+
+    :cond_seen_done
+    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    :goto_each
+    if-ge v7, v6, :cond_each_done
+
+    invoke-virtual {v3, v7}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v9
+
+    const-string v10, "id"
+
+    const-string v11, ""
+
+    invoke-virtual {v9, v10, v11}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v12
+
+    if-nez v12, :cond_skip
+
+    const-string v11, "name"
+
+    const-string v12, ""
+
+    invoke-virtual {v9, v11, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v12
+
+    if-nez v12, :cond_skip
+
+    invoke-interface {v5, v10}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-nez v12, :cond_skip
+
+    invoke-virtual {v4, v9}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    invoke-interface {v5, v10}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v8, v8, 0x1
+
+    const-string v11, "plugin"
+
+    const-string v12, ""
+
+    invoke-virtual {v9, v11, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    const-string v12, "http"
+
+    invoke-virtual {v11, v12}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v12
+
+    if-eqz v12, :cond_skip
+
+    const-string v12, "entry"
+
+    invoke-virtual {v9, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v12
+
+    if-nez v12, :cond_skip
+
+    invoke-direct {p0, v10, v11}, Ljp/melodyfiles/app/MainActivity;->fetchPluginJar(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_skip
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_each
+
+    :cond_each_done
+    if-nez v8, :cond_save
+
+    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    if-nez v6, :cond_none
+
+    const-string v0, "\u30d5\u30a1\u30a4\u30eb\u306e\u5f62\u5f0f\u304c\u6b63\u3057\u304f\u3042\u308a\u307e\u305b\u3093"
+
+    return-object v0
+
+    :cond_none
+    const-string v0, "\u65b0\u3057\u3044\u30e2\u30b8\u30e5\u30fc\u30eb\u306f\u3042\u308a\u307e\u305b\u3093\u3067\u3057\u305f"
+
+    return-object v0
+
+    :cond_save
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    const-string v3, "ext_repo_defs"
+
+    invoke-virtual {v4}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-interface {v2, v3, v4}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u8ffd\u52a0\u3057\u307e\u3057\u305f: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "\u4ef6"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    const-string v0, "\u30d5\u30a1\u30a4\u30eb\u306e\u5f62\u5f0f\u304c\u6b63\u3057\u304f\u3042\u308a\u307e\u305b\u3093"
+
+    return-object v0
 .end method
 
 .method private showSelectionMore()V
@@ -36151,6 +36628,13 @@
     return-void
 
     :cond_0
+    const/4 v0, -0x2
+
+    if-ne p1, v0, :cond_file_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->launchRepoFilePicker()V
+
+    :cond_file_done
     return-void
 
     :cond_1

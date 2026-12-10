@@ -4190,3 +4190,42 @@
 - 実機確認ポイント: 設定の中にサムネイル表示／ファイルサイズ表示／音源情報表示の3件があるか。拡張機能から3件が消えているか。ON/OFF が効くか（以前の設定が引き継がれているかも含む）。サムネイル表示 OFF で画像行に灰色の四角が残らないか。設定画面のバージョン行が「v121.2」になっているか。
 - 実行回数カウンタ: 190 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約184KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
 - GitHub スナップショット追記（実行190分）: 送信前にリモート head が実行189の b838e0b07ddaf100a2ae0efd9958853a6edc7df1 のままであることを list_commits で確認して push した。新 head は 092913f2147779693329198f922e20fa54d21bde（245パス、新規ファイルなし）。同期記録は146件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機確認: v121.2 表示3件の内蔵化（2026-12-11 00:51）
+- ユーザー報告: 「ちゃんと動いていた♪」。v121.2 は実機確認済みとする（実機確認済は v121.1 から v121.2 へ前進）。
+- あわせて新規指示: 「ホームで表示オプションをのアイコンを出さないようにしたい」。検索アイコンと同じ扱いで、ホームでは表示オプション（並び替え）のアイコンを出さない。
+
+## 実行191（2026-12-11）: ホームで表示オプションのアイコンを非表示 → v121.3
+- 版数: 既存表示の補完のため v121.3。POLISH_VERSION は恒常ルールに従い "v121.3" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 変更内容:
+  - 検索アイコンの表示切替（updateSearchIconVisibility、実行188で導入）へ、表示オプションのアイコン（トップバーの子3、ic_ab_sort）も同じ条件で含めた。閲覧画面（viewMode=1）でのみ表示し、ホーム（viewMode=0）では出ない。構築コードには触れず、構築後の表示切替のみ（実行185〜189の教訓通り）。
+  - カテゴリ画面は閲覧画面（viewMode=1）のため、表示オプションは従来通り出る。アプリ一覧（viewMode=2）は検索アイコンと同じく出ない形にした。
+  - 選択モード中は従来通りこの切替を止め、選択モード側の表示制御（setSelectionBarChrome）に任せる。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行。updateSearchIconVisibility の末尾へ、子3へ同じ表示状態を適用する処理を追加（子数の確認と null 確認付き）。呼び出し側（showHome／showApps／showBrowse／restoreSearchModeUi）は無変更。
+  - 新規ファイル・新規クラス・新規メソッドは無し。AndroidManifest.xml は無変更。リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 変更しなかったもの: 共有構築コード（buildBrowsePanel、buildActionBarCustomView、buildHomePanel、onCreate、buildUi）、表示オプション自体の内容と効き方、検索モード、選択モード、通知と再生、DAP画面、設定の保存キー。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v121.2 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v121.2 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v121.3 と v121.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、MainActivity.smali の差分は POLISH_VERSION 行と updateSearchIconVisibility への追加のみであることを確認した。実機での表示は未確認。
+- ビルド: MelodyFiles_3.2_polish-v121.3.apk（188,621 bytes、SHA-256 a42f201216f0ee87957b7b2eb9e65c1c5f0808f7ec46a76040d9db68fc42efdd）。上限 5MB 内。上書き元は v121.2。不具合時は v121.2 が正常版（実機確認済）。
+- 実機確認ポイント: ホームで表示オプションのアイコンが消えているか。フォルダ画面では出るか。設定画面のバージョン行が「v121.3」になっているか。
+- 実行回数カウンタ: 191 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約184KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行191分）: 送信前にリモート head が実行190の 092913f2147779693329198f922e20fa54d21bde のままであることを list_commits で確認して push した。新 head は f7c910021cadf4f7754a5a27d9b6c339915770bb（245パス、新規ファイルなし）。同期記録は147件目として追記した。この追記自体は次回の push で送られる。
+
+## 実行192（2026-12-11）: レポジトリをファイルから追加 → v122
+- 実機確認: ユーザー、2026-12-11 01:16（v121.3、スクリーンショット付き）「ちゃんと消えていたよ♪」。実機確認済は v121.3 へ前進。
+- 版数: 新機能のため v122。POLISH_VERSION は恒常ルールに従い "v122" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 変更内容:
+  - 拡張機能画面に「ファイルから追加」の行を足した（レポジトリを追加の下）。押すとシステムのファイル選択（ACTION_OPEN_DOCUMENT）が開き、選んだJSONファイルを読み込んでモジュール定義を取り込む。
+  - 形式はURL追加と同じ {"modules":[{id,name,desc,plugin,entry},...]}。あわせて、モジュール配列だけのJSONと、idを持つ単一モジュール定義のJSONも受け付ける（次回のMangaPDFプラグイン定義ファイルをそのまま追加できる形）。
+  - 取り込みはURL追加と同じ保存先（ext_repo_defs）へ、id重複を除いて統合する。追加したモジュールは拡張機能画面に並び、ON/OFFは従来通り保存される。pluginがhttp(s)のURLでentryがある場合は、URL追加と同じくjarの取得も行う。
+  - 形式が違うファイル、読めないファイル、2MBを超えるファイルは、メッセージを出して何も追加しない。落ちない形にした（読み込みと解析は例外捕捉付き、別スレッドで実行）。
+  - 動作確認用サンプルを out/sample-modules-v122.json に置いた（定義のみのモジュール1件）。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行。showExtensionsDialog に「ファイルから追加」行の追加。lambda$extRow$218 に index -2 の分岐追加。新規メソッド launchRepoFilePicker／onActivityResult／lambda$repoFile$231／importRepoFile／importRepoJson。
+  - 新規ファイル: MainActivity$$ExternalSyntheticLambda231.smali（ファイル読み込み用Runnable）。
+  - AndroidManifest.xml は無変更。リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 変更しなかったもの: 共有構築コード（buildBrowsePanel、buildActionBarCustomView、buildHomePanel、onCreate、buildUi）、URLからのレポジトリ追加、既存モジュールのON/OFF保存キー、検索モード、通知と再生、DAP画面。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v121.3 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v121.3 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v122 と v121.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、新規Lambda231のみ。実機でのファイル追加は未確認。
+- ビルド: MelodyFiles_3.2_polish-v122.apk（188,621 bytes、SHA-256 d7d70fd20728b3f74d6c2e987f487ef97d6d53063011c8f16c0cae81fcc16296）。上限 5MB 内。上書き元は v121.3。不具合時は v121.3 が正常版（実機確認済）。
+- 実機確認ポイント: ファイルから追加できるか。追加したものが拡張機能に並ぶか。設定画面のバージョン行が「v122」になっているか。
+- 実行回数カウンタ: 192 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約184KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
