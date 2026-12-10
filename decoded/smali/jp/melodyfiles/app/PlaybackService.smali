@@ -446,38 +446,25 @@
     :goto_6
     new-instance v1, Landroid/app/Notification$Action$Builder;
 
-    sget v7, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
+    sget-boolean v7, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
 
-    const/4 v6, 0x1
+    if-eqz v7, :cond_shuffle_off
 
-    if-ne v7, v6, :cond_repeat_not_all
+    const v6, 0x7f02002d
 
-    const v6, 0x7f020030
+    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
 
-    const-string v7, "\u30eb\u30fc\u30d7 \u5168\u3066"
+    goto :goto_shuffle_label
 
-    goto :goto_repeat_label
+    :cond_shuffle_off
+    const v6, 0x7f02002e
 
-    :cond_repeat_not_all
-    const/4 v6, 0x2
+    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
 
-    if-ne v7, v6, :cond_repeat_off
+    :goto_shuffle_label
+    const/16 v3, 0x69
 
-    const v6, 0x7f020031
-
-    const-string v7, "\u30eb\u30fc\u30d7 1\u66f2"
-
-    goto :goto_repeat_label
-
-    :cond_repeat_off
-    const v6, 0x7f02002f
-
-    const-string v7, "\u30eb\u30fc\u30d7 OFF"
-
-    :goto_repeat_label
-    const/16 v3, 0x6a
-
-    const-string v4, "jp.melodyfiles.app.action.REPEAT_TRACK"
+    const-string v4, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
 
     invoke-direct {p0, v4, v3}, Ljp/melodyfiles/app/PlaybackService;->servicePendingIntent(Ljava/lang/String;I)Landroid/app/PendingIntent;
 
@@ -579,25 +566,38 @@
 
     new-instance v1, Landroid/app/Notification$Action$Builder;
 
-    sget-boolean v7, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
+    sget v7, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
 
-    if-eqz v7, :cond_shuffle_off
+    const/4 v6, 0x1
 
-    const v6, 0x7f02002d
+    if-ne v7, v6, :cond_repeat_not_all
 
-    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
+    const v6, 0x7f020030
 
-    goto :goto_shuffle_label
+    const-string v7, "\u30eb\u30fc\u30d7 \u5168\u3066"
 
-    :cond_shuffle_off
-    const v6, 0x7f02002e
+    goto :goto_repeat_label
 
-    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
+    :cond_repeat_not_all
+    const/4 v6, 0x2
 
-    :goto_shuffle_label
-    const/16 v3, 0x69
+    if-ne v7, v6, :cond_repeat_off
 
-    const-string v4, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
+    const v6, 0x7f020031
+
+    const-string v7, "\u30eb\u30fc\u30d7 1\u66f2"
+
+    goto :goto_repeat_label
+
+    :cond_repeat_off
+    const v6, 0x7f02002f
+
+    const-string v7, "\u30eb\u30fc\u30d7 OFF"
+
+    :goto_repeat_label
+    const/16 v3, 0x6a
+
+    const-string v4, "jp.melodyfiles.app.action.REPEAT_TRACK"
 
     invoke-direct {p0, v4, v3}, Ljp/melodyfiles/app/PlaybackService;->servicePendingIntent(Ljava/lang/String;I)Landroid/app/PendingIntent;
 
@@ -1329,6 +1329,36 @@
 
     new-instance v0, Landroid/media/session/PlaybackState$CustomAction$Builder;
 
+    const-string v1, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
+
+    sget-boolean p2, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
+
+    if-eqz p2, :cond_ca_shuffle_off
+
+    const-string p3, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
+
+    const p2, 0x7f02002d
+
+    goto :goto_ca_shuffle
+
+    :cond_ca_shuffle_off
+    const-string p3, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
+
+    const p2, 0x7f02002e
+
+    :goto_ca_shuffle
+    invoke-direct {v0, v1, p3, p2}, Landroid/media/session/PlaybackState$CustomAction$Builder;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    invoke-virtual {v0}, Landroid/media/session/PlaybackState$CustomAction$Builder;->build()Landroid/media/session/PlaybackState$CustomAction;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroid/media/session/PlaybackState$Builder;->addCustomAction(Landroid/media/session/PlaybackState$CustomAction;)Landroid/media/session/PlaybackState$Builder;
+
+    move-result-object p1
+
+    new-instance v0, Landroid/media/session/PlaybackState$CustomAction$Builder;
+
     const-string v1, "jp.melodyfiles.app.action.REPEAT_TRACK"
 
     sget p2, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
@@ -1360,36 +1390,6 @@
     const p2, 0x7f02002f
 
     :goto_ca_repeat
-    invoke-direct {v0, v1, p3, p2}, Landroid/media/session/PlaybackState$CustomAction$Builder;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
-
-    invoke-virtual {v0}, Landroid/media/session/PlaybackState$CustomAction$Builder;->build()Landroid/media/session/PlaybackState$CustomAction;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/media/session/PlaybackState$Builder;->addCustomAction(Landroid/media/session/PlaybackState$CustomAction;)Landroid/media/session/PlaybackState$Builder;
-
-    move-result-object p1
-
-    new-instance v0, Landroid/media/session/PlaybackState$CustomAction$Builder;
-
-    const-string v1, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
-
-    sget-boolean p2, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
-
-    if-eqz p2, :cond_ca_shuffle_off
-
-    const-string p3, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
-
-    const p2, 0x7f02002d
-
-    goto :goto_ca_shuffle
-
-    :cond_ca_shuffle_off
-    const-string p3, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
-
-    const p2, 0x7f02002e
-
-    :goto_ca_shuffle
     invoke-direct {v0, v1, p3, p2}, Landroid/media/session/PlaybackState$CustomAction$Builder;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
 
     invoke-virtual {v0}, Landroid/media/session/PlaybackState$CustomAction$Builder;->build()Landroid/media/session/PlaybackState$CustomAction;
