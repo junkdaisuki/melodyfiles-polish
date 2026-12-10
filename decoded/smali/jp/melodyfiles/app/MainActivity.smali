@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.3"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -472,6 +472,8 @@
 .field private settingsDialog:Landroid/app/AlertDialog;
 
 .field private dapSettingsDialog:Landroid/app/AlertDialog;
+
+.field private homeLandscape:Z
 
 .field private extDialog:Landroid/app/AlertDialog;
 
@@ -7096,6 +7098,30 @@
     .line 576
     move-object/from16 v0, p0
 
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/content/res/Configuration;->orientation:I
+
+    const/4 v2, 0x2
+
+    if-ne v1, v2, :bh_init_port
+
+    const/4 v1, 0x1
+
+    goto :bh_init_done
+
+    :bh_init_port
+    const/4 v1, 0x0
+
+    :bh_init_done
+    iput-boolean v1, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -7118,10 +7144,28 @@
 
     move-result v6
 
+    iget-boolean v9, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v9, :bh_pp1_done
+
+    const/4 v9, 0x4
+
+    invoke-direct {v0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    :bh_pp1_done
     invoke-direct {v0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v7
 
+    iget-boolean v9, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v9, :bh_pp2_done
+
+    const/16 v3, 0x6
+
+    :bh_pp2_done
     invoke-direct {v0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v8
@@ -7142,6 +7186,13 @@
 
     const/high16 v6, 0x41900000    # 18.0f
 
+    iget-boolean v2, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v2, :bh_ti_done
+
+    const/high16 v6, 0x41700000    # 15.0f
+
+    :bh_ti_done
     const v7, -0xdededf
 
     invoke-direct {v0, v4, v6, v7}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
@@ -7161,6 +7212,13 @@
 
     const/high16 v6, 0x41400000    # 12.0f
 
+    iget-boolean v2, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v2, :bh_st_done
+
+    const/high16 v6, 0x41200000    # 10.0f
+
+    :bh_st_done
     const v8, -0x8a8a8b
 
     invoke-direct {v0, v4, v6, v8}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
@@ -7221,6 +7279,13 @@
 
     const/16 v14, 0xc
 
+    iget-boolean v2, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v2, :bh_card_done
+
+    const/16 v14, 0x6
+
+    :bh_card_done
     invoke-direct {v0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v15
@@ -7349,6 +7414,13 @@
     .line 610
     const/16 v3, 0x8
 
+    iget-boolean v10, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v10, :bh_bar1_done
+
+    const/4 v3, 0x4
+
+    :bh_bar1_done
     invoke-direct {v0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v7
@@ -7365,6 +7437,13 @@
     .line 612
     const/4 v7, 0x6
 
+    iget-boolean v10, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v10, :bh_bar2_done
+
+    const/4 v7, 0x3
+
+    :bh_bar2_done
     invoke-direct {v0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v9
@@ -7751,7 +7830,16 @@
     move v3, v2
 
     :goto_7
-    add-int/lit8 v11, v2, 0x3
+    const/4 v11, 0x3
+
+    iget-boolean v7, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v7, :bh_cols_done
+
+    const/4 v11, 0x6
+
+    :bh_cols_done
+    add-int v11, v2, v11
 
     invoke-static {v11, v4}, Ljava/lang/Math;->min(II)I
 
@@ -7813,6 +7901,13 @@
 
     const/16 v8, 0x8
 
+    iget-boolean v14, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v14, :bh_pt_done
+
+    const/4 v8, 0x4
+
+    :bh_pt_done
     invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v8
@@ -7825,6 +7920,13 @@
 
     const/16 v6, 0x8
 
+    iget-boolean v9, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v9, :bh_pb_done
+
+    const/4 v6, 0x4
+
+    :bh_pb_done
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v9
@@ -7885,6 +7987,15 @@
     const/high16 v6, 0x41980000    # 19.0f
 
     :goto_8
+    iget-boolean v14, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v14, :bh_bg_done
+
+    const/high16 v14, 0x3f400000    # 0.75f
+
+    mul-float v6, v6, v14
+
+    :bh_bg_done
     const/4 v7, -0x1
 
     invoke-static {v0, v4, v11, v7, v6}, Ljp/melodyfiles/app/MainActivity;->tileBadge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/view/View;
@@ -7896,15 +8007,18 @@
 
     const/16 v7, 0x2a
 
+    iget-boolean v14, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v14, :bh_badge_done
+
+    const/16 v7, 0x1c
+
+    :bh_badge_done
     invoke-direct {v0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v7
 
-    const/16 v8, 0x2a
-
-    invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v8
+    move v8, v7
 
     invoke-direct {v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
@@ -7915,6 +8029,13 @@
 
     const/high16 v6, 0x41400000    # 12.0f
 
+    iget-boolean v14, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v14, :bh_ns_done
+
+    const/high16 v6, 0x41300000    # 11.0f
+
+    :bh_ns_done
     invoke-direct {v0, v12, v6, v4}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
 
     move-result-object v7
@@ -7936,6 +8057,13 @@
     .line 653
     const/4 v6, 0x5
 
+    iget-boolean v14, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v14, :bh_nm_done
+
+    const/4 v6, 0x2
+
+    :bh_nm_done
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v6
@@ -7951,6 +8079,13 @@
     .line 656
     const/high16 v4, 0x41200000    # 10.0f
 
+    iget-boolean v14, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v14, :bh_cs_done
+
+    const/high16 v4, 0x41100000    # 9.0f
+
+    :bh_cs_done
     const v6, -0x8a8a8b
 
     invoke-direct {v0, v15, v4, v6}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
@@ -8046,6 +8181,13 @@
     :goto_9
     const/4 v3, 0x3
 
+    iget-boolean v7, v0, Ljp/melodyfiles/app/MainActivity;->homeLandscape:Z
+
+    if-eqz v7, :bh_sp_done
+
+    const/4 v3, 0x6
+
+    :bh_sp_done
     if-ge v2, v3, :cond_8
 
     .line 669
