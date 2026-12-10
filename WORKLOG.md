@@ -3039,3 +3039,28 @@
 - ビルド: MelodyFiles_3.2_polish-v114.9.apk（175,922 bytes、SHA-256 f2d7e84fa11d90624d97c4752eb3bcce7fb107120f0270c4a9a9ce8332429049）。上限 5MB 内。不具合時は v114.7 が正常版（v114.8 は実機未確認のため）。
 - 実機確認ポイント: ダークモードの並び替えダイアログで、未選択のラジオの丸が明るくはっきり見えるか。選択中の印が従来通りティールで、別の項目を選ぶとティールが移るか。ライトモードのラジオが従来通りか。設定画面のバージョン行が「v114.9」になっているか。
 - 実行回数カウンタ: 142 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行143）は検索のリセット（ホームへ戻ると検索設定が残る件）。実行144 はライブ通知（実現可否から）。実行145・146 は検索改善。
+- GitHub スナップショット追記（実行142分）: 送信前にリモート head が実行141の 825c1715e047c8d9fc00fd8339d48416dd78fb87 のままであることを確認して push した。新 head は d156be72dddf356134b4b6aeadadbb87ded5f5b3（233パス、新規ファイル RadioMarkDrawable.smali を1件追加）。同期記録は98件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機報告: v114.9 APKタップで「アプリがインストールされていません」（2026-12-10 12:43〜12:44、スクリーンショットあり）
+- スクリーンショット: workspace/user/files/1000019011_6_5qtg.jpg。Download フォルダ内で APK をタップすると、Melody Files のアイコンと名前を伴う「アプリがインストールされていません」というダイアログ（閉じるボタンのみ）が出て、システムのインストーラが開かない。
+- 同じダイアログは 2026-12-09 23:16 にも一度報告されたが、その時はユーザーがインストールできたため取り下げられていた。今回は再現が確認できたため、MelodyFiles の APK タップ経路の不具合として確定扱いにする。実機確認済は v114.7 のまま（v114.8 はラジオ印未修正、v114.9 は本件で未確認）。
+- v114.9 の APK 自体は健全であることを主チャット側で確認済み: 署名証明書は v114.8 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）、ZIP の完全性 OK、SHA-256 は納品値 f2d7e84fa11d90624d97c4752eb3bcce7fb107120f0270c4a9a9ce8332429049 と一致、badging も同一。不具合はファイルではなく開き方にある。
+- なお、ユーザーの Download フォルダにある MelodyFiles_3.2_polish-v114.9.1.apk は本プロジェクトの成果物ではない（出所不明）。本回の対象外。
+
+## 実行143（2026-12-10）: APKタップでシステムインストーラが開くよう修正 → v114.10
+- 版数: 修正のみのため v114.10。POLISH_VERSION は恒常ルールに従い "v114.10" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 旧機構（コードから特定）: APK も他のファイルと同じ汎用経路 openFile(File) を通っていた。(1) 自前の ShareProvider.uriFor() で content://jp.melodyfiles.app.fileprovider/<絶対パス> を作る。(2) Intent(ACTION_VIEW) に MimeTypeMap.getMimeTypeFromExtension("apk") の結果を setDataAndType（null の場合は "*/*" にフォールバック）。(3) FLAG_GRANT_READ_URI_PERMISSION（0x1）だけを付ける。(4) Intent.createChooser(intent, "開くアプリを選択") で包んで startActivity する。例外時はトースト「開けませんでした: …」のみ。
+- 原因（コードから確定した範囲）:
+  - マニフェストに REQUEST_INSTALL_PACKAGES が宣言されていない。targetSdk 34 のアプリでは、この宣言が無いと PackageManager.canRequestPackageInstalls() が恒常的に false になり、Galaxy（Android 14/15 系 One UI）のパッケージインストーラはインストール確認画面を出せず、対象アプリのアイコンと名前を伴う汎用の失敗ダイアログ「アプリがインストールされていません」（閉じるのみ）で打ち切る。これがスクリーンショットのダイアログの実体。
+  - さらに、インストール用インテントを createChooser で包む方式も不適切だった。インストーラは選択肢の一つとして扱われ、直接のインストール導線にならない。MIME も MimeTypeMap 任せで、端末側の表に "apk" が無い場合は "*/*" になりインストーラがマッチしなくなる余地があった。
+  - ShareProvider 自体は問題なかった: 権限 jp.melodyfiles.app.fileprovider で外部ストレージ配下のファイルを openFile で返せる実装であり、URI の形式も content:// で正しい。file:// は使っていない。パッケージ制限（setPackage）も無い。
+- 修正（MainActivity.smali と AndroidManifest.xml のみ）:
+  - AndroidManifest.xml に <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/> を追加した。
+  - openFile の冒頭に拡張子分岐を追加した: extOf() が "apk" の場合だけ新規 openApk(File) へ委譲し、他のファイル種別は従来の汎用経路のまま無変更。
+  - 新規 openApk(File): ShareProvider.uriFor() の content URI に対し、Intent(ACTION_VIEW) ＋ setDataAndType(uri, "application/vnd.android.package-archive")（MIME は固定文字列で明示）＋ addFlags(FLAG_GRANT_READ_URI_PERMISSION | FLAG_ACTIVITY_NEW_TASK = 0x10000001) を付け、createChooser を介さず直接 startActivity する。パッケージ制限は付けない。未知アプリ許可の要否はインストーラ側の画面が扱う（従来の標準動作）。
+  - フォールバック: ActivityNotFoundException のときだけトースト「インストーラが見つかりません」を出す（インストーラが本当に無い場合の正確な文言）。その他の例外は従来と同じ「開けませんでした: …」トースト。
+- 変更しなかったもの: APK 以外のファイルの開き方（従来通り createChooser 経由）、ShareProvider、ファイルタップの振り分け（音源は再生、それ以外は openFile）自体。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v114.9 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.9 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。aapt の permissions 出力で REQUEST_INSTALL_PACKAGES が含まれることを確認した。v114.9 との再展開差分は AndroidManifest.xml（権限1行の追加のみ）、MainActivity.smali（POLISH_VERSION、openFile 冒頭の APK 分岐、新規 openApk メソッド。再展開時のラベル再採番を含む）、apktool.yml（ファイル名のみ）、署名ファイルのみで、本回の変更と完全一致することを確認した。新規ファイルは無し。カスタムアイコンは本ビルドにも入れていない。実機での動作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v114.10.apk（175,922 bytes、SHA-256 1d141008aea55ce635bca01da23a4a85746890eaf297a6200e31aa731fa4a7c9）。上限 5MB 内。不具合時は v114.7 が正常版（v114.8・v114.9 は実機未確認のため）。
+- 実機確認ポイント: v114.10 自体は v114.9 内のタップが壊れているため、まずチャットの添付か標準のファイルアプリから入れる。その後 v114.10 の中で Download の別の APK をタップし、システムのインストーラが開くか（初回は「不明なアプリのインストール」許可を求められる場合がある。その場合は Melody Files を許可すると先へ進む）。他のファイル種別（PDF・音源・画像など）が従来通り開くか。設定画面のバージョン行が「v114.10」になっているか。
+- 実行回数カウンタ: 143 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行144）はライブ通知（実現可否から）。実行145・146 は検索改善。当初実行143の予定だった検索のリセットは、実機報告の優先度により本件と入れ替えた経緯をここに残す（検索リセット自体の実施有無は次回以降の判断）。

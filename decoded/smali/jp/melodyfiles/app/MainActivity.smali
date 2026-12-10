@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.10"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -19915,6 +19915,23 @@
 .method private openFile(Ljava/io/File;)V
     .locals 4
 
+    invoke-static {p1}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "apk"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :of_generic
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->openApk(Ljava/io/File;)V
+
+    return-void
+
+    :of_generic
     .line 2202
     const/4 v0, 0x1
 
@@ -20007,6 +20024,86 @@
 
     .line 2212
     :goto_1
+    return-void
+.end method
+
+.method private openApk(Ljava/io/File;)V
+    .locals 5
+
+    :try_start_oa
+    invoke-static {p1}, Ljp/melodyfiles/app/ShareProvider;->uriFor(Ljava/io/File;)Landroid/net/Uri;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/content/Intent;
+
+    const-string v2, "android.intent.action.VIEW"
+
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v2, "application/vnd.android.package-archive"
+
+    invoke-virtual {v1, v0, v2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
+
+    const v0, 0x10000001
+
+    invoke-virtual {v1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->startActivity(Landroid/content/Intent;)V
+    :try_end_oa
+    .catch Landroid/content/ActivityNotFoundException; {:try_start_oa .. :try_end_oa} :oa_catch_notfound
+    .catch Ljava/lang/Exception; {:try_start_oa .. :try_end_oa} :oa_catch_generic
+
+    return-void
+
+    :oa_catch_notfound
+    move-exception v0
+
+    const-string v0, "\u30a4\u30f3\u30b9\u30c8\u30fc\u30e9\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    return-void
+
+    :oa_catch_generic
+    move-exception v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u958b\u3051\u307e\u305b\u3093\u3067\u3057\u305f: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+
     return-void
 .end method
 
