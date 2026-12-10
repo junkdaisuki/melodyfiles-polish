@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.14"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.15"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -2746,7 +2746,388 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadHomeStats()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->adjustHomeLandscape()V
+
     :rhp_done
+    return-void
+.end method
+
+.method private moveHomeRowChildren(Landroid/view/ViewGroup;Landroid/view/ViewGroup;)V
+    .locals 2
+
+    :mhrc_loop
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    if-eqz v1, :mhrc_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->removeViewAt(I)V
+
+    invoke-virtual {p2, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    goto :mhrc_loop
+
+    :mhrc_done
+    return-void
+.end method
+
+.method private adjustHomeLandscape()V
+    .locals 10
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :ahl_done
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v8
+
+    iget v1, v8, Landroid/content/res/Configuration;->orientation:I
+
+    const/4 v2, 0x2
+
+    if-ne v1, v2, :ahl_done
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v1
+
+    const/16 v2, 0x9
+
+    if-lt v1, v2, :ahl_done
+
+    const/4 v1, 0x4
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    instance-of v2, v8, Landroid/view/ViewGroup;
+
+    if-eqz v2, :ahl_done
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    invoke-virtual {v8}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x3
+
+    if-ne v1, v2, :ahl_done
+
+    const/16 v2, 0xc
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/4 v3, 0x4
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v0, v2, v3, v2, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v8, v2}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, 0x4
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    iput v3, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v8, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/16 v2, 0x8
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/16 v3, 0x6
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v8, v2, v3, v2, v3}, Landroid/view/View;->setPadding(IIII)V
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v8, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, 0x4
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    iput v3, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    const/4 v3, 0x2
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    iput v3, v7, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {v8, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v1, 0x3
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, 0x4
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    iput v3, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    const/4 v3, 0x2
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    iput v3, v7, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {v8, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v1, 0x5
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    const/4 v1, 0x4
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v9
+
+    check-cast v9, Landroid/view/ViewGroup;
+
+    invoke-direct {p0, v8, v9}, Ljp/melodyfiles/app/MainActivity;->moveHomeRowChildren(Landroid/view/ViewGroup;Landroid/view/ViewGroup;)V
+
+    const/4 v1, 0x5
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v8, v2}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v1, 0x7
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    const/4 v1, 0x6
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v9
+
+    check-cast v9, Landroid/view/ViewGroup;
+
+    invoke-direct {p0, v8, v9}, Ljp/melodyfiles/app/MainActivity;->moveHomeRowChildren(Landroid/view/ViewGroup;Landroid/view/ViewGroup;)V
+
+    const/4 v1, 0x7
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v8, v2}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v1, 0x4
+
+    :ahl_row_loop
+    const/4 v2, 0x6
+
+    if-gt v1, v2, :ahl_done
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    move-object v4, v8
+
+    const/4 v5, 0x0
+
+    :ahl_tile_loop
+    invoke-virtual {v4}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    if-ge v5, v2, :ahl_row_next
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, 0x2
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v7, v3, v3, v3, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
+
+    invoke-virtual {v6, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    instance-of v2, v6, Landroid/view/ViewGroup;
+
+    if-eqz v2, :ahl_tile_next
+
+    check-cast v6, Landroid/view/ViewGroup;
+
+    invoke-virtual {v6}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x3
+
+    if-ne v2, v3, :ahl_tile_next
+
+    const/4 v3, 0x4
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v6, v3, v3, v3, v3}, Landroid/view/View;->setPadding(IIII)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v6, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v3, 0x1e
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    iput v3, v7, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    iput v3, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v8, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v6, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, 0x3
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    iput v3, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v8, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :ahl_tile_next
+    add-int/lit8 v5, v5, 0x1
+
+    goto :ahl_tile_loop
+
+    :ahl_row_next
+    add-int/lit8 v1, v1, 0x2
+
+    goto :ahl_row_loop
+
+    :ahl_done
     return-void
 .end method
 
@@ -23647,6 +24028,8 @@
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
 
     :sh_nodark
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->adjustHomeLandscape()V
+
     const/4 v0, 0x0
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
