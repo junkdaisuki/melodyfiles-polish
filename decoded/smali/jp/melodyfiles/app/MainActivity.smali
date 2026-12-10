@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.2"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -350,6 +350,8 @@
 .field private gridMode:Z
 
 .field private darkMode:Z
+
+.field private rootFrame:Landroid/widget/FrameLayout;
 
 .field private materialMode:Z
 
@@ -2348,6 +2350,8 @@
     :cond_tcm_live
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDesignLive()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyRootBackdrop()V
+
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v0, :cond_tcm_done
@@ -2869,6 +2873,39 @@
     invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     :ddf_title
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v1, "alertTitle"
+
+    const-string v2, "id"
+
+    const-string v3, "android"
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :ddf_title_legacy
+
+    invoke-virtual {p1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/widget/TextView;
+
+    if-eqz v1, :ddf_title_legacy
+
+    check-cast v0, Landroid/widget/TextView;
+
+    const v1, -0x111112
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    goto :ddf_btn
+
+    :ddf_title_legacy
     const v0, 0x1020016
 
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
@@ -2899,6 +2936,54 @@
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
 
     :ddf_done
+    return-void
+.end method
+
+.method private applyRootBackdrop()V
+    .locals 3
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :arb_done
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v1, :arb_light
+
+    const v1, -0xededee
+
+    goto :arb_set
+
+    :arb_light
+    const v1, -0x80807
+
+    :arb_set
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :arb_win
+
+    invoke-virtual {v2, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :arb_win
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :arb_done
+
+    new-instance v2, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-direct {v2, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    :arb_done
     return-void
 .end method
 
@@ -9754,6 +9839,8 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
     .line 530
     new-instance v2, Landroid/widget/LinearLayout;
 
@@ -9966,6 +10053,8 @@
 
     .line 572
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateToggleLabels()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyRootBackdrop()V
 
     .line 573
     return-void
