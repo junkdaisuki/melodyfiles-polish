@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.13"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -3686,6 +3686,12 @@
 
 .method private resetScrollIfLocChanged()V
     .locals 4
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :rsl_return
 
     new-instance v0, Ljava/lang/StringBuilder;
 
