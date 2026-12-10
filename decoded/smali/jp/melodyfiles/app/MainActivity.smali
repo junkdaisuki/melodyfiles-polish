@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v116.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v117"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -302,6 +302,10 @@
 .field private dapClosing:Z
 
 .field private dapCloseGen:I
+
+.field private dapCloseShow:Z
+
+.field private dapCloseButton:Landroid/widget/Button;
 
 .field private dapSwipeActive:Z
 
@@ -6588,6 +6592,19 @@
 
     invoke-virtual {v4, v5, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    iput-object v5, v0, Ljp/melodyfiles/app/MainActivity;->dapCloseButton:Landroid/widget/Button;
+
+    iget-boolean v5, v0, Ljp/melodyfiles/app/MainActivity;->dapCloseShow:Z
+
+    if-nez v5, :dap_close_vis_done
+
+    iget-object v5, v0, Ljp/melodyfiles/app/MainActivity;->dapCloseButton:Landroid/widget/Button;
+
+    const/16 v13, 0x8
+
+    invoke-virtual {v5, v13}, Landroid/widget/Button;->setVisibility(I)V
+
+    :dap_close_vis_done
     .line 1131
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -25718,6 +25735,28 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseShow:Z
+
+    if-eqz v1, :cond_dap_c_off
+
+    const-string v2, "ON"
+
+    goto :goto_dap_c
+
+    :cond_dap_c_off
+    const-string v2, "OFF"
+
+    :goto_dap_c
+    const-string v1, "閉じるボタンを表示"
+
+    const/16 v3, 0xe
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     const-string v1, "DAP再生画面を開く"
 
     const-string v2, "›"
@@ -25795,7 +25834,7 @@
 .end method
 
 .method synthetic lambda$settingsRow$217$jp-melodyfiles-app-MainActivity(I)V
-    .locals 2
+    .locals 3
 
     if-nez p1, :cond_sr_not0
 
@@ -25857,6 +25896,10 @@
     const/16 v0, 0xd
 
     if-eq p1, v0, :cond_sr_dapfunc
+
+    const/16 v0, 0xe
+
+    if-eq p1, v0, :cond_sr_dapclose
 
     return-void
 
@@ -25978,6 +26021,54 @@
     return-void
 
     :cond_sr_dapfunc
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDapSettingsDialog()V
+
+    return-void
+
+    :cond_sr_dapclose
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseShow:Z
+
+    xor-int/lit8 v0, v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseShow:Z
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "dap_close_show"
+
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseButton:Landroid/widget/Button;
+
+    if-eqz v1, :cond_sr_dapclose_dlg
+
+    if-eqz v0, :cond_sr_dapclose_gone
+
+    const/4 v2, 0x0
+
+    goto :goto_sr_dapclose_vis
+
+    :cond_sr_dapclose_gone
+    const/16 v2, 0x8
+
+    :goto_sr_dapclose_vis
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setVisibility(I)V
+
+    :cond_sr_dapclose_dlg
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :goto_sr_refresh
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDapSettingsDialog()V
 
     return-void
@@ -36701,6 +36792,18 @@
     move-result p1
 
     iput p1, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "dap_close_show"
+
+    const/4 v0, 0x1
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseShow:Z
 
     .line 273
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
