@@ -3487,3 +3487,23 @@
 - ビルド: MelodyFiles_3.2_polish-v115.13.apk（175,922 bytes、SHA-256 43ea5257fa743b2039fc4321177ae0c3fd722b6dde13b2a84976607ab03a532f）。上限 5MB 内。不具合時は v115.6 が正常版。
 - 実機確認ポイント: ホームで数秒待ってから Download 等のタイルをゆっくり押して入り、アニメーションが毎回再生されるか。ホーム↔フォルダの往復で文字が二重に見えないか。速い連続開きでも従来通りアニメーションするか。長押しで従来通り選択モードに入るか。更新・並び替え・表示切替では従来通りアニメーションしないか。設定画面のバージョン行が「v115.13」になっているか。
 - 実行回数カウンタ: 160 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。本回も実機証拠への割り込み修正。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行160分）: 送信前にリモート head が実行159の 919a88d922b5dd76d31a50031e734d09705cdd68 のままであることを list_commits で確認して push した。新 head は 546011827e38a590bc4aff68add59624cc218395（237パス、新規ファイルなし）。同期記録は116件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機報告: v115.13 アニメーション消失が直り、カテゴリ内のフォルダでラグ（2026-12-10 20:44）
+- ユーザー報告: 「カテゴリの中のフォルダを開くときにラグを感じる。アニメーションは消えなくなりました♪」。実行154〜160で追った遷移アニメーション消失は解消し、実機確認済は v115.13 へ前進する。残る新規事項は、カテゴリ表示の中のフォルダ（音源カテゴリのアーティスト／アルバム等のフォルダ行）を開く時の体感の遅さ。
+
+## 実行161（2026-12-10）: カテゴリ内のフォルダを開く時のラグを減らす → v115.14
+- 版数: 修正のみのため v115.14。POLISH_VERSION は恒常ルールに従い "v115.14" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 特定した機構（コードから確定）:
+  - カテゴリの中のフォルダを開く経路（onItemClick の音源分岐 → isAudioArtist → enterAudioArtist／enterAudioGroup → refreshList → applyFilter の buildAudioArtistList／buildAudioGroupList、さらに行描画の audioGroupLabel）は、通常のフォルダ→フォルダとは違い、カテゴリ全件（allItems、スキャン上限30,000件）に対する同期走査を UI スレッドで何重にも重ねる。isAudioArtist は全件走査、buildAudioArtistList 内の audioArtistAlbums も全件走査、行ごとの audioGroupLabel（isAudioArtist＋audioArtistAlbumCount／audioGroupCount）も可視行ごとに全件走査する。
+  - その走査の内側で最も重いのが isExtraRoot である。audioArtistOf → audioDepthOf が祖先を1段たどるごとに isExtraRoot を呼び、isExtraRoot は毎回 UsbRoots.extraRoots() を呼ぶ。extraRoots() はキャッシュ無しで、StorageManager.getStorageVolumes()（IPC）、getExternalFilesDirs()、/storage の listFiles() まで毎回実行する。つまり全件×祖先の段数だけ、ストレージ情報の取得一式が同期に繰り返されていた。
+  - 次に重いのが refreshList の sortItems である。カテゴリ全件をドリルインのたびに並び替え直し、その比較関数 lambda$sortItems$67 が比較のたびに両辺へ File.isDirectory()（stat）を呼んでいた（比較回数は件数の対数倍）。通常フォルダでは件数が小さいため目立たないが、カテゴリ全件では無視できない。
+  - なお isExtraRoot の判定の極性（equals が偽の時に真を返す既存の形）は、カテゴリの内容・グループ分けに影響するため本回では一切変えていない。変えたのは取得結果の使い回しだけであり、判定結果は従来と同一である。
+- 修正内容（MainActivity.smali＋MainActivity$$ExternalSyntheticLambda41.smali のみ。新規ファイル・新規クラスなし）:
+  - isExtraRoot: UsbRoots.extraRoots() の結果を新規フィールド extraRootsCache／extraRootsCacheAt に保持し、3秒以内の再呼び出しでは使い回すようにした（SystemClock.uptimeMillis 基準）。走査中の数千〜数万回の呼び出しが、実質1回の取得に潰れる。SD／USB の抜き差しは最大3秒遅れて反映されるが、sdRoot／usbRoot の直接取得経路は無変更であり、メニュー表示等の即時性は従来通り。判定の極性・戻り値は無変更。
+  - sortItems: 並び替えの前に1回だけ全件を走査してフォルダの集合（HashSet）を作り、比較関数はその集合の contains でフォルダ判定する形へ変えた。isDirectory() の呼び出しは比較ごと（件数×対数倍）から件数分へ減る。lambda$sortItems$67 の署名に Set を追加し、Lambda41 が f$1 として保持して渡す。フォルダ優先＋従来の比較（名前／日時／サイズ）の順序規則は無変更で、並び順は従来と同一。
+- 変更しなかったもの: アニメーション周り（実行154〜160の修正分、開始の座・世代管理・場所キーのガード）は一切触れていない。カテゴリの内容・順序・件数表示、音楽モードの規則、アニメーションしない確定ルール（同フォルダ再描画・更新・並び替え・表示切替・選択変化・検索絞り込み・コールドスタート・回転復元）も無変更。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v115.13 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v115.13 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。ビルド済み v115.14 の再展開と v115.13 の再展開のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（POLISH_VERSION 行、extraRootsCache／extraRootsCacheAt フィールド追加、isExtraRoot のキャッシュ化、sortItems のフォルダ集合構築、lambda$sortItems$67 の署名と判定変更のみ）、MainActivity$$ExternalSyntheticLambda41.smali（f$1 追加、コンストラクタと compare の受け渡し変更のみ）で、本回の変更と完全一致することを確認した。新規ファイルは無し。カスタムアイコンは本ビルドにも入れていない。実機での動作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v115.14.apk（175,922 bytes、SHA-256 fca185547a5dba58f92faf133db9f50faf8e8999834795852a0ff7a4b39d2aed）。上限 5MB 内。不具合時は v115.13 が正常版（アニメーション消失の修正済み・実機確認済）。
+- 実機確認ポイント: カテゴリの中のフォルダ（音源のアーティスト／アルバム等）を開く時に、引っかかりが減って滑らかに開くか。アニメーションが v115.13 と同じく毎回再生されるか。カテゴリの内容・並び順・件数表示が従来通りか。設定画面のバージョン行が「v115.14」になっているか。
+- 実行回数カウンタ: 161 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。本回も実機報告への割り込み修正。キューの最新状態は GOAL.md 側で管理する。

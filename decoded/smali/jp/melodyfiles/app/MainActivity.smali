@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.14"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -228,6 +228,10 @@
 .field private folderAnimGen:I
 
 .field private navSwapGen:I
+
+.field private extraRootsCache:[Ljava/io/File;
+
+.field private extraRootsCacheAt:J
 
 .field private suppressNavAnim:Z
 
@@ -16537,30 +16541,56 @@
 .end method
 
 .method private isExtraRoot(Ljava/io/File;)Z
-    .locals 3
+    .locals 7
 
     if-eqz p1, :cond_false
 
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->extraRootsCache:[Ljava/io/File;
+
+    if-eqz v2, :ier_refresh
+
+    iget-wide v3, p0, Ljp/melodyfiles/app/MainActivity;->extraRootsCacheAt:J
+
+    sub-long v3, v0, v3
+
+    const-wide/16 v5, 0xbb8
+
+    cmp-long v3, v3, v5
+
+    if-gez v3, :ier_refresh
+
+    goto :ier_have
+
+    :ier_refresh
     invoke-static {p0}, Ljp/melodyfiles/app/UsbRoots;->extraRoots(Landroid/content/Context;)[Ljava/io/File;
 
-    move-result-object v0
+    move-result-object v2
 
-    if-eqz v0, :cond_false
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->extraRootsCache:[Ljava/io/File;
+
+    iput-wide v0, p0, Ljp/melodyfiles/app/MainActivity;->extraRootsCacheAt:J
+
+    :ier_have
+    if-eqz v2, :cond_false
 
     const/4 v1, 0x0
 
     :goto_loop
-    array-length v2, v0
+    array-length v3, v2
 
-    if-ge v1, v2, :cond_false
+    if-ge v1, v3, :cond_false
 
-    aget-object v2, v0, v1
+    aget-object v3, v2, v1
 
-    invoke-virtual {p1, v2}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v3}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
-    move-result v2
+    move-result v3
 
-    if-eqz v2, :cond_true
+    if-eqz v3, :cond_true
 
     add-int/lit8 v1, v1, 0x1
 
@@ -17170,25 +17200,21 @@
     return p0
 .end method
 
-.method static synthetic lambda$sortItems$67(Ljava/util/Comparator;Ljava/io/File;Ljava/io/File;)I
+.method static synthetic lambda$sortItems$67(Ljava/util/Comparator;Ljava/util/Set;Ljava/io/File;Ljava/io/File;)I
     .locals 2
 
     .line 1642
-    invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
+    invoke-interface {p1, p2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v0
 
-    invoke-virtual {p2}, Ljava/io/File;->isDirectory()Z
+    invoke-interface {p1, p3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v1
 
     if-eq v0, v1, :cond_1
 
-    invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_0
+    if-eqz v0, :cond_0
 
     const/4 p0, -0x1
 
@@ -17202,7 +17228,7 @@
 
     .line 1643
     :cond_1
-    invoke-interface {p0, p1, p2}, Ljava/util/Comparator;->compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    invoke-interface {p0, p2, p3}, Ljava/util/Comparator;->compare(Ljava/lang/Object;Ljava/lang/Object;)I
 
     move-result p0
 
@@ -27552,7 +27578,7 @@
 .end method
 
 .method private sortItems(Ljava/util/List;)V
-    .locals 2
+    .locals 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -27603,9 +27629,41 @@
 
     .line 1641
     :goto_0
+    new-instance v3, Ljava/util/HashSet;
+
+    invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
+
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :sort_dir_loop
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :sort_dir_done
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/io/File;
+
+    invoke-virtual {v4}, Ljava/io/File;->isDirectory()Z
+
+    move-result v1
+
+    if-eqz v1, :sort_dir_loop
+
+    invoke-interface {v3, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :sort_dir_loop
+
+    :sort_dir_done
     new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda41;
 
-    invoke-direct {v1, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda41;-><init>(Ljava/util/Comparator;)V
+    invoke-direct {v1, v0, v3}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda41;-><init>(Ljava/util/Comparator;Ljava/util/Set;)V
 
     invoke-static {p1, v1}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
