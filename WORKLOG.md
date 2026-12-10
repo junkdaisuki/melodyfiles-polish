@@ -3090,3 +3090,24 @@
 - ビルド: MelodyFiles_3.2_polish-v114.11.apk（175,922 bytes、SHA-256 8e18eb13accf97e743811524714c9c17f4ef138d324c652e4723fc930ccbc2ba）。上限 5MB 内。不具合時は v114.7 が正常版（v114.8〜v114.10 は実機未確認のため）。
 - 実機確認ポイント: ダーク時の並び替えダイアログで、印が左側に1組だけ出るか。未選択が明るいリング、選択中がティールで見えるか。別の項目を選ぶとティールが正しく移るか。ライトモードの並び替えが従来通り（左側のフレームワーク印、テーマ色）か。v114.10 で未確認のままの「アプリ内 APK タップでシステムインストーラが開くか」も併せて確認してほしい。設定画面のバージョン行が「v114.11」になっているか。
 - 実行回数カウンタ: 144 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行145）はライブ通知（実現可否から）。実行146・147 は検索改善。検索のリセット（ホームへ戻ると検索設定が残る件）は未実施のまま残件として残す。
+- GitHub スナップショット追記（実行144分）: 送信前にリモート head が実行143の 20656215e9ed03f483b7a546408a80ca590ca2a3 のままであることを確認して push した。新 head は 7a449f983709080daea4c1e732cb3b9fb76c4b10（233パス、新規ファイルなし）。同期記録は100件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機報告: v114.11 ラジオ印が消えた（2026-12-10 12:58、スクリーンショットあり）
+- スクリーンショット: workspace/user/files/1000019019_8_p5mm.jpg。ユーザー「丸消えちゃったの？」: ダーク時の並び替えダイアログで、ラジオ印が全て消え、項目が文字だけになった。二重表示は解消したが、印そのものが描かれていない。v114.11 は未確認とし、実機確認済は v114.7 のまま。
+
+## 実行145（2026-12-10）: ラジオ印が描かれない原因を直す（実行144の再修正） → v114.12
+- 版数: 修正のみのため v114.12。POLISH_VERSION は恒常ルールに従い "v114.12" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 原因（v114.11 の出荷コードから確定）:
+  - DarkListLayoutListener.applyRadioMark は、compound drawable の start を差し替える際に通常版の setCompoundDrawablesRelative(Drawable, Drawable, Drawable, Drawable) を使っていた（再展開した v114.11 の smali で確認）。この通常版は drawable の intrinsic size を一切使わず、渡された drawable にあらかじめ設定された bounds の幅・高さをそのまま配置に使う仕様である。差し替え用に新規生成した RadioMarkDrawable は bounds が初期値の空 Rect(0,0,0,0) のまま渡されたため、幅・高さ 0 の drawable として配置された。
+  - RadioMarkDrawable.draw() は、bounds の幅または高さが 0 以下なら何も描かずに終了する実装（:rmd_done への早期分岐）である。したがって bounds 未設定の状態では描画は原理的に起こらず、実機で印が完全に消え項目が文字だけになった結果と一致する。実行144 の記録にあった「差し替え後の固有サイズも元の印と同一のため間隔のずれは生じない」という判断は、WithIntrinsicBounds 版のセッターを使う場合にのみ成り立つもので、出荷コードが通常版だった点が誤りだった。
+  - RadioMarkDrawable.getIntrinsicWidth/Height 自体に問題は無い。保持する iw/ih は、元の印の intrinsic size → checkMark 側の intrinsic size → 32dp×画面密度 の順で引き継ぐ既存の導出（applyRadioMark 内）で正の値になる。元のフレームワーク印はこのサイズで描画されていた実績があるため第1候補が正の値を返す。欠けていたのは「セッターが intrinsic size を参照すること」だけであり、サイズ導出の変更は不要だった。使用値の導出順はこの通りで、本回はセッター側だけを直した。
+- 修正（DarkListLayoutListener.smali の1行のみ）:
+  - セッターを setCompoundDrawablesRelativeWithIntrinsicBounds(Drawable, Drawable, Drawable, Drawable) へ変更した。これにより TextView が RadioMarkDrawable の intrinsic size（元の印から引き継いだ正の値）で bounds を設定するため、draw() に正の大きさの Rect が渡り、印が描かれる。
+  - 状態の伝播は compound スロットの通常経路で足りると判断した: TextView は drawableStateChanged() でビューの drawable state（CheckedTextView は選択時に state_checked を含む）を stateful な compound drawable へ setState する。これはフレームワーク印が今日このスロットで選択状態を描き分けているのと同じ伝播であり、RadioMarkDrawable.onStateChange（実行142 のまま）はこの経路で効く。差し替え直後に項目の現在の drawable state を渡して初期状態を反映させる処理も従来通り残した。StateListDrawable への置き換えは行わなかった（伝播経路が既存の実績ある経路と同一のため）。
+  - 色は従来通り、選択 #009688（-0xff6978）、未選択 #BDBDBD（-0x424243）。checkMark スロットを空に戻す処理、top／end／bottom と drawablePadding の保持も従来通りで、印は左側に1組だけ、間隔も元のまま。RadioMarkDrawable 本体は無変更。
+  - ライト時は DarkListLayoutListener 自体が登録されないため、並び替えは v114.7 と同一。他の3メニュー（☰／プレイリストに追加／長押し）はチェックマークを持たず無変更。実行138〜141 の処理にも触れていない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v114.11 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.11 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v114.11 との再展開差分は DarkListLayoutListener.smali（セッター名の1行のみ）、MainActivity.smali（POLISH_VERSION のみ）、apktool.yml（ファイル名のみ）、署名ファイルのみで、本回の変更と完全一致することを確認した。再展開側で、使用セッターが setCompoundDrawablesRelativeWithIntrinsicBounds であること、intrinsic size の導出（元の印→checkMark→32dp）が正の値を返す既存コードのままであることも確認した。新規ファイルは無し。カスタムアイコンは本ビルドにも入れていない。実機での見た目は未確認。
+- ビルド: MelodyFiles_3.2_polish-v114.12.apk（175,922 bytes、SHA-256 bd9605fe5caa3008f503edce64493c7e17cd78561f1e03aabb595eae8ab151ad）。上限 5MB 内。不具合時は v114.7 が正常版（v114.8〜v114.11 は実機未確認のため）。
+- 実機確認ポイント: ダークモードの並び替えダイアログで、ラジオ印が左側に1組だけ再び見えるか。未選択が明るいリング、選択中がティールで見えるか。別の項目を選ぶとティールが正しく移るか。ライトモードの並び替えが従来通りか。設定画面のバージョン行が「v114.12」になっているか。
+- 実行回数カウンタ: 145 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行146）はライブ通知（実現可否から）。実行147・148 は検索改善。検索のリセット（ホームへ戻ると検索設定が残る件）は未実施のまま残件として残す。
+- GitHub スナップショット（実行145分）: 送信前にリモート head が実行144の 7a449f983709080daea4c1e732cb3b9fb76c4b10 のままであることを確認したが、push の承認がタイムアウトし送信されなかった。同期記録は進めていない（リモート head は 7a449f98 のまま）。次回以降に承認が得られれば同じマニフェスト（233パス）で再送する。

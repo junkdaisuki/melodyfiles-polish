@@ -142,7 +142,12 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 | v114.4 | 実行137 | 2026-12-10 | ダークモードの枠線を弱める | 確認あり |
 | v114.5 | 実行138 | 2026-12-10 | ☰メニュー等のリストメニューをカラーモードへ追従 | 報告あり（問題の指摘を含む） |
 | v114.6 | 実行139 | 2026-12-10 | ホーム下部の文字色修正＋メッセージ系ダイアログのダーク対応 | 報告あり（問題の指摘を含む） |
-| v114.7 | 実行140 | 2026-12-10 | 入力欄の端をタイトルに合わせる＋ダーク時の下線を明色化 | 未確認（WORKLOGに対応する実機確認・実機報告の記録なし） |
+| v114.7 | 実行140 | 2026-12-10 | 入力欄の端をタイトルに合わせる＋ダーク時の下線を明色化 | 確認あり |
+| v114.8 | 実行141 | 2026-12-10 | 並び替えダイアログのラジオ印をダーク時も見えるようにする | 報告あり（問題の指摘を含む） |
+| v114.9 | 実行142 | 2026-12-10 | ラジオ印を drawable 差し替えで直す | 報告あり（問題の指摘を含む） |
+| v114.10 | 実行143 | 2026-12-10 | APKタップでシステムインストーラが開くよう修正 | 報告あり（問題の指摘を含む） |
+| v114.11 | 実行144 | 2026-12-10 | ラジオ印を左側1組だけにし、色を正す | 報告あり（問題の指摘を含む） |
+| v114.12 | 実行145 | 2026-12-10 | ラジオ印が描かれない原因を直す | 未確認（WORKLOGに対応する実機確認・実機報告の記録なし） |
 
 ### 新規 APK の無い実行
 
@@ -2091,5 +2096,71 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v114.7.apk / サイズ 175,922 bytes / SHA-256 9f42021ee770669df8cd209dcf17c29d94c2c1a956191af3570d16b4e145a993
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は v114.6 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.6 の上に上書きインストールできる
-- 実機確認: 未確認（WORKLOGに対応する実機確認・実機報告の記録なし）
+- 実機確認: ユーザー確認「全部大丈夫でした！」（2026-12-10 12:30）: 実行140 の入力欄の端の整列とダーク時の下線の明色化は解消。実機確認済は v114.7 になった
 - GitHubコミット: ec72ed61ad263eb1170a6d5ad28e8bd344a7cf30
+
+### v114.8（実行141、2026-12-10）
+
+- 変更内容: 並び替えダイアログのラジオ印をダーク時も見えるようにする
+- 差分・変更点:
+  - 版数: 修正のみのため v114.8。POLISH_VERSION は恒常ルールに従い "v114.8" へ更新した。
+  - 修正（DarkListLayoutListener.smali のみ）: recolor() の TextView 分岐に CheckedTextView 判定を追加し、該当する場合は新規 tintCheckMark() を呼んでから従来通り文字色を付けるようにした。リストメニューの項目で CheckedTextView なのは単一選択項目だけなので、効くのは並び替えダイアログのみ。tintCheckMark() は、項目ビューのテーマから colorControlActivated（0x1010420）を実行時に解決して選択色とし（解決できない場合はティール #009688 を予備値）、未選択色 #BDBDBD（-0x424242）とで状態別 ColorStateList（state_checked → 選択色、それ以外 → #BDBDBD）を組み、CheckedTextView.setCheckMarkTintList() で適用する。ライト時は DarkListLayoutListener 自体が登録されないため無変更。ダイアログの項目・動作、実行138／139 の処理には触れていない。
+  - 単一選択ダイアログの監査: setSingleChoiceItems の使用はアプリ全体で showSortDialog の1件のみ（setMultiChoiceItems の使用は無し）。他に同型のダイアログは存在しない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v114.8.apk / サイズ 175,922 bytes / SHA-256 c15600675461d62a469d31e0ff644894cca2f8c1667cd6206956341289316e5b
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は v114.7 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.7 の上に上書きインストールできる
+- 実機確認: ユーザー報告「まだ直ってない」（2026-12-10 12:36、スクリーンショット workspace/user/files/1000019004_5_bioc.jpg）: ダーク時の並び替えダイアログで、未選択のラジオの丸が依然として黒く描かれている。実行141 の setCheckMarkTintList は実機の描画を変えなかった。実機確認済は v114.7 のまま
+- GitHubコミット: 825c1715e047c8d9fc00fd8339d48416dd78fb87
+
+### v114.9（実行142、2026-12-10）
+
+- 変更内容: ラジオ印を drawable 差し替えで直す（実行141のリトライ）
+- 差分・変更点:
+  - 版数: 修正のみのため v114.9。POLISH_VERSION は恒常ルールに従い "v114.9" へ更新した。
+  - 原因の切り分け（実行141が効かなかった理由）: v114.8 の再展開で DarkListLayoutListener.smali を確認したところ、recolor() は CheckedTextView 分岐で tintCheckMark() を文字色の設定より前に呼んでおり、ColorStateList は state_checked → 実行時解決した colorControlActivated、既定 → #BDBDBD の順で正しく組まれ、setCheckMarkTintList() が項目ビューに呼ばれていた。つまり呼び出しは実行されたが、描画ピクセルが変わらなかった。チェックマークの drawable はアプリ側に存在しない。アプリのテーマは @android:style/Theme.Material.Light で、APK 内に select_dialog 系のレイアウトもラジオ用 drawable も無い。単一選択項目はフレームワークの CheckedTextView とテーマ属性 listChoiceIndicatorSingle で描かれ、このテーマでの実体はフレームワークの btn_radio_material_anim（AnimatedStateListDrawable で、中身はテーマ属性色で塗られた AnimatedVectorDrawable 群）。CheckedTextView のティントは Drawable.setTintList() 経由でこのアニメーション付きベクター drawable に渡るが、中のベクターは自前のテーマ属性色（未選択 = colorControlNormal の暗色、選択 = colorControlActivated のティール）で描かれるため、実機のフレームワーク実装ではティントが描画結果に反映されなかった。実機の見た目が v114.7（ティント無し）と完全に同一（選択 = ティール、未選択 = 黒）であることが裏付け。ティント方式ではこの drawable の描画ピクセルを制御できないため、本回は drawable 自体を差し替える方式に変更した。
+  - 修正（DarkListLayoutListener.smali の変更＋新規クラス1件）: 新規クラス RadioMarkDrawable（android.graphics.drawable.Drawable のサブクラス）を追加した。円環と、選択時の中心点を Paint で直接描く。未選択は輪郭 #BDBDBD（-0x424242）、選択時は輪郭と点をテーマから実行時解決した colorControlActivated（解決できない場合は #009688）にする。isStateful を返し、onStateChange で state_checked を見て描き分けるため、選択の移動にも追従する。固有サイズは差し替え前のチェックマーク drawable の intrinsic size を引き継ぎ（取れない場合は密度から 32dp）、描画形状はフレームワークのラジオ印（32単位のキャンバスに環の外径20・線幅2・点の半径5）に比例させた。DarkListLayoutListener では tintCheckMark() を廃し、applyRadioMark() に置き換えた。CheckedTextView 項目ごとに RadioMarkDrawable の新しいインスタンスを生成して setCheckMarkDrawable() で差し替え、直後に項目の drawable state を渡して初期の選択状態を反映させる。適用点は従来通り初回レイアウト時（アダプタのバインド完了後）で、項目ビューが保持する drawable は再バインドでも差し戻されない。文字色の処理は従来通りで、CheckedTextView を含むのは単一選択項目だけのため効くのは並び替えダイアログのみ。他の3メニュー（☰／プレイリストに追加／長押し）は無変更。ライト時は DarkListLayoutListener 自体が登録されないため無変更。実行138〜141 の処理（リストメニューのダーク化、文字色、ダイアログ枠）には触れていない。
+- 新規追加ファイル: RadioMarkDrawable.smali
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v114.9.apk / サイズ 175,922 bytes / SHA-256 f2d7e84fa11d90624d97c4752eb3bcce7fb107120f0270c4a9a9ce8332429049
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は v114.8 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.8 の上に上書きインストールできる
+- 実機確認: ユーザー報告（2026-12-10 12:43〜12:44、スクリーンショット workspace/user/files/1000019011_6_5qtg.jpg）: Download フォルダ内で APK をタップすると、Melody Files のアイコンと名前を伴う「アプリがインストールされていません」というダイアログ（閉じるボタンのみ）が出て、システムのインストーラが開かない。APK 自体は健全であることを確認済み: 署名証明書は v114.8 と同一、ZIP の完全性 OK、SHA-256 は納品値と一致、badging も同一。不具合はファイルではなく開き方にある。実機確認済は v114.7 のまま。なお、ユーザーの Download フォルダにある MelodyFiles_3.2_polish-v114.9.1.apk は本プロジェクトの成果物ではない（出所不明）。本回の対象外
+- GitHubコミット: d156be72dddf356134b4b6aeadadbb87ded5f5b3
+
+### v114.10（実行143、2026-12-10）
+
+- 変更内容: APKタップでシステムインストーラが開くよう修正
+- 差分・変更点:
+  - 版数: 修正のみのため v114.10。POLISH_VERSION は恒常ルールに従い "v114.10" へ更新した。
+  - 原因（コードから確定した範囲）: APK も他のファイルと同じ汎用経路 openFile(File) を通っていた。(1) 自前の ShareProvider.uriFor() で content://jp.melodyfiles.app.fileprovider/<絶対パス> を作る。(2) Intent(ACTION_VIEW) に MimeTypeMap.getMimeTypeFromExtension("apk") の結果を setDataAndType（null の場合は "*/*" にフォールバック）。(3) FLAG_GRANT_READ_URI_PERMISSION（0x1）だけを付ける。(4) Intent.createChooser(intent, "開くアプリを選択") で包んで startActivity する。マニフェストに REQUEST_INSTALL_PACKAGES が宣言されていない。targetSdk 34 のアプリでは、この宣言が無いと PackageManager.canRequestPackageInstalls() が恒常的に false になり、Galaxy（Android 14/15 系 One UI）のパッケージインストーラはインストール確認画面を出せず、対象アプリのアイコンと名前を伴う汎用の失敗ダイアログ「アプリがインストールされていません」（閉じるのみ）で打ち切る。これがスクリーンショットのダイアログの実体。さらに、インストール用インテントを createChooser で包む方式も不適切だった。インストーラは選択肢の一つとして扱われ、直接のインストール導線にならない。MIME も MimeTypeMap 任せで、端末側の表に "apk" が無い場合は "*/*" になりインストーラがマッチしなくなる余地があった。ShareProvider 自体は問題なかった。
+  - 修正（MainActivity.smali と AndroidManifest.xml のみ）: AndroidManifest.xml に <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/> を追加した。openFile の冒頭に拡張子分岐を追加した: extOf() が "apk" の場合だけ新規 openApk(File) へ委譲し、他のファイル種別は従来の汎用経路のまま無変更。新規 openApk(File): ShareProvider.uriFor() の content URI に対し、Intent(ACTION_VIEW) ＋ setDataAndType(uri, "application/vnd.android.package-archive")（MIME は固定文字列で明示）＋ addFlags(FLAG_GRANT_READ_URI_PERMISSION | FLAG_ACTIVITY_NEW_TASK = 0x10000001) を付け、createChooser を介さず直接 startActivity する。パッケージ制限は付けない。未知アプリ許可の要否はインストーラ側の画面が扱う（従来の標準動作）。フォールバック: ActivityNotFoundException のときだけトースト「インストーラが見つかりません」を出す。その他の例外は従来と同じ「開けませんでした: …」トースト。変更しなかったもの: APK 以外のファイルの開き方（従来通り createChooser 経由）、ShareProvider、ファイルタップの振り分け（音源は再生、それ以外は openFile）自体。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v114.10.apk / サイズ 175,922 bytes / SHA-256 1d141008aea55ce635bca01da23a4a85746890eaf297a6200e31aa731fa4a7c9
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は v114.9 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.9 の上に上書きインストールできる。v114.10 自体は、前の版のタップが壊れているので、チャットの添付か標準のファイルアプリから入れる
+- 実機確認: ユーザー報告（2026-12-10 12:51、スクリーンショット workspace/user/files/1000019014_7_m0px.jpg）: v114.10 はインストールと起動ができた。アプリ内 APK タップでシステムインストーラが開くかは、この報告ではまだ確認されていない（未確認のまま）。新規不具合: 並び替えダイアログ（ダーク時）で、ラジオ印が各項目の左右両側に出る。左側は従来のフレームワーク印（選択中=ティール、未選択=黒のまま）、右側は実行142 の RadioMarkDrawable（未選択=白リングで意図通り見えるが、選択中がティールではなく橙色）。実機確認済は v114.7 のまま
+- GitHubコミット: 20656215e9ed03f483b7a546408a80ca590ca2a3
+
+### v114.11（実行144、2026-12-10）
+
+- 変更内容: ラジオ印を左側1組だけにし、色を正す（実行142の再修正）
+- 差分・変更点:
+  - 版数: 修正のみのため v114.11。POLISH_VERSION は恒常ルールに従い "v114.11" へ更新した。
+  - 二重化の原因（機構の特定）: このテーマ（Theme.Material.Light 系）の単一選択項目レイアウト（フレームワークの select_dialog_singlechoice_material）で実際に左側へ描かれる印は、CheckedTextView の checkMark スロットではなく、TextView の compound drawable（drawableStart = listChoiceIndicatorSingle）である。v114.6／v114.8 のスクリーンショットで左側だけに出ていた印がこれで、状態（state_checked）はビューから compound drawable へ伝播して描き分けられている。実行138〜141 の前提（印は checkMark 側）はこのレイアウトでは外れていた。checkMark スロットはこのレイアウトでは空で、CheckedTextView は checkMark が在る場合にそれを END 側（右）へ追加で描く。実行141 の setCheckMarkTintList が実機で無変化だったのは空のスロットを染めていたため、実行142 の setCheckMarkDrawable で初めてスロットに実体が入って右側に第2の印が出現した、という経緯で全ての実機結果と一致する。
+  - 橙色の原因（コードから確定）: 実行142 の applyRadioMark に残っていた予備色の定数は -0x1989b8 = 0xFFE67648（橙）だった。本来意図した #009688 の smali 表記は -0xff6978 で、変換ミスにより橙色の定数が入っていた。実機の右側の選択印がこの橙で描かれており、端末上ではテーマ解決（colorControlActivated）の経路から色値が得られず、この予備色が使われたと判断する。フレームワーク印がティールで描けることからも、項目ビューのコンテキスト経由の属性解決はこの環境では印の色の根拠として信頼できない。本回は属性解決を廃し、色を明示値で固定した。選択色の明示値は #009688（フレームワーク Theme.Material の colorAccent／material_deep_teal_500 で、左側のフレームワーク印が今日描いているティールと同一系統の値）。未選択は従来通り #BDBDBD。
+  - 修正（DarkListLayoutListener.smali の applyRadioMark のみ書き換え）: getCompoundDrawablesRelative() で [start, top, end, bottom] を取得し、start の既存 drawable（フレームワークのラジオ印）から intrinsic size を引き継ぐ（取れない場合は checkMark 側→32dp の順で予備）。RadioMarkDrawable を明示色（選択 #009688 = -0xff6978、未選択 #BDBDBD = -0x424243。前回の未選択色 -0x424242 は 0xFFBDBDBE で B が1ずれていたため本回で正確な値に直した）で生成し、top／end／bottom を保持したまま start だけを差し替えて setCompoundDrawablesRelative() で戻す。drawablePadding はレイアウト側の設定がそのまま効き、差し替え後の固有サイズも元の印と同一のため、間隔のずれは生じない。setCheckMarkDrawable(null) で checkMark スロットを空に戻し、右側の第2の印を消した。このレイアウトでは元々空のスロットなので、ライト側の構築にも影響しない（リスナー自体がダーク時のみ登録される）。差し替え直後に項目の drawable state を渡して初期の選択状態を反映させる。選択の移動は、フレームワーク印が今日そのスロットで描き分けられているのと同じ state_checked の伝播で追従する（RadioMarkDrawable の onStateChange は実行142 のまま）。効くのは CheckedTextView 項目だけ（並び替えダイアログのみ）で、他の3メニュー（☰／プレイリストに追加／長押し）は従来通り無変更。ライト時はリスナー自体が登録されないため、並び替えは v114.7 と同一の見た目になる。変更しなかったもの: RadioMarkDrawable 本体、実行138〜141 のリストメニューのダーク化と文字色、ダイアログ枠、他の全機能。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v114.11.apk / サイズ 175,922 bytes / SHA-256 8e18eb13accf97e743811524714c9c17f4ef138d324c652e4723fc930ccbc2ba
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は v114.10 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.10 の上に上書きインストールできる
+- 実機確認: ユーザー報告「丸消えちゃったの？」（2026-12-10 12:58、スクリーンショット workspace/user/files/1000019019_8_p5mm.jpg）: ダーク時の並び替えダイアログで、ラジオ印が全て消え、項目が文字だけになった。二重表示は解消したが、印そのものが描かれていない。実機確認済は v114.7 のまま
+- GitHubコミット: 7a449f983709080daea4c1e732cb3b9fb76c4b10
+
+### v114.12（実行145、2026-12-10）
+
+- 変更内容: ラジオ印が描かれない原因を直す（実行144の再修正）
+- 差分・変更点:
+  - 版数: 修正のみのため v114.12。POLISH_VERSION は恒常ルールに従い "v114.12" へ更新した。
+  - 原因（v114.11 の出荷コードから確定）: DarkListLayoutListener.applyRadioMark は、compound drawable の start を差し替える際に通常版の setCompoundDrawablesRelative(Drawable, Drawable, Drawable, Drawable) を使っていた（再展開した v114.11 の smali で確認）。この通常版は drawable の intrinsic size を一切使わず、渡された drawable にあらかじめ設定された bounds の幅・高さをそのまま配置に使う仕様である。差し替え用に新規生成した RadioMarkDrawable は bounds が初期値の空 Rect(0,0,0,0) のまま渡されたため、幅・高さ 0 の drawable として配置された。RadioMarkDrawable.draw() は、bounds の幅または高さが 0 以下なら何も描かずに終了する実装（:rmd_done への早期分岐）である。したがって bounds 未設定の状態では描画は原理的に起こらず、実機で印が完全に消え項目が文字だけになった結果と一致する。実行144 の記録にあった「差し替え後の固有サイズも元の印と同一のため間隔のずれは生じない」という判断は、WithIntrinsicBounds 版のセッターを使う場合にのみ成り立つもので、出荷コードが通常版だった点が誤りだった。RadioMarkDrawable.getIntrinsicWidth/Height 自体に問題は無い。保持する iw/ih は、元の印の intrinsic size → checkMark 側の intrinsic size → 32dp×画面密度 の順で引き継ぐ既存の導出（applyRadioMark 内）で正の値になる。元のフレームワーク印はこのサイズで描画されていた実績があるため第1候補が正の値を返す。欠けていたのは「セッターが intrinsic size を参照すること」だけであり、サイズ導出の変更は不要だった。使用値の導出順はこの通りで、本回はセッター側だけを直した。
+  - 修正（DarkListLayoutListener.smali の1行のみ）: セッターを setCompoundDrawablesRelativeWithIntrinsicBounds(Drawable, Drawable, Drawable, Drawable) へ変更した。これにより TextView が RadioMarkDrawable の intrinsic size（元の印から引き継いだ正の値）で bounds を設定するため、draw() に正の大きさの Rect が渡り、印が描かれる。状態の伝播は compound スロットの通常経路で足りると判断した: TextView は drawableStateChanged() でビューの drawable state（CheckedTextView は選択時に state_checked を含む）を stateful な compound drawable へ setState する。これはフレームワーク印が今日このスロットで選択状態を描き分けているのと同じ伝播であり、RadioMarkDrawable.onStateChange（実行142 のまま）はこの経路で効く。差し替え直後に項目の現在の drawable state を渡して初期状態を反映させる処理も従来通り残した。StateListDrawable への置き換えは行わなかった（伝播経路が既存の実績ある経路と同一のため）。色は従来通り、選択 #009688（-0xff6978）、未選択 #BDBDBD（-0x424243）。checkMark スロットを空に戻す処理、top／end／bottom と drawablePadding の保持も従来通りで、印は左側に1組だけ、間隔も元のまま。RadioMarkDrawable 本体は無変更。ライト時は DarkListLayoutListener 自体が登録されないため、並び替えは v114.7 と同一。他の3メニュー（☰／プレイリストに追加／長押し）はチェックマークを持たず無変更。実行138〜141 の処理にも触れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v114.12.apk / サイズ 175,922 bytes / SHA-256 bd9605fe5caa3008f503edce64493c7e17cd78561f1e03aabb595eae8ab151ad
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は v114.11 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.11 の上に上書きインストールできる
+- 実機確認: 未確認（WORKLOGに対応する実機確認・実機報告の記録なし）
+- GitHubコミット: 未記録（実行145分の push は承認タイムアウトで未送信。リモート head は 7a449f983709080daea4c1e732cb3b9fb76c4b10 のまま。次回以降に承認が得られれば同じマニフェスト（233パス）で再送する）
