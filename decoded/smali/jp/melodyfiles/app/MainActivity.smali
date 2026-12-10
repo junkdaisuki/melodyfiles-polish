@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v121.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v121.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23689,6 +23689,28 @@
     const/16 v3, 0x8
 
     :goto_i_set
+    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x3
+
+    if-gt v1, v2, :cond_i4
+
+    return-void
+
+    :cond_i4
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    if-nez v2, :cond_i5
+
+    return-void
+
+    :cond_i5
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
     return-void
