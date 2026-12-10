@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v119.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v119.2"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -22010,7 +22010,7 @@
 
     move v5, v6
     :try_end_player
-    .catch Ljava/lang/Exception; {:try_start_player .. :try_end_player} :catch_player
+    .catch Ljava/lang/Throwable; {:try_start_player .. :try_end_player} :catch_player
 
     goto :cond_state_done
 
@@ -22056,7 +22056,7 @@
 
     iput-wide v0, p0, Ljp/melodyfiles/app/MainActivity;->lastLiveNotificationUpdate:J
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     return-void
 

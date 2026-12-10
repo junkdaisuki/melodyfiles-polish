@@ -3836,3 +3836,29 @@
 - ビルド: MelodyFiles_3.2_polish-v119.1.apk（184,114 bytes、SHA-256 edcf077d469b8b461d332c05b50f25e01e7ce583b3ed9232a3739e57f244a7f1）。上限 5MB 内。上書き元は v119。不具合時は v118 が正常版（実機確認済）。
 - 実機確認ポイント: アプリを閉じて（バックグラウンドへ回して）一時停止しても通知が残るか。通知から再開できるか。停止で通知が消えるか。デザインが参考画像に寄って見えるか（ジャケット、時刻、シャッフル表示）。設定画面のバージョン行が「v119.1」になっているか。
 - 実行回数カウンタ: 175 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約180KB、上限 5MB 内。本回は実機報告への割り込み修正。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行175分）: 送信前にリモート head が実行174の 3ceaa7460245d665ea992defdfd8cfb756dfca7a のままであることを list_commits で確認して push した。新 head は ff4fc6455ad878e115b5db1dfea0b5cc7dffc1b9（239パス、新規ファイルなし）。同期記録は131件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機報告: v119.1 曲を再生するとアプリが落ちる（2026-12-10 23:08）
+- ユーザー報告: 「曲を再生するとアプリが落ちる」。v119（実行174）では再生できており、実行175の変更（昇格要求を一時停止中も維持、通知デザインの参考画像寄せ、シャッフル操作の追加、MediaSession のシャッフル／リピート同期、古い表示の再投稿防止）のいずれかが再生開始経路で落ちている。実機確認済は v118 のまま。
+
+## 実行176（2026-12-10）: 再生開始時のクラッシュ緊急修正 → v119.2
+- 版数: 緊急の修正のみのため v119.2。POLISH_VERSION は恒常ルールに従い "v119.2" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 原因の特定（v119 と v119.1 の再展開 diff で実行175の変更を全て監査した）:
+  - 最も疑わしいのは、通知のシャッフル操作アイコンを実行時に Resources.getIdentifier("ic_menu_random", "drawable", "android") で解決していた点。ic_menu_random は公開 API の android.R.drawable に存在しない（公式リファレンスで確認。ic_menu_recent_history の次は ic_menu_report_image）。端末によっては非公開資源の ID が返り、システム側でアイコンを生成できない通知になる。再生開始時はサービス未起動のため onStartCommand 経由で startForeground を呼ぶが、そこには例外処理が無く、不正な通知に対する RemoteServiceException（Bad notification for startForeground）がそのままアプリのクラッシュになる経路だった。
+  - あわせて、通知経路の例外処理が Exception のみで Error（NoSuchMethodError 等）を拾えず、MediaSession.setShuffleMode／setRepeatMode（API 28 以降）も minSdk 26 に対して無条件に呼んでいた。ユーザーの端末（Galaxy S26）では API レベルは問題にならないが、再生開始を通知側の失敗で落とさない形に固めた。
+  - レジスタ型の合流点、null 経路、PendingIntent の構築、ビットマップ処理（プレースホルダ生成・縮小）は監査の範囲で破綻は見つからなかった。
+- 修正内容（安定性優先。実行175の一時停止で通知が消える修正とデザインは維持した）:
+  - シャッフル操作のアイコンは、公開資源の定数 ic_menu_sort_alphabetically（0x0108009c）へ置き換え、getIdentifier による実行時解決を廃止した。操作自体（シャッフル ON／OFF 表示と切替）は残した。
+  - PlaybackService.onStartCommand の通知構築＋startForeground を Throwable 捕捉で包み、失敗時は notify へのフォールバックも同じく捕捉した。再生開始でサービス側が落ちない。
+  - postNotification は通知構築も含めて全体を Throwable 捕捉で包み、フォールバックの notify も捕捉した。
+  - updateMediaSession と placeholderArtwork の捕捉を Exception から Throwable へ広げ、シャッフル／リピート同期は API 28 以降でのみ呼ぶようにした。
+  - MainActivity.startKeepAlive の捕捉3件を Exception から Throwable へ広げ、通知側で何が起きても再生開始・定期更新が落ちないようにした。
+- 変更内容（差分詳細）:
+  - PlaybackService.smali: buildNotification のシャッフルアイコン解決を定数へ置換。postNotification の例外処理を全体へ拡大。updateMediaSession に API 28 ガードと Throwable 捕捉。placeholderArtwork の捕捉を Throwable へ。onStartCommand の前景化経路に Throwable 捕捉とフォールバック追加。
+  - MainActivity.smali: POLISH_VERSION を "v119.2" へ。startKeepAlive の捕捉3件を Throwable へ。
+  - 新規ファイル・新規クラス・新規フィールド・新規メソッドは無し。AndroidManifest.xml は無変更。リソース・アイコン・設定画面の行構成は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 変更しなかったもの: 実行175の一時停止中も昇格要求を出し続ける形、通知デザイン（ジャケット大アイコン／プレースホルダ、状態と時刻の副文、進捗バー、シャッフル操作）、MediaSession のメタデータ・再生状態・シャッフル／リピート同期（API 28 以降）、ミニプレイヤーと DAP画面、再生エンジン、サイレントDAPの意味論、表示オプション、アニメーション周り、ホーム構築、設定の保存キー。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v119.1 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v119.1 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。ビルド済み v119.2 の再展開と v119.1 の再展開のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（POLISH_VERSION 行と startKeepAlive の捕捉3件のみ）、PlaybackService.smali（上記の修正のみ）で、本回の変更と完全一致することを確認した。v119 との diff では、残っている実行175の変更が意図したもの（MainActivity／PlaybackService／PlaybackService$1 の3ファイル）だけであることも確認した。実機での再生開始は未確認。
+- ビルド: MelodyFiles_3.2_polish-v119.2.apk（184,114 bytes、SHA-256 2de0507211006a7fde5bd6f9b952843ebf56bfe3c5171f9d56891c2f91971cae）。上限 5MB 内。上書き元は v119.1。不具合時は v118 が正常版（実機確認済）。
+- 実機確認ポイント: 曲を再生して落ちないか。通知が出て操作できるか。アプリを閉じて一時停止しても通知が残るか。設定画面のバージョン行が「v119.2」になっているか。
+- 実行回数カウンタ: 176 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約180KB、上限 5MB 内。本回は実機報告への緊急割り込み修正。キューの最新状態は GOAL.md 側で管理する。
