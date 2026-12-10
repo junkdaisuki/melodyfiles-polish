@@ -4020,3 +4020,28 @@
 - ビルド: MelodyFiles_3.2_polish-v119.8.apk（184,279 bytes、SHA-256 01ff82e950ccc1b2f0c706c6d55792af30431c1741b1eab4ce3b2a12bbd23a1f）。上限 5MB 内。上書き元は v119.7。不具合時は v118 が正常版（実機確認済）。
 - 実機確認ポイント: シャッフルのアイコンが出るか。押して切り替わるか。星も出ているか。設定画面のバージョン行が「v119.8」になっているか。
 - 実行回数カウンタ: 182 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約180KB、上限 5MB 内。本回は実機報告への割り込み修正。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行182分）: 送信前にリモート head が実行181の b40a2d3bd237a315e5d87b48b77c643aad9e547f のままであることを list_commits で確認して push した。新 head は b6c12f1d65ff39b535b6edb1e8550b77f71cb9ac（241パス、新規ファイルなし）。同期記録は138件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機確認と新規指示: v119.8 星とシャッフル表示、星の代わりにループを（2026-12-10 23:51）
+- ユーザー報告（メディアパネルのスクリーンショット付き）: 「ちゃんと動いてたよ♪ ただ、ブックマークの機能がないのでループの機能を入れておいてください」。写真は ~/workspace/user/files/1000019323_22_2f2b.jpg。パネルの両端に星とシャッフルが出ており、実行182のカスタム操作が効いている。
+- v119.8 は実機確認済みとする（実機確認済は v118 から v119.8 へ前進）。
+- 新規指示: 星（お気に入り／ブックマーク）の代わりに、ループ（リピート）の切替を入れる。
+
+## 実行183（2026-12-10）: 星をループ切替へ置き換え → v119.9
+- 版数: 補完のため v119.9。POLISH_VERSION は恒常ルールに従い "v119.9" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 変更内容:
+  - メディアパネルのカスタム操作と通知本体の操作5件の先頭を、お気に入りの星からループ切替へ替えた。並びは「ループ／前へ／再生・一時停止／次へ／シャッフル」。コンパクト表示の指定（1,2,3,0,4）は従来通りで、先頭3件は前へ／再生・一時停止／次へのまま。
+  - ループはアプリ既存のリピート循環（cycleRepeat: OFF→全て→1曲→OFF）をそのまま使う。アプリ側のリピートボタン（ミニプレイヤー／DAP画面）と同じ状態を共有し、どちらで替えても updateToggleLabels と startKeepAlive 経由で両方へ反映される。MediaSession のリピートモード同期（実行175、sRepeat 1=全て／2=1曲）も従来通りで、パネル側からの onSetRepeatMode も同じ状態へつながっている。
+  - アイコンは新規ベクタ drawable 3件で状態を見分ける。OFF は半透明（ic_notif_repeat_off、id 0x7f02002f を public.xml に固定）、全ては白＋下に点（ic_notif_repeat_all、0x7f020030）、1曲は白＋「1」の字形（ic_notif_repeat_one、0x7f020031）。シャッフル ON の点表示と同じ流儀である。ラベルはアプリ側の表示に合わせ「ループ OFF」「ループ 全て」「ループ 1曲」。
+  - 星に付随していた仕組みは外した。評価形式（setRatingType）、メタデータの USER_RATING／RATING、対応操作マスクの評価ビット（0x80。マスクは 0x2c03b7 から 0x2c0037 へ）、onSetRating、sFavorite の受け渡しとブックマーク有無の判定、notificationToggleFavorite を削除した。アプリのお気に入り（ブックマーク）機能自体は無変更である。
+  - 受け入れ済みのデザイン（MediaStyle、アイコン5件、曲名・アーティスト・ジャケット・進捗）は変えていない。
+- 差分詳細:
+  - PlaybackService.smali: ACTION_FAVORITE を ACTION_REPEAT（"jp.melodyfiles.app.action.REPEAT_TRACK"）へ置換し、sFavorite フィールドを削除。buildNotification の先頭操作と updateMediaSession のカスタム操作1件目を星からループ（sRepeat でアイコンとラベルを分岐）へ。ensureMediaSession の setRatingType を削除。updateMediaSession の評価メタデータを削除し、対応操作マスク定数を置換。onStartCommand の受付を REPEAT_TRACK→notificationCycleRepeat へ。
+  - PlaybackService$1.smali: onSetRating メソッドを削除。onCustomAction の星分岐をループ分岐（notificationCycleRepeat）へ。
+  - MainActivity.smali: POLISH_VERSION 行。startKeepAlive の sFavorite 受け渡し（ブックマーク有無の判定）を削除。notificationToggleFavorite を notificationCycleRepeat（cycleRepeat を呼ぶだけ）へ置換。
+  - 新規ファイル: decoded/res/drawable/ic_notif_repeat_off.xml、ic_notif_repeat_all.xml、ic_notif_repeat_one.xml。decoded/res/values/public.xml に3件の id 固定を追加。AndroidManifest.xml は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 変更しなかったもの: 通知本体のデザインと操作の並び（先頭の置き換えを除く）、再生エンジン、ミニプレイヤーと DAP画面、MediaSession のメタデータ（評価の削除を除く）・再生状態（カスタム操作1件目の置き換えを除く）・シャッフル／リピート同期、アプリのお気に入り機能、通知経路の例外捕捉（実行176）、サイレントDAPの意味論、表示オプション、アニメーション周り、ホーム構築、設定の保存キー。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v119.8 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v119.8 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。ビルド済み v119.9 の再展開と v119.8 の再展開のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（POLISH_VERSION 行、startKeepAlive の sFavorite 受け渡し削除、notificationToggleFavorite→notificationCycleRepeat のみ。再展開時のラベル再採番を除く）、PlaybackService.smali（上記の置き換えのみ）、PlaybackService$1.smali（onSetRating 削除と onCustomAction の分岐置き換えのみ）、public.xml（ループアイコン3件の id 固定）、新規 drawable 3件で、本回の変更と完全一致することを確認した。実機でのループ表示と切替は未確認。
+- ビルド: MelodyFiles_3.2_polish-v119.9.apk（188,621 bytes、SHA-256 4908b37892affe1d5532c1c872debf109740ace851839d2339821df11007b8e3）。上限 5MB 内。上書き元は v119.8。不具合時は v119.8 が正常版（実機確認済）。
+- 実機確認ポイント: ループのアイコンが出るか。押して切り替わり状態が見分けられるか。アプリ側のリピートと連動するか。設定画面のバージョン行が「v119.9」になっているか。
+- 実行回数カウンタ: 183 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約184KB、上限 5MB 内。本回は実機報告への割り込み対応。キューの最新状態は GOAL.md 側で管理する。

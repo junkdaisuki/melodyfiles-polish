@@ -159,38 +159,6 @@
     return-void
 .end method
 
-.method public onSetRating(Landroid/media/Rating;)V
-    .locals 3
-
-    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->access$000()Ljp/melodyfiles/app/MainActivity;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    if-eqz p1, :cond_toggle
-
-    invoke-virtual {p1}, Landroid/media/Rating;->isRated()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_toggle
-
-    invoke-virtual {p1}, Landroid/media/Rating;->hasHeart()Z
-
-    move-result v1
-
-    sget-boolean v2, Ljp/melodyfiles/app/PlaybackService;->sFavorite:Z
-
-    if-eq v1, v2, :cond_0
-
-    :cond_toggle
-    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->notificationToggleFavorite()V
-
-    :cond_0
-    return-void
-.end method
-
 .method public onCustomAction(Ljava/lang/String;Landroid/os/Bundle;)V
     .locals 2
 
@@ -208,14 +176,14 @@
 
     move-result v1
 
-    if-eqz v1, :cond_favorite
+    if-eqz v1, :cond_repeat
 
     invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->notificationToggleShuffle()V
 
     return-void
 
-    :cond_favorite
-    const-string v1, "jp.melodyfiles.app.action.FAVORITE_TRACK"
+    :cond_repeat
+    const-string v1, "jp.melodyfiles.app.action.REPEAT_TRACK"
 
     invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -223,7 +191,7 @@
 
     if-eqz v1, :cond_0
 
-    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->notificationToggleFavorite()V
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->notificationCycleRepeat()V
 
     :cond_0
     return-void

@@ -6,9 +6,9 @@
 # static fields
 .field public static final ACTION_DISMISSED:Ljava/lang/String; = "jp.melodyfiles.app.action.NOTIFICATION_DISMISSED"
 
-.field public static final ACTION_FAVORITE:Ljava/lang/String; = "jp.melodyfiles.app.action.FAVORITE_TRACK"
-
 .field public static final ACTION_NEXT:Ljava/lang/String; = "jp.melodyfiles.app.action.NEXT_TRACK"
+
+.field public static final ACTION_REPEAT:Ljava/lang/String; = "jp.melodyfiles.app.action.REPEAT_TRACK"
 
 .field public static final ACTION_PREVIOUS:Ljava/lang/String; = "jp.melodyfiles.app.action.PREVIOUS_TRACK"
 
@@ -43,8 +43,6 @@
 .field public static sArtwork:Landroid/graphics/Bitmap;
 
 .field public static sDismissed:Z
-
-.field public static sFavorite:Z
 
 .field public static sDurationMs:I
 
@@ -448,25 +446,38 @@
     :goto_6
     new-instance v1, Landroid/app/Notification$Action$Builder;
 
-    sget-boolean v7, Ljp/melodyfiles/app/PlaybackService;->sFavorite:Z
+    sget v7, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
 
-    if-eqz v7, :cond_favorite_off
+    const/4 v6, 0x1
 
-    const v6, 0x108000c
+    if-ne v7, v6, :cond_repeat_not_all
 
-    const-string v7, "\u304a\u6c17\u306b\u5165\u308a ON"
+    const v6, 0x7f020030
 
-    goto :goto_favorite_label
+    const-string v7, "\u30eb\u30fc\u30d7 \u5168\u3066"
 
-    :cond_favorite_off
-    const v6, 0x108000b
+    goto :goto_repeat_label
 
-    const-string v7, "\u304a\u6c17\u306b\u5165\u308a OFF"
+    :cond_repeat_not_all
+    const/4 v6, 0x2
 
-    :goto_favorite_label
+    if-ne v7, v6, :cond_repeat_off
+
+    const v6, 0x7f020031
+
+    const-string v7, "\u30eb\u30fc\u30d7 1\u66f2"
+
+    goto :goto_repeat_label
+
+    :cond_repeat_off
+    const v6, 0x7f02002f
+
+    const-string v7, "\u30eb\u30fc\u30d7 OFF"
+
+    :goto_repeat_label
     const/16 v3, 0x6a
 
-    const-string v4, "jp.melodyfiles.app.action.FAVORITE_TRACK"
+    const-string v4, "jp.melodyfiles.app.action.REPEAT_TRACK"
 
     invoke-direct {p0, v4, v3}, Ljp/melodyfiles/app/PlaybackService;->servicePendingIntent(Ljava/lang/String;I)Landroid/app/PendingIntent;
 
@@ -734,12 +745,6 @@
     const/4 v1, 0x3
 
     invoke-virtual {v0, v1}, Landroid/media/session/MediaSession;->setFlags(I)V
-
-    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/media/session/MediaSession;->setRatingType(I)V
 
     iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
 
@@ -1274,24 +1279,6 @@
     invoke-virtual {p1, p3, p2}, Landroid/media/MediaMetadata$Builder;->putBitmap(Ljava/lang/String;Landroid/graphics/Bitmap;)Landroid/media/MediaMetadata$Builder;
 
     :cond_1
-    const-string p3, "android.media.metadata.USER_RATING"
-
-    sget-boolean p2, Ljp/melodyfiles/app/PlaybackService;->sFavorite:Z
-
-    invoke-static {p2}, Landroid/media/Rating;->newHeartRating(Z)Landroid/media/Rating;
-
-    move-result-object p2
-
-    invoke-virtual {p1, p3, p2}, Landroid/media/MediaMetadata$Builder;->putRating(Ljava/lang/String;Landroid/media/Rating;)Landroid/media/MediaMetadata$Builder;
-
-    move-result-object p1
-
-    const-string p3, "android.media.metadata.RATING"
-
-    invoke-virtual {p1, p3, p2}, Landroid/media/MediaMetadata$Builder;->putRating(Ljava/lang/String;Landroid/media/Rating;)Landroid/media/MediaMetadata$Builder;
-
-    move-result-object p1
-
     iget-object p2, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
 
     invoke-virtual {p1}, Landroid/media/MediaMetadata$Builder;->build()Landroid/media/MediaMetadata;
@@ -1300,7 +1287,7 @@
 
     invoke-virtual {p2, p1}, Landroid/media/session/MediaSession;->setMetadata(Landroid/media/MediaMetadata;)V
 
-    const-wide/32 p1, 0x2c03b7
+    const-wide/32 p1, 0x2c0037
 
     new-instance p3, Landroid/media/session/PlaybackState$Builder;
 
@@ -1342,24 +1329,37 @@
 
     new-instance v0, Landroid/media/session/PlaybackState$CustomAction$Builder;
 
-    const-string v1, "jp.melodyfiles.app.action.FAVORITE_TRACK"
+    const-string v1, "jp.melodyfiles.app.action.REPEAT_TRACK"
 
-    sget-boolean p2, Ljp/melodyfiles/app/PlaybackService;->sFavorite:Z
+    sget p2, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
 
-    if-eqz p2, :cond_ca_favorite_off
+    const/4 p3, 0x1
 
-    const-string p3, "\u304a\u6c17\u306b\u5165\u308a ON"
+    if-ne p2, p3, :cond_ca_repeat_not_all
 
-    const p2, 0x108000c
+    const-string p3, "\u30eb\u30fc\u30d7 \u5168\u3066"
 
-    goto :goto_ca_favorite
+    const p2, 0x7f020030
 
-    :cond_ca_favorite_off
-    const-string p3, "\u304a\u6c17\u306b\u5165\u308a OFF"
+    goto :goto_ca_repeat
 
-    const p2, 0x108000b
+    :cond_ca_repeat_not_all
+    const/4 p3, 0x2
 
-    :goto_ca_favorite
+    if-ne p2, p3, :cond_ca_repeat_off
+
+    const-string p3, "\u30eb\u30fc\u30d7 1\u66f2"
+
+    const p2, 0x7f020031
+
+    goto :goto_ca_repeat
+
+    :cond_ca_repeat_off
+    const-string p3, "\u30eb\u30fc\u30d7 OFF"
+
+    const p2, 0x7f02002f
+
+    :goto_ca_repeat
     invoke-direct {v0, v1, p3, p2}, Landroid/media/session/PlaybackState$CustomAction$Builder;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
 
     invoke-virtual {v0}, Landroid/media/session/PlaybackState$CustomAction$Builder;->build()Landroid/media/session/PlaybackState$CustomAction;
@@ -1679,14 +1679,14 @@
 
     move-result p3
 
-    if-eqz p3, :cond_favorite_check
+    if-eqz p3, :cond_repeat_check
 
     invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationToggleShuffle()V
 
     return v1
 
-    :cond_favorite_check
-    const-string p3, "jp.melodyfiles.app.action.FAVORITE_TRACK"
+    :cond_repeat_check
+    const-string p3, "jp.melodyfiles.app.action.REPEAT_TRACK"
 
     invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1694,7 +1694,7 @@
 
     if-eqz p3, :cond_6
 
-    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationToggleFavorite()V
+    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationCycleRepeat()V
 
     return v1
 

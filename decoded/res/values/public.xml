@@ -48,4 +48,7 @@
     <public type="drawable" name="ic_bc_pin" id="0x7f02002c" />
     <public type="drawable" name="ic_notif_shuffle_on" id="0x7f02002d" />
     <public type="drawable" name="ic_notif_shuffle_off" id="0x7f02002e" />
+    <public type="drawable" name="ic_notif_repeat_off" id="0x7f02002f" />
+    <public type="drawable" name="ic_notif_repeat_all" id="0x7f020030" />
+    <public type="drawable" name="ic_notif_repeat_one" id="0x7f020031" />
 </resources>
