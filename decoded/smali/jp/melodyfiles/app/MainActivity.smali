@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v121"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v121.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -22346,6 +22346,8 @@
 .method private collectRecursiveSearch(Ljava/lang/String;)Z
     .locals 12
 
+    :try_start_rec
+
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
 
     if-nez v0, :cond_r0
@@ -22539,6 +22541,24 @@
     const/4 v0, 0x1
 
     return v0
+    :try_end_rec
+    const/4 v0, 0x0
+    return v0
+
+    :catch_rec
+    move-exception v0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    if-eqz v0, :cond_rec_catch_done
+
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    :cond_rec_catch_done
+    const/4 v0, 0x0
+    return v0
+
+    .catch Ljava/lang/Throwable; {:try_start_rec .. :try_end_rec} :catch_rec
 .end method
 
 .method private deleteSearchHistory(Ljava/lang/String;)V
@@ -22646,6 +22666,8 @@
 .method private enterSearchModeUi(Z)V
     .locals 4
 
+    :try_start_ent
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->ensureSearchUi()V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchRow:Landroid/widget/LinearLayout;
@@ -22694,6 +22716,15 @@
 
     :cond_e2
     return-void
+    :try_end_ent
+    return-void
+
+    :catch_ent
+    move-exception v0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->searchModeFallback()V
+    return-void
+
+    .catch Ljava/lang/Throwable; {:try_start_ent .. :try_end_ent} :catch_ent
 .end method
 
 .method private ensureSearchUi()V
@@ -23000,6 +23031,8 @@
 .method private refreshSearchHistory()V
     .locals 15
 
+    :try_start_hist
+
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
 
     if-nez v0, :cond_f0
@@ -23293,6 +23326,27 @@
 
     :cond_freturn
     return-void
+    :try_end_hist
+    return-void
+
+    :catch_hist
+    move-exception v0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_hist_catch_alpha
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :cond_hist_catch_alpha
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
+
+    return-void
+
+    .catch Ljava/lang/Throwable; {:try_start_hist .. :try_end_hist} :catch_hist
 .end method
 
 .method private restoreSearchModeUi()V
@@ -23503,6 +23557,8 @@
 .method public searchUiAction(ILjava/lang/String;)V
     .locals 1
 
+    :try_start_act
+
     const/4 v0, 0x0
 
     if-ne p1, v0, :cond_a1
@@ -23549,6 +23605,14 @@
 
     :cond_a5
     return-void
+    :try_end_act
+    return-void
+
+    :catch_act
+    move-exception v0
+    return-void
+
+    .catch Ljava/lang/Throwable; {:try_start_act .. :try_end_act} :catch_act
 .end method
 
 .method private setSearchAlpha(F)V
@@ -23606,6 +23670,8 @@
 .method private toggleSearchMode()V
     .locals 2
 
+    :try_start_tog
+
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
 
     if-eqz v0, :cond_g0
@@ -23637,7 +23703,64 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->enterSearchMode()V
 
     return-void
+    :try_end_tog
+    return-void
+
+    :catch_tog
+    move-exception v0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->searchModeFallback()V
+    return-void
+
+    .catch Ljava/lang/Throwable; {:try_start_tog .. :try_end_tog} :catch_tog
 .end method
+
+.method private searchModeFallback()V
+    .locals 3
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_fb_hist_done
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :cond_fb_hist_done
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :cond_fb_done
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    if-nez v1, :cond_fb_show
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v1, :cond_fb_show
+
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    :cond_fb_show
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
+
+    :cond_fb_done
+    return-void
+.end method
+
 
 .method private updateSearchIconVisibility()V
     .locals 4

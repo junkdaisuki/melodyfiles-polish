@@ -4146,3 +4146,25 @@
 - ビルド: MelodyFiles_3.2_polish-v121.apk（188,621 bytes、SHA-256 293d23c55b7ffae045e4d152c7b99b8b047a8581562b30051c0ddce651f8eaf3）。上限 5MB 内。上書き元は v120.2。不具合時は v120.2 が正常版（実機確認済）。
 - 実機確認ポイント: アプリが起動するか。ホームで検索アイコンが消えているか。閲覧画面で検索アイコンを押すと検索モードが開くか（戻る矢印と検索欄、キーボード）。検索して閉じると、次に開いた時に履歴が出るか。履歴タップで再検索、✕で消えるか。サブフォルダの中のファイルも検索に出るか。設定画面のバージョン行が「v121」になっているか。
 - 実行回数カウンタ: 188 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約184KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行188分）: 送信前にリモート head が実行187の b765aa562664e2fda0c3186c96e7b6249b5e87a6 のままであることを list_commits で確認して push した。新 head は 2019069be7a743514225981e60db5706bd5c97f6（245パス、新規クラス1件を含む）。同期記録は144件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機報告: v121 検索アイコンを押すと落ちる（2026-12-11 00:33）
+- ユーザー報告（スクリーンショット ~/workspace/user/files/1000019339_25_miiz.jpg 付き）: 「ホームで検索アイコンきえていたが検索アイコンを押すと落ちる」。起動とホームは正常で、ホームで検索アイコンが消えているのは意図通り。閲覧画面で検索アイコンを押すと落ちる。実機確認済は v120.2 のまま。
+
+## 実行189 / v121.1（2026-12-11、緊急修正）
+- 版数: 修正のみのため v121.1。POLISH_VERSION は恒常ルールに従い "v121.1" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 監査結果: 検索を開く経路（toggleSearchMode → enterSearchModeUi → ensureSearchUi／refreshSearchHistory、キーボード表示、履歴が空の場合、SearchUiListener の生成）を端から確認した。レジスタ型、null 経路、参照先メソッドとフィールドの実在、出荷済み v121 の dex と作業ツリーの一致は全て問題が無く、落ちる単一の原因は静的には特定できなかった。推測の1行修正はしない。
+- 修正内容: 検索を開く経路全体を例外で落ちない形に固めた。
+  - toggleSearchMode と enterSearchModeUi の本体を Throwable 捕捉で包み、失敗したら searchModeFallback へ落とす。フォールバックは履歴ボックスを隠し、一覧の暗転を戻し、検索欄が親無しになっていたら閲覧ルートへ戻して表示とフォーカスを行う。検索モードの状態は「開いている」側に倒すため、次に検索アイコンを押すと閉じる。
+  - refreshSearchHistory の本体を Throwable 捕捉で包み、失敗したら履歴ボックスを隠して暗転を戻す。履歴の失敗で検索自体は止まらない。
+  - searchUiAction（戻る矢印・履歴タップ・✕・検索キー・キーボード表示）の本体を Throwable 捕捉で包んだ。
+  - collectRecursiveSearch の本体を Throwable 捕捉で包み、失敗したら表示一覧を空へ戻して通常の絞り込みへ返す。再帰検索の失敗で入力中にも落ちない。
+  - 検索モードの形（戻る矢印＋履歴＋暗転＋再帰検索）と起動経路は変えていない。失敗した時だけ、従来の検索欄だけの形へ退避する。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v121" → "v121.1"）。toggleSearchMode、enterSearchModeUi、refreshSearchHistory、searchUiAction、collectRecursiveSearch へ try/catch（Throwable）を追加。新規メソッド1件（searchModeFallback）。新規ファイル・新規クラスは無し。
+  - AndroidManifest.xml、リソースは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 変更しなかったもの: 共有構築コード（buildBrowsePanel、buildActionBarCustomView、buildHomePanel、onCreate、buildUi）、検索モードの見た目と履歴の保存形式、選択モード、表示オプション、通知と再生、DAP画面、設定の保存キー。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v121 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v121 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v121.1 と v121 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみ。メソッド単位の正規化 diff では、変更は上記5メソッドと新規1メソッド、POLISH_VERSION 行のみで、buildBrowsePanel、buildActionBarCustomView、buildHomePanel、onCreate、buildUi は命令単位で同一であることを確認した。実機での検索モードは未確認。
+- ビルド: MelodyFiles_3.2_polish-v121.1.apk（188,621 bytes、SHA-256 d8671dacad84d5ac6050fc2e6c55fadda7b7f0602c5035a3cdf1866aa5f90863）。上限 5MB 内。上書き元は v121。不具合時は v120.2 が正常版（実機確認済）。
+- 実機確認ポイント: 検索アイコンを押して落ちないか。検索モードが開くか（戻る矢印と検索欄、キーボード）。検索して閉じた後、次に開いた時に履歴が出るか。設定画面のバージョン行が「v121.1」になっているか。
+- 実行回数カウンタ: 189 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約184KB、上限 5MB 内。本回は実機報告への割り込み修正。キューの最新状態は GOAL.md 側で管理する。
