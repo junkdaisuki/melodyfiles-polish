@@ -305,6 +305,13 @@
 
     move-result-object v2
 
+    iget-object v3, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    if-eqz v3, :cond_no_session_activity
+
+    invoke-virtual {v3, v2}, Landroid/media/session/MediaSession;->setSessionActivity(Landroid/app/PendingIntent;)V
+
+    :cond_no_session_activity
     new-instance v3, Landroid/app/Notification$Builder;
 
     const-string v5, "playback"
@@ -597,7 +604,7 @@
 
     invoke-direct {v1}, Landroid/app/Notification$MediaStyle;-><init>()V
 
-    const/4 v2, 0x3
+    const/4 v2, 0x5
 
     new-array v2, v2, [I
 
@@ -618,6 +625,16 @@
     const/4 v4, 0x3
 
     aput v4, v2, v3
+
+    const/4 v3, 0x3
+
+    const/4 v4, 0x0
+
+    aput v4, v2, v3
+
+    const/4 v3, 0x4
+
+    aput v3, v2, v3
 
     invoke-virtual {v1, v2}, Landroid/app/Notification$MediaStyle;->setShowActionsInCompactView([I)Landroid/app/Notification$MediaStyle;
 
@@ -1263,6 +1280,12 @@
 
     move-result-object p1
 
+    const-string p3, "android.media.metadata.RATING"
+
+    invoke-virtual {p1, p3, p2}, Landroid/media/MediaMetadata$Builder;->putRating(Ljava/lang/String;Landroid/media/Rating;)Landroid/media/MediaMetadata$Builder;
+
+    move-result-object p1
+
     iget-object p2, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
 
     invoke-virtual {p1}, Landroid/media/MediaMetadata$Builder;->build()Landroid/media/MediaMetadata;
@@ -1271,7 +1294,7 @@
 
     invoke-virtual {p2, p1}, Landroid/media/session/MediaSession;->setMetadata(Landroid/media/MediaMetadata;)V
 
-    const-wide/32 p1, 0xc03b7
+    const-wide/32 p1, 0x2c03b7
 
     new-instance p3, Landroid/media/session/PlaybackState$Builder;
 
