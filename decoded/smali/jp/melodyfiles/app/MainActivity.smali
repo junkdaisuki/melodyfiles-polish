@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v116.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v116.2"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -27996,13 +27996,13 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/4 v4, 0x4
+    const/16 v4, 0x10
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v4
 
-    const/4 v5, 0x7
+    const/16 v5, 0x8
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -28078,6 +28078,10 @@
     const v2, -0xff6978
 
     invoke-direct {v3, v2, v4, v5, v5}, Ljp/melodyfiles/app/RadioMarkDrawable;-><init>(IIII)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v3, v2}, Ljp/melodyfiles/app/RadioMarkDrawable;->setStateDriven(Z)V
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
@@ -28505,6 +28509,16 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
+    const/16 v2, 0x10
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v2, v1, v2, v1}, Landroid/widget/TextView;->setPadding(IIII)V
+
     return-object v0
 .end method
 
@@ -28519,57 +28533,28 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
+    sget-boolean v1, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
-    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    if-eqz v1, :vo_bg_legacy
 
     const/4 v1, -0x1
 
-    invoke-virtual {v3, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/high16 v2, 0x41e00000    # 28.0f
 
-    const/16 v1, 0x14
+    invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v1
-
-    int-to-float v1, v1
-
-    const/16 v2, 0x8
-
-    new-array v2, v2, [F
-
-    const/4 v4, 0x0
-
-    aput v1, v2, v4
-
-    const/4 v4, 0x1
-
-    aput v1, v2, v4
-
-    const/4 v4, 0x2
-
-    aput v1, v2, v4
-
-    const/4 v4, 0x3
-
-    aput v1, v2, v4
-
-    invoke-virtual {v3, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
+    move-result-object v3
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const/16 v1, 0x10
+    goto :vo_bg_done
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    :vo_bg_legacy
+    const/4 v1, -0x1
 
-    move-result v1
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    const/16 v2, 0x8
-
-    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v2
+    :vo_bg_done
 
     const/16 v4, 0xc
 
@@ -28577,41 +28562,13 @@
 
     move-result v4
 
-    invoke-virtual {v0, v1, v2, v1, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    const/4 v1, 0x0
 
-    new-instance v1, Landroid/view/View;
-
-    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    const v2, -0x1f1f20
-
-    invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V
-
-    const/16 v2, 0x28
-
-    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v2
-
-    const/4 v4, 0x4
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v3, v2, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    const/4 v2, 0x1
-
-    iput v2, v3, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
-
-    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v1, v1, v1, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     const-string v1, "表示オプション"
 
-    const/high16 v2, 0x41800000    # 16.0f
+    const/high16 v2, 0x41880000    # 17.0f
 
     const v4, -0xdededf
 
@@ -28623,13 +28580,11 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    const/4 v2, 0x0
+    const/16 v2, 0x10
 
-    const/16 v4, 0x6
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
+    move-result v2
 
     const/4 v3, 0x2
 
@@ -28637,7 +28592,7 @@
 
     move-result v3
 
-    invoke-virtual {v1, v2, v4, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v1, v2, v2, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -28808,75 +28763,44 @@
 
     move-result-object v6
 
-    if-eqz v6, :vo_anim
+    if-eqz v6, :vo_done
 
-    const/16 v1, 0x50
-
-    invoke-virtual {v6, v1}, Landroid/view/Window;->setGravity(I)V
-
-    const/4 v1, -0x1
-
-    const/4 v2, -0x2
-
-    invoke-virtual {v6, v1, v2}, Landroid/view/Window;->setLayout(II)V
-
-    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
-
-    const/4 v2, 0x0
-
-    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-
-    invoke-virtual {v6, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    :vo_anim
-    const/16 v1, 0xa0
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v1
 
-    int-to-float v1, v1
+    if-eqz v1, :vo_win_light
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
+    const v1, -0xe0e0e1
 
-    const/high16 v1, 0x3f000000    # 0.5f
+    goto :vo_win_color
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+    :vo_win_light
+    const/4 v1, -0x1
 
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+    :vo_win_color
+    sget-boolean v2, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
-    move-result-object v7
+    if-eqz v2, :vo_win_flat
 
-    const/4 v1, 0x0
+    const/high16 v2, 0x41e00000    # 28.0f
 
-    int-to-float v1, v1
+    invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-virtual {v7, v1}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+    move-result-object v1
 
-    move-result-object v7
+    invoke-virtual {v6, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    const/high16 v1, 0x3f800000    # 1.0f
+    goto :vo_done
 
-    invoke-virtual {v7, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+    :vo_win_flat
+    new-instance v2, Landroid/graphics/drawable/ColorDrawable;
 
-    move-result-object v7
+    invoke-direct {v2, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
-    const-wide/16 v1, 0xdc
+    invoke-virtual {v6, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-virtual {v7, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v7
-
-    new-instance v1, Landroid/view/animation/DecelerateInterpolator;
-
-    invoke-direct {v1}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
-
-    invoke-virtual {v7, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Landroid/view/ViewPropertyAnimator;->start()V
-
+    :vo_done
     return-void
 .end method
 

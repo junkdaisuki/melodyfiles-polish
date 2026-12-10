@@ -15,6 +15,8 @@
 
 .field private checked:Z
 
+.field private stateDriven:Z
+
 
 # direct methods
 .method public constructor <init>(IIII)V
@@ -29,6 +31,10 @@
     iput p3, p0, Ljp/melodyfiles/app/RadioMarkDrawable;->iw:I
 
     iput p4, p0, Ljp/melodyfiles/app/RadioMarkDrawable;->ih:I
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/RadioMarkDrawable;->stateDriven:Z
 
     new-instance v0, Landroid/graphics/Paint;
 
@@ -181,7 +187,7 @@
 .method public isStateful()Z
     .locals 1
 
-    const/4 v0, 0x1
+    iget-boolean v0, p0, Ljp/melodyfiles/app/RadioMarkDrawable;->stateDriven:Z
 
     return v0
 .end method
@@ -189,6 +195,15 @@
 .method protected onStateChange([I)Z
     .locals 5
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/RadioMarkDrawable;->stateDriven:Z
+
+    if-nez v0, :osc_go
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :osc_go
     const/4 v0, 0x0
 
     array-length v1, p1
@@ -260,6 +275,14 @@
     iput-boolean p1, p0, Ljp/melodyfiles/app/RadioMarkDrawable;->checked:Z
 
     invoke-virtual {p0}, Ljp/melodyfiles/app/RadioMarkDrawable;->invalidateSelf()V
+
+    return-void
+.end method
+
+.method public setStateDriven(Z)V
+    .locals 0
+
+    iput-boolean p1, p0, Ljp/melodyfiles/app/RadioMarkDrawable;->stateDriven:Z
 
     return-void
 .end method
