@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.10"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -226,6 +226,8 @@
 .field private pendingNavAnim:I
 
 .field private folderAnimGen:I
+
+.field private navSwapGen:I
 
 .field private suppressNavAnim:Z
 
@@ -3612,8 +3614,37 @@
     return-void
 .end method
 
-.method private maybeAnimateNavSwap()V
+.method synthetic lambda$navSwapAnimStart$229$jp-melodyfiles-app-MainActivity(II)V
     .locals 2
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->navSwapGen:I
+
+    if-ne p2, v0, :nsa_ret
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :nsa_ret
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
+
+    if-nez v0, :nsa_ret
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    :nsa_ret
+    return-void
+.end method
+
+.method private maybeAnimateNavSwap()V
+    .locals 3
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
@@ -3627,13 +3658,23 @@
 
     if-nez v1, :mas_ret
 
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
 
-    invoke-direct {p0, v1, v0}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+    if-eqz v1, :mas_ret
 
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->navSwapGen:I
 
-    invoke-direct {p0, v1, v0}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+    add-int/lit8 v1, v1, 0x1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->navSwapGen:I
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda229;
+
+    invoke-direct {v2, p0, v0, v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda229;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
     :mas_ret
     return-void
