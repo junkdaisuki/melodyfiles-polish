@@ -3342,3 +3342,24 @@
 - ビルド: MelodyFiles_3.2_polish-v115.7.apk（175,922 bytes、SHA-256 094fa8233940586eb7c95a4793de90b393bed632fc970b8d017b42a87a03f3bc）。上限 5MB 内。不具合時は v115.6 が正常版。
 - 実機確認ポイント: 複数のカテゴリを繰り返し開き（同じカテゴリの再入、スキャン中に戻ってから入り直す場合を含む）、入口アニメーションが毎回再生されるか。フォルダを開く／戻るのアニメーションが従来通りか。更新・並び替え・表示切替では従来通りアニメーションしないか。設定画面のバージョン行が「v115.7」になっているか。
 - 実行回数カウンタ: 154 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行155）は横画面ホーム改善の再挑戦（構築済みビュー木の後調整方式）。その後に表示オプションのボトムシート化、ライブ通知が続く。
+- GitHub スナップショット追記（実行154分）: 送信前にリモート head が実行153の c10144b75b67518f4e146b883f0d6bdfcbb6332d のままであることを list_commits で確認して push した。新 head は d5b872d349c80bc6cc4f8307b3b3b728722d1440（233パス、新規ファイルなし）。同期記録は110件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機報告: v115.7 フォルダを開く時のアニメーションが2回目以降消える（2026-12-10 17:33）
+- ユーザー報告: 「フォルダを開くときのアニメーションが消える、2回目以降」。フォルダを開く時のスライド／フェードは1回目だけ再生され、2回目以降のフォルダ開きでは再生されない。
+- これは同期経路（フォルダタップ→loadDir）の話で、実行154で直したカテゴリ入口（非同期スキャン完了時発火）とは別経路。なお実行154のカテゴリ修正の実機確認は本報告時点でも未了であり、確認済みとも不具合とも扱わない（本回ではカテゴリ側コールバックには一切触れていない）。
+
+## 実行155（2026-12-10）: フォルダを開く時のアニメーションが2回目以降消えるのを直す → v115.8
+- 版数: 修正のみのため v115.8。POLISH_VERSION は恒常ルールに従い "v115.8" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 特定した機構（コードと過去ビルドの比較から確定）:
+  - 状態チェーン側は無実であることを先に確定した。フォルダタップでは onItemClick のフォルダ分岐が毎回無条件に pendingNavAnim=1 を立て（:anchor_nav_ok）、currentDir を差し替えてから loadDir()→refreshList()→applyFilter()→resetScrollIfLocChanged() が同期に1回だけ走り、キー（"D:"+絶対パス）は本物のフォルダ移動では毎回変化し、maybeAnimateNavSwap() が予約を消費して animateNavView() を呼ぶ。onItemClick／loadDir／refreshList／applyFilter／resetScrollIfLocChanged／maybeAnimateNavSwap／animateNavView／goUp は全て v113.9（フォルダアニメーションが実機確認された版）と命令レベルで同一（.line とラベル名を除く正規化 diff で確認）であり、後発の回帰ではない。検索デバウンス（250ms）は applyFilter を再度呼んでもキーが同値で戻るだけで無害、suppressNavAnim は回転時のみ立ち onConfigurationChanged 末尾で必ず解除される。
+  - つまり予約とキー管理は毎回正しく発火条件を満たしており、消えるのはアニメーションの「実行」側である。animateNavView は、adapter の差し替え（notifyDataSetChanged）と setSelection(0) のスクロールリセットを含む同期的な再構築パスの真っ只中で、共有 ViewPropertyAnimator を cancel→開始状態セット→start() まで同期に走らせる。この「再構築と同一パスで開始する」方式は本アプリで過去にも描画が安定しなかった方式そのもので、ホーム復帰スライドが実行128で二重化し、実行129で「開始状態だけ同期で設定し、開始は post() で次メッセージへ送るガード付きスターターへ分離」して初めて安定した。ナビ差し替え側（maybeAnimateNavSwap→animateNavView）はこの遅延開始化を一度も受けておらず、再構築パスと同一フレームに開始が埋もれる初回以外の開きで動きが見えなくなる、という実機症状（1回目だけ出る）と整合する。なお AOSP（android14-release）の ViewPropertyAnimator 実装自体は再利用可能で健全なことも確認済み（start() は毎回新しい ValueAnimator を作る）ため、欠陥の座はフレームワーク側ではなく本アプリの開始タイミング側にある。
+- 修正内容（MainActivity.smali＋新規ラムダクラス1件。他の経路は無変更）:
+  - onItemClick のフォルダ分岐: :anchor_nav_ok の pendingNavAnim=1 セット（2命令）を撤去した。入口クリアで 0 のままになるため、この経路では共有消費者 maybeAnimateNavSwap は発火せず、loadDir 側のスクロールリセット（キー変化時の setSelection(0)）だけが従来通り働く。
+  - 同分岐の loadDir() 呼び出し直後に、browsePanel.post() で新規スターター（MainActivity$$ExternalSyntheticLambda228、タップしたフォルダ＝currentDir をキャプチャ）を投稿する13命令を挿入した。再構築パスが終わった後のメッセージで開始するため、実行129のホーム方式と同じ「遅延開始」になる。
+  - 新規ブリッジ lambda$folderAnimStart$228: ガード（対象フォルダが非null、viewMode=1（閲覧中）、suppressNavAnim でない、browseKind=0、currentDir がキャプチャしたフォルダと一致）を全て満たす場合のみ animateNavView(listView, +1) と animateNavView(imageGrid, +1) を呼ぶ。ガード不成立の場合は新規ヘルパー resetNavView で両ビューを identity（アニメーター cancel、translationX=0、alpha=1.0）へ即時復帰させ、ずれた開始状態が残らないようにする（Lambda227 の :hss_snap と同じ作法）。
+  - アニメーションの内容自体は animateNavView をそのまま使うため従来通り（右からスライド＋フェード、200ms、画面幅25%、alpha 0.5→1.0、DecelerateInterpolator）。
+- 変更しなかったもの: goUp（戻る、-1）とその発火経路、実行154のカテゴリ入口コールバック（lambda$enterCategory$54）には一切触れていない。enterPlaylist／enterAudioArtist／enterAudioGroup／openDir／パンくず（bcSpanOpen）等の他の前進経路も pendingNavAnim 経由のまま無変更。アニメーションしない確定ルール（同フォルダ再描画・更新・並び替え・表示切替・選択変化・検索絞り込み・コールドスタート・回転復元）は onItemClick のフォルダ分岐を通らないため従来通り不発火のまま。フォルダ分岐内でも、対象がフォルダでないタップ（画像／テキスト／ZIP／音源／その他）は従来通りアニメーションしない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v115.7 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v115.7 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。ビルド済み v115.8 の再展開と v115.7 の再展開のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（POLISH_VERSION 行、フォルダ分岐の pendingNavAnim セット撤去2命令、post 挿入13命令、resetNavView 追加、lambda$folderAnimStart$228 追加の5ハンクのみ）、新規ファイル MainActivity$$ExternalSyntheticLambda228.smali のみで、本回の変更と完全一致することを確認した。カスタムアイコンは本ビルドにも入れていない。実機での動作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v115.8.apk（175,922 bytes、SHA-256 7964648e8a1edd72d4085c95c4836ac6cf26a4adb447ba7d2cbabb703761adec）。上限 5MB 内。不具合時は v115.6 が正常版（v115.7 はカテゴリ修正の確認待ちを含む）。
+- 実機確認ポイント: フォルダを続けて何度も開き（深く潜る／戻って別のフォルダを開く等）、開くたびにアニメーションが毎回再生されるか。戻る（後退）のアニメーションが従来通りか。v115.7 で未確認のままのカテゴリ入口アニメーションもあわせて確認してほしい。更新・並び替え・表示切替では従来通りアニメーションしないか。設定画面のバージョン行が「v115.8」になっているか。
+- 実行回数カウンタ: 155 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行156）は表示オプションのボトムシート化（優先3件の残り）。その後にライブ通知（実現可否から）が続く。
