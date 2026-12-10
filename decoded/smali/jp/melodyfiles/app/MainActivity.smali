@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -200,6 +200,8 @@
 .field private bassBoost:Landroid/media/audiofx/BassBoost;
 
 .field private bookmarkListBox:Landroid/widget/LinearLayout;
+
+.field private listDialog:Landroid/app/AlertDialog;
 
 .field private breadcrumb:Landroid/widget/TextView;
 
@@ -8129,95 +8131,6 @@
     iput-object v2, v0, Ljp/melodyfiles/app/MainActivity;->ftpStatusLabel:Landroid/widget/TextView;
 
     .line 677
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 680
-    const-string v2, "\u30d7\u30ec\u30a4\u30ea\u30b9\u30c8"
-
-    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->sectionHeaderL(Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 681
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v0, Ljp/melodyfiles/app/MainActivity;->playlistListBox:Landroid/widget/LinearLayout;
-
-    .line 682
-    const/4 v3, 0x1
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 683
-    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->playlistListBox:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 684
-    const-string v2, "\uff0b \u65b0\u898f\u30d7\u30ec\u30a4\u30ea\u30b9\u30c8"
-
-    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->btnLight(Ljava/lang/String;)Landroid/widget/Button;
-
-    move-result-object v2
-
-    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->darkBtnStroke(Landroid/widget/Button;)V
-
-    .line 685
-    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda50;
-
-    invoke-direct {v3, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda50;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 686
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x1
-
-    const/4 v5, -0x2
-
-    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 688
-    const/4 v4, 0x6
-
-    invoke-direct {v0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v5
-
-    iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 689
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 692
-    const-string v2, "\u304a\u6c17\u306b\u5165\u308a"
-
-    invoke-direct {v0, v2}, Ljp/melodyfiles/app/MainActivity;->sectionHeaderL(Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 693
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v0, Ljp/melodyfiles/app/MainActivity;->bookmarkListBox:Landroid/widget/LinearLayout;
-
-    .line 694
-    const/4 v3, 0x1
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 695
-    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->bookmarkListBox:Landroid/widget/LinearLayout;
-
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 698
@@ -20789,6 +20702,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->bookmarkListBox:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkToBox(Landroid/widget/LinearLayout;)V
+
     .line 1501
     return-void
 
@@ -21014,6 +20931,10 @@
 
     .line 1540
     :cond_2
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->bookmarkListBox:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkToBox(Landroid/widget/LinearLayout;)V
+
     return-void
 .end method
 
@@ -21213,6 +21134,10 @@
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->playlistListBox:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkToBox(Landroid/widget/LinearLayout;)V
 
     .line 2816
     return-void
@@ -21452,6 +21377,10 @@
 
     .line 2853
     :cond_2
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->playlistListBox:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkToBox(Landroid/widget/LinearLayout;)V
+
     return-void
 .end method
 
@@ -33496,6 +33425,8 @@
 .method synthetic lambda$refreshBookmarks$56$jp-melodyfiles-app-MainActivity(Ljava/lang/String;Landroid/view/View;)V
     .locals 1
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->dismissListDialog()V
+
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
@@ -33704,6 +33635,8 @@
     .locals 0
 
     .line 2838
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->dismissListDialog()V
+
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->enterPlaylist(Ljava/lang/String;)V
 
     return-void
@@ -36021,6 +35954,30 @@
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
+    const-string v2, "プレイリスト"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x6
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const-string v2, "お気に入り"
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x7
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v2
@@ -36810,6 +36767,24 @@
     return-void
 
     :cond_nm_not5
+    const/4 v1, 0x6
+
+    if-ne v0, v1, :cond_nm_not6
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showPlaylistListDialog()V
+
+    return-void
+
+    :cond_nm_not6
+    const/4 v1, 0x7
+
+    if-ne v0, v1, :cond_nm_not7
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showBookmarkListDialog()V
+
+    return-void
+
+    :cond_nm_not7
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
@@ -38058,5 +38033,243 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSettingsDialog()V
 
     :ccxl_done
+    return-void
+.end method
+
+.method private applyDarkToBox(Landroid/widget/LinearLayout;)V
+    .locals 1
+
+    if-eqz p1, :atb_done
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v0, :atb_done
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    :atb_done
+    return-void
+.end method
+
+.method private dismissListDialog()V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :dld_done
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->isShowing()Z
+
+    move-result v1
+
+    if-eqz v1, :dld_done
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    :dld_done
+    return-void
+.end method
+
+.method private showPlaylistListDialog()V
+    .locals 9
+
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v4, 0x10
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    const/16 v5, 0x8
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    const/16 v6, 0x10
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    const/16 v7, 0x8
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    invoke-virtual {v0, v4, v5, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->playlistListBox:Landroid/widget/LinearLayout;
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v2, Landroid/widget/ScrollView;
+
+    invoke-direct {v2, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v2, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, -0x1
+
+    const/4 v6, 0x0
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    invoke-direct {v4, v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string v3, "＋ 新規プレイリスト"
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->btnLight(Ljava/lang/String;)Landroid/widget/Button;
+
+    move-result-object v3
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->darkBtnStroke(Landroid/widget/Button;)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda50;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda50;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v3, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, -0x1
+
+    const/4 v6, -0x2
+
+    invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/4 v5, 0x6
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshPlaylists()V
+
+    new-instance v8, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v8, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v4, "プレイリスト"
+
+    invoke-virtual {v8, v4}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v8, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    const-string v4, "閉じる"
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v8, v4, v5}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v8}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v8
+
+    iput-object v8, p0, Ljp/melodyfiles/app/MainActivity;->listDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    return-void
+.end method
+
+.method private showBookmarkListDialog()V
+    .locals 6
+
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->bookmarkListBox:Landroid/widget/LinearLayout;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v1, Landroid/widget/ScrollView;
+
+    invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    const/16 v2, 0x10
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    const/16 v4, 0x10
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    const/16 v5, 0x8
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/widget/ScrollView;->setPadding(IIII)V
+
+    invoke-virtual {v1, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshBookmarks()V
+
+    new-instance v2, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v3, "お気に入り"
+
+    invoke-virtual {v2, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    const-string v3, "閉じる"
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v2, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v2
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->listDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
     return-void
 .end method
