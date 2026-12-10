@@ -3020,3 +3020,22 @@
 - ビルド: MelodyFiles_3.2_polish-v114.8.apk（175,922 bytes、SHA-256 c15600675461d62a469d31e0ff644894cca2f8c1667cd6206956341289316e5b）。上限 5MB 内。不具合時は v114.7 が正常版。
 - 実機確認ポイント: ダークモードの並び替えダイアログで、未選択のラジオの丸がはっきり見えるか。選択中の印が従来通りティールか。ライトモードのラジオが従来通りか。設定画面のバージョン行が「v114.8」になっているか。
 - 実行回数カウンタ: 141 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行142）は検索のリセット（ホームへ戻ると検索設定が残る件）。実行143 はライブ通知（実現可否から）。実行144・145 は検索改善。
+- GitHub スナップショット追記（実行141分）: 送信前に確認したところ、リモート head は実行140の ec72ed61ad263eb1170a6d5ad28e8bd344a7cf30 から、サイドチャット側の VERSIONS.md 追加コミット 9cf196a628df579e3a926eb64b52e07335aab214（本実行の対象ファイルは含まない）へ進んでいた。その上で本実行分を push し、新 head は 825c1715e047c8d9fc00fd8339d48416dd78fb87（232パス、VERSIONS.md を含む現行マニフェスト）。同期記録は97件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機報告: v114.8 ラジオ印はまだ直っていない（2026-12-10 12:36、スクリーンショットあり）
+- スクリーンショット: workspace/user/files/1000019004_5_bioc.jpg。ユーザー「まだ直ってない」: ダーク時の並び替えダイアログで、未選択のラジオの丸が依然として黒く描かれている。実行141 の setCheckMarkTintList は実機の描画を変えなかった。v114.8 は未確認のままとし、実機確認済は v114.7 のまま。
+
+## 実行142（2026-12-10）: ラジオ印を drawable 差し替えで直す（実行141のリトライ） → v114.9
+- 版数: 修正のみのため v114.9。POLISH_VERSION は恒常ルールに従い "v114.9" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 原因の切り分け（実行141が効かなかった理由）:
+  - 実行141 のコード自体は正しく出荷されていた。v114.8 の再展開で DarkListLayoutListener.smali を確認した: recolor() は CheckedTextView 分岐で tintCheckMark() を文字色の設定より前に呼んでおり（例外が出れば後続の文字色も変わらないはずだが、実機では文字色は実行138以来 #EEEEEE に変わっている）、ColorStateList は state_checked → 実行時解決した colorControlActivated、既定 → #BDBDBD の順で正しく組まれ、setCheckMarkTintList() が項目ビューに呼ばれていた。つまり呼び出しは実行されたが、描画ピクセルが変わらなかった。
+  - チェックマークの drawable はアプリ側に存在しない。アプリのテーマは @android:style/Theme.Material.Light（AndroidManifest で確認）で、APK 内に select_dialog 系のレイアウトもラジオ用 drawable も無い。単一選択項目はフレームワークの CheckedTextView とテーマ属性 listChoiceIndicatorSingle で描かれ、このテーマでの実体はフレームワークの btn_radio_material_anim（AnimatedStateListDrawable で、中身はテーマ属性色で塗られた AnimatedVectorDrawable 群）。
+  - 結論（最も裏付けのある説明）: CheckedTextView のティントは Drawable.setTintList() 経由でこのアニメーション付きベクター drawable に渡るが、中のベクターは自前のテーマ属性色（未選択 = colorControlNormal の暗色、選択 = colorControlActivated のティール）で描かれるため、実機のフレームワーク実装ではティントが描画結果に反映されなかった。実機の見た目が v114.7（ティント無し）と完全に同一（選択 = ティール、未選択 = 黒）であることが裏付け。ティント方式ではこの drawable の描画ピクセルを制御できないため、本回は drawable 自体を差し替える方式に変更した。
+- 修正（DarkListLayoutListener.smali の変更＋新規クラス1件）:
+  - 新規クラス RadioMarkDrawable（android.graphics.drawable.Drawable のサブクラス）を追加した。円環と、選択時の中心点を Paint で直接描く。未選択は輪郭 #BDBDBD（-0x424242）、選択時は輪郭と点をテーマから実行時解決した colorControlActivated（解決できない場合は #009688）にする。isStateful を返し、onStateChange で state_checked を見て描き分けるため、選択の移動にも追従する。固有サイズは差し替え前のチェックマーク drawable の intrinsic size を引き継ぎ（取れない場合は密度から 32dp）、描画形状はフレームワークのラジオ印（32単位のキャンバスに環の外径20・線幅2・点の半径5）に比例させた。
+  - DarkListLayoutListener では tintCheckMark() を廃し、applyRadioMark() に置き換えた。CheckedTextView 項目ごとに RadioMarkDrawable の新しいインスタンスを生成して setCheckMarkDrawable() で差し替え、直後に項目の drawable state を渡して初期の選択状態を反映させる。適用点は従来通り初回レイアウト時（アダプタのバインド完了後）で、項目ビューが保持する drawable は再バインドでも差し戻されない。文字色の処理は従来通りで、CheckedTextView を含むのは単一選択項目だけのため効くのは並び替えダイアログのみ。他の3メニュー（☰／プレイリストに追加／長押し）は無変更。
+  - ライト時は DarkListLayoutListener 自体が登録されないため無変更。実行138〜141 の処理（リストメニューのダーク化、文字色、ダイアログ枠）には触れていない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v114.8 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v114.8 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。v114.8 との再展開差分は DarkListLayoutListener.smali（tintCheckMark 廃止・applyRadioMark 新設）と新規 RadioMarkDrawable.smali、MainActivity.smali（POLISH_VERSION のみ）、apktool.yml（ファイル名のみ）、署名ファイルのみで、本回の変更と完全一致することを確認した。カスタムアイコンは本ビルドにも入れていない。実機での見た目は未確認。
+- ビルド: MelodyFiles_3.2_polish-v114.9.apk（175,922 bytes、SHA-256 f2d7e84fa11d90624d97c4752eb3bcce7fb107120f0270c4a9a9ce8332429049）。上限 5MB 内。不具合時は v114.7 が正常版（v114.8 は実機未確認のため）。
+- 実機確認ポイント: ダークモードの並び替えダイアログで、未選択のラジオの丸が明るくはっきり見えるか。選択中の印が従来通りティールで、別の項目を選ぶとティールが移るか。ライトモードのラジオが従来通りか。設定画面のバージョン行が「v114.9」になっているか。
+- 実行回数カウンタ: 142 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約172KB、上限 5MB 内。次回（実行143）は検索のリセット（ホームへ戻ると検索設定が残る件）。実行144 はライブ通知（実現可否から）。実行145・146 は検索改善。

@@ -33,7 +33,7 @@
 
     check-cast v0, Landroid/widget/CheckedTextView;
 
-    invoke-static {v0}, Ljp/melodyfiles/app/DarkListLayoutListener;->tintCheckMark(Landroid/widget/CheckedTextView;)V
+    invoke-static {v0}, Ljp/melodyfiles/app/DarkListLayoutListener;->applyRadioMark(Landroid/widget/CheckedTextView;)V
 
     :cond_dll_text
     check-cast p0, Landroid/widget/TextView;
@@ -75,108 +75,124 @@
 .end method
 
 
-.method private static tintCheckMark(Landroid/widget/CheckedTextView;)V
-    .locals 7
+.method private static applyRadioMark(Landroid/widget/CheckedTextView;)V
+    .locals 8
 
     invoke-virtual {p0}, Landroid/widget/CheckedTextView;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
+    const v6, -0x1989b8
+
     new-instance v1, Landroid/util/TypedValue;
 
     invoke-direct {v1}, Landroid/util/TypedValue;-><init>()V
 
-    const v2, -0x1989b8
-
     invoke-virtual {v0}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
-    move-result-object v3
+    move-result-object v2
 
-    const v4, 0x1010420
+    const v3, 0x1010420
 
-    const/4 v5, 0x1
+    const/4 v4, 0x1
 
-    invoke-virtual {v3, v4, v1, v5}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
-
-    move-result v3
-
-    if-eqz v3, :tcm_build
-
-    iget v3, v1, Landroid/util/TypedValue;->type:I
-
-    const/16 v4, 0x1c
-
-    if-lt v3, v4, :tcm_resource
-
-    const/16 v4, 0x1f
-
-    if-gt v3, v4, :tcm_resource
-
-    iget v2, v1, Landroid/util/TypedValue;->data:I
-
-    goto :tcm_build
-
-    :tcm_resource
-    iget v3, v1, Landroid/util/TypedValue;->resourceId:I
-
-    if-eqz v3, :tcm_build
-
-    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v0
-
-    iget v3, v1, Landroid/util/TypedValue;->resourceId:I
-
-    invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getColor(I)I
+    invoke-virtual {v2, v3, v1, v4}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
 
     move-result v2
 
-    :tcm_build
-    const/4 v0, 0x2
+    if-eqz v2, :arm_size
 
-    new-array v0, v0, [[I
+    iget v2, v1, Landroid/util/TypedValue;->type:I
 
-    const/4 v1, 0x1
+    const/16 v3, 0x1c
 
-    new-array v1, v1, [I
+    if-lt v2, v3, :arm_res
+
+    const/16 v3, 0x1f
+
+    if-gt v2, v3, :arm_res
+
+    iget v6, v1, Landroid/util/TypedValue;->data:I
+
+    goto :arm_size
+
+    :arm_res
+    iget v2, v1, Landroid/util/TypedValue;->resourceId:I
+
+    if-eqz v2, :arm_size
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    iget v1, v1, Landroid/util/TypedValue;->resourceId:I
+
+    invoke-virtual {v2, v1}, Landroid/content/res/Resources;->getColor(I)I
+
+    move-result v6
+
+    :arm_size
+    invoke-virtual {p0}, Landroid/widget/CheckedTextView;->getCheckMarkDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
 
     const/4 v3, 0x0
 
-    const v4, 0x10100a0
+    if-eqz v1, :arm_fallback
 
-    aput v4, v1, v3
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
 
-    const/4 v4, 0x0
+    move-result v2
 
-    aput-object v1, v0, v4
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
 
-    const/4 v1, 0x0
+    move-result v3
 
-    new-array v1, v1, [I
+    if-lez v2, :arm_fallback
 
-    const/4 v3, 0x1
+    if-lez v3, :arm_fallback
 
-    aput-object v1, v0, v3
+    goto :arm_create
 
-    const/4 v1, 0x2
+    :arm_fallback
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    new-array v1, v1, [I
+    move-result-object v1
 
-    const/4 v3, 0x0
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    aput v2, v1, v3
+    move-result-object v1
 
-    const/4 v3, 0x1
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v2, 0x42000000
+
+    mul-float/2addr v1, v2
+
+    const/high16 v2, 0x3f000000
+
+    add-float/2addr v1, v2
+
+    float-to-int v2, v1
+
+    move v3, v2
+
+    :arm_create
+    new-instance v1, Ljp/melodyfiles/app/RadioMarkDrawable;
 
     const v4, -0x424242
 
-    aput v4, v1, v3
+    invoke-direct {v1, v6, v4, v2, v3}, Ljp/melodyfiles/app/RadioMarkDrawable;-><init>(IIII)V
 
-    new-instance v3, Landroid/content/res/ColorStateList;
+    invoke-virtual {p0, v1}, Landroid/widget/CheckedTextView;->setCheckMarkDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-direct {v3, v0, v1}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
+    invoke-virtual {p0}, Landroid/widget/CheckedTextView;->getDrawableState()[I
 
-    invoke-virtual {p0, v3}, Landroid/widget/CheckedTextView;->setCheckMarkTintList(Landroid/content/res/ColorStateList;)V
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
     return-void
 .end method
