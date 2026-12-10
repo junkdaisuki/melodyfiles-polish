@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v123.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v124"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -346,6 +346,16 @@
 .field private dapTitle:Landroid/widget/TextView;
 
 .field private darkMode:Z
+
+.field private drawerGen:I
+
+.field private drawerOpen:Z
+
+.field private drawerPanel:Landroid/widget/LinearLayout;
+
+.field private drawerRoot:Landroid/widget/FrameLayout;
+
+.field private drawerScrim:Landroid/view/View;
 
 .field private final displayItems:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
@@ -27252,146 +27262,818 @@
     return-void
 .end method
 
-.method private showNavMenu()V
+.method private drawerWidth()I
+    .locals 3
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    mul-int/lit8 v0, v0, 0x4
+
+    div-int/lit8 v0, v0, 0x5
+
+    const/16 v1, 0x140
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    if-le v0, v1, :cond_0
+
+    move v0, v1
+
+    :cond_0
+    return v0
+.end method
+
+.method private drawerStorageText()Ljava/lang/String;
+    .locals 8
+
+    :try_start_0
+    new-instance v0, Landroid/os/StatFs;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/StatFs;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Landroid/os/StatFs;->getTotalBytes()J
+
+    move-result-wide v1
+
+    invoke-virtual {v0}, Landroid/os/StatFs;->getAvailableBytes()J
+
+    move-result-wide v3
+
+    sub-long v5, v1, v3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v7, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8  \u4f7f\u7528 "
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v5, v6}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v5, " / \u5408\u8a08 "
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v1, v2}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u30fb \u7a7a\u304d "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v3, v4}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v0
+
+    :catch_0
+    move-exception v0
+
+    const-string v0, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    return-object v0
+.end method
+
+.method private drawerDivider(I)Landroid/view/View;
+    .locals 3
+
+    new-instance v0, Landroid/view/View;
+
+    invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v0, p1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v2, -0x1
+
+    const/4 p1, 0x1
+
+    invoke-direct {v1, v2, p1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/16 p1, 0x8
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result p1
+
+    iput p1, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    iput p1, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    return-object v0
+.end method
+
+.method private drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+    .locals 6
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const v0, -0xd0d0e
+
+    goto :goto_0
+
+    :cond_0
+    const v0, -0xdededf
+
+    :goto_0
+    if-eqz p3, :cond_1
+
+    const v0, -0xff7685
+
+    :cond_1
+    const/high16 v1, 0x41800000    # 16.0f
+
+    invoke-direct {p0, p1, v1, v0}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    const/16 v1, 0x14
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    const/16 v2, 0xe
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    invoke-virtual {v0, v1, v2, v1, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    const/16 v1, 0x10
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setClickable(Z)V
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, p0, p2, v2}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    return-object v0
+.end method
+
+.method private ensureDrawer()V
+    .locals 5
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerRoot:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    new-instance v1, Landroid/widget/FrameLayout;
+
+    invoke-direct {v1, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerRoot:Landroid/widget/FrameLayout;
+
+    new-instance v2, Landroid/view/View;
+
+    invoke-direct {v2, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    const v3, 0x66000000
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setAlpha(F)V
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->drawerScrim:Landroid/view/View;
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v4, -0x1
+
+    const/4 v0, 0x0
+
+    invoke-direct {v3, p0, v4, v0}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
+
+    move-result v3
+
+    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v0, -0x1
+
+    invoke-direct {v4, v3, v0}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/4 v3, 0x3
+
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    invoke-virtual {v1, v2, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private refreshDrawer()V
     .locals 9
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    const v1, -0xefeff0
+
+    const v2, -0xd0d0e
+
+    const v3, -0x555556
+
+    const v4, -0xd9d9da
+
+    goto :goto_0
+
+    :cond_1
+    const v1, -0x1
+
+    const v2, -0xdededf
+
+    const v3, -0x8a8a8b
+
+    const v4, -0x1f1f20
+
+    :goto_0
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
+
+    move-result v1
+
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v6, -0x1
+
+    invoke-direct {v5, v1, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/4 v1, 0x3
+
+    iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string v1, "MelodyFiles"
+
+    const/high16 v5, 0x41a00000    # 20.0f
+
+    invoke-direct {p0, v1, v5, v2}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v1, v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+
+    const/16 v5, 0x14
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    const/16 v6, 0x12
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    const/16 v7, 0x4
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    invoke-virtual {v1, v5, v6, v5, v7}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerStorageText()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/high16 v5, 0x41500000    # 13.0f
+
+    invoke-direct {p0, v1, v5, v3}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    const/16 v5, 0x14
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    const/16 v6, 0xa
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    invoke-virtual {v1, v5, v6, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->drawerDivider(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
+
+    if-nez v1, :cond_2
+
+    const/4 v5, 0x1
+
+    goto :goto_1
+
+    :cond_2
+    const/4 v5, 0x0
+
+    :goto_1
+    const-string v1, "\u30db\u30fc\u30e0"
+
+    const/4 v6, 0x0
+
+    invoke-direct {p0, v1, v6, v5}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    if-eqz v1, :cond_3
+
+    invoke-virtual {v1, v5}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    goto :goto_2
+
+    :cond_3
+    const/4 v5, 0x0
+
+    :goto_2
+    const-string v1, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    const/4 v6, 0x1
+
+    invoke-direct {p0, v1, v6, v5}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sdCardRoot()Ljava/io/File;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_4
+
+    const-string v1, "SD\u30ab\u30fc\u30c9"
+
+    const/4 v5, 0x2
+
+    const/4 v6, 0x0
+
+    invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    :cond_4
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_5
+
+    const-string v1, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    const/4 v5, 0x3
+
+    const/4 v6, 0x0
+
+    invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    :cond_5
+    const-string v1, "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9"
+
+    const/4 v5, 0x4
+
+    const/4 v6, 0x0
+
+    invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->drawerDivider(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u30d7\u30ec\u30a4\u30ea\u30b9\u30c8"
+
+    const/4 v5, 0x6
+
+    const/4 v6, 0x0
+
+    invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u304a\u6c17\u306b\u5165\u308a"
+
+    const/4 v5, 0x7
+
+    const/4 v6, 0x0
+
+    invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private openDrawer()V
+    .locals 5
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->ensureDrawer()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerRoot:Landroid/widget/FrameLayout;
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerGen:I
+
+    add-int/lit8 v1, v1, 0x1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerGen:I
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->bringToFront()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
+
+    move-result v1
+
+    neg-int v1, v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTranslationX(F)V
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const-wide/16 v1, 0xdc
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerScrim:Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const-wide/16 v1, 0xdc
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    return-void
+.end method
+
+.method public closeDrawer()V
+    .locals 6
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerGen:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerGen:I
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
+
+    if-nez v1, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-virtual {v1}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {v1}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
+
+    move-result v2
+
+    neg-int v2, v2
+
+    int-to-float v2, v2
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const-wide/16 v2, 0xdc
+
+    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v3, -0x2
+
+    invoke-direct {v2, p0, v3, v0}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerScrim:Landroid/view/View;
+
+    if-nez v0, :cond_2
+
+    return-void
+
+    :cond_2
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const-wide/16 v1, 0xdc
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    return-void
+.end method
+
+.method public drawerHide(I)V
+    .locals 2
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerGen:I
+
+    if-eq p1, v0, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
+
+    if-eqz v0, :cond_1
+
+    return-void
+
+    :cond_1
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerRoot:Landroid/widget/FrameLayout;
+
+    if-nez v0, :cond_2
+
+    return-void
+
+    :cond_2
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    return-void
+.end method
+
+.method public drawerNav(I)V
+    .locals 3
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->closeDrawer()V
 
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    new-instance v1, Ljava/util/ArrayList;
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+    move-result-object v1
 
-    const-string v2, "\u30db\u30fc\u30e0"
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    const/4 v1, 0x0
 
     const/4 v2, 0x0
 
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-virtual {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->lambda$navMenuClick$210$jp-melodyfiles-app-MainActivity(Ljava/util/List;Landroid/content/DialogInterface;I)V
 
-    move-result-object v2
+    return-void
+.end method
 
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+.method private showNavMenu()V
+    .locals 0
 
-    const-string v2, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const/4 v2, 0x1
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sdCardRoot()Ljava/io/File;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_0
-
-    const-string v2, "SD\u30ab\u30fc\u30c9"
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const/4 v2, 0x2
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    :cond_0
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_1
-
-    const-string v2, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const/4 v2, 0x3
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    :cond_1
-    const-string v2, "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9"
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const/4 v2, 0x4
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const-string v2, "\u30d7\u30ec\u30a4\u30ea\u30b9\u30c8"
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const/4 v2, 0x6
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const-string v2, "\u304a\u6c17\u306b\u5165\u308a"
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    const/4 v2, 0x7
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    new-array v2, v2, [Ljava/lang/String;
-
-    invoke-interface {v0, v2}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, [Ljava/lang/String;
-
-    new-instance v3, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda210;
-
-    invoke-direct {v4, p0, v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda210;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/util/List;)V
-
-    invoke-virtual {v3, v2, v4}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-
-    move-result-object v3
-
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
-
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openDrawer()V
 
     return-void
 .end method
@@ -40965,6 +41647,16 @@
 
 .method public onBackPressed()V
     .locals 2
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
+
+    if-eqz v0, :cond_drawer
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->closeDrawer()V
+
+    return-void
+
+    :cond_drawer
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
 
