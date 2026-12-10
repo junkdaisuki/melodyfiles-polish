@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.9"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -224,6 +224,8 @@
 .field private scrollLocKey:Ljava/lang/String;
 
 .field private pendingNavAnim:I
+
+.field private folderAnimGen:I
 
 .field private suppressNavAnim:Z
 
@@ -3561,34 +3563,38 @@
     return-void
 .end method
 
-.method synthetic lambda$folderAnimStart$228$jp-melodyfiles-app-MainActivity(Ljava/io/File;)V
+.method synthetic lambda$folderAnimStart$228$jp-melodyfiles-app-MainActivity(Ljava/io/File;I)V
     .locals 2
 
-    if-eqz p1, :fas_snap
+    if-eqz p1, :fas_ret
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->folderAnimGen:I
+
+    if-ne p2, v0, :fas_ret
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :fas_snap
+    if-ne v0, v1, :fas_ret
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
 
-    if-nez v0, :fas_snap
+    if-nez v0, :fas_ret
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
-    if-nez v0, :fas_snap
+    if-nez v0, :fas_ret
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
-    if-eqz v0, :fas_snap
+    if-eqz v0, :fas_ret
 
     invoke-virtual {v0, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :fas_snap
+    if-eqz v0, :fas_ret
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
@@ -3602,17 +3608,7 @@
 
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
 
-    return-void
-
-    :fas_snap
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->resetNavView(Landroid/view/View;)V
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->resetNavView(Landroid/view/View;)V
-
+    :fas_ret
     return-void
 .end method
 
@@ -18821,15 +18817,23 @@
 
     if-eqz v0, :folder_anim_post_done
 
-    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
-    if-eqz v2, :folder_anim_post_done
+    if-eqz v0, :folder_anim_post_done
 
-    new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda228;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->folderAnimGen:I
 
-    invoke-direct {v1, p0, v2}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda228;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
+    add-int/lit8 v1, v1, 0x1
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->folderAnimGen:I
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda228;
+
+    invoke-direct {v2, p0, v0, v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda228;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
     :folder_anim_post_done
     goto :goto_0
