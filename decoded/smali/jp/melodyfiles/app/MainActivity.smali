@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v122.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v122.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -8925,6 +8925,20 @@
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
+    # v122.2: the bundled sample can be deleted by long-press; once deleted
+    # it stays gone (a repository definition with id "sample" can re-add it).
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v2, "ext_sample_deleted"
+
+    const/4 v4, 0x0
+
+    invoke-interface {v1, v2, v4}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v4
+
+    if-nez v4, :cond_sample_deleted
+
     const/4 v1, 0x6
 
     new-array v1, v1, [Ljava/lang/String;
@@ -8973,6 +8987,7 @@
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
+    :cond_sample_deleted
     :try_start_0
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
@@ -15265,6 +15280,343 @@
     return-void
 .end method
 
+.method public deleteExtModule(Ljava/lang/String;)V
+    .locals 10
+
+    # v122.2: remove a module definition, its ON/OFF state and cached jar.
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "ext_repo_defs"
+
+    const-string v2, ""
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Lorg/json/JSONArray;
+
+    invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_extdel_save
+
+    new-instance v3, Lorg/json/JSONArray;
+
+    invoke-direct {v3, v1}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+
+    move-result v5
+
+    const/4 v4, 0x0
+
+    :goto_extdel_loop
+    if-ge v4, v5, :cond_extdel_save
+
+    invoke-virtual {v3, v4}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v6
+
+    const-string v7, "id"
+
+    const-string v8, ""
+
+    invoke-virtual {v6, v7, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {p1, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_extdel_skip
+
+    invoke-virtual {v2, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    :cond_extdel_skip
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_extdel_loop
+
+    :cond_extdel_save
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "ext_repo_defs"
+
+    invoke-virtual {v2}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "sample"
+
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_extdel_notsample
+
+    const-string v1, "ext_sample_deleted"
+
+    const/4 v2, 0x1
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    :cond_extdel_notsample
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "ext_"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_extdel_0
+
+    goto :goto_extdel_jar
+
+    :catch_extdel_0
+    move-exception v0
+
+    :goto_extdel_jar
+    :try_start_1
+    const-string v1, "/"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_extdel_nojar
+
+    const-string v1, "\\"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_extdel_nojar
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->pluginDir()Ljava/io/File;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ".jar"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/io/File;
+
+    invoke-direct {v2, v0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v2}, Ljava/io/File;->delete()Z
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ".jar.tmp"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/io/File;
+
+    invoke-direct {v2, v0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v2}, Ljava/io/File;->delete()Z
+
+    :cond_extdel_nojar
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_extdel_1
+
+    goto :goto_extdel_ui
+
+    :catch_extdel_1
+    move-exception v0
+
+    :goto_extdel_ui
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_extdel_nodlg
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_extdel_nodlg
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
+
+    const-string v0, "削除しました"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    return-void
+.end method
+
+.method public extLongPress(I)V
+    .locals 10
+
+    # v122.2: long-press on a module row shows the delete confirmation.
+    if-ltz p1, :cond_extlp_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->extModules:Ljava/util/List;
+
+    if-eqz v0, :cond_extlp_done
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-lt p1, v1, :cond_extlp_ok
+
+    return-void
+
+    :cond_extlp_ok
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    aget-object v0, v1, v2
+
+    const/4 v2, 0x1
+
+    aget-object v1, v1, v2
+
+    new-instance v4, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v4, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v5, "拡張機能を削除"
+
+    invoke-virtual {v4, v5}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "「"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v6, "」を削除しますか？"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-object v8, v4
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v3, p0
+
+    move v4, p1
+
+    const/4 v5, 0x1
+
+    move-object v6, v0
+
+    move-object v7, v1
+
+    invoke-direct/range {v2 .. v7}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    const-string v5, "削除"
+
+    invoke-virtual {v8, v5, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    const-string v5, "キャンセル"
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v8, v5, v6}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v8}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v4
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    :cond_extlp_done
+    return-void
+.end method
+
 .method private extOn(Ljava/lang/String;)Z
     .locals 3
 
@@ -15412,6 +15764,26 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    # v122.2: long-press a module row to delete it (add rows have index < 0).
+    if-ltz p4, :cond_ext_no_long
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v3, p0
+
+    move v4, p4
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-direct/range {v2 .. v7}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+
+    :cond_ext_no_long
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     new-instance v1, Landroid/view/View;
