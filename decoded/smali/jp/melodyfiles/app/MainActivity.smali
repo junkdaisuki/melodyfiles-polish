@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v117.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v117.4"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -7134,13 +7134,13 @@
 
     if-eqz v6, :dap_c_lyh_land
 
-    const/16 v6, 0x1a
+    const/16 v6, 0x12
 
     goto :dap_c_lyh_done
 
     :dap_c_lyh_land
 
-    const/16 v6, 0x12
+    const/16 v6, 0x10
 
     :dap_c_lyh_done
 
@@ -7155,13 +7155,13 @@
 
     if-eqz v6, :dap_c_lym_land
 
-    const/4 v6, 0x6
+    const/4 v6, 0x2
 
     goto :dap_c_lym_done
 
     :dap_c_lym_land
 
-    const/4 v6, 0x2
+    const/4 v6, 0x0
 
     :dap_c_lym_done
 
