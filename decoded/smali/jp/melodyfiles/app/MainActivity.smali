@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v114"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -348,6 +348,8 @@
 .field private ftpStatusLabel:Landroid/widget/TextView;
 
 .field private gridMode:Z
+
+.field private darkMode:Z
 
 .field private materialMode:Z
 
@@ -2146,6 +2148,215 @@
     :cond_tmd_live
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDesignLive()V
 
+    return-void
+.end method
+
+.method private darkMappedColor(I)I
+    .locals 1
+
+    const/4 v0, -0x1
+
+    if-ne p1, v0, :dmc_1
+
+    const p1, -0xe0e0e1
+
+    return p1
+
+    :dmc_1
+    const v0, -0x80807
+
+    if-ne p1, v0, :dmc_2
+
+    const p1, -0xededee
+
+    return p1
+
+    :dmc_2
+    const v0, -0xdededf
+
+    if-ne p1, v0, :dmc_3
+
+    const p1, -0x111112
+
+    return p1
+
+    :dmc_3
+    const v0, -0x8a8a8b
+
+    if-ne p1, v0, :dmc_4
+
+    const p1, -0x555556
+
+    return p1
+
+    :dmc_4
+    const v0, -0x1f1f20
+
+    if-ne p1, v0, :dmc_5
+
+    const p1, -0xb2b2b3
+
+    return p1
+
+    :dmc_5
+    const v0, -0xf0f0e
+
+    if-ne p1, v0, :dmc_done
+
+    const p1, -0xe0e0e1
+
+    :dmc_done
+    return p1
+.end method
+
+.method private applyDarkTree(Landroid/view/View;)V
+    .locals 7
+
+    if-eqz p1, :adt_done
+
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :adt_text
+
+    instance-of v1, v0, Landroid/graphics/drawable/ColorDrawable;
+
+    if-eqz v1, :adt_grad
+
+    check-cast v0, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/ColorDrawable;->getColor()I
+
+    move-result v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->darkMappedColor(I)I
+
+    move-result v1
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    goto :adt_text
+
+    :adt_grad
+    instance-of v1, v0, Landroid/graphics/drawable/GradientDrawable;
+
+    if-eqz v1, :adt_text
+
+    check-cast v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/GradientDrawable;->getColor()Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    if-eqz v1, :adt_text
+
+    invoke-virtual {v1}, Landroid/content/res/ColorStateList;->getDefaultColor()I
+
+    move-result v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->darkMappedColor(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    :adt_text
+    instance-of v0, p1, Landroid/widget/TextView;
+
+    if-eqz v0, :adt_kids
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getCurrentTextColor()I
+
+    move-result v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->darkMappedColor(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :adt_kids
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :adt_done
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :adt_loop
+    if-ge v2, v1, :adt_done
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :adt_loop
+
+    :adt_done
+    return-void
+.end method
+
+.method private toggleColorMode()V
+    .locals 3
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v0, :cond_tcm_on
+
+    const/4 v0, 0x0
+
+    goto :goto_tcm_set
+
+    :cond_tcm_on
+    const/4 v0, 0x1
+
+    :goto_tcm_set
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    if-eqz v1, :cond_tcm_live
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "color_dark"
+
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    :cond_tcm_live
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDesignLive()V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v0, :cond_tcm_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    :cond_tcm_done
     return-void
 .end method
 
@@ -16498,6 +16709,15 @@
 .method private isDarkUi()Z
     .locals 2
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v0, :cm_orig
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cm_orig
     .line 306
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
 
@@ -22944,6 +23164,15 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v0, :sh_nodark
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    :sh_nodark
     const/4 v0, 0x0
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
@@ -23699,6 +23928,21 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v4, :mp_bg_done
+
+    invoke-virtual {v3}, Landroid/widget/LinearLayout;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/graphics/drawable/GradientDrawable;
+
+    const v5, -0xe0e0e1
+
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    :mp_bg_done
     const/4 v4, 0x6
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -23756,8 +24000,18 @@
 
     invoke-virtual {v7, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v8, :mp_row_light
+
+    const v8, -0x111112
+
+    goto :mp_row_set
+
+    :mp_row_light
     const v8, -0xdededf
 
+    :mp_row_set
     invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 v8, 0x41800000    # 16.0f
@@ -24477,6 +24731,28 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v1, :cond_set_cm_off
+
+    const-string v2, "ダーク"
+
+    goto :goto_set_cm
+
+    :cond_set_cm_off
+    const-string v2, "ライト"
+
+    :goto_set_cm
+    const-string v1, "カラーモード"
+
+    const/16 v3, 0xa
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     const-string v1, "拡張機能"
 
     const-string v2, "›"
@@ -24501,6 +24777,13 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v1, :cond_setdlg_nodark
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    :cond_setdlg_nodark
     new-instance v1, Landroid/widget/ScrollView;
 
     invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
@@ -24590,6 +24873,10 @@
 
     if-eq p1, v0, :cond_sr_design
 
+    const/16 v0, 0xa
+
+    if-eq p1, v0, :cond_sr_color
+
     return-void
 
     :cond_sr_ext
@@ -24655,6 +24942,11 @@
 
     :cond_sr_design
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleMaterialDesign()V
+
+    goto :goto_sr_refresh
+
+    :cond_sr_color
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleColorMode()V
 
     goto :goto_sr_refresh
 
@@ -34395,6 +34687,16 @@
 
     sput-boolean p1, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "color_dark"
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
     .line 272
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
@@ -35157,6 +35459,21 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v4, :op_bg_done
+
+    invoke-virtual {v3}, Landroid/widget/LinearLayout;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/graphics/drawable/GradientDrawable;
+
+    const v5, -0xe0e0e1
+
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    :op_bg_done
     const/4 v4, 0x6
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -35214,8 +35531,18 @@
 
     invoke-virtual {v7, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v8, :op_row_light
+
+    const v8, -0x111112
+
+    goto :op_row_set
+
+    :op_row_light
     const v8, -0xdededf
 
+    :op_row_set
     invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 v8, 0x41800000    # 16.0f
