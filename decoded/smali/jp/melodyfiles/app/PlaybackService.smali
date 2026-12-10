@@ -739,6 +739,12 @@
 
     const/4 v1, 0x1
 
+    invoke-virtual {v0, v1}, Landroid/media/session/MediaSession;->setRatingType(I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    const/4 v1, 0x1
+
     invoke-virtual {v0, v1}, Landroid/media/session/MediaSession;->setActive(Z)V
 
     return-void
@@ -1331,6 +1337,66 @@
 
     :goto_1
     invoke-virtual {p1, p2, p3, p4, p5}, Landroid/media/session/PlaybackState$Builder;->setState(IJF)Landroid/media/session/PlaybackState$Builder;
+
+    move-result-object p1
+
+    new-instance v0, Landroid/media/session/PlaybackState$CustomAction$Builder;
+
+    const-string v1, "jp.melodyfiles.app.action.FAVORITE_TRACK"
+
+    sget-boolean p2, Ljp/melodyfiles/app/PlaybackService;->sFavorite:Z
+
+    if-eqz p2, :cond_ca_favorite_off
+
+    const-string p3, "\u304a\u6c17\u306b\u5165\u308a ON"
+
+    const p2, 0x108000c
+
+    goto :goto_ca_favorite
+
+    :cond_ca_favorite_off
+    const-string p3, "\u304a\u6c17\u306b\u5165\u308a OFF"
+
+    const p2, 0x108000b
+
+    :goto_ca_favorite
+    invoke-direct {v0, v1, p3, p2}, Landroid/media/session/PlaybackState$CustomAction$Builder;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    invoke-virtual {v0}, Landroid/media/session/PlaybackState$CustomAction$Builder;->build()Landroid/media/session/PlaybackState$CustomAction;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroid/media/session/PlaybackState$Builder;->addCustomAction(Landroid/media/session/PlaybackState$CustomAction;)Landroid/media/session/PlaybackState$Builder;
+
+    move-result-object p1
+
+    new-instance v0, Landroid/media/session/PlaybackState$CustomAction$Builder;
+
+    const-string v1, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
+
+    sget-boolean p2, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
+
+    if-eqz p2, :cond_ca_shuffle_off
+
+    const-string p3, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
+
+    const p2, 0x7f02002d
+
+    goto :goto_ca_shuffle
+
+    :cond_ca_shuffle_off
+    const-string p3, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
+
+    const p2, 0x7f02002e
+
+    :goto_ca_shuffle
+    invoke-direct {v0, v1, p3, p2}, Landroid/media/session/PlaybackState$CustomAction$Builder;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    invoke-virtual {v0}, Landroid/media/session/PlaybackState$CustomAction$Builder;->build()Landroid/media/session/PlaybackState$CustomAction;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroid/media/session/PlaybackState$Builder;->addCustomAction(Landroid/media/session/PlaybackState$CustomAction;)Landroid/media/session/PlaybackState$Builder;
 
     move-result-object p1
 
