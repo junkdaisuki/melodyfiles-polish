@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.12"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -3644,7 +3644,7 @@
 .end method
 
 .method private maybeAnimateNavSwap()V
-    .locals 3
+    .locals 5
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
@@ -3668,13 +3668,17 @@
 
     iput v1, p0, Ljp/melodyfiles/app/MainActivity;->navSwapGen:I
 
-    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda229;
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
 
-    invoke-direct {v2, p0, v0, v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda229;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$NavLayoutStarter229;
 
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+    invoke-direct {v2, p0, v3, v0, v1}, Ljp/melodyfiles/app/MainActivity$NavLayoutStarter229;-><init>(Ljp/melodyfiles/app/MainActivity;Landroid/view/View;II)V
 
-    invoke-virtual {v1, v2}, Landroid/view/View;->postOnAnimation(Ljava/lang/Runnable;)V
+    invoke-virtual {v3}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v2}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
     :mas_ret
     return-void
@@ -18639,7 +18643,7 @@
 .end method
 
 .method private onItemClick(I)V
-    .locals 3
+    .locals 5
 
     const/4 v0, 0x0
 
@@ -18868,13 +18872,17 @@
 
     iput v1, p0, Ljp/melodyfiles/app/MainActivity;->folderAnimGen:I
 
-    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda228;
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
 
-    invoke-direct {v2, p0, v0, v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda228;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;I)V
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$NavLayoutStarter228;
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+    invoke-direct {v2, p0, v3, v0, v1}, Ljp/melodyfiles/app/MainActivity$NavLayoutStarter228;-><init>(Ljp/melodyfiles/app/MainActivity;Landroid/view/View;Ljava/io/File;I)V
 
-    invoke-virtual {v0, v2}, Landroid/view/View;->postOnAnimation(Ljava/lang/Runnable;)V
+    invoke-virtual {v3}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v2}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
     :folder_anim_post_done
     goto :goto_0
