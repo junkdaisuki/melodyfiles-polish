@@ -1270,6 +1270,14 @@
 
     invoke-virtual {v10, v9}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
+    sget-object v11, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v10, v11}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/ImageView;->setBackgroundColor(I)V
+
     .line 3140
     :cond_13
     invoke-virtual {v1, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V

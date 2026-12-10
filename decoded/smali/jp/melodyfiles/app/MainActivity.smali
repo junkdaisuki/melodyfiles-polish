@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v121.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v121.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -8895,139 +8895,15 @@
 
     invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
 
-    const/4 v1, 0x6
-
-    new-array v1, v1, [Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    const-string v9, "thumb"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x1
-
-    const-string v9, "\u30b5\u30e0\u30cd\u30a4\u30eb\u8868\u793a"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x2
-
-    const-string v9, "\u4e00\u89a7\u3068\u30d7\u30ec\u30a4\u30e4\u30fc\u306e\u30b5\u30e0\u30cd\u30a4\u30eb\u30fb\u30a2\u30fc\u30c8\u30ef\u30fc\u30af\u3092\u8868\u793a\u3059\u308b"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x3
-
-    const-string v9, "bundled"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x4
-
-    const-string v9, ""
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x5
-
-    const-string v9, ""
-
-    aput-object v9, v1, v2
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
+    # thumb/size/info are built-in Settings items since v121.2; keep their ids
+    # in the seen set so repository definitions cannot re-add them here.
     const-string v1, "thumb"
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    const/4 v1, 0x6
-
-    new-array v1, v1, [Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    const-string v9, "size"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x1
-
-    const-string v9, "\u30d5\u30a1\u30a4\u30eb\u30b5\u30a4\u30ba\u8868\u793a"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x2
-
-    const-string v9, "\u4e00\u89a7\u306e\u5404\u884c\u306b\u30d5\u30a1\u30a4\u30eb\u30b5\u30a4\u30ba\u3092\u8868\u793a\u3059\u308b"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x3
-
-    const-string v9, "bundled"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x4
-
-    const-string v9, ""
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x5
-
-    const-string v9, ""
-
-    aput-object v9, v1, v2
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
     const-string v1, "size"
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    const/4 v1, 0x6
-
-    new-array v1, v1, [Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    const-string v9, "info"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x1
-
-    const-string v9, "\u97f3\u6e90\u60c5\u5831\u8868\u793a"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x2
-
-    const-string v9, "\u97f3\u6e90\u306e\u30b9\u30da\u30c3\u30af\u30fb\u518d\u751f\u6642\u9593\u30fb\u30a2\u30fc\u30c6\u30a3\u30b9\u30c8\u3092\u8868\u793a\u3059\u308b"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x3
-
-    const-string v9, "bundled"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x4
-
-    const-string v9, ""
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x5
-
-    const-string v9, ""
-
-    aput-object v9, v1, v2
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     const-string v1, "info"
 
@@ -28891,6 +28767,84 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    const-string v1, "thumb"
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_ext_thumb_off
+
+    const-string v2, "ON"
+
+    goto :goto_ext_thumb
+
+    :cond_ext_thumb_off
+    const-string v2, "OFF"
+
+    :goto_ext_thumb
+    const-string v1, "\u30b5\u30e0\u30cd\u30a4\u30eb\u8868\u793a"
+
+    const/16 v3, 0x10
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "size"
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_ext_size_off
+
+    const-string v2, "ON"
+
+    goto :goto_ext_size
+
+    :cond_ext_size_off
+    const-string v2, "OFF"
+
+    :goto_ext_size
+    const-string v1, "\u30d5\u30a1\u30a4\u30eb\u30b5\u30a4\u30ba\u8868\u793a"
+
+    const/16 v3, 0x11
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "info"
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_ext_info_off
+
+    const-string v2, "ON"
+
+    goto :goto_ext_info
+
+    :cond_ext_info_off
+    const-string v2, "OFF"
+
+    :goto_ext_info
+    const-string v1, "\u97f3\u6e90\u60c5\u5831\u8868\u793a"
+
+    const/16 v3, 0x12
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
 
     if-eqz v1, :cond_6
@@ -38315,6 +38269,18 @@
 
     if-eq p1, v0, :cond_14
 
+    const/16 v0, 0x10
+
+    if-eq p1, v0, :cond_ext_thumb
+
+    const/16 v0, 0x11
+
+    if-eq p1, v0, :cond_ext_size
+
+    const/16 v0, 0x12
+
+    if-eq p1, v0, :cond_ext_info
+
     return-void
 
     :cond_1
@@ -38504,6 +38470,32 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDapSettingsDialog()V
 
     return-void
+
+    :cond_ext_thumb
+    const-string v2, "thumb"
+
+    goto :goto_ext_toggle
+
+    :cond_ext_size
+    const-string v2, "size"
+
+    goto :goto_ext_toggle
+
+    :cond_ext_info
+    const-string v2, "info"
+
+    :goto_ext_toggle
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v0
+
+    xor-int/lit8 v0, v0, 0x1
+
+    invoke-direct {p0, v2, v0}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
+
+    goto/16 :goto_0
 
     :cond_15
     :goto_0
