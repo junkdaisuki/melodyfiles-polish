@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v120"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v120.1"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -5581,6 +5581,27 @@
     invoke-direct {v7, v3, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v2, v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    # run186: restore registers clobbered by the run185 search-row insertion;
+    # later code expects v5=0x10 (gravity), v7="" (label text), v11=dp(2),
+    # v13=dp(2), v15=2. Leaving objects in v5/v7 caused a VerifyError at launch.
+    const/16 v5, 0x10
+
+    const-string v7, ""
+
+    const/4 v11, 0x2
+
+    invoke-direct {v0, v11}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v11
+
+    const/4 v13, 0x2
+
+    invoke-direct {v0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v13
+
+    const/4 v15, 0x2
 
     .line 798
     new-instance v1, Landroid/widget/LinearLayout;
