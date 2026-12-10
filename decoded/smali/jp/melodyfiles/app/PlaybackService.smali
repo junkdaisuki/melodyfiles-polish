@@ -6,6 +6,8 @@
 # static fields
 .field public static final ACTION_DISMISSED:Ljava/lang/String; = "jp.melodyfiles.app.action.NOTIFICATION_DISMISSED"
 
+.field public static final ACTION_FAVORITE:Ljava/lang/String; = "jp.melodyfiles.app.action.FAVORITE_TRACK"
+
 .field public static final ACTION_NEXT:Ljava/lang/String; = "jp.melodyfiles.app.action.NEXT_TRACK"
 
 .field public static final ACTION_PREVIOUS:Ljava/lang/String; = "jp.melodyfiles.app.action.PREVIOUS_TRACK"
@@ -41,6 +43,8 @@
 .field public static sArtwork:Landroid/graphics/Bitmap;
 
 .field public static sDismissed:Z
+
+.field public static sFavorite:Z
 
 .field public static sDurationMs:I
 
@@ -437,6 +441,40 @@
     :goto_6
     new-instance v1, Landroid/app/Notification$Action$Builder;
 
+    sget-boolean v7, Ljp/melodyfiles/app/PlaybackService;->sFavorite:Z
+
+    if-eqz v7, :cond_favorite_off
+
+    const v6, 0x108000c
+
+    const-string v7, "\u304a\u6c17\u306b\u5165\u308a ON"
+
+    goto :goto_favorite_label
+
+    :cond_favorite_off
+    const v6, 0x108000b
+
+    const-string v7, "\u304a\u6c17\u306b\u5165\u308a OFF"
+
+    :goto_favorite_label
+    const/16 v3, 0x6a
+
+    const-string v4, "jp.melodyfiles.app.action.FAVORITE_TRACK"
+
+    invoke-direct {p0, v4, v3}, Ljp/melodyfiles/app/PlaybackService;->servicePendingIntent(Ljava/lang/String;I)Landroid/app/PendingIntent;
+
+    move-result-object v3
+
+    invoke-direct {v1, v6, v7, v3}, Landroid/app/Notification$Action$Builder;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)V
+
+    invoke-virtual {v1}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->addAction(Landroid/app/Notification$Action;)Landroid/app/Notification$Builder;
+
+    new-instance v1, Landroid/app/Notification$Action$Builder;
+
     const v2, 0x1080025
 
     const/16 v3, 0x65
@@ -563,19 +601,17 @@
 
     invoke-virtual {v1, v3, v2}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    if-le v11, v12, :cond_c
+    sget-object v2, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
 
-    sub-int/2addr v11, v12
+    const-string v3, "\u518d\u751f\u4e2d"
 
-    invoke-static {v11}, Ljp/melodyfiles/app/PlaybackService;->formatTime(I)Ljava/lang/String;
+    invoke-static {v2, v3}, Ljp/melodyfiles/app/PlaybackService;->nonEmpty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     const-string v3, "android.shortCriticalText"
 
     invoke-virtual {v1, v3, v2}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_c
     invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->addExtras(Landroid/os/Bundle;)Landroid/app/Notification$Builder;
 
     invoke-virtual {v0}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
@@ -1520,9 +1556,22 @@
 
     move-result p3
 
-    if-eqz p3, :cond_6
+    if-eqz p3, :cond_favorite_check
 
     invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationToggleShuffle()V
+
+    return v1
+
+    :cond_favorite_check
+    const-string p3, "jp.melodyfiles.app.action.FAVORITE_TRACK"
+
+    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_6
+
+    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationToggleFavorite()V
 
     return v1
 

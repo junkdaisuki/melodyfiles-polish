@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v119.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v119.3"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -21955,6 +21955,27 @@
 
     sput v1, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
 
+    iget-object v1, v0, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_fav_done
+
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->getBookmarks()Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-interface {v2, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    :cond_fav_done
+    sput-boolean v2, Ljp/melodyfiles/app/PlaybackService;->sFavorite:Z
+
     const/4 v2, 0x0
 
     iget-object v1, v0, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
@@ -22297,6 +22318,57 @@
     .locals 0
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleShuffle()V
+
+    return-void
+.end method
+
+.method public notificationToggleFavorite()V
+    .locals 3
+
+    :try_start_fav
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-eqz v0, :cond_fav_return
+
+    iget-object v0, v0, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
+
+    if-eqz v0, :cond_fav_return
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->getBookmarks()Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-interface {v1, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_fav_add
+
+    invoke-interface {v1, v0}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+
+    goto :goto_fav_save
+
+    :cond_fav_add
+    invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :goto_fav_save
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->saveBookmarks(Ljava/util/List;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshBookmarks()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+    :try_end_fav
+    .catch Ljava/lang/Throwable; {:try_start_fav .. :try_end_fav} :catch_fav
+
+    :cond_fav_return
+    return-void
+
+    :catch_fav
+    move-exception v0
 
     return-void
 .end method
