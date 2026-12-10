@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v122"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v122.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -2968,7 +2968,7 @@
 
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
-    const v2, -0xf0b3a4
+    const v2, -0xcccccd
 
     invoke-static {v2}, Ljp/melodyfiles/app/MainActivity;->matSurfaceCont(I)I
 
@@ -2977,6 +2977,22 @@
     invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/app/ActionBar;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    const v1, -0x80000000
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->addFlags(I)V
+
+    const v1, 0x4000000
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
+
+    const v1, -0xcccccd
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
 
     :cond_0
     return-void
@@ -28487,7 +28503,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_existing
+    if-nez v4, :cond_existing
 
     new-instance v4, Lorg/json/JSONArray;
 
@@ -36315,7 +36331,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-nez v4, :cond_1
 
     new-instance v4, Lorg/json/JSONArray;
 
