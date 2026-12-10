@@ -10,6 +10,8 @@
 
 .field public static final ACTION_PREVIOUS:Ljava/lang/String; = "jp.melodyfiles.app.action.PREVIOUS_TRACK"
 
+.field public static final ACTION_SHUFFLE:Ljava/lang/String; = "jp.melodyfiles.app.action.SHUFFLE_TRACK"
+
 .field public static final ACTION_STOP:Ljava/lang/String; = "jp.melodyfiles.app.action.STOP_PLAYBACK"
 
 .field public static final ACTION_TOGGLE:Ljava/lang/String; = "jp.melodyfiles.app.action.TOGGLE_PLAYBACK"
@@ -52,13 +54,19 @@
     .end annotation
 .end field
 
+.field private static sPlaceholderArtwork:Landroid/graphics/Bitmap;
+
 .field public static sPlaying:Z
 
 .field public static sPositionMs:I
 
+.field public static sRepeat:I
+
 .field private static sScaledArtwork:Landroid/graphics/Bitmap;
 
 .field private static sScaledArtworkSource:Landroid/graphics/Bitmap;
+
+.field public static sShuffle:Z
 
 .field public static sTitle:Ljava/lang/String;
 
@@ -323,6 +331,49 @@
     move-object v1, v8
 
     :goto_5
+    if-lez v11, :cond_sub_done
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v7, "  "
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-static {v12}, Ljp/melodyfiles/app/PlaybackService;->formatTime(I)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v7, " / "
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-static {v11}, Ljp/melodyfiles/app/PlaybackService;->formatTime(I)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    :cond_sub_done
     invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setSubText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object v0
@@ -470,19 +521,64 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->addAction(Landroid/app/Notification$Action;)Landroid/app/Notification$Builder;
 
+    new-instance v1, Landroid/app/Notification$Action$Builder;
+
+    invoke-virtual {p0}, Landroid/content/ContextWrapper;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v6
+
+    const-string v7, "ic_menu_random"
+
+    const-string v8, "drawable"
+
+    const-string v9, "android"
+
+    invoke-virtual {v6, v7, v8, v9}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v6
+
+    if-nez v6, :cond_shuffle_icon
+
+    const v6, 0x1080024
+
+    :cond_shuffle_icon
+    sget-boolean v7, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
+
+    if-eqz v7, :cond_shuffle_off
+
+    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
+
+    goto :goto_shuffle_label
+
+    :cond_shuffle_off
+    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
+
+    :goto_shuffle_label
+    const/16 v3, 0x69
+
+    const-string v4, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
+
+    invoke-direct {p0, v4, v3}, Ljp/melodyfiles/app/PlaybackService;->servicePendingIntent(Ljava/lang/String;I)Landroid/app/PendingIntent;
+
+    move-result-object v3
+
+    invoke-direct {v1, v6, v7, v3}, Landroid/app/Notification$Action$Builder;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)V
+
+    invoke-virtual {v1}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->addAction(Landroid/app/Notification$Action;)Landroid/app/Notification$Builder;
+
     new-instance v1, Landroid/os/Bundle;
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    sget-boolean v2, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+    const/4 v2, 0x1
 
     const-string v3, "android.requestPromotedOngoing"
 
     invoke-virtual {v1, v3, v2}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
-
-    sget-boolean v2, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
-
-    if-eqz v2, :cond_c
 
     if-le v11, v12, :cond_c
 
@@ -697,34 +793,128 @@
     return-object p0
 .end method
 
+.method private placeholderArtwork()Landroid/graphics/Bitmap;
+    .locals 6
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sPlaceholderArtwork:Landroid/graphics/Bitmap;
+
+    if-eqz v0, :cond_create
+
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v1
+
+    if-nez v1, :cond_create
+
+    return-object v0
+
+    :cond_create
+    :try_start_0
+    const/16 v1, 0x200
+
+    sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {v1, v1, v2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/graphics/Canvas;
+
+    invoke-direct {v1, v0}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    const v2, -0xf0b3b4
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->drawColor(I)V
+
+    new-instance v2, Landroid/graphics/Paint;
+
+    invoke-direct {v2}, Landroid/graphics/Paint;-><init>()V
+
+    const/4 v3, -0x1
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setAntiAlias(Z)V
+
+    const/high16 v3, 0x43800000    # 256.0f
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    sget-object v3, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
+
+    const-string v3, "\u266a"
+
+    const/high16 v4, 0x43800000    # 256.0f
+
+    const v5, 0x43aa0000    # 340.0f
+
+    invoke-virtual {v1, v3, v4, v5, v2}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
+
+    sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sPlaceholderArtwork:Landroid/graphics/Bitmap;
+
+    return-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    move-exception v1
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
 .method private postNotification()V
-    .locals 3
+    .locals 4
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureChannel()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
 
-    nop
-
-    const-string v0, "notification"
-
-    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->buildNotification()Landroid/app/Notification;
 
     move-result-object v0
 
-    check-cast v0, Landroid/app/NotificationManager;
+    const/4 v2, 0x1
 
-    if-eqz v0, :cond_0
+    :try_start_0
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/4 v1, 0x1
+    const/16 v3, 0x1d
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->buildNotification()Landroid/app/Notification;
+    if-lt v1, v3, :cond_legacy
 
-    move-result-object v2
+    const/4 v3, 0x2
 
-    invoke-virtual {v0, v1, v2}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+    invoke-virtual {p0, v2, v0, v3}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;I)V
 
-    :cond_0
+    goto :goto_done
+
+    :cond_legacy
+    invoke-virtual {p0, v2, v0}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_done
+
+    :catch_0
+    move-exception v1
+
+    const-string v1, "notification"
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/app/NotificationManager;
+
+    if-eqz v1, :goto_done
+
+    invoke-virtual {v1, v2, v0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+
+    :goto_done
     return-void
 .end method
 
@@ -892,6 +1082,10 @@
 
     sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sScaledArtwork:Landroid/graphics/Bitmap;
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->placeholderArtwork()Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
     return-object v0
 .end method
 
@@ -1008,7 +1202,7 @@
 
     invoke-virtual {p2, p1}, Landroid/media/session/MediaSession;->setMetadata(Landroid/media/MediaMetadata;)V
 
-    const-wide/16 p1, 0x337
+    const-wide/32 p1, 0x60337
 
     new-instance p3, Landroid/media/session/PlaybackState$Builder;
 
@@ -1061,6 +1255,39 @@
     const/4 p2, 0x1
 
     invoke-virtual {p1, p2}, Landroid/media/session/MediaSession;->setActive(Z)V
+
+    iget-object p1, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    sget-boolean p2, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
+
+    invoke-virtual {p1, p2}, Landroid/media/session/MediaSession;->setShuffleMode(I)V
+
+    iget-object p1, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    sget p2, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
+
+    const/4 p3, 0x1
+
+    if-ne p2, p3, :cond_repeat_not_all
+
+    const/4 p2, 0x2
+
+    goto :goto_repeat_done
+
+    :cond_repeat_not_all
+    const/4 p3, 0x2
+
+    if-ne p2, p3, :cond_repeat_none
+
+    const/4 p2, 0x1
+
+    goto :goto_repeat_done
+
+    :cond_repeat_none
+    const/4 p2, 0x0
+
+    :goto_repeat_done
+    invoke-virtual {p1, p2}, Landroid/media/session/MediaSession;->setRepeatMode(I)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -1196,6 +1423,8 @@
 
     sput-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
 
+    const/4 v0, 0x2
+
     return v0
 
     :cond_1
@@ -1222,8 +1451,23 @@
     return v1
 
     :cond_3
-    if-eqz p2, :cond_6
+    if-nez p2, :cond_activity
 
+    if-eqz p1, :cond_6
+
+    const-string p3, "jp.melodyfiles.app.action.UPDATE_PLAYBACK"
+
+    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_6
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/PlaybackService;->stopSelf()V
+
+    return v1
+
+    :cond_activity
     const-string p3, "jp.melodyfiles.app.action.TOGGLE_PLAYBACK"
 
     invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1234,7 +1478,7 @@
 
     invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationTogglePlay()V
 
-    return v0
+    return v1
 
     :cond_4
     const-string p3, "jp.melodyfiles.app.action.NEXT_TRACK"
@@ -1247,20 +1491,33 @@
 
     invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationNext()V
 
-    return v0
+    return v1
 
     :cond_5
     const-string p3, "jp.melodyfiles.app.action.PREVIOUS_TRACK"
 
     invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p1
+    move-result p3
 
-    if-eqz p1, :cond_6
+    if-eqz p3, :cond_shuffle_check
 
     invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationPrevious()V
 
-    return v0
+    return v1
+
+    :cond_shuffle_check
+    const-string p3, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
+
+    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_6
+
+    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationToggleShuffle()V
+
+    return v1
 
     :cond_6
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->buildNotification()Landroid/app/Notification;
@@ -1281,5 +1538,5 @@
     invoke-virtual {p0, v0, p1}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
 
     :goto_2
-    return v0
+    return v1
 .end method

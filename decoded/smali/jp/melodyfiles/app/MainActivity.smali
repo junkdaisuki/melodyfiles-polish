@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v119"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v119.1"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -11708,6 +11708,8 @@
     .line 409
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateToggleLabels()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
     .line 410
     return-void
 .end method
@@ -21945,6 +21947,14 @@
 
     sput-object v1, Ljp/melodyfiles/app/PlaybackService;->sAlbum:Ljava/lang/String;
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->shuffle:Z
+
+    sput-boolean v1, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->repeat:I
+
+    sput v1, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
+
     const/4 v2, 0x0
 
     iget-object v1, v0, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
@@ -22224,6 +22234,69 @@
 
     :catch_0
     move-exception v0
+
+    return-void
+.end method
+
+.method public notificationSetRepeatMode(I)V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :cond_not_one
+
+    const/4 v0, 0x2
+
+    goto :goto_set
+
+    :cond_not_one
+    const/4 v0, 0x2
+
+    if-ne p1, v0, :cond_none
+
+    const/4 v0, 0x1
+
+    goto :goto_set
+
+    :cond_none
+    const/4 v0, 0x0
+
+    :goto_set
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->repeat:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateToggleLabels()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    return-void
+.end method
+
+.method public notificationSetShuffleMode(I)V
+    .locals 1
+
+    if-eqz p1, :cond_off
+
+    const/4 v0, 0x1
+
+    goto :goto_set
+
+    :cond_off
+    const/4 v0, 0x0
+
+    :goto_set
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->shuffle:Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateToggleLabels()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    return-void
+.end method
+
+.method public notificationToggleShuffle()V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleShuffle()V
 
     return-void
 .end method
@@ -30507,6 +30580,8 @@
 
     .line 404
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateToggleLabels()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
 
     .line 405
     return-void

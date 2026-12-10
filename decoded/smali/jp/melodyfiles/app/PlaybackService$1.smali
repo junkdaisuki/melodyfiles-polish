@@ -69,6 +69,36 @@
     return-void
 .end method
 
+.method public onSetRepeatMode(I)V
+    .locals 1
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->access$000()Ljp/melodyfiles/app/MainActivity;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0, p1}, Ljp/melodyfiles/app/MainActivity;->notificationSetRepeatMode(I)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public onSetShuffleMode(I)V
+    .locals 1
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->access$000()Ljp/melodyfiles/app/MainActivity;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0, p1}, Ljp/melodyfiles/app/MainActivity;->notificationSetShuffleMode(I)V
+
+    :cond_0
+    return-void
+.end method
+
 .method public onSeekTo(J)V
     .locals 1
 
