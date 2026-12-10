@@ -447,18 +447,14 @@
 
     const v6, 0x108000c
 
-    const-string v7, "\u2605"
-
-    const-string v2, "\u304a\u6c17\u306b\u5165\u308a ON"
+    const-string v7, "\u304a\u6c17\u306b\u5165\u308a ON"
 
     goto :goto_favorite_label
 
     :cond_favorite_off
     const v6, 0x108000b
 
-    const-string v7, "\u2606"
-
-    const-string v2, "\u304a\u6c17\u306b\u5165\u308a OFF"
+    const-string v7, "\u304a\u6c17\u306b\u5165\u308a OFF"
 
     :goto_favorite_label
     const/16 v3, 0x6a
@@ -471,7 +467,7 @@
 
     invoke-direct {v1, v6, v7, v3}, Landroid/app/Notification$Action$Builder;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)V
 
-    invoke-static {v1, v2}, Ljp/melodyfiles/app/PlaybackService;->buildAction(Landroid/app/Notification$Action$Builder;Ljava/lang/String;)Landroid/app/Notification$Action;
+    invoke-virtual {v1}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
 
     move-result-object v1
 
@@ -489,13 +485,11 @@
 
     move-result-object v3
 
-    const-string v4, "|\u25c0"
-
-    const-string v7, "\u524d\u3078"
+    const-string v4, "\u524d\u3078"
 
     invoke-direct {v1, v2, v4, v3}, Landroid/app/Notification$Action$Builder;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)V
 
-    invoke-static {v1, v7}, Ljp/melodyfiles/app/PlaybackService;->buildAction(Landroid/app/Notification$Action$Builder;Ljava/lang/String;)Landroid/app/Notification$Action;
+    invoke-virtual {v1}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
 
     move-result-object v1
 
@@ -519,16 +513,12 @@
 
     if-eqz v2, :cond_b
 
-    const-string v2, "\u275a\u275a"
-
-    const-string v7, "\u4e00\u6642\u505c\u6b62"
+    const-string v2, "\u4e00\u6642\u505c\u6b62"
 
     goto :goto_8
 
     :cond_b
-    const-string v2, "\u25b6"
-
-    const-string v7, "\u518d\u751f"
+    const-string v2, "\u518d\u751f"
 
     :goto_8
     const/16 v3, 0x66
@@ -541,7 +531,7 @@
 
     invoke-direct {v1, v5, v2, v3}, Landroid/app/Notification$Action$Builder;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)V
 
-    invoke-static {v1, v7}, Ljp/melodyfiles/app/PlaybackService;->buildAction(Landroid/app/Notification$Action$Builder;Ljava/lang/String;)Landroid/app/Notification$Action;
+    invoke-virtual {v1}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
 
     move-result-object v1
 
@@ -559,13 +549,11 @@
 
     move-result-object v3
 
-    const-string v4, "\u25b6|"
-
-    const-string v7, "\u6b21\u3078"
+    const-string v4, "\u6b21\u3078"
 
     invoke-direct {v1, v2, v4, v3}, Landroid/app/Notification$Action$Builder;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)V
 
-    invoke-static {v1, v7}, Ljp/melodyfiles/app/PlaybackService;->buildAction(Landroid/app/Notification$Action$Builder;Ljava/lang/String;)Landroid/app/Notification$Action;
+    invoke-virtual {v1}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
 
     move-result-object v1
 
@@ -573,22 +561,20 @@
 
     new-instance v1, Landroid/app/Notification$Action$Builder;
 
-    const v6, 0x108009c
-
     sget-boolean v7, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
 
     if-eqz v7, :cond_shuffle_off
 
-    const-string v7, "\u21c4\u25cf"
+    const v6, 0x7f02002d
 
-    const-string v2, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
+    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
 
     goto :goto_shuffle_label
 
     :cond_shuffle_off
-    const-string v7, "\u21c4\u25cb"
+    const v6, 0x7f02002e
 
-    const-string v2, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
+    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
 
     :goto_shuffle_label
     const/16 v3, 0x69
@@ -601,34 +587,54 @@
 
     invoke-direct {v1, v6, v7, v3}, Landroid/app/Notification$Action$Builder;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)V
 
-    invoke-static {v1, v2}, Ljp/melodyfiles/app/PlaybackService;->buildAction(Landroid/app/Notification$Action$Builder;Ljava/lang/String;)Landroid/app/Notification$Action;
+    invoke-virtual {v1}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->addAction(Landroid/app/Notification$Action;)Landroid/app/Notification$Builder;
 
-    new-instance v1, Landroid/os/Bundle;
+    new-instance v1, Landroid/app/Notification$MediaStyle;
 
-    invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
+    invoke-direct {v1}, Landroid/app/Notification$MediaStyle;-><init>()V
 
-    const/4 v2, 0x1
+    const/4 v2, 0x3
 
-    const-string v3, "android.requestPromotedOngoing"
+    new-array v2, v2, [I
 
-    invoke-virtual {v1, v3, v2}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
+    const/4 v3, 0x0
 
-    sget-object v2, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
+    const/4 v4, 0x1
 
-    const-string v3, "\u518d\u751f\u4e2d"
+    aput v4, v2, v3
 
-    invoke-static {v2, v3}, Ljp/melodyfiles/app/PlaybackService;->nonEmpty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const/4 v3, 0x1
+
+    const/4 v4, 0x2
+
+    aput v4, v2, v3
+
+    const/4 v3, 0x2
+
+    const/4 v4, 0x3
+
+    aput v4, v2, v3
+
+    invoke-virtual {v1, v2}, Landroid/app/Notification$MediaStyle;->setShowActionsInCompactView([I)Landroid/app/Notification$MediaStyle;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    if-eqz v2, :cond_no_session_token
+
+    invoke-virtual {v2}, Landroid/media/session/MediaSession;->getSessionToken()Landroid/media/session/MediaSession$Token;
 
     move-result-object v2
 
-    const-string v3, "android.shortCriticalText"
+    invoke-virtual {v1, v2}, Landroid/app/Notification$MediaStyle;->setMediaSession(Landroid/media/session/MediaSession$Token;)Landroid/app/Notification$MediaStyle;
 
-    invoke-virtual {v1, v3, v2}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->addExtras(Landroid/os/Bundle;)Landroid/app/Notification$Builder;
+    :cond_no_session_token
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setStyle(Landroid/app/Notification$Style;)Landroid/app/Notification$Builder;
+
+    move-result-object v0
 
     invoke-virtual {v0}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
@@ -1647,21 +1653,3 @@
     return v1
 .end method
 
-.method private static buildAction(Landroid/app/Notification$Action$Builder;Ljava/lang/String;)Landroid/app/Notification$Action;
-    .locals 2
-
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x1c
-
-    if-lt v0, v1, :cond_no_description
-
-    invoke-virtual {p0, p1}, Landroid/app/Notification$Action$Builder;->setContentDescription(Ljava/lang/CharSequence;)Landroid/app/Notification$Action$Builder;
-
-    :cond_no_description
-    invoke-virtual {p0}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
-
-    move-result-object v0
-
-    return-object v0
-.end method
