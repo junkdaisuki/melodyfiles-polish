@@ -4322,3 +4322,19 @@
 - ビルド: MelodyFiles_3.2_polish-v123.1.apk（192,717 bytes、SHA-256 8a26b5bc7b35ef39ccd593a324cb47075c1ef8ec66b7c3cb19f755c4b03914e4）。上限 5MB 内。上書き元は v123。不具合時は v122.2 が正常版（実機確認済）。
 - 実機確認ポイント: アプリが起動するか。拡張機能が開くか。プラグインを追加できるか。設定画面のバージョン行が「v123.1」になっているか。
 - 実行回数カウンタ: 196 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約188KB、上限 5MB 内。本回は実機報告への割り込み修正。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行196分）: 送信前にリモート head が実行195の 3918a632005f92f2e398614790c7cf8826ac0843 のままであることを list_commits で確認して push した。新 head は 48313587174f850f63a9003948b1c4b2018f2598（249パス、新規ファイルなし）。同期記録は152件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機報告: v123.1 まだ起動しない（2026-12-11 07:11）
+- ユーザー報告: 「まだ起動しない」。実行196の修正でも起動しない。実機確認済は v122.2 のまま。
+
+## 実行197 / v123.2（2026-12-11、緊急修正）
+- 版数: 修正のみのため v123.2。POLISH_VERSION は恒常ルールに従い "v123.2" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 判断: 実行195・196の変更（v122.2 との差分は MainActivity.smali と新規 MainActivity$ExtOpenListener.smali のみ、約1,100行）を監査したが、起動を止める欠陥を確実には特定できなかった。推測の修正は2回失敗しているため、今回はアプリ側のプラグイン対応（jar取り込みと入口）を丸ごと外し、実機確認済み v122.2 の形へ戻した。MangaPDFプラグインjar（MangaPDF-plugin-v1.0.jar）は納品済みのまま残す。アプリ側対応は安全な設計で後日入れ直す。
+- 変更内容:
+  - MainActivity.smali を v122.2 の内容へ戻し、POLISH_VERSION のみ "v123.2" にした。実行195で足した新規メソッド6件（appendPluginMenuItems、dispatchPluginActivityResult、extOpenModule、importPluginPackage、tryDispatchPluginResult、extOpenByIndex）と overflowPlugins フィールド、既存メソッドへの変更は全て除去された。
+  - MainActivity$ExtOpenListener.smali を削除した。参照が残っていないことを確認した。
+  - AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v123.1 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v123.2 と v122.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali の POLISH_VERSION 1行のみであることを確認した。v123.1 との diff は MainActivity.smali と ExtOpenListener の削除のみ。実機での起動は未確認。
+- ビルド: MelodyFiles_3.2_polish-v123.2.apk（192,717 bytes、SHA-256 ba47c9f6b93bb71d9486fea0e7b507dbe2dca6709e3278d6842f8ff68a55d51d）。上限 5MB 内。上書き元は v123.1。内容は実機確認済み v122.2 と版数行以外同一。
+- 実機確認ポイント: アプリが起動するか。設定画面のバージョン行が「v123.2」になっているか。
+- 実行回数カウンタ: 197 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約188KB、上限 5MB 内。本回は実機報告への割り込み修正。キューの最新状態は GOAL.md 側で管理する。
