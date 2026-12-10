@@ -253,3 +253,13 @@
 
     return-void
 .end method
+
+.method public setChecked(Z)V
+    .locals 0
+
+    iput-boolean p1, p0, Ljp/melodyfiles/app/RadioMarkDrawable;->checked:Z
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/RadioMarkDrawable;->invalidateSelf()V
+
+    return-void
+.end method

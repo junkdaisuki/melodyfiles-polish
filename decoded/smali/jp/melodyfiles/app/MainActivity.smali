@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v116"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v116.1"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -28002,7 +28002,7 @@
 
     move-result v4
 
-    const/16 v5, 0xb
+    const/4 v5, 0x7
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -28010,11 +28010,15 @@
 
     invoke-virtual {v0, v4, v5, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
+    const/16 v4, 0x9
+
+    if-ne p2, v4, :sr_radio
+
     new-instance v1, Landroid/widget/TextView;
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v4, "○"
+    const-string v4, "☐"
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -28022,17 +28026,15 @@
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/high16 v4, 0x41800000    # 16.0f
+    const/high16 v4, 0x41700000    # 15.0f
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    const/16 v4, 0x11
 
-    move-result-object v4
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    invoke-virtual {v1, v4}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
-
-    const/16 v4, 0x22
+    const/16 v4, 0x1a
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -28043,6 +28045,52 @@
     const/4 v5, -0x2
 
     invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    goto :sr_mark_done
+
+    :sr_radio
+    new-instance v1, Landroid/view/View;
+
+    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v4
+
+    if-eqz v4, :sr_off_light
+
+    const v4, -0x424243
+
+    goto :sr_off_done
+
+    :sr_off_light
+    const v4, -0x8a8a8b
+
+    :sr_off_done
+    const/16 v5, 0x1a
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    new-instance v3, Ljp/melodyfiles/app/RadioMarkDrawable;
+
+    const v2, -0xff6978
+
+    invoke-direct {v3, v2, v4, v5, v5}, Ljp/melodyfiles/app/RadioMarkDrawable;-><init>(IIII)V
+
+    invoke-virtual {v1, v3}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    :sr_mark_done
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -28056,7 +28104,7 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/high16 v4, 0x41800000    # 16.0f
+    const/high16 v4, 0x41700000    # 15.0f
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
@@ -28077,6 +28125,14 @@
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-direct {v3, v4, v5, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    const/16 v4, 0x8
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -28192,11 +28248,11 @@
 
     if-eqz v3, :rsm_next
 
-    check-cast v3, Landroid/widget/TextView;
-
     const/16 v5, 0x9
 
     if-ne v1, v5, :rsm_radio
+
+    check-cast v3, Landroid/widget/TextView;
 
     if-eqz v2, :rsm_h_off
 
@@ -28206,18 +28262,6 @@
 
     :rsm_h_off
     const-string v7, "☐"
-
-    goto :rsm_setmark
-
-    :rsm_radio
-    if-eqz v2, :rsm_r_off
-
-    const-string v7, "●"
-
-    goto :rsm_setmark
-
-    :rsm_r_off
-    const-string v7, "○"
 
     :rsm_setmark
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -28241,6 +28285,20 @@
     :rsm_mark_color
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
+    goto :rsm_label
+
+    :rsm_radio
+    const/4 v7, 0x0
+
+    invoke-virtual {v3}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    check-cast v3, Ljp/melodyfiles/app/RadioMarkDrawable;
+
+    invoke-virtual {v3, v2}, Ljp/melodyfiles/app/RadioMarkDrawable;->setChecked(Z)V
+
+    :rsm_label
     if-eqz v4, :rsm_next
 
     check-cast v4, Landroid/widget/TextView;
@@ -28418,6 +28476,38 @@
     return-void
 .end method
 
+.method private sheetHeader(Ljava/lang/String;)Landroid/widget/TextView;
+    .locals 3
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->sectionHeaderL(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v2, 0xc
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    const/4 v2, 0x4
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    return-object v0
+.end method
+
 .method private showViewOptionsSheet()V
     .locals 8
 
@@ -28469,19 +28559,19 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const/16 v1, 0x14
+    const/16 v1, 0x10
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v1
 
-    const/16 v2, 0xa
+    const/16 v2, 0x8
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v2
 
-    const/16 v4, 0x10
+    const/16 v4, 0xc
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -28521,7 +28611,7 @@
 
     const-string v1, "表示オプション"
 
-    const/high16 v2, 0x41880000    # 17.0f
+    const/high16 v2, 0x41800000    # 16.0f
 
     const v4, -0xdededf
 
@@ -28535,7 +28625,7 @@
 
     const/4 v2, 0x0
 
-    const/16 v4, 0x8
+    const/16 v4, 0x6
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -28553,7 +28643,7 @@
 
     const-string v1, "ビュー"
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->sectionHeaderL(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->sheetHeader(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v1
 
@@ -28581,7 +28671,7 @@
 
     const-string v1, "並び替え"
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->sectionHeaderL(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->sheetHeader(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v1
 
@@ -28619,7 +28709,7 @@
 
     const-string v1, "グループ表示"
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->sectionHeaderL(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->sheetHeader(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v1
 
@@ -28667,7 +28757,7 @@
 
     const-string v1, "その他"
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->sectionHeaderL(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->sheetHeader(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v1
 
