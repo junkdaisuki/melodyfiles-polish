@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.15"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v115.16"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -13820,6 +13820,30 @@
 
     .line 1421
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateModeUi()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->allItems:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->adapter:Ljp/melodyfiles/app/MainActivity$FileAdapter;
+
+    if-eqz v0, :scan_clear_1
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity$FileAdapter;->notifyDataSetChanged()V
+
+    :scan_clear_1
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGridAdapter:Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;
+
+    if-eqz v0, :scan_clear_2
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->notifyDataSetChanged()V
+
+    :scan_clear_2
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateGridVisibility()V
 
     .line 1422
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
