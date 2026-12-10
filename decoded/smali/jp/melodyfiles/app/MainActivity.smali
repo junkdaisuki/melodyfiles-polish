@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v123"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v123.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18564,6 +18564,7 @@
 
     if-nez v2, :cond_2
 
+    :try_start_0
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->pluginJarFor([Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v2
@@ -18573,8 +18574,6 @@
     move-result v4
 
     if-eqz v4, :cond_2
-
-    :try_start_0
     invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v5
@@ -29350,9 +29349,12 @@
 .end method
 
 .method private dispatchPluginActivityResult(IILandroid/content/Intent;)Z
-    .locals 10
+    .locals 6
 
-    # v123: forward activity results to enabled plugins (onActivityResult).
+    # v123.1: the per-plugin call lives in its own guarded method. The v123
+    # form nested a try inside the loop try and branched from the inner
+    # handler back into the outer try, which ART verification rejects
+    # (VerifyError at class load, crashing the app).
     :try_start_0
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildExtModules()Ljava/util/List;
 
@@ -29395,84 +29397,7 @@
 
     if-eqz v4, :cond_next
 
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->loadPluginClass([Ljava/lang/String;)Ljava/lang/Class;
-
-    move-result-object v4
-
-    if-eqz v4, :cond_next
-
-    :try_start_1
-    const/4 v5, 0x4
-
-    new-array v5, v5, [Ljava/lang/Class;
-
-    const-class v6, Landroid/app/Activity;
-
-    const/4 v7, 0x0
-
-    aput-object v6, v5, v7
-
-    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    const/4 v7, 0x1
-
-    aput-object v6, v5, v7
-
-    const/4 v7, 0x2
-
-    aput-object v6, v5, v7
-
-    const-class v6, Landroid/content/Intent;
-
-    const/4 v7, 0x3
-
-    aput-object v6, v5, v7
-
-    const-string v6, "onActivityResult"
-
-    invoke-virtual {v4, v6, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v4
-
-    const/4 v5, 0x4
-
-    new-array v5, v5, [Ljava/lang/Object;
-
-    const/4 v6, 0x0
-
-    aput-object p0, v5, v6
-
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v6
-
-    const/4 v7, 0x1
-
-    aput-object v6, v5, v7
-
-    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v6
-
-    const/4 v7, 0x2
-
-    aput-object v6, v5, v7
-
-    const/4 v7, 0x3
-
-    aput-object p3, v5, v7
-
-    const/4 v6, 0x0
-
-    invoke-virtual {v4, v6, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Ljava/lang/Boolean;
-
-    if-eqz v4, :cond_next
-
-    invoke-virtual {v4}, Ljava/lang/Boolean;->booleanValue()Z
+    invoke-direct {p0, v3, p1, p2, p3}, Ljp/melodyfiles/app/MainActivity;->tryDispatchPluginResult([Ljava/lang/String;IILandroid/content/Intent;)Z
 
     move-result v4
 
@@ -29481,21 +29406,115 @@
     const/4 v0, 0x1
 
     return v0
-    :try_end_1
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_1
 
     :cond_next
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    :catch_1
-    goto :cond_next
-
     :cond_none
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
+    const/4 v0, 0x0
+
+    return v0
+
+    :catch_0
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private tryDispatchPluginResult([Ljava/lang/String;IILandroid/content/Intent;)Z
+    .locals 6
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->loadPluginClass([Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_no
+
+    :try_start_0
+    const/4 v1, 0x4
+
+    new-array v1, v1, [Ljava/lang/Class;
+
+    const-class v2, Landroid/app/Activity;
+
+    const/4 v3, 0x0
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    const/4 v3, 0x2
+
+    aput-object v2, v1, v3
+
+    const-class v2, Landroid/content/Intent;
+
+    const/4 v3, 0x3
+
+    aput-object v2, v1, v3
+
+    const-string v2, "onActivityResult"
+
+    invoke-virtual {v0, v2, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    const/4 v1, 0x4
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    const/4 v2, 0x0
+
+    aput-object p0, v1, v2
+
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/4 v3, 0x2
+
+    aput-object v2, v1, v3
+
+    const/4 v3, 0x3
+
+    aput-object p4, v1, v3
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    if-eqz v0, :cond_no
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    return v0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_no
     const/4 v0, 0x0
 
     return v0
@@ -29532,7 +29551,10 @@
 
     if-eqz v1, :cond_open
 
+    :try_start_dismiss
     invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+    :try_end_dismiss
+    .catch Ljava/lang/Throwable; {:try_start_dismiss .. :try_end_dismiss} :cond_open
 
     :cond_open
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->extOpenModule([Ljava/lang/String;)V

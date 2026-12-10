@@ -4302,3 +4302,23 @@
 - ビルド: MelodyFiles_3.2_polish-v123.apk（192,717 bytes、SHA-256 ccaa2761750367c3a26a3022869c4a09a0dada560667b0e406fa77f1a8e64f33）。上限 5MB 内。上書き元は v122.2。不具合時は v122.2 が正常版（実機確認済）。プラグインは MangaPDF-plugin-v1.0.jar（12,282 bytes、SHA-256 53894e1c3694f8d560aea2d8179dc5d8114396704f0f2ca2b3bc56f809bc06d7）。
 - 実機確認ポイント: プラグインをファイルから追加できるか。PDF化の入口が出るか（拡張機能の「開く」と⋮メニュー）。URLからPDFができるか。設定画面のバージョン行が「v123」になっているか。
 - 実行回数カウンタ: 195 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約188KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub記録: junkdaisuki/melodyfiles-polish の main へテキストスナップショットをpushした（249ファイル、コミット 3918a632005f92f2e398614790c7cf8826ac0843）。push前にリモートheadが実行194の a581a7f4fc4cdb6c656799b0301290f3a4938e36 のままであることを確認した。APKとプラグインjarは含めていない。
+
+## 実機報告: v123 アプリが落ちる（2026-12-11 07:06）
+- ユーザー報告: 「アプリが落ちる」。落ちる時点（起動／拡張機能を開く／プラグイン追加／PDF画面を開く）は未指定。実機確認済は v122.2 のまま。
+
+## 実行196 / v123.1（2026-12-11、緊急修正）
+- 版数: 修正のみのため v123.1。POLISH_VERSION は恒常ルールに従い "v123.1" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 監査: 実行195が触れた全経路（起動、拡張機能画面、⋮メニュー、jarのファイル追加、プラグインを開く、onActivityResult の振り分け）を点検した。起動経路のコードは実行195で変更されておらず、プラグイン読み込みと呼び出しは Throwable 捕捉付きだった。残る欠陥は dispatchPluginActivityResult の形で、ループの try の内側に try を入れ、内側の例外ハンドラから外側の try の中へ分岐していた。ART の検証はこの形を弾くため、MainActivity のクラス検証で落ちる（VerifyError は Exception ではなく、捕捉では救えない）。
+- 修正内容:
+  - dispatchPluginActivityResult を、ループ側と、プラグイン1件分の呼び出し（新規 tryDispatchPluginResult、単独の try/catch で boolean を返す）に分けた。try の入れ子と、ハンドラから try の中への分岐を無くした。挙動は従来通り（有効なプラグインへ順に渡し、true で止める、失敗したプラグインは飛ばす）。
+  - あわせて loadPluginClass のガード範囲を広げ、pluginJarFor と存在確認も Throwable 捕捉の中へ入れた。extOpenByIndex のダイアログを閉じる処理にも Throwable 捕捉を付けた。
+  - プラグインjar（MangaPDF-plugin-v1.0.jar）は変更していない。追加済みのプラグインもそのまま使える形。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v123" → "v123.1"）。dispatchPluginActivityResult の書き換えと新規メソッド tryDispatchPluginResult。loadPluginClass の try 開始位置の移動。extOpenByIndex への捕捉追加。
+  - 新規ファイル・新規クラスは無し。AndroidManifest.xml は無変更。リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 変更しなかったもの: 共有構築コード（buildBrowsePanel、buildActionBarCustomView、buildHomePanel、onCreate、buildUi）、拡張機能の追加（URL／JSON／jar）と ON/OFF・長押し削除、検索モード、通知と再生、DAP画面、上部バーとステータスバーの色、プラグインjar。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v123 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v123 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v123.1 と v123 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、MainActivity.smali の差分は POLISH_VERSION 行、dispatchPluginActivityResult の書き換えと新規 tryDispatchPluginResult、loadPluginClass の try 開始位置、extOpenByIndex の捕捉追加のみであることを確認した。実機での起動は未確認。
+- ビルド: MelodyFiles_3.2_polish-v123.1.apk（192,717 bytes、SHA-256 8a26b5bc7b35ef39ccd593a324cb47075c1ef8ec66b7c3cb19f755c4b03914e4）。上限 5MB 内。上書き元は v123。不具合時は v122.2 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。拡張機能が開くか。プラグインを追加できるか。設定画面のバージョン行が「v123.1」になっているか。
+- 実行回数カウンタ: 196 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約188KB、上限 5MB 内。本回は実機報告への割り込み修正。キューの最新状態は GOAL.md 側で管理する。
