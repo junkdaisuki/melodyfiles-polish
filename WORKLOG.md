@@ -3744,3 +3744,28 @@
 - ビルド: MelodyFiles_3.2_polish-v117.5.apk（180,018 bytes、SHA-256 9ba6b0b465346f8efe578fcd8d42682cad4d5c148eddbb3b60c0eef645dbdf8a）。上限 5MB 内。不具合時は v117.3 が正常版（実機確認済。v117.4 は縦画面確認済み・横画面に本不具合あり）。
 - 実機確認ポイント: 横画面でチェックボックスまで全部見えて重なっていないか（「閉じる」ON／OFF 両方）。縦画面は従来通りか。設定画面のバージョン行が「v117.5」になっているか。
 - 実行回数カウンタ: 172 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約176KB、上限 5MB 内。本回も実機報告への割り込み修正。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行172分）: 送信前にリモート head が実行171の 25d96a2a95f11bc1427f6a247b6be202fb87702e のままであることを list_commits で確認して push した。新 head は 1dea874bc7efbb818804fcaba75d88c321b64bf8（238パス、新規ファイルなし）。同期記録は128件目として追記した。この追記自体は次回の push で送られる。
+
+## 実機確認と要望: v117.5 横画面は現状で可、DAP横画面のON/OFF追加（2026-12-10 22:32）
+- ユーザー報告（横画面DAPのスクリーンショット付き）: 「まぁ、横画面は使わないからいいとする。DAPの横画面機能は設定の中のDAP項目のなかに機能のON/OFFボタン入れて」。横画面レイアウトは現状のまま受け入れられ、v117.5 は実機確認済みとなり、実機確認済は v117.5 へ前進する。あわせて、設定の「DAP機能」の中に、DAP画面の横画面（回転）を有効／無効にする ON/OFF を入れる指示。
+
+## 実行173（2026-12-10）: DAP機能の中にDAP画面の横画面ON/OFFを追加 → v118
+- 版数: 新機能のため整数を上げて v118。POLISH_VERSION は恒常ルールに従い "v118" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 実装した形:
+  - DAP機能ダイアログ（showDapSettingsDialog）に「横画面」の行を追加した。並びはサイレントDAPモード／閉じるボタンを表示／横画面／DAP再生画面を開く／ホームアプリとして設定 (DAPモード)。値は ON／OFF 表示で、行の作りとダーク変換（applyDarkTree／applyDarkDialogFrame）は既存行と同一経路のため、ダーク／ライトとも従来通り。
+  - 設定は SharedPreferences "melody" のキー "dap_landscape" に保存し、既定は ON（従来の動作。DAP画面は端末の向きに追随して回転する）。起動時（onCreate）に読み戻す。
+  - 行を押すと即座に切り替わり、サイレントDAP／閉じるボタン表示の前例通りダイアログを閉じて開き直すため、ON／OFF表示がその場で更新される。DAP画面を開いたまま切り替えた場合も、その場で向きの固定／解除が追随する。
+  - OFF の時、DAP画面が開いている間だけ画面の向きを縦に固定する（Activity.setRequestedOrientation(SCREEN_ORIENTATION_PORTRAIT)）。横画面の状態でDAPを開いても縦に収まる（向き変更は onConfigurationChanged の既存の復元経路を通り、DAP画面は開いたまま再構築される）。DAP画面を閉じ終わった時点（finishDapCloseNow）で固定を解除し（SCREEN_ORIENTATION_UNSPECIFIED）、閲覧・ホームの回転は従来通りになる。閉じるアニメーション中はパネルがまだ表示されているため固定は維持され、回転でアニメーションが崩れることはない。
+  - 向きの適用は新規メソッド applyDapOrientation() に一本化した。「横画面OFF かつ DAPパネルが表示中」の時だけ縦固定し、それ以外は常に解除する。呼び出しは3か所。openDap（パネルを表示した直後）、finishDapCloseNow（パネルを隠した後。パネル未構築の場合も通る）、設定行ハンドラ（切り替えたその場）。
+- 変更内容（MainActivity.smali のみ。新規ファイル・新規クラスなし、新規フィールド1件・新規メソッド1件）:
+  - 新規フィールド dapLandscape:Z を追加した。
+  - onCreate: "dap_close_show" 読み込みの後に "dap_landscape"（既定 true）の読み込みを追加した。
+  - 新規メソッド applyDapOrientation() を追加した（.locals 2。v0 は boolean／参照／int を順に使うが、合流点で型が混ざる割り当てはない）。
+  - openDap と finishDapCloseNow に applyDapOrientation() の呼び出しを各1件追加した（既存部分には触れていない。追加のみ）。
+  - showDapSettingsDialog: 「横画面」行（コード 0xf）の追加のみ。
+  - lambda$settingsRow$217: コード 0xf の分岐と処理（反転・保存・向きの適用・ダイアログの開き直し）を追加した。レジスタは既存の .locals 3 の範囲内で、閉じるボタン表示のハンドラと同じ割り当て（v0 は int、v1／v2 は参照）。
+- 変更しなかったもの: 閲覧・ホームの回転挙動（ON／OFF によらず従来通り）、横画面DAPのレイアウト（実行172のまま）、実行169のマーキー表示、実行168の「閉じる」OFF時のヘッダー中央寄せ、下スワイプでミニプレイヤーへ戻る操作と閉じるアニメーション（実行126・129の保証）、ミニプレイヤーの✕、設定画面の他の行と保存キー、表示オプション、アニメーション周り、ホーム構築。AndroidManifest の configChanges 等も無変更。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は v117.5 と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v117.5 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。ビルド済み v118 の再展開と v117.5 の再展開のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（POLISH_VERSION 行、新規フィールド dapLandscape、新規メソッド applyDapOrientation、openDap／finishDapCloseNow の呼び出し追加、showDapSettingsDialog の行追加、lambda$settingsRow$217 の分岐と処理の追加、onCreate の読み込み追加のみ。再展開時のラベル再採番と goto 幅の変化を除く）で、本回の変更と完全一致することを確認した（.line を除く正規化 diff で確認）。新規ファイルは無し。カスタムアイコンは本ビルドにも入れていない。実機での動作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v118.apk（180,018 bytes、SHA-256 63ac0978d0244ae702b98f515de8045220654bcee7eb198ababfae3016174b95）。上限 5MB 内。不具合時は v117.5 が正常版（実機確認済）。
+- 実機確認ポイント: DAP機能の中に「横画面」の ON／OFF があるか。OFF で DAP画面が縦に固定されるか（横画面の状態で開いても縦に収まるか）。DAPを閉じたら通常の回転に戻るか。ON で従来通り横になるか。再起動しても設定が保たれるか。設定画面のバージョン行が「v118」になっているか。
+- 実行回数カウンタ: 173 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約176KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。

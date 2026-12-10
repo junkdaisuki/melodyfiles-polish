@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v117.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v118"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -304,6 +304,8 @@
 .field private dapCloseGen:I
 
 .field private dapCloseShow:Z
+
+.field private dapLandscape:Z
 
 .field private dapCloseButton:Landroid/widget/Button;
 
@@ -6483,6 +6485,37 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
     :apply_dap_close_done
+    return-void
+.end method
+
+.method private applyDapOrientation()V
+    .locals 2
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapLandscape:Z
+
+    if-nez v0, :ado_unlock
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :ado_unlock
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v0
+
+    if-nez v0, :ado_unlock
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->setRequestedOrientation(I)V
+
+    return-void
+
+    :ado_unlock
+    const/4 v0, -0x1
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->setRequestedOrientation(I)V
+
     return-void
 .end method
 
@@ -15195,6 +15228,8 @@
     invoke-direct {p0, v1, v0}, Ljp/melodyfiles/app/MainActivity;->setDapTreeEnabled(Landroid/view/View;Z)V
 
     :fdcn_ret
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDapOrientation()V
+
     return-void
 .end method
 
@@ -20176,6 +20211,8 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->animateDapIn()V
 
     :cond_dap_anim_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDapOrientation()V
+
     .line 2418
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyKeepScreenOn()V
 
@@ -25947,6 +25984,28 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->dapLandscape:Z
+
+    if-eqz v1, :cond_dap_l_off
+
+    const-string v2, "ON"
+
+    goto :goto_dap_l
+
+    :cond_dap_l_off
+    const-string v2, "OFF"
+
+    :goto_dap_l
+    const-string v1, "横画面"
+
+    const/16 v3, 0xf
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     const-string v1, "DAP再生画面を開く"
 
     const-string v2, "›"
@@ -26090,6 +26149,10 @@
     const/16 v0, 0xe
 
     if-eq p1, v0, :cond_sr_dapclose
+
+    const/16 v0, 0xf
+
+    if-eq p1, v0, :cond_sr_dapland
 
     return-void
 
@@ -26239,6 +26302,39 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDapCloseShow()V
 
     :cond_sr_dapclose_dlg
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :goto_sr_refresh
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDapSettingsDialog()V
+
+    return-void
+
+    :cond_sr_dapland
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapLandscape:Z
+
+    xor-int/lit8 v0, v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapLandscape:Z
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "dap_landscape"
+
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDapOrientation()V
+
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->dapSettingsDialog:Landroid/app/AlertDialog;
 
     if-eqz v1, :goto_sr_refresh
@@ -36980,6 +37076,16 @@
     move-result p1
 
     iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->dapCloseShow:Z
+
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "dap_landscape"
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->dapLandscape:Z
 
     .line 273
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
