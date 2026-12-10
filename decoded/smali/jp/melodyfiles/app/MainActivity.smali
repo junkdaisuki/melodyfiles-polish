@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v113.9"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -3564,7 +3564,7 @@
 
     move-result-object v0
 
-    const/16 v1, 0x22
+    const/16 v1, 0x1e
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -3576,7 +3576,7 @@
 
     invoke-virtual {p1, v2, v0, v2, v2}, Landroid/widget/Button;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v0, 0x5
+    const/4 v0, 0x4
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -4678,6 +4678,8 @@
 
     .line 886
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+
+    const/4 v15, 0x2
 
     invoke-direct {v0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -13187,13 +13189,13 @@
 
     check-cast v3, Landroid/widget/Button;
 
-    const/high16 v4, 0x41700000    # 15.0f
+    const/high16 v4, 0x41500000    # 13.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
     const/16 v4, 0x8
 
-    const/16 v5, 0xf
+    const/16 v5, 0xd
 
     const/4 v6, 0x1
 
@@ -13215,7 +13217,7 @@
 
     move-result v4
 
-    const/4 v5, 0x7
+    const/4 v5, 0x2
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -13223,7 +13225,7 @@
 
     invoke-virtual {v3, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x42
+    const/16 v4, 0x36
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
