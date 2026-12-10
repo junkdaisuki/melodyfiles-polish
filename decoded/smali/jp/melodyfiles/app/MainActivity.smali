@@ -23,7 +23,7 @@
 # screen. Standing rule: every polish build updates this single definition to
 # its own version label (the v<N> used in the APK file name) as part of the
 # build. See PLAN.md.
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v114.3"
 
 .field private static final CAT_GENERIC:I = 0x3
 
@@ -4979,6 +4979,14 @@
     move-result-object v1
 
     iput-object v1, v0, Ljp/melodyfiles/app/MainActivity;->pasteLabel:Landroid/widget/TextView;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    sget-object v2, Landroid/text/TextUtils$TruncateAt;->MIDDLE:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     .line 870
     iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
