@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v129.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v129.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -35834,7 +35834,7 @@
     new-array v7, v4, [Ljava/lang/String;
 
     .line 151
-    new-array v8, v4, [Ljava/lang/String;
+    new-array v8, v4, [Ljava/lang/CharSequence;
 
     .line 152
     invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->trashPrefs(Ljp/melodyfiles/app/MainActivity;)Landroid/content/SharedPreferences;
@@ -35934,6 +35934,12 @@
 
     .line 161
     :cond_4
+    aput-object v10, v8, v2
+
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v10
+
     aput-object v10, v8, v2
 
     .line 153
@@ -36068,6 +36074,138 @@
 
     .line 178
     return-void
+.end method
+
+.method public static trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    .locals 8
+
+    if-eqz p1, :cond_plain
+
+    :try_start_0
+    const/16 v0, 0xa
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v0
+
+    if-lez v0, :cond_plain
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v1
+
+    add-int/lit8 v2, v0, 0x1
+
+    invoke-virtual {p1, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "/storage/emulated/0/"
+
+    const-string v4, ""
+
+    invoke-virtual {v2, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "\n"
+
+    const-string v4, "\n\u3000"
+
+    invoke-virtual {v2, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\n\u3000"
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/text/SpannableString;
+
+    invoke-direct {v3, v2}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
+
+    const/16 v1, 0x21
+
+    new-instance v4, Landroid/text/style/StyleSpan;
+
+    const/4 v5, 0x1
+
+    invoke-direct {v4, v5}, Landroid/text/style/StyleSpan;-><init>(I)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v3, v4, v5, v0, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+
+    new-instance v4, Landroid/text/style/RelativeSizeSpan;
+
+    const v5, 0x3f8ccccd
+
+    invoke-direct {v4, v5}, Landroid/text/style/RelativeSizeSpan;-><init>(F)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v3, v4, v5, v0, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    add-int/lit8 v5, v0, 0x1
+
+    new-instance v6, Landroid/text/style/RelativeSizeSpan;
+
+    const v7, 0x3f59999a
+
+    invoke-direct {v6, v7}, Landroid/text/style/RelativeSizeSpan;-><init>(F)V
+
+    invoke-virtual {v3, v6, v5, v4, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-nez v6, :cond_dark
+
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    if-eqz v6, :cond_light
+
+    :cond_dark
+    const v6, -0x424243
+
+    goto :goto_color
+
+    :cond_light
+    const v6, -0x8a8a8b
+
+    :goto_color
+    new-instance v7, Landroid/text/style/ForegroundColorSpan;
+
+    invoke-direct {v7, v6}, Landroid/text/style/ForegroundColorSpan;-><init>(I)V
+
+    invoke-virtual {v3, v7, v5, v4, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v3
+
+    :catch_0
+    move-exception v0
+
+    :cond_plain
+    return-object p1
 .end method
 
 .method public static trashSize(Ljava/io/File;)J
