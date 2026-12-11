@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30254,6 +30254,16 @@
 
     iput-object v4, p0, Ljp/melodyfiles/app/MainActivity;->overflowPopup:Landroid/widget/PopupWindow;
 
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v6, -0x2
+
+    const/4 v7, 0x0
+
+    invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/PopupWindow;->setTouchInterceptor(Landroid/view/View$OnTouchListener;)V
+
     invoke-virtual {v4, v1, v9, v8}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;II)V
 
     :cond_6
@@ -36713,6 +36723,69 @@
     return-void
 .end method
 
+.method public overflowNavTap(FF)Z
+    .locals 3
+
+    const/16 v0, 0x40
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    cmpg-float v1, p1, v0
+
+    if-gtz v1, :cond_no
+
+    const/16 v0, 0x14
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    cmpg-float v1, p2, v0
+
+    if-lez v1, :cond_no
+
+    const/16 v0, 0x6e
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    cmpg-float v1, p2, v0
+
+    if-gtz v1, :cond_no
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->overflowPopup:Landroid/widget/PopupWindow;
+
+    if-eqz v0, :cond_open
+
+    invoke-virtual {v0}, Landroid/widget/PopupWindow;->dismiss()V
+
+    :cond_open
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
+
+    if-nez v0, :cond_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openDrawer()V
+
+    :cond_done
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_no
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method public drawerFavOpen(I)V
     .locals 5
 
@@ -36927,6 +37000,29 @@
 
     const/4 v0, 0x0
 
+    sget-object v1, Landroid/os/Environment;->DIRECTORY_MUSIC:Ljava/lang/String;
+
+    invoke-static {v1}, Landroid/os/Environment;->getExternalStoragePublicDirectory(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_hist_music
+
+    const/4 v0, 0x1
+
+    :cond_hist_music
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
