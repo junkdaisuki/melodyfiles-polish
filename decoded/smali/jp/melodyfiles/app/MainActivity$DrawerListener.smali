@@ -33,7 +33,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 3
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
 
@@ -48,6 +48,32 @@
     return-void
 
     :cond_0
+    const/16 v1, 0x6e
+
+    if-lt v0, v1, :cond_1
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->activity:Ljp/melodyfiles/app/MainActivity;
+
+    add-int/lit8 v2, v0, -0x6e
+
+    invoke-virtual {v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerFavOpen(I)V
+
+    return-void
+
+    :cond_1
+    const/16 v1, 0x64
+
+    if-lt v0, v1, :cond_2
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->activity:Ljp/melodyfiles/app/MainActivity;
+
+    add-int/lit8 v2, v0, -0x64
+
+    invoke-virtual {v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerTabSelect(I)V
+
+    return-void
+
+    :cond_2
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->activity:Ljp/melodyfiles/app/MainActivity;
 
     invoke-virtual {v1, v0}, Ljp/melodyfiles/app/MainActivity;->drawerNav(I)V
