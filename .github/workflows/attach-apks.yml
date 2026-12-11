@@ -1,0 +1,21 @@
+name: attach-apks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/attach-apks.yml'
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Attach individual APKs to archive release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download apk-archive-v1-v129.1 --repo junkdaisuki/melodyfiles-polish --pattern 'MelodyFiles_all-versions_v1-v129.1.zip' --dir /tmp/apk
+          cd /tmp/apk && unzip -q MelodyFiles_all-versions_v1-v129.1.zip && ls *.apk | wc -l
+          gh release upload apk-archive-v1-v129.1 --repo junkdaisuki/melodyfiles-polish --clobber *.apk
+          gh api -X DELETE repos/junkdaisuki/melodyfiles-polish/contents/.github/workflows/attach-apks.yml -f message='attach-apks workflow done, remove' -f sha="$(gh api repos/junkdaisuki/melodyfiles-polish/contents/.github/workflows/attach-apks.yml --jq .sha)"
