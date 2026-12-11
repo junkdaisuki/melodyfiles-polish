@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v130.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4651,6 +4651,101 @@
     invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     :cond_0
+    return-void
+.end method
+
+.method private applyExtTileVisibility()V
+    .locals 6
+
+    :try_start_0
+    const/4 v0, 0x2
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, "SD\u30ab\u30fc\u30c9"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x1
+
+    const-string v2, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x0
+
+    :goto_0
+    const/4 v2, 0x2
+
+    if-ge v1, v2, :cond_3
+
+    if-nez v1, :cond_0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sdCardRoot()Ljava/io/File;
+
+    move-result-object v2
+
+    goto :goto_1
+
+    :cond_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v2
+
+    :goto_1
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->tileCaptions:Ljava/util/Map;
+
+    aget-object v4, v0, v1
+
+    invoke-interface {v3, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/widget/TextView;
+
+    if-eqz v3, :cond_2
+
+    invoke-virtual {v3}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/view/View;
+
+    if-eqz v4, :cond_2
+
+    if-eqz v2, :cond_1
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
+
+    const-string v5, "\u5229\u7528\u53ef\u80fd"
+
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    goto :cond_2
+
+    :cond_1
+    const/16 v5, 0x8
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_2
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_3
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
     return-void
 .end method
 
@@ -23896,6 +23991,8 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->installTapGuards()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
+
     :cond_0
     return-void
 .end method
@@ -30081,6 +30178,8 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->hideHomeStorageCard()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->installTapGuards()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
 
     return-void
 .end method
