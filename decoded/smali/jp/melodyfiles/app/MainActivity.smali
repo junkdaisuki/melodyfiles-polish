@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -445,6 +445,8 @@
 .field private modeLabel:Landroid/widget/TextView;
 
 .field private musicMode:Z
+
+.field private overflowPopup:Landroid/widget/PopupWindow;
 
 .field private navSwapGen:I
 
@@ -29676,6 +29678,13 @@
     return-void
 
     :cond_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->overflowPopup:Landroid/widget/PopupWindow;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Landroid/widget/PopupWindow;->dismiss()V
+
+    :cond_1
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openDrawer()V
 
     return-void
@@ -29906,6 +29915,8 @@
 
 .method private showOverflowMenu()V
     .locals 5
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->closeDrawer()V
 
     new-instance v0, Ljava/util/ArrayList;
 
@@ -30240,6 +30251,8 @@
 
     :cond_5
     const/4 v9, 0x0
+
+    iput-object v4, p0, Ljp/melodyfiles/app/MainActivity;->overflowPopup:Landroid/widget/PopupWindow;
 
     invoke-virtual {v4, v1, v9, v8}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;II)V
 
@@ -36793,6 +36806,13 @@
     :goto_1
     const/4 v1, 0x0
 
+    const/4 v2, 0x2
+
+    if-ne p1, v2, :cond_6
+
+    const/4 v1, 0x1
+
+    :cond_6
     iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homeEntryDir:Ljava/io/File;
