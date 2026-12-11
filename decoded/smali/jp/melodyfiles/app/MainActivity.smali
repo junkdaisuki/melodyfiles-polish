@@ -403,6 +403,10 @@
 
 .field private homeStatsDone:Z
 
+.field private homeCatSizes:[J
+
+.field private homeCatCounts:[I
+
 .field private homeStatsLoading:Z
 
 .field private imageGrid:Landroid/widget/GridView;
@@ -28322,7 +28326,285 @@
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
     :hide_home_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->installTileTouchGuard()V
+
     return-void
+.end method
+
+.method private installTileTouchGuard()V
+    .locals 1
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_0
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private guardWalk(Landroid/view/View;)V
+    .locals 5
+
+    invoke-virtual {p1}, Landroid/view/View;->hasOnClickListeners()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_children
+
+    invoke-static {p0}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$TileTouchGuard;
+
+    invoke-direct {v1, v0}, Ljp/melodyfiles/app/MainActivity$TileTouchGuard;-><init>(F)V
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    :cond_children
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_ret
+
+    move-object v1, p1
+
+    check-cast v1, Landroid/view/ViewGroup;
+
+    invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :goto_loop
+    if-ge v3, v2, :cond_ret
+
+    invoke-virtual {v1, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_loop
+
+    :cond_ret
+    return-void
+.end method
+
+.method private catCaption(II)Ljava/lang/String;
+    .locals 5
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "件"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "catsize"
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_done
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->homeCatSizes:[J
+
+    if-eqz v1, :cond_done
+
+    array-length v2, v1
+
+    if-ge p2, v2, :cond_done
+
+    aget-wide v2, v1, p2
+
+    const-string v4, " ・ "
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v2, v3}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    :cond_done
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private refreshCatCaptions()V
+    .locals 4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homeCatCounts:[I
+
+    if-eqz v0, :cond_ret
+
+    const/4 v1, 0x0
+
+    aget v2, v0, v1
+
+    invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v2, "画像"
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 v1, 0x1
+
+    aget v2, v0, v1
+
+    invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v2, "音源"
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 v1, 0x2
+
+    aget v2, v0, v1
+
+    invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v2, "動画"
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 v1, 0x3
+
+    aget v2, v0, v1
+
+    invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v2, "書類"
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 v1, 0x4
+
+    aget v2, v0, v1
+
+    if-ltz v2, :cond_dl
+
+    invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v2, "アプリ"
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_dl
+    const/4 v1, 0x5
+
+    aget v2, v0, v1
+
+    invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v2, "ダウンロード"
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_ret
+    return-void
+.end method
+
+.method private dirSize(Ljava/io/File;)J
+    .locals 7
+
+    const-wide/16 v0, 0x0
+
+    :try_start_0
+    invoke-virtual {p1}, Ljava/io/File;->isFile()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_dir
+
+    invoke-virtual {p1}, Ljava/io/File;->length()J
+
+    move-result-wide v0
+
+    return-wide v0
+
+    :cond_dir
+    invoke-virtual {p1}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_ret
+
+    array-length v3, v2
+
+    const/4 v4, 0x0
+
+    :goto_loop
+    if-ge v4, v3, :cond_ret
+
+    aget-object v5, v2, v4
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dirSize(Ljava/io/File;)J
+
+    move-result-wide v5
+
+    add-long/2addr v0, v5
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_loop
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_ret
+    return-wide v0
+
+    :catch_0
+    move-exception v2
+
+    return-wide v0
 .end method
 
 .method private drawerTabLabel(Ljava/lang/String;I)Landroid/widget/TextView;
@@ -31509,6 +31791,32 @@
     const-string v1, "\u97f3\u6e90\u60c5\u5831\u8868\u793a"
 
     const/16 v3, 0x12
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "catsize"
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_catsize_off
+
+    const-string v2, "ON"
+
+    goto :goto_catsize
+
+    :cond_catsize_off
+    const-string v2, "OFF"
+
+    :goto_catsize
+    const-string v1, "カテゴリの容量表示"
+
+    const/16 v3, 0x13
 
     invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
@@ -39800,11 +40108,9 @@
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->homeStatsDone:Z
 
     .line 480
-    new-instance v0, Ljava/lang/StringBuilder;
+    const/4 v0, 0x0
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-direct {p0, p1, v0}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
 
     move-result-object p1
 
@@ -39823,11 +40129,9 @@
     invoke-direct {p0, v1, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 481
-    new-instance p1, Ljava/lang/StringBuilder;
+    const/4 v0, 0x1
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-direct {p0, p2, v0}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
 
     move-result-object p1
 
@@ -39844,11 +40148,9 @@
     invoke-direct {p0, p2, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 482
-    new-instance p1, Ljava/lang/StringBuilder;
+    const/4 v0, 0x2
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-direct {p0, p3, v0}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
 
     move-result-object p1
 
@@ -39865,11 +40167,9 @@
     invoke-direct {p0, p2, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 483
-    new-instance p1, Ljava/lang/StringBuilder;
+    const/4 v0, 0x3
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-direct {p0, p4, v0}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
 
     move-result-object p1
 
@@ -39888,11 +40188,9 @@
     .line 484
     if-ltz p5, :cond_0
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    const/4 v0, 0x4
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-direct {p0, p5, v0}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
 
     move-result-object p1
 
@@ -39910,11 +40208,9 @@
 
     .line 485
     :cond_0
-    new-instance p1, Ljava/lang/StringBuilder;
+    const/4 v0, 0x5
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-direct {p0, p6, v0}, Ljp/melodyfiles/app/MainActivity;->catCaption(II)Ljava/lang/String;
 
     move-result-object p1
 
@@ -39935,7 +40231,9 @@
 .end method
 
 .method synthetic lambda$loadHomeStats$1$jp-melodyfiles-app-MainActivity()V
-    .locals 10
+    .locals 28
+
+    move-object/from16 v15, p0
 
     .line 457
     new-instance v0, Ljava/util/ArrayList;
@@ -39950,11 +40248,11 @@
     move-result-object v2
 
     .line 459
-    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+    iget-object v3, v15, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
 
     const/16 v4, 0x7530
 
-    invoke-direct {p0, v0, v2, v4}, Ljp/melodyfiles/app/MainActivity;->collectAllRoots(Ljava/util/List;[II)V
+    invoke-direct {v15, v0, v2, v4}, Ljp/melodyfiles/app/MainActivity;->collectAllRoots(Ljava/util/List;[II)V
 
     .line 460
     nop
@@ -39971,6 +40269,18 @@
     move v6, v5
 
     move v7, v6
+
+    const-wide/16 v16, 0x0
+
+    const-wide/16 v18, 0x0
+
+    const-wide/16 v20, 0x0
+
+    const-wide/16 v22, 0x0
+
+    const-wide/16 v24, 0x0
+
+    const-wide/16 v26, 0x0
 
     :goto_0
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
@@ -39990,6 +40300,10 @@
 
     move-result-object v3
 
+    invoke-virtual {v2}, Ljava/io/File;->length()J
+
+    move-result-wide v14
+
     .line 463
     sget-object v8, Ljp/melodyfiles/app/MainActivity;->IMAGE_EXTS:Ljava/util/Set;
 
@@ -40000,6 +40314,8 @@
     if-eqz v8, :cond_0
 
     add-int/lit8 v4, v4, 0x1
+
+    add-long v16, v16, v14
 
     goto :goto_1
 
@@ -40012,6 +40328,8 @@
     if-eqz v2, :cond_1
 
     add-int/lit8 v5, v5, 0x1
+
+    add-long v18, v18, v14
 
     goto :goto_1
 
@@ -40027,6 +40345,8 @@
 
     add-int/lit8 v6, v6, 0x1
 
+    add-long v20, v20, v14
+
     goto :goto_1
 
     .line 466
@@ -40041,6 +40361,8 @@
 
     add-int/lit8 v7, v7, 0x1
 
+    add-long v22, v22, v14
+
     .line 467
     :cond_3
     :goto_1
@@ -40052,7 +40374,7 @@
 
     .line 469
     :try_start_0
-    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageManager()Landroid/content/pm/PackageManager;
+    invoke-virtual {v15}, Ljp/melodyfiles/app/MainActivity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
@@ -40062,7 +40384,40 @@
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
-    move-result v0
+    move-result v10
+
+    const/4 v11, 0x0
+
+    :app_loop
+    if-ge v11, v10, :app_done
+
+    invoke-interface {v0, v11}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v12
+
+    check-cast v12, Landroid/content/pm/ApplicationInfo;
+
+    iget-object v12, v12, Landroid/content/pm/ApplicationInfo;->sourceDir:Ljava/lang/String;
+
+    if-eqz v12, :app_next
+
+    new-instance v13, Ljava/io/File;
+
+    invoke-direct {v13, v12}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v13}, Ljava/io/File;->length()J
+
+    move-result-wide v14
+
+    add-long v26, v26, v14
+
+    :app_next
+    add-int/lit8 v11, v11, 0x1
+
+    goto :app_loop
+
+    :app_done
+    move v0, v10
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -40095,7 +40450,27 @@
     .line 474
     if-eqz v0, :cond_5
 
-    array-length v0, v0
+    array-length v10, v0
+
+    const/4 v11, 0x0
+
+    :dl_loop
+    if-ge v11, v10, :dl_done
+
+    aget-object v12, v0, v11
+
+    invoke-direct {v15, v12}, Ljp/melodyfiles/app/MainActivity;->dirSize(Ljava/io/File;)J
+
+    move-result-wide v14
+
+    add-long v24, v24, v14
+
+    add-int/lit8 v11, v11, 0x1
+
+    goto :dl_loop
+
+    :dl_done
+    move v0, v10
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
 
@@ -40114,16 +40489,76 @@
     .line 476
     nop
 
+    const/4 v0, 0x6
+
+    new-array v0, v0, [I
+
+    const/4 v10, 0x0
+
+    aput v4, v0, v10
+
+    const/4 v10, 0x1
+
+    aput v5, v0, v10
+
+    const/4 v10, 0x2
+
+    aput v6, v0, v10
+
+    const/4 v10, 0x3
+
+    aput v7, v0, v10
+
+    const/4 v10, 0x4
+
+    aput v8, v0, v10
+
+    const/4 v10, 0x5
+
+    aput v9, v0, v10
+
+    iput-object v0, v15, Ljp/melodyfiles/app/MainActivity;->homeCatCounts:[I
+
+    const/4 v0, 0x6
+
+    new-array v0, v0, [J
+
+    const/4 v10, 0x0
+
+    aput-wide v16, v0, v10
+
+    const/4 v10, 0x1
+
+    aput-wide v18, v0, v10
+
+    const/4 v10, 0x2
+
+    aput-wide v20, v0, v10
+
+    const/4 v10, 0x3
+
+    aput-wide v22, v0, v10
+
+    const/4 v10, 0x4
+
+    aput-wide v26, v0, v10
+
+    const/4 v10, 0x5
+
+    aput-wide v24, v0, v10
+
+    iput-object v0, v15, Ljp/melodyfiles/app/MainActivity;->homeCatSizes:[J
+
     .line 477
     new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda9;
 
     move-object v2, v0
 
-    move-object v3, p0
+    move-object v3, v15
 
     invoke-direct/range {v2 .. v9}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda9;-><init>(Ljp/melodyfiles/app/MainActivity;IIIIII)V
 
-    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+    invoke-virtual {v15, v0}, Ljp/melodyfiles/app/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
     .line 487
     return-void
@@ -41435,6 +41870,10 @@
 
     if-eq p1, v0, :cond_17
 
+    const/16 v0, 0x13
+
+    if-eq p1, v0, :cond_catsize
+
     return-void
 
     :cond_1
@@ -41637,6 +42076,23 @@
 
     :cond_17
     const-string v2, "info"
+
+    goto :goto_0
+
+    :cond_catsize
+    const-string v2, "catsize"
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v0
+
+    xor-int/lit8 v0, v0, 0x1
+
+    invoke-direct {p0, v2, v0}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshCatCaptions()V
+
+    goto/16 :goto_1
 
     :goto_0
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
