@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -15525,6 +15525,58 @@
     return-object v0
 .end method
 
+.method private applyDrawerClearIcon(Landroid/widget/TextView;I)V
+    .locals 4
+
+    :try_start_0
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "drawable"
+
+    const-string v3, "ic_sel_delete"
+
+    invoke-virtual {v0, v3, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v0, v1, v1, v1}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    const-string v0, ""
+
+    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
 .method private drawerSelectedCode()I
     .locals 3
 
@@ -24407,6 +24459,8 @@
     const-string v6, "\u5c65\u6b74\u3092\u6d88\u53bb"
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    invoke-direct {p0, v5, v2}, Ljp/melodyfiles/app/MainActivity;->applyDrawerClearIcon(Landroid/widget/TextView;I)V
 
     const/16 v6, 0x8
 

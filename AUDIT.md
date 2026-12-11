@@ -89,3 +89,12 @@
 - P6: スキャン（collectAllFiles / collectAudioRecursive）とサムネイル（thumbFor / artCache）の無駄削減。
 - P7: 拡張機能レポジトリ。DexClassLoader 方式の可否を先に検証する。
 - P8: 全ビルド検証、変更履歴まとめ、最終APK納品。
+
+## 9. 機密・権利監査（2026-12-11、整理タスク Phase 2）
+
+対象: GitHub スナップショット対象の全249パス（decoded/、backup-v7/、plugins-src/、icon-design/、ルート直下の各ドキュメントと decompile.log）。非破壊の走査のみで、ファイルは変更していない。
+
+- APIキー・トークン・秘密鍵・署名鍵: 検出なし。APIキー／トークン／パスワード形式の代入、秘密鍵ブロック、GitHub トークン形式、AWS アクセスキー形式はいずれも0件。keystore 本体（*.keystore、*.jks）は対象に含まれていない。
+- 個人パス情報: decompile.log に apktool フレームワークのパス `/root/.local/share/apktool/framework/1.apk` が1件。PLAN.md に署名鍵の置き場所（~/workspace/MelodyFiles/debug.keystore）の記載が1件。いずれも鍵そのものや認証情報ではない。
+- 第三者コード・権利: decoded/ と backup-v7/ は、対象アプリ MelodyFiles 本体の展開・退避であり、第三者のプロプライエタリコードを含む。これは 2026-12-08 のユーザー指示「ファイルマネージャーの開発の全てをGitHubに上げて」に基づき公開リポジトリへ上げている既存の状態で、本監査で新たに見つかった混入ではない。外部SDKの新規混入は検出なし。
+- 結論: 新規の重大な懸念は無し。既存の公開範囲（decoded/ 等の公開）はユーザー判断の範囲として維持し、本タスクでは変更しない。懸念として扱う場合は、修正・履歴操作の前にユーザーの承認を得る。
