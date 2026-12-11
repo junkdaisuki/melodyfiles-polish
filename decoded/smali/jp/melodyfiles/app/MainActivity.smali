@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -36656,13 +36656,7 @@
 
     if-nez p1, :cond_0
 
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->saveHistoryLines(Ljava/util/List;)V
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->confirmClearHistory()V
 
     return-void
 
@@ -36754,6 +36748,83 @@
     return-void
 .end method
 
+.method public clearHistory()V
+    .locals 1
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->saveHistoryLines(Ljava/util/List;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+
+    return-void
+.end method
+
+.method private confirmClearHistory()V
+    .locals 8
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->getHistoryLines()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_show
+
+    return-void
+
+    :cond_show
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v2, "\u5c65\u53f2\u3092\u6d88\u53bb"
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    const-string v2, "\u5c65\u53f2\u3092\u6d88\u53bb\u3057\u307e\u3059\u304b\uff1f"
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v3, p0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x2
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-direct/range {v2 .. v7}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    const-string v3, "\u6d88\u53bb"
+
+    invoke-virtual {v1, v3, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    const-string v3, "\u30ad\u30e3\u30f3\u30bb\u30eb"
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v1, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    return-void
+.end method
+
 .method public drawerNav(I)V
     .locals 3
 
@@ -36779,12 +36850,113 @@
 .end method
 
 .method public drawerTabSelect(I)V
-    .locals 0
+    .locals 2
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerTab:I
+
+    if-ne v0, p1, :cond_change
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+
+    return-void
+
+    :cond_change
+    const/4 v1, 0x1
+
+    if-gt p1, v0, :cond_dir
+
+    const/4 v1, -0x1
+
+    :cond_dir
     iput p1, p0, Ljp/melodyfiles/app/MainActivity;->drawerTab:I
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
 
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->animateDrawerContent(I)V
+
+    return-void
+.end method
+
+.method private animateDrawerContent(I)V
+    .locals 7
+
+    :try_start
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_ret
+
+    const/16 v1, 0x1c
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    mul-int v1, v1, p1
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x3
+
+    :loop
+    if-ge v3, v2, :cond_ret
+
+    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :next
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {v4, v1}, Landroid/view/View;->setTranslationX(F)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const-wide/16 v5, 0xc8
+
+    invoke-virtual {v4, v5, v6}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :loop
+
+    :cond_ret
+    return-void
+    :try_end
+    .catch Ljava/lang/Exception; {:try_start .. :try_end} :catch
+
+    :catch
     return-void
 .end method
 

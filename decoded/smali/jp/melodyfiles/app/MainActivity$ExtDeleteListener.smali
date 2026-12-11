@@ -57,6 +57,17 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_ext
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->clearHistory()V
+
+    return-void
+
+    :cond_ext
     const/4 v1, 0x1
 
     if-ne v0, v1, :cond_done
