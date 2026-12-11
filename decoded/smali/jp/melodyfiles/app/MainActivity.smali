@@ -6,6 +6,7 @@
 .implements Landroid/content/DialogInterface$OnDismissListener;
 .implements Landroid/content/DialogInterface$OnClickListener;
 .implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnTouchListener;
 
 
 # annotations
@@ -83,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v129.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v129.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -443,6 +444,12 @@
 .field private listDialog:Landroid/app/AlertDialog;
 
 .field private listView:Landroid/widget/ListView;
+
+.field private listGuardDownX:F
+
+.field private listGuardDownY:F
+
+.field private listGuardMoved:Z
 
 .field private lyricLabel:Landroid/widget/TextView;
 
@@ -20384,10 +20391,32 @@
     if-eqz v0, :cond_0
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
+
+    :cond_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    :cond_1
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    :cond_2
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appsListView:Landroid/widget/ListView;
+
+    if-eqz v0, :cond_3
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    :cond_3
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    :cond_0
     return-void
 
     :catch_0
@@ -21511,6 +21540,17 @@
 .method private onItemClick(I)V
     .locals 5
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-eqz v0, :cond_guard_ok
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    return-void
+
+    :cond_guard_ok
     const/4 v0, 0x0
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
@@ -22417,6 +22457,18 @@
 
 .method private openAppSettings(I)V
     .locals 3
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-eqz v0, :cond_guard_ok
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    return-void
+
+    :cond_guard_ok
 
     .line 1567
     if-ltz p1, :cond_1
@@ -38577,6 +38629,104 @@
 
 
 # virtual methods
+.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .locals 4
+
+    :try_start_0
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :goto_0
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-nez v0, :goto_0
+
+    const/4 v0, 0x4
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    sub-float v1, v1, v2
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v1
+
+    cmpg-float v3, v1, v0
+
+    if-gtz v3, :cond_1
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    sub-float v1, v1, v2
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v1
+
+    cmpg-float v3, v1, v0
+
+    if-lez v3, :goto_0
+
+    :cond_1
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    :goto_0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :catch_0
+    move-exception v0
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method public audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
     .locals 3
 
