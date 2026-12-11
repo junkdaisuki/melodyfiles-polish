@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -19346,7 +19346,11 @@
 
     if-nez v1, :cond_7
 
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->syncMusicModeForDir(Ljava/io/File;)V
+
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateModeUi()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
@@ -19357,7 +19361,11 @@
     return-void
 
     :cond_6
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->syncMusicModeForDir(Ljava/io/File;)V
+
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateModeUi()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
@@ -22402,6 +22410,88 @@
     return-void
 .end method
 
+.method private syncMusicModeForDir(Ljava/io/File;)V
+    .locals 5
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    if-eqz v0, :cond_sync_return
+
+    if-eqz p1, :cond_sync_return
+
+    sget-object v0, Landroid/os/Environment;->DIRECTORY_MUSIC:Ljava/lang/String;
+
+    invoke-static {v0}, Landroid/os/Environment;->getExternalStoragePublicDirectory(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_sync_return
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v0, "/"
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_sync_return
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    if-eqz v0, :cond_sync_off
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_sync_off
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_sync_return
+
+    :cond_sync_off
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    :cond_sync_return
+    return-void
+.end method
+
 .method private openDir(Ljava/io/File;)V
     .locals 2
 
@@ -22421,6 +22511,8 @@
     .line 1404
     :cond_0
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->syncMusicModeForDir(Ljava/io/File;)V
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
@@ -29574,6 +29666,17 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
 
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeButton:Landroid/widget/Button;
+
+    if-eqz v0, :cond_home_mode
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateModeUi()V
+
+    :cond_home_mode
     iget v2, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
 
     const/4 v0, 0x0
