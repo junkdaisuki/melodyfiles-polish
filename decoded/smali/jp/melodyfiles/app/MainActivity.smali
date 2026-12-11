@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24144,7 +24144,7 @@
 
     if-ne v5, v6, :cond_title_done
 
-    const-string v5, "\u5c65\u6b74\u3092\u6d88\u53bb"
+    const-string v5, "\ud83d\uddd1"
 
     const/16 v6, 0xc8
 
@@ -24154,9 +24154,13 @@
 
     move-result-object v5
 
-    const/high16 v6, 0x41600000    # 14.0f
+    const/high16 v6, 0x41a00000    # 20.0f
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const-string v6, "\u5c65\u6b74\u3092\u6d88\u53bb"
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
     const/16 v6, 0x8
 
