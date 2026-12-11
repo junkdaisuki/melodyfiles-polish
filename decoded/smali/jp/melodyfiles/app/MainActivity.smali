@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -12161,6 +12161,47 @@
 
     .line 2234
     :cond_1
+    const/4 v0, 0x0
+
+    :goto_9
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v0, v2, :cond_9
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
+
+    invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljp/melodyfiles/app/AudioInfo;
+
+    iget-object v2, v2, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
+
+    invoke-virtual {v2, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_8
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_9
+
+    :cond_9
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
+
+    invoke-static {p1}, Ljp/melodyfiles/app/AudioUtil;->analyze(Ljava/io/File;)Ljp/melodyfiles/app/AudioInfo;
+
+    move-result-object v2
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_8
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -16073,6 +16114,8 @@
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setClickable(Z)V
 
     iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
 
@@ -22187,6 +22230,8 @@
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
     .line 1405
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->categoryType:I
