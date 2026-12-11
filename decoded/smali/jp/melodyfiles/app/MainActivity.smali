@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v125.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v125.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -27950,7 +27950,7 @@
 .end method
 
 .method private refreshDrawer()V
-    .locals 9
+    .locals 15
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
 
@@ -27971,7 +27971,7 @@
 
     const v2, -0xd0d0e
 
-    const v3, -0x555556
+    const v3, -0xb2b2b3
 
     const v4, -0xd9d9da
 
@@ -27982,7 +27982,7 @@
 
     const v2, -0xdededf
 
-    const v3, -0x8a8a8b
+    const v3, -0x2f2f30
 
     const v4, -0x1f1f20
 
@@ -27993,7 +27993,7 @@
 
     invoke-virtual {v5, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    const/4 v6, 0x2
+    const/4 v6, 0x1
 
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -28001,7 +28001,31 @@
 
     invoke-virtual {v5, v6, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    const/4 v8, 0x1
+
+    new-array v7, v8, [Landroid/graphics/drawable/Drawable;
+
+    const/4 v8, 0x0
+
+    aput-object v5, v7, v8
+
+    new-instance v9, Landroid/graphics/drawable/LayerDrawable;
+
+    invoke-direct {v9, v7}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v10, 0x0
+
+    neg-int v11, v6
+
+    move v12, v11
+
+    const/4 v13, 0x0
+
+    move v14, v11
+
+    invoke-virtual/range {v9 .. v14}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
+
+    invoke-virtual {v0, v9}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
 
