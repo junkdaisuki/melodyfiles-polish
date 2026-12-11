@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -29144,26 +29144,7 @@
 
     move-result v7
 
-    invoke-virtual {v11}, Ljava/io/File;->getName()Ljava/lang/String;
-
-    move-result-object v11
-
-    invoke-virtual {v11}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_name
-
-    move-object v11, v10
-
-    goto :cond_row
-
-    :cond_name
-    if-eqz v7, :cond_row
-
-    const-string v0, "/"
-
-    invoke-virtual {v11, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, v10, v7}, Ljp/melodyfiles/app/MainActivity;->historyDisplayName(Ljava/lang/String;Z)Ljava/lang/String;
 
     move-result-object v11
 
@@ -29278,6 +29259,99 @@
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     return-void
+.end method
+
+.method private historyDisplayName(Ljava/lang/String;Z)Ljava/lang/String;
+    .locals 2
+
+    invoke-static {}, Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_sd
+
+    const-string v0, "内部ストレージ"
+
+    goto :goto_suffix
+
+    :cond_sd
+    invoke-static {p0}, Ljp/melodyfiles/app/UsbRoots;->sdRoot(Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_usb
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_usb
+
+    const-string v0, "SDカード"
+
+    goto :goto_suffix
+
+    :cond_usb
+    invoke-static {p0}, Ljp/melodyfiles/app/UsbRoots;->usbRoot(Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_name
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_name
+
+    const-string v0, "USBストレージ"
+
+    goto :goto_suffix
+
+    :cond_name
+    new-instance v0, Ljava/io/File;
+
+    invoke-direct {v0, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :goto_suffix
+
+    return-object p1
+
+    :goto_suffix
+    if-eqz p2, :cond_ret
+
+    const-string v1, "/"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_ret
+    return-object v0
 .end method
 
 .method public drawerTabSelect(I)V
