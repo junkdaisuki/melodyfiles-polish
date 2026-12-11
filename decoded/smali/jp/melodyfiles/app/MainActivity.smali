@@ -27987,7 +27987,21 @@
     const v4, -0x1f1f20
 
     :goto_0
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+    new-instance v5, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v5}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    invoke-virtual {v5, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/4 v6, 0x2
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    invoke-virtual {v5, v6, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
 
