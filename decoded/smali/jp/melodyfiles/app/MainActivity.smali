@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v128"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -695,6 +695,10 @@
 .field private viewerIndex:I
 
 .field private viewerName:Landroid/widget/TextView;
+
+.field private catCounts:[I
+
+.field private catSizes:[J
 
 
 # direct methods
@@ -27362,6 +27366,290 @@
     return-void
 .end method
 
+
+.method private addCatSize(Ljava/io/File;I)V
+    .locals 5
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->catSizes:[J
+
+    if-eqz v0, :cond_0
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Ljava/io/File;->length()J
+
+    move-result-wide v1
+
+    aget-wide v3, v0, p2
+
+    add-long/2addr v3, v1
+
+    aput-wide v3, v0, p2
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_0
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private dirSizeTotal(Ljava/io/File;)J
+    .locals 8
+
+    const-wide/16 v0, 0x0
+
+    :try_start_0
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p1}, Ljava/io/File;->isFile()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {p1}, Ljava/io/File;->length()J
+
+    move-result-wide v0
+
+    return-wide v0
+
+    :cond_0
+    invoke-virtual {p1}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_2
+
+    array-length v3, v2
+
+    const/4 v4, 0x0
+
+    :goto_0
+    if-ge v4, v3, :cond_2
+
+    aget-object v5, v2, v4
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dirSizeTotal(Ljava/io/File;)J
+
+    move-result-wide v5
+
+    add-long/2addr v0, v5
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_2
+    return-wide v0
+
+    :catch_0
+    move-exception v2
+
+    return-wide v0
+.end method
+
+.method private storeAppSize(Ljava/util/List;)V
+    .locals 7
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->catSizes:[J
+
+    if-eqz v0, :cond_1
+
+    if-eqz p1, :cond_1
+
+    const-wide/16 v1, 0x0
+
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/content/pm/ApplicationInfo;
+
+    iget-object v3, v3, Landroid/content/pm/ApplicationInfo;->sourceDir:Ljava/lang/String;
+
+    if-eqz v3, :goto_0
+
+    new-instance v4, Ljava/io/File;
+
+    invoke-direct {v4, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v4}, Ljava/io/File;->length()J
+
+    move-result-wide v4
+
+    add-long/2addr v1, v4
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v3, 0x4
+
+    aput-wide v1, v0, v3
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_1
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private storeDownloadSize(Ljava/io/File;)V
+    .locals 4
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->catSizes:[J
+
+    if-eqz v0, :cond_0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->dirSizeTotal(Ljava/io/File;)J
+
+    move-result-wide v1
+
+    const/4 v3, 0x5
+
+    aput-wide v1, v0, v3
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_0
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private refreshCatCaptions()V
+    .locals 10
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->catCounts:[I
+
+    if-eqz v0, :cond_3
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->catSizes:[J
+
+    const-string v2, "catsize"
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v2
+
+    const-string v3, "\u753b\u50cf"
+
+    const-string v4, "\u97f3\u6e90"
+
+    const-string v5, "\u52d5\u753b"
+
+    const-string v6, "\u66f8\u985e"
+
+    const-string v7, "\u30a2\u30d7\u30ea"
+
+    const-string v8, "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9"
+
+    filled-new-array/range {v3 .. v8}, [Ljava/lang/String;
+
+    move-result-object v3
+
+    const/4 v4, 0x0
+
+    :goto_0
+    const/4 v5, 0x6
+
+    if-ge v4, v5, :cond_3
+
+    aget v5, v0, v4
+
+    const/4 v6, 0x4
+
+    if-ne v4, v6, :cond_0
+
+    if-ltz v5, :cond_2
+
+    :cond_0
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v7, "\u4ef6"
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    if-eqz v2, :cond_1
+
+    if-eqz v1, :cond_1
+
+    const-string v7, " \u30fb "
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    aget-wide v7, v1, v4
+
+    invoke-static {v7, v8}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    :cond_1
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    aget-object v7, v3, v4
+
+    invoke-direct {p0, v7, v6}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_2
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_3
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
 .method private setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
     .locals 1
 
@@ -31636,6 +31924,32 @@
     const-string v1, "\u97f3\u6e90\u60c5\u5831\u8868\u793a"
 
     const/16 v3, 0x12
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "catsize"
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_catsize_off
+
+    const-string v2, "ON"
+
+    goto :goto_catsize
+
+    :cond_catsize_off
+    const-string v2, "OFF"
+
+    :goto_catsize
+    const-string v1, "\u30ab\u30c6\u30b4\u30ea\u306e\u5bb9\u91cf\u8868\u793a"
+
+    const/16 v3, 0x13
 
     invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
@@ -40529,154 +40843,76 @@
 .method synthetic lambda$loadHomeStats$0$jp-melodyfiles-app-MainActivity(IIIIII)V
     .locals 2
 
-    .line 478
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->homeStatsLoading:Z
 
-    .line 479
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->homeStatsDone:Z
 
-    .line 480
-    new-instance v0, Ljava/lang/StringBuilder;
+    :try_start_0
+    const/4 v0, 0x6
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    new-array v0, v0, [I
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    const/4 v1, 0x0
 
-    move-result-object p1
+    aput p1, v0, v1
 
-    const-string v0, "\u4ef6"
+    const/4 v1, 0x1
 
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aput p2, v0, v1
 
-    move-result-object p1
+    const/4 v1, 0x2
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    aput p3, v0, v1
 
-    move-result-object p1
+    const/4 v1, 0x3
 
-    const-string v1, "\u753b\u50cf"
+    aput p4, v0, v1
 
-    invoke-direct {p0, v1, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+    const/4 v1, 0x4
 
-    .line 481
-    new-instance p1, Ljava/lang/StringBuilder;
+    aput p5, v0, v1
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    const/4 v1, 0x5
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    aput p6, v0, v1
 
-    move-result-object p1
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->catCounts:[I
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    goto :goto_0
 
-    move-result-object p1
+    :catch_0
+    move-exception v0
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    :goto_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshCatCaptions()V
 
-    move-result-object p1
-
-    const-string p2, "\u97f3\u6e90"
-
-    invoke-direct {p0, p2, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 482
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string p2, "\u52d5\u753b"
-
-    invoke-direct {p0, p2, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 483
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string p2, "\u66f8\u985e"
-
-    invoke-direct {p0, p2, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 484
-    if-ltz p5, :cond_0
-
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string p2, "\u30a2\u30d7\u30ea"
-
-    invoke-direct {p0, p2, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 485
-    :cond_0
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string p2, "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9"
-
-    invoke-direct {p0, p2, p1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 486
     return-void
 .end method
 
 .method synthetic lambda$loadHomeStats$1$jp-melodyfiles-app-MainActivity()V
     .locals 10
 
+    :try_start_cat
+    const/4 v0, 0x6
+
+    new-array v0, v0, [J
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->catSizes:[J
+    :try_end_cat
+    .catch Ljava/lang/Throwable; {:try_start_cat .. :try_end_cat} :catch_cat
+
+    goto :goto_cat
+
+    :catch_cat
+    move-exception v0
+
+    :goto_cat
     .line 457
     new-instance v0, Ljava/util/ArrayList;
 
@@ -40725,6 +40961,8 @@
 
     check-cast v2, Ljava/io/File;
 
+    move-object v9, v2
+
     .line 462
     invoke-static {v2}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
 
@@ -40741,17 +40979,25 @@
 
     add-int/lit8 v4, v4, 0x1
 
+    const/4 v8, 0x0
+
+    invoke-direct {p0, v9, v8}, Ljp/melodyfiles/app/MainActivity;->addCatSize(Ljava/io/File;I)V
+
     goto :goto_1
 
     .line 464
     :cond_0
-    invoke-static {v2}, Ljp/melodyfiles/app/AudioUtil;->isAudio(Ljava/io/File;)Z
+    invoke-static {v9}, Ljp/melodyfiles/app/AudioUtil;->isAudio(Ljava/io/File;)Z
 
     move-result v2
 
     if-eqz v2, :cond_1
 
     add-int/lit8 v5, v5, 0x1
+
+    const/4 v2, 0x1
+
+    invoke-direct {p0, v9, v2}, Ljp/melodyfiles/app/MainActivity;->addCatSize(Ljava/io/File;I)V
 
     goto :goto_1
 
@@ -40767,6 +41013,10 @@
 
     add-int/lit8 v6, v6, 0x1
 
+    const/4 v2, 0x2
+
+    invoke-direct {p0, v9, v2}, Ljp/melodyfiles/app/MainActivity;->addCatSize(Ljava/io/File;I)V
+
     goto :goto_1
 
     .line 466
@@ -40780,6 +41030,10 @@
     if-eqz v2, :cond_3
 
     add-int/lit8 v7, v7, 0x1
+
+    const/4 v2, 0x3
+
+    invoke-direct {p0, v9, v2}, Ljp/melodyfiles/app/MainActivity;->addCatSize(Ljava/io/File;I)V
 
     .line 467
     :cond_3
@@ -40799,6 +41053,8 @@
     invoke-virtual {v0, v1}, Landroid/content/pm/PackageManager;->getInstalledApplications(I)Ljava/util/List;
 
     move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->storeAppSize(Ljava/util/List;)V
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -40827,6 +41083,8 @@
 
     move-result-object v0
 
+    move-object v3, v0
+
     .line 473
     invoke-virtual {v0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
@@ -40836,6 +41094,8 @@
     if-eqz v0, :cond_5
 
     array-length v0, v0
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->storeDownloadSize(Ljava/io/File;)V
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
 
@@ -42175,6 +42435,10 @@
 
     if-eq p1, v0, :cond_17
 
+    const/16 v0, 0x13
+
+    if-eq p1, v0, :cond_catsize
+
     return-void
 
     :cond_1
@@ -42371,6 +42635,11 @@
     :cond_17
     const-string v2, "info"
 
+    goto :goto_0
+
+    :cond_catsize
+    const-string v2, "catsize"
+
     :goto_0
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
 
@@ -42381,6 +42650,8 @@
     invoke-direct {p0, v2, v0}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshCatCaptions()V
 
     goto/16 :goto_1
 
