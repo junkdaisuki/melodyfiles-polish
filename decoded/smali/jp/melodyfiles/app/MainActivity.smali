@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -2025,6 +2025,73 @@
 
     :cond_3
     :goto_2
+    invoke-static {}, Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v10, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_hist_sd
+
+    const-string v11, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8/"
+
+    goto :goto_hist_name_done
+
+    :cond_hist_sd
+    const-string v0, "/storage/"
+
+    invoke-virtual {v10, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :goto_hist_name_done
+
+    invoke-static {p0}, Ljp/melodyfiles/app/UsbRoots;->sdRoot(Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_hist_usb
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v10, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_hist_usb
+
+    const-string v11, "SD\u30ab\u30fc\u30c9/"
+
+    goto :goto_hist_name_done
+
+    :cond_hist_usb
+    invoke-static {p0}, Ljp/melodyfiles/app/UsbRoots;->usbRoot(Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :goto_hist_name_done
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v10, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :goto_hist_name_done
+
+    const-string v11, "USB\u30b9\u30c8\u30ec\u30fc\u30b8/"
+
+    :goto_hist_name_done
     new-instance v12, Landroid/widget/LinearLayout;
 
     invoke-direct {v12, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
