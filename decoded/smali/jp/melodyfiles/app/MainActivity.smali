@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v129.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v129.4"
 
 .field public static trashNames:[Ljava/lang/String;
 
@@ -4614,6 +4614,8 @@
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
 
     :cond_2
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshCatCaptions()V
+
     return-void
 .end method
 
@@ -37676,12 +37678,75 @@
 .end method
 
 .method public trashPubDark(Landroid/app/AlertDialog;)V
-    .locals 0
+    .locals 4
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
 
+    :try_start_trash_style
+    if-eqz p1, :cond_trash_style_done
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_trash_style_done
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-nez v1, :cond_trash_style_dark
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    if-eqz v1, :cond_trash_style_light
+
+    :cond_trash_style_dark
+    const v1, -0xb2b2b3
+
+    goto :goto_trash_style_divider
+
+    :cond_trash_style_light
+    const v1, -0x2f2f30
+
+    :goto_trash_style_divider
+    new-instance v2, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-direct {v2, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v2}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDividerHeight(I)V
+
+    const/4 v1, 0x4
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v1, v2, v1}, Landroid/widget/ListView;->setPadding(IIII)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setClipToPadding(Z)V
+    :try_end_trash_style
+    .catch Ljava/lang/Throwable; {:try_start_trash_style .. :try_end_trash_style} :catch_trash_style
+
+    goto :goto_trash_style_done
+
+    :catch_trash_style
+    move-exception v0
+
+    :goto_trash_style_done
+    :cond_trash_style_done
     return-void
 .end method
 
@@ -39010,7 +39075,9 @@
 
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v13, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v14, "\n\u5bb9\u91cf: "
+
+    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-static {v10, v11}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
 
@@ -39031,7 +39098,9 @@
 
     invoke-virtual {v11, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v10, "\n\u5143\u306e\u5834\u6240: "
+
+    invoke-virtual {v11, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
