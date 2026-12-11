@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v129.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v129.3"
 
 .field public static trashNames:[Ljava/lang/String;
 
@@ -4390,7 +4390,13 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
+    if-nez v0, :cond_dlm_dark
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
     if-eqz v0, :cond_0
+
+    :cond_dlm_dark
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
@@ -37673,6 +37679,8 @@
     .locals 0
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
 
     return-void
 .end method
