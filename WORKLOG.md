@@ -4429,6 +4429,7 @@
 - ユーザー報告: 「選択時に色がいつて無い」。参考画像（~/workspace/user/files/1000019415_1_utbp.jpg、1000019417_2_5dny.jpg、1000019421_3_kn0k.jpg）は DCIM／Movies／Music 表示中にサイドパネルのお気に入りタブを開いた状態で、カメラ／映画／音楽のどれにも選択色が付いていない。
 - 追加報告: 「あと、メニューを閉じられない」「ボタンからだけ」。訂正: 「☰ボタンを押してもメニューが閉じない」（画像 ~/workspace/user/files/1000019423_4_lrrb.jpg）。開いている時に☰を押しても閉じない。暗い部分のタップと戻るキーでも閉じる形は維持する。
 - 追加指示（2026-12-11 10:38）: 「あとメニューの枠線が分かりづらい」。サイドパネルの右端の境目をはっきり分かる形にする。
+- 追加指示（2026-12-11 10:40、画像 ~/workspace/user/files/1000019431_6_43bz.jpg）: 「あとホームのホームとカテゴリの文字削除」。ホーム画面の「ホーム」と「カテゴリ」の見出しを消す。副題は残す。
 
 ## 実行202（2026-12-11）: お気に入りタブの選択色＋☰でパネルを閉じる → v125.1
 - 版数: 修正のみのため v125.1。POLISH_VERSION は恒常ルールに従い "v125.1" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
@@ -4436,12 +4437,14 @@
   - お気に入りタブでも、今いる場所の項目だけに選択色が付く形にした。DCIM表示中は「カメラ」、Movies表示中は「映画」、Music表示中は「音楽」に色が付く。登録済みのお気に入りも、そのフォルダを開いている時は色が付く。判定は「場所」タブと同じ考え方で、フォルダ表示中（viewMode=1、browseKind=0）で開いているフォルダが項目のフォルダと一致する時だけ色付く。
   - 開いている時に☰を押すとパネルが閉じる形にした（従来は開き直しになっていた）。閉じている時は従来通り開く。
   - パネルの背景に枠線を付け、右端の境目がはっきり分かる形にした（2dp、ダークでは明るい灰色、ライトでは灰色）。
+  - ホーム画面の「ホーム」と「カテゴリ」の見出しを消した。副題（ファイルマネージャー × ハイレゾDAP v3.2）は残した。ストレージカードと同じ後付け方式で、ホーム構築コード自体には触れていない。
   - 閉じる経路の補強: パネル表示中は開閉フラグの状態によらず閉じる処理が進む形にした。戻るキーも、パネルが表示中なら閉じる。アニメーション終了処理が来ない場合の予備として、350ms後の非表示も仕掛けた（世代カウンタと開閉フラグで判定するため、開き直した後に古い処理が閉じることはない）。暗い部分のタップと項目選択での閉じ方は従来通り。
 - 差分詳細:
-  - MainActivity.smali: POLISH_VERSION 行（"v125" → "v125.1"）。新規メソッド1件（drawerDirSelected、指定フォルダが今開いているフォルダか判定）。addDrawerFavorites のカメラ／映画／音楽／登録済みお気に入りの各行へ選択判定を渡す形へ差し替え。showNavMenu を開閉トグルへ変更。closeDrawer の冒頭判定と予備の非表示仕掛け、onBackPressed のパネル表示中判定を追加。refreshDrawer のパネル背景を、枠線付きの GradientDrawable へ差し替え。
+  - MainActivity.smali: POLISH_VERSION 行（"v125" → "v125.1"）。新規メソッド1件（drawerDirSelected、指定フォルダが今開いているフォルダか判定）。addDrawerFavorites のカメラ／映画／音楽／登録済みお気に入りの各行へ選択判定を渡す形へ差し替え。showNavMenu を開閉トグルへ変更。closeDrawer の冒頭判定と予備の非表示仕掛け、onBackPressed のパネル表示中判定を追加。refreshDrawer のパネル背景を、枠線付きの GradientDrawable へ差し替え。hideHomeStorageCard を、見出し2件とストレージカードを消す形へ拡張。
   - 新規ファイル・新規クラスは無し。AndroidManifest.xml は無変更。リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
 - 変更しなかったもの: 共有構築コード（buildBrowsePanel、buildActionBarCustomView、buildHomePanel、onCreate、buildUi）、パネルのタブと項目・遷移処理、ストレージカード、お気に入りの保存形式と編集画面、検索モード、通知と再生、DAP画面、拡張機能、上部バーとステータスバーの色。
-- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v125 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v125.1 と v125 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、MainActivity.smali の差分は POLISH_VERSION 行、新規 drawerDirSelected、addDrawerFavorites の選択判定、showNavMenu のトグル化、closeDrawer と onBackPressed の補強、refreshDrawer の枠線付き背景のみであることを確認した。実機での選択色と閉じ方は未確認。
-- ビルド: MelodyFiles_3.2_polish-v125.1.apk（192,717 bytes、SHA-256 446991d53fb3acb6a2482b7ee728a0b72c08058e8b7b9f1d1eb0f5b563eb662c）。上限 5MB 内。上書き元は v125。不具合時は v124.2 が正常版（実機確認済）。
-- 実機確認ポイント: カメラ／映画／音楽にいる時、その項目に色が付くか。登録済みのお気に入りのフォルダを開いている時、その項目に色が付くか。開いている時に☰を押すとパネルが閉じるか。暗い部分のタップと戻るキーでも閉じるか。パネルの右端の境目がはっきり分かるか。設定画面のバージョン行が「v125.1」になっているか。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v125 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v125.1 と v125 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、MainActivity.smali の差分は POLISH_VERSION 行、新規 drawerDirSelected、addDrawerFavorites の選択判定、showNavMenu のトグル化、closeDrawer と onBackPressed の補強、refreshDrawer の枠線付き背景、hideHomeStorageCard の拡張のみであることを確認した。実機での選択色と閉じ方は未確認。
+- ビルド: MelodyFiles_3.2_polish-v125.1.apk（192,717 bytes、SHA-256 406b25dbf2fe86b0c708b665d6cf5139a5e9e8f0144da6e676b3de47f3cbc426）。上限 5MB 内。上書き元は v125。不具合時は v124.2 が正常版（実機確認済）。
+- 実機確認ポイント: カメラ／映画／音楽にいる時、その項目に色が付くか。登録済みのお気に入りのフォルダを開いている時、その項目に色が付くか。開いている時に☰を押すとパネルが閉じるか。暗い部分のタップと戻るキーでも閉じるか。パネルの右端の境目がはっきり分かるか。ホームの「ホーム」と「カテゴリ」の見出しが消え、副題は残っているか。設定画面のバージョン行が「v125.1」になっているか。
 - 実行回数カウンタ: 202 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約188KB、上限 5MB 内。本回は実機報告への割り込み対応。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行202分）: 送信前にリモート head が実行201の 38ae0cd77a1ddc6bd17a01dfea1aebf8058e14e7 のままであることを list_commits で確認して push した（483c6085f1ed9f1116babeb016978d1f8ebbaa68）。その後の枠線追加分も続けて push した。新 head は 9111c80aa4bc544e78ecd5838e6cd66459453675（249パス、新規ファイルなし）。同期記録は157件目として追記した。この追記自体は次回の push で送られる。

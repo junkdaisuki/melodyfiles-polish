@@ -28236,7 +28236,7 @@
 .end method
 
 .method private hideHomeStorageCard()V
-    .locals 3
+    .locals 4
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
 
@@ -28249,19 +28249,43 @@
 
     move-result v1
 
-    const/4 v2, 0x2
+    const/4 v2, 0x0
 
-    if-le v1, v2, :cond_1
+    if-le v1, v2, :hide_home_done
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object v3
 
-    const/16 v1, 0x8
+    const/16 v2, 0x8
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
-    :cond_1
+    const/4 v2, 0x2
+
+    if-le v1, v2, :hide_home_done
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v2, 0x3
+
+    if-le v1, v2, :hide_home_done
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
+
+    :hide_home_done
     return-void
 .end method
 
