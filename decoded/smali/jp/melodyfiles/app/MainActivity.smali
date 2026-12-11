@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -42124,13 +42124,6 @@
     return-void
 
     :cond_1
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
-
-    if-eqz v1, :cond_2
-
-    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
-
-    :cond_2
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
 
     return-void
