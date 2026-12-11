@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.10"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4070,8 +4070,13 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
+    if-nez v0, :cond_dark_frame
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
     if-eqz v0, :cond_9
 
+    :cond_dark_frame
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
@@ -28954,8 +28959,13 @@
 
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
+    if-nez v1, :cond_dark_cond_4
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
     if-eqz v1, :cond_4
 
+    :cond_dark_cond_4
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
 
     :cond_4
@@ -29606,8 +29616,13 @@
 
     iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
+    if-nez v2, :cond_dark_cond_3
+
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
     if-eqz v2, :cond_3
 
+    :cond_dark_cond_3
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
 
     :cond_3
@@ -31678,8 +31693,13 @@
 
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
+    if-nez v1, :cond_dark_cond_c
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
     if-eqz v1, :cond_c
 
+    :cond_dark_cond_c
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
 
     :cond_c
