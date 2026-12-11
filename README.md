@@ -19,6 +19,7 @@ MelodyFiles (jp.melodyfiles.app 3.2、USB対応版) の完成度向上プロジ�
 - [README.md](README.md): 本ファイル。リポジトリ構成の案内
 - [PLAN.md](PLAN.md): 全体計画 (P0〜P8) と運用ルール。通常作業の計画正本
 - [AUDIT.md](AUDIT.md): 初期監査と、機密・権利に関する監査記録
+- [CHANGELOG.md](CHANGELOG.md): 変更内容の一覧 (新機能・修正・バージョン、新しい順)
 - [VERSIONS.md](VERSIONS.md): バージョン別記録 (バージョン・差分・ビルド情報・実機確認)。バージョンが変わるたびに追記する
 - [WORKLOG.md](WORKLOG.md): 実行記録 (全256回予定)。各回の変更・検証・GitHub送信を記録する
 
