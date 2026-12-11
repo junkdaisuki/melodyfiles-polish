@@ -1,0 +1,49 @@
+name: split-releases
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/split-releases.yml'
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create per-version releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/apk
+          gh release download apk-archive-v1-v129.1 --repo junkdaisuki/melodyfiles-polish --pattern '*.apk' --dir /tmp/apk
+          ls /tmp/apk/*.apk | wc -l
+          python3 - <<'PY'
+          import os, re, subprocess, hashlib
+          rows = {}
+          for line in open(os.environ['GITHUB_WORKSPACE'] + '/CHANGELOG.md', encoding='utf-8'):
+              m = re.match(r'\| (v[\d.]+) \| ([\d-]+) \| (.+?) \| (.+?) \| (.+?) \|', line)
+              if m:
+                  rows[m.group(1)] = m.groups()
+          def vkey(v):
+              return [int(x) for x in v[1:].split('.')]
+          apks = sorted([f for f in os.listdir('/tmp/apk') if f.endswith('.apk')],
+                        key=lambda f: vkey(re.search(r'-(v[\d.]+)\.apk$', f).group(1)))
+          print('apks:', len(apks))
+          for i, f in enumerate(apks):
+              v = re.search(r'-(v[\d.]+)\.apk$', f).group(1)
+              if subprocess.run(['gh', 'release', 'view', v, '--repo', 'junkdaisuki/melodyfiles-polish'], capture_output=True).returncode == 0:
+                  print('skip existing', v); continue
+              date, kind, summary, conf = rows.get(v, (v, '', '変更', '', '未確認'))[1:]
+              sha = hashlib.sha256(open('/tmp/apk/' + f, 'rb').read()).hexdigest()
+              notes = f"## {kind}\n\n{summary}\n\n- バージョン: {v}\n- 日付: {date}\n- 実機確認: {conf}\n- APK: {f}\n- SHA-256: {sha}\n\n変更内容の一覧は CHANGELOG.md、差分・ビルド情報の詳細は VERSIONS.md を参照。"
+              if v == 'v129':
+                  notes += "\n\n注意: この版は起動しない。実機確認済みの最新は v128。"
+              latest = 'true' if i == len(apks) - 1 else 'false'
+              subprocess.run(['gh', 'release', 'create', v, '/tmp/apk/' + f, '--repo', 'junkdaisuki/melodyfiles-polish',
+                              '--title', f'MelodyFiles polish {v}',
+                              '--notes', notes, '--latest=' + latest], check=True)
+              print('created', v)
+          PY
+          gh api -X DELETE repos/junkdaisuki/melodyfiles-polish/contents/.github/workflows/split-releases.yml -f message='split-releases workflow done, remove' -f sha="$(gh api repos/junkdaisuki/melodyfiles-polish/contents/.github/workflows/split-releases.yml --jq .sha)"
