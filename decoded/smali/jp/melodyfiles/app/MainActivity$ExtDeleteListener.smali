@@ -2,7 +2,6 @@
 .super Ljava/lang/Object;
 .source "MainActivity.java"
 
-
 # interfaces
 .implements Landroid/view/View$OnLongClickListener;
 .implements Landroid/content/DialogInterface$OnClickListener;
@@ -53,28 +52,13 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 4
+    .locals 2
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
-    const/4 v1, 0x3
-
-    if-lt v0, v1, :cond_notrash
-
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
-
-    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleId:Ljava/lang/String;
-
-    iget v3, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
-
-    invoke-static {v1, v0, v2, v3}, Ljp/melodyfiles/app/TrashBox;->action(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;I)V
-
-    return-void
-
-    :cond_notrash
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_ext
+    if-ne v0, v1, :cond_0
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -82,20 +66,20 @@
 
     return-void
 
-    :cond_ext
+    :cond_0
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_done
+    if-ne v0, v1, :cond_1
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleId:Ljava/lang/String;
 
-    if-eqz v1, :cond_done
+    if-eqz v1, :cond_1
 
     invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->deleteExtModule(Ljava/lang/String;)V
 
-    :cond_done
+    :cond_1
     return-void
 .end method
 
