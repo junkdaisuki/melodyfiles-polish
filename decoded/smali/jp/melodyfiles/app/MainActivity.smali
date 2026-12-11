@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v126"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -14960,6 +14960,8 @@
 
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showAudioArtistView()V
 
     return-void
@@ -14973,6 +14975,8 @@
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
 
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
 
@@ -19789,6 +19793,8 @@
     .line 1715
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
+
     .line 1716
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
 
@@ -20684,6 +20690,8 @@
 
     .line 1404
     :cond_0
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
+
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
@@ -28987,7 +28995,7 @@
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->saveHistoryLines(Ljava/util/List;)V
 
-    const-string v0, "ファイルが見つかりません"
+    const-string v0, "見つかりません"
 
     const/4 v1, 0x0
 
@@ -29004,6 +29012,17 @@
     :cond_open
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->closeDrawer()V
 
+    invoke-virtual {v3}, Ljava/io/File;->isDirectory()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_notdir
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
+
+    return-void
+
+    :cond_notdir
     invoke-static {v3}, Ljp/melodyfiles/app/AudioUtil;->isAudio(Ljava/io/File;)Z
 
     move-result v0
@@ -29121,6 +29140,10 @@
 
     invoke-direct {v11, v10}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
+    invoke-virtual {v11}, Ljava/io/File;->isDirectory()Z
+
+    move-result v7
+
     invoke-virtual {v11}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v11
@@ -29133,7 +29156,18 @@
 
     move-object v11, v10
 
+    goto :cond_row
+
     :cond_name
+    if-eqz v7, :cond_row
+
+    const-string v0, "/"
+
+    invoke-virtual {v11, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    :cond_row
     new-instance v12, Landroid/widget/LinearLayout;
 
     invoke-direct {v12, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
