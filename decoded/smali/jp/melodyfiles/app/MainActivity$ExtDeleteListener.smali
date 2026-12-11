@@ -5,6 +5,7 @@
 # interfaces
 .implements Landroid/view/View$OnLongClickListener;
 .implements Landroid/content/DialogInterface$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -51,6 +52,16 @@
 
 
 # virtual methods
+.method public run()V
+    .locals 1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->storagePoll(Ljp/melodyfiles/app/MainActivity;)V
+
+    return-void
+.end method
+
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 5
 
