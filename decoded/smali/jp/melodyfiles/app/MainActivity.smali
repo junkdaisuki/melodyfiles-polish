@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v125"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v125.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -28381,38 +28381,93 @@
     return-object v0
 .end method
 
+.method private drawerDirSelected(Ljava/io/File;)Z
+    .locals 2
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :drawer_dir_sel_false
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    if-nez v0, :drawer_dir_sel_false
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    if-eqz v0, :drawer_dir_sel_false
+
+    if-eqz p1, :drawer_dir_sel_false
+
+    invoke-virtual {v0, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    return v0
+
+    :drawer_dir_sel_false
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method private addDrawerFavorites(Landroid/widget/LinearLayout;)V
     .locals 9
+
+    sget-object v0, Landroid/os/Environment;->DIRECTORY_DCIM:Ljava/lang/String;
+
+    invoke-static {v0}, Landroid/os/Environment;->getExternalStoragePublicDirectory(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->drawerDirSelected(Ljava/io/File;)Z
+
+    move-result v2
 
     const-string v0, "カメラ"
 
     const/16 v1, 0x6e
 
-    const/4 v2, 0x0
-
     invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
 
     move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    sget-object v0, Landroid/os/Environment;->DIRECTORY_MOVIES:Ljava/lang/String;
+
+    invoke-static {v0}, Landroid/os/Environment;->getExternalStoragePublicDirectory(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->drawerDirSelected(Ljava/io/File;)Z
+
+    move-result v2
 
     const-string v0, "映画"
 
     const/16 v1, 0x6f
 
-    const/4 v2, 0x0
-
     invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
 
     move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    sget-object v0, Landroid/os/Environment;->DIRECTORY_MUSIC:Ljava/lang/String;
+
+    invoke-static {v0}, Landroid/os/Environment;->getExternalStoragePublicDirectory(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->drawerDirSelected(Ljava/io/File;)Z
+
+    move-result v2
+
     const-string v0, "音楽"
 
     const/16 v1, 0x70
-
-    const/4 v2, 0x0
 
     invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
 
@@ -28507,9 +28562,15 @@
     move-object v7, v6
 
     :cond_2
-    add-int/lit16 v1, v5, 0x78
+    new-instance v8, Ljava/io/File;
 
-    const/4 v2, 0x0
+    invoke-direct {v8, v6}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->drawerDirSelected(Ljava/io/File;)Z
+
+    move-result v2
+
+    add-int/lit16 v1, v5, 0x78
 
     invoke-direct {p0, v7, v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
 
@@ -28808,6 +28869,17 @@
 
     if-nez v0, :cond_0
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerRoot:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :drawer_close_ret
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    :drawer_close_ret
     return-void
 
     :cond_0
@@ -28868,6 +28940,15 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
 
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
+
+    if-eqz v1, :drawer_close_no_post
+
+    const-wide/16 v3, 0x15e
+
+    invoke-virtual {v1, v2, v3, v4}, Landroid/widget/LinearLayout;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :drawer_close_no_post
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerScrim:Landroid/view/View;
 
     if-nez v0, :cond_2
@@ -28958,8 +29039,17 @@
 .end method
 
 .method private showNavMenu()V
-    .locals 0
+    .locals 1
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
+
+    if-eqz v0, :drawer_nav_open
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->closeDrawer()V
+
+    return-void
+
+    :drawer_nav_open
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openDrawer()V
 
     return-void
@@ -42537,8 +42627,19 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
 
+    if-nez v0, :drawer_back_close
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerRoot:Landroid/widget/FrameLayout;
+
     if-eqz v0, :cond_drawer
 
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v0
+
+    if-nez v0, :cond_drawer
+
+    :drawer_back_close
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->closeDrawer()V
 
     return-void
