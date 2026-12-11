@@ -52,8 +52,29 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 2
+    .locals 5
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/4 v1, 0x3
+
+    if-lt v0, v1, :trash_orig
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    move v2, p2
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleId:Ljava/lang/String;
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleName:Ljava/lang/String;
+
+    invoke-static/range {v0 .. v4}, Ljp/melodyfiles/app/MainActivity;->trashAction(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :trash_orig
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/4 v1, 0x2

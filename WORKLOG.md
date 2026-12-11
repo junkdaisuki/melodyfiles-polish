@@ -4971,3 +4971,23 @@
 ## CHANGELOG.md の新設（2026-12-11、ユーザー指示）
 - ユーザー指示「アプリの変更内容(新機能、修正、バージョン)を記載してほしい」を受け、CHANGELOG.md を新設した。v1〜v129.1 の全222件を新しい順に、バージョン｜日付｜区分（v111以降は整数版=新機能、少数版=修正、それ以前は変更）｜変更内容｜実機確認の表で記載した。出典は VERSIONS.md の索引と WORKLOG.md（v129・v129.1 分）。
 - README.md の基幹管理ドキュメントへ CHANGELOG.md を追加し、PLAN.md のバージョン記録ルールへ CHANGELOG.md への追記を加えた。
+- GitHub スナップショット: main へ push 済み。コミット a2b3e9de7a2e95efec987a0717cd0492cba83de4（親 12a05e1ef404a2626d6f4dc675cd8f2ea60d50cc、送信前に head 一致を確認）。251パス（新規ファイル CHANGELOG.md を1件追加）。同期記録は187件目として追記した。この追記自体は次回の push で送られる。
+
+## 実行229（2026-12-11）: ごみ箱の入れ直し → v129.2
+- 版数: 補完のため v129.2。POLISH_VERSION は恒常ルールに従い "v129.2" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 経緯: ユーザーは v129.1 を実機確認済み（2026-12-11 16:27「全て大丈夫でした」）。実機確認済みは v129.1 へ前進。実行227のごみ箱（v129）は起動しなかったため、入れ方を変えて入れ直す。
+- 変更内容:
+  - 新規クラスは作らず、ごみ箱の処理は既存クラス MainActivity の中の新規メソッド15件（trashArmList／trashArmSingle／trashDir／trashPrefs／trashToast／trashUnique／trashCopy／trashMove／trashDeleteOne／trashSize／trashShowDialog／trashItemDialog／trashRestore／trashPurgeItem／trashAction）に分けた。Java で書いて dex 化し smali へ変換したものを MainActivity へ移し、全体を例外ハンドラで受け止める形にした。失敗しても通常の操作は止まらない。既存メソッドへの橋渡しは新規の公開メソッド6件（trashRoot／trashPubDelete／trashPubRefresh／trashPubExitSel／trashPubShape／trashPubDark）で行い、既存メソッドの公開範囲は変えていない。状態は新規の静的フィールド3件（trashNames／trashPendingFile／trashPendingList）に持つ。
+  - 起動経路と構築コードには触れていない。差し込みは削除の入口、確認ダイアログ、パネル行の最小限。
+  - 内容は v129 と同じ形。単体削除と選択削除の確認文言を「ごみ箱へ移しますか？」に変え、「削除」を押すとすぐ消さず内部ストレージ直下の .MelodyFilesTrash フォルダへ移す。同名がある場合は「名前 (1)」の形で避け、移動に失敗した場合はコピーしてから元を消す。元の場所は SharedPreferences（trash_meta）に記録する。ごみ箱の中のものを削除した場合は完全に消える。完了文言は「ごみ箱へ移しました」。
+  - 両方の確認ダイアログに「完全に削除」ボタン（中立ボタン）を追加し、ごみ箱を経ずに消す操作も選べる。対象は確認を出す時点で記録し、既存の ExtDeleteListener（action 3=単体、4=複数）で受ける。キャンセルと選択モードの動きは従来通り。
+  - 入口はパネルの場所タブ、プレイリストの下の「ごみ箱」行（コード7）。drawerNav の入口で受け、パネルを閉じてごみ箱の一覧ダイアログを開く。題に件数と合計容量、各項目に容量と元の場所を表示する。空の時は「ごみ箱は空です」。
+  - 項目を押すと「元に戻す」「完全に削除」「キャンセル」が選べる。元に戻す時は元の場所へ戻し（同名がある場合は避ける）、記録を消す。一覧には「空にする」もあり、確認の上で中身を完全に削除する。元に戻す／完全に削除の後は一覧を開き直す。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v129.1" → "v129.2"）、静的フィールド3件の追加、新規メソッド21件（ごみ箱15件＋橋渡し6件）の追加、drawerNav へコード7の分岐追加、refreshDrawer の場所タブへ「ごみ箱」行追加、deleteSelection と showDeleteDialog の文言変更・対象の記録・「完全に削除」ボタン追加（.locals の拡張を含む）、削除実行の2か所（lambda$deleteSelection$73、lambda$showDeleteDialog$83）を deleteRecursive から trashDeleteOne へ差し替えと完了文言の変更。新規クラスは無し。構築コードは無変更。
+  - MainActivity$ExtDeleteListener.smali: action が3以上の時に MainActivity.trashAction へ渡す分岐を追加（押した項目の番号も渡す）。
+  - AndroidManifest.xml は無変更。リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v129.1 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v129.2 と v129.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali のみで、新規ファイルは無い。実機での表示は未確認。
+- ビルド: MelodyFiles_3.2_polish-v129.2.apk（196,813 bytes、SHA-256 9f0c1f116f79293049057d8aa955f503dfedd6aa9dda57fdad8cb38d5efa784a）。上限 5MB 内。上書き元は v129.1。不具合時は v129.1 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。ファイルを削除するとごみ箱へ移り、一覧から消えるか。パネルの場所タブの「ごみ箱」に件数・容量・元の場所が出るか。項目を押して「元に戻す」で元の場所へ戻るか。「完全に削除」で消えるか。「空にする」で中身が消えるか。削除の確認の「完全に削除」でごみ箱を経ずに消えるか。フォルダの削除と復元ができるか。設定画面のバージョン行が「v129.2」になっているか。
+- 実行回数カウンタ: 229 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約192KB、上限 5MB 内。本回は入れ直し。キューの最新状態は GOAL.md 側で管理する。
