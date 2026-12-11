@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -2322,7 +2322,7 @@
 
     if-eqz v0, :cond_2
 
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v8
 
@@ -2671,7 +2671,7 @@
 .method private alignDialogInputs(Landroid/app/AlertDialog;)V
     .locals 4
 
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
@@ -2775,7 +2775,7 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
 
@@ -2864,7 +2864,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
 
@@ -3157,7 +3157,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
@@ -4019,7 +4019,7 @@
 
     :cond_1
     :goto_0
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
@@ -4109,7 +4109,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
 
     :cond_6
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
@@ -4160,7 +4160,7 @@
 
     :cond_8
     :goto_2
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
@@ -24144,7 +24144,7 @@
 
     if-ne v5, v6, :cond_title_done
 
-    const-string v5, "\ud83d\uddd1"
+    const-string v5, ""
 
     const/16 v6, 0xc8
 
@@ -24161,6 +24161,40 @@
     const-string v6, "\u5c65\u6b74\u3092\u6d88\u53bb"
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v6
+
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v9, "drawable"
+
+    const-string v10, "ic_sel_delete"
+
+    invoke-virtual {v6, v10, v9, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v7
+
+    if-eqz v7, :cond_no_trash_icon
+
+    invoke-virtual {v6, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v5, v6, v7, v7, v7}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    :cond_no_trash_icon
 
     const/16 v6, 0x8
 
@@ -32829,7 +32863,7 @@
 
     move-result-object v1
 
-    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
 
@@ -32933,6 +32967,8 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDesignLive()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyRootBackdrop()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
