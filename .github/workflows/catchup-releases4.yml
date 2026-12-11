@@ -1,0 +1,30 @@
+name: catchup-releases4
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/catchup-releases4.yml'
+permissions:
+  contents: write
+jobs:
+  catchup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create missing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/apk
+          gh release download apk-archive-v1-v129.1 --repo junkdaisuki/melodyfiles-polish --pattern 'MelodyFiles_3.2_polish-v130.apk' --dir /tmp/apk
+          python3 tools/release_notes.py --all /tmp/notes
+          if gh release view v130 --repo junkdaisuki/melodyfiles-polish >/dev/null 2>&1; then
+            echo "exists v130"
+            gh release edit v130 --repo junkdaisuki/melodyfiles-polish --notes-file /tmp/notes/v130.md
+          else
+            gh release create v130 /tmp/apk/MelodyFiles_3.2_polish-v130.apk --repo junkdaisuki/melodyfiles-polish --title "MelodyFiles polish v130" --notes-file /tmp/notes/v130.md --latest=false
+            echo "created v130"
+          fi
+          gh release edit v129.8 --repo junkdaisuki/melodyfiles-polish --notes-file /tmp/notes/v129.8.md
+          gh api -X DELETE repos/junkdaisuki/melodyfiles-polish/contents/.github/workflows/catchup-releases4.yml -f message='catchup-releases4 workflow done, remove' -f sha="$(gh api repos/junkdaisuki/melodyfiles-polish/contents/.github/workflows/catchup-releases4.yml --jq .sha)"
