@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v125.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v126"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -11593,6 +11593,8 @@
 .method private buildQueueAndPlay(Ljava/io/File;)V
     .locals 3
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
+
     .line 2232
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
 
@@ -20731,6 +20733,8 @@
 .method private openFile(Ljava/io/File;)V
     .locals 4
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
+
     invoke-static {p1}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object v1
@@ -28680,8 +28684,354 @@
     return-void
 .end method
 
+.method private getHistoryLines()Ljava/util/List;
+    .locals 6
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "open_history"
+
+    const-string v2, ""
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    const-string v2, "\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
+    array-length v2, v0
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v2, :cond_1
+
+    aget-object v4, v0, v3
+
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_0
+
+    invoke-interface {v1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_0
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    return-object v1
+.end method
+
+.method private saveHistoryLines(Ljava/util/List;)V
+    .locals 3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v2
+
+    if-lez v2, :cond_0
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    :cond_0
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    :cond_1
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    const-string v1, "open_history"
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    return-void
+.end method
+
+.method private historyPathOf(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    const/16 v0, 0x9
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v0
+
+    if-gez v0, :cond_0
+
+    return-object p1
+
+    :cond_0
+    add-int/lit8 v0, v0, 0x1
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private recordHistory(Ljava/io/File;)V
+    .locals 7
+
+    :try_start_0
+    if-eqz p1, :cond_done
+
+    invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->getHistoryLines()Ljava/util/List;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    if-ge v2, v3, :cond_add
+
+    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/String;
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->historyPathOf(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_next
+
+    invoke-interface {v1, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    goto :goto_0
+
+    :cond_next
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_add
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    invoke-static {v2, v3}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/16 v2, 0x9
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    invoke-interface {v1, v3, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
+
+    :goto_trim
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    const/16 v3, 0x32
+
+    if-le v2, v3, :cond_save
+
+    add-int/lit8 v2, v2, -0x1
+
+    invoke-interface {v1, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    goto :goto_trim
+
+    :cond_save
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->saveHistoryLines(Ljava/util/List;)V
+
+    :cond_done
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public drawerHistoryOpen(I)V
+    .locals 6
+
+    if-nez p1, :cond_entry
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->saveHistoryLines(Ljava/util/List;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+
+    return-void
+
+    :cond_entry
+    add-int/lit8 v0, p1, -0xa
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->getHistoryLines()Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-lt v0, v2, :cond_ok
+
+    return-void
+
+    :cond_ok
+    invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->historyPathOf(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/io/File;
+
+    invoke-direct {v3, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result v2
+
+    if-nez v2, :cond_open
+
+    invoke-interface {v1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->saveHistoryLines(Ljava/util/List;)V
+
+    const-string v0, "ファイルが見つかりません"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+
+    return-void
+
+    :cond_open
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->closeDrawer()V
+
+    invoke-static {v3}, Ljp/melodyfiles/app/AudioUtil;->isAudio(Ljava/io/File;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_file
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->buildQueueAndPlay(Ljava/io/File;)V
+
+    return-void
+
+    :cond_file
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->openFile(Ljava/io/File;)V
+
+    return-void
+.end method
+
 .method private addDrawerHistory(Landroid/widget/LinearLayout;)V
-    .locals 4
+    .locals 13
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->getHistoryLines()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    if-nez v4, :cond_list
 
     const-string v0, "履歴はありません"
 
@@ -28706,6 +29056,190 @@
     move-result v2
 
     invoke-virtual {v0, v1, v2, v1, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    return-void
+
+    :cond_list
+    new-instance v5, Landroid/widget/ScrollView;
+
+    invoke-direct {v5, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    new-instance v6, Landroid/widget/LinearLayout;
+
+    invoke-direct {v6, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    invoke-virtual {v5, v6}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v1, -0x1
+
+    const/4 v2, 0x0
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    invoke-direct {v0, v1, v2, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {p1, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_light
+
+    const v8, -0xd0d0e
+
+    goto :goto_color
+
+    :cond_light
+    const v8, -0xdededf
+
+    :goto_color
+    const/4 v9, 0x0
+
+    :goto_loop
+    if-ge v9, v4, :cond_clear
+
+    invoke-interface {v3, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v10
+
+    check-cast v10, Ljava/lang/String;
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->historyPathOf(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    new-instance v11, Ljava/io/File;
+
+    invoke-direct {v11, v10}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v11}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_name
+
+    move-object v11, v10
+
+    :cond_name
+    new-instance v12, Landroid/widget/LinearLayout;
+
+    invoke-direct {v12, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v0, 0x14
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    const/16 v1, 0xa
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {v12, v0, v1, v0, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setClickable(Z)V
+
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    add-int/lit16 v1, v9, 0xd2
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, p0, v1, v2}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/high16 v1, 0x41700000    # 15.0f
+
+    invoke-direct {p0, v11, v1, v8}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const/high16 v1, 0x41300000    # 11.0f
+
+    const v2, -0x8a8a8b
+
+    invoke-direct {p0, v10, v1, v2}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    sget-object v1, Landroid/text/TextUtils$TruncateAt;->MIDDLE:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-virtual {v6, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    add-int/lit8 v9, v9, 0x1
+
+    goto :goto_loop
+
+    :cond_clear
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_div_light
+
+    const v0, -0xd9d9da
+
+    goto :goto_div
+
+    :cond_div_light
+    const v0, -0x1f1f20
+
+    :goto_div
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->drawerDivider(I)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v0, "履歴を消去"
+
+    const/16 v1, 0xc8
+
+    const/4 v2, 0x0
+
+    invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 

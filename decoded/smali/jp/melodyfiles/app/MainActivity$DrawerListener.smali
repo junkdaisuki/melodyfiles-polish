@@ -48,6 +48,19 @@
     return-void
 
     :cond_0
+    const/16 v1, 0xc8
+
+    if-lt v0, v1, :cond_hist
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->activity:Ljp/melodyfiles/app/MainActivity;
+
+    add-int/lit16 v2, v0, -0xc8
+
+    invoke-virtual {v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerHistoryOpen(I)V
+
+    return-void
+
+    :cond_hist
     const/16 v1, 0x6e
 
     if-lt v0, v1, :cond_1
