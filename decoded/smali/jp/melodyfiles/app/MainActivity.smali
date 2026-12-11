@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v128"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v129"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -552,7 +552,7 @@
 
 .field private revealNavigated:Z
 
-.field private final rootDir:Ljava/io/File;
+.field public final rootDir:Ljava/io/File;
 
 .field private rootFrame:Landroid/widget/FrameLayout;
 
@@ -4065,7 +4065,7 @@
     return-void
 .end method
 
-.method private applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+.method public applyDarkDialogFrame(Landroid/app/AlertDialog;)V
     .locals 4
 
     if-eqz p1, :cond_9
@@ -4574,7 +4574,7 @@
     return-void
 .end method
 
-.method private applyDialogShape(Landroid/app/AlertDialog;)V
+.method public applyDialogShape(Landroid/app/AlertDialog;)V
     .locals 3
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
@@ -14713,7 +14713,7 @@
 .end method
 
 .method private deleteSelection()V
-    .locals 4
+    .locals 8
 
     .line 1950
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
@@ -14757,7 +14757,7 @@
 
     move-result-object v2
 
-    const-string v3, "\u4ef6\u3092\u524a\u9664\u3057\u307e\u3059\u304b\uff1f\n\u30d5\u30a9\u30eb\u30c0\u306e\u5834\u5408\u306f\u4e2d\u8eab\u3082\u524a\u9664\u3055\u308c\u307e\u3059\u3002"
+    const-string v3, "\u4ef6\u3092\u3054\u307f\u7bb1\u3078\u79fb\u3057\u307e\u3059\u304b\uff1f\n\u30d5\u30a9\u30eb\u30c0\u306e\u5834\u5408\u306f\u4e2d\u8eab\u3082\u79fb\u3055\u308c\u307e\u3059\u3002"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -14771,6 +14771,37 @@
 
     move-result-object v1
 
+    :try_start_trash
+    invoke-static {v0}, Ljp/melodyfiles/app/TrashBox;->joinPaths(Ljava/util/List;)Ljava/lang/String;
+
+    move-result-object v6
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v3, p0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x4
+
+    const/4 v7, 0x0
+
+    invoke-direct/range {v2 .. v7}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    const-string v3, "\u5b8c\u5168\u306b\u524a\u9664"
+
+    invoke-virtual {v1, v3, v2}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+    :try_end_trash
+    .catch Ljava/lang/Exception; {:try_start_trash .. :try_end_trash} :catch_trash
+
+    goto :goto_trash
+
+    :catch_trash
+    move-exception v3
+
+    :goto_trash
     new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda36;
 
     invoke-direct {v2, p0, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda36;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/util/List;)V
@@ -17219,7 +17250,7 @@
     return-void
 .end method
 
-.method private exitSelection()V
+.method public exitSelection()V
     .locals 2
 
     .line 1900
@@ -23965,7 +23996,7 @@
     return-void
 .end method
 
-.method private refreshAfterChange()V
+.method public refreshAfterChange()V
     .locals 2
 
     .line 2170
@@ -24663,6 +24694,18 @@
     const/4 v6, 0x1
 
     :cond_c
+    invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u3054\u307f\u7bb1"
+
+    const/4 v5, 0x7
+
+    const/4 v6, 0x0
+
     invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
 
     move-result-object v1
@@ -29357,7 +29400,7 @@
 .end method
 
 .method private showDeleteDialog(Ljava/io/File;)V
-    .locals 3
+    .locals 7
 
     .line 2159
     new-instance v0, Landroid/app/AlertDialog$Builder;
@@ -29390,7 +29433,7 @@
 
     move-result-object v1
 
-    const-string v2, "\u300d\u3092\u524a\u9664\u3057\u307e\u3059\u304b\uff1f"
+    const-string v2, "\u300d\u3092\u3054\u307f\u7bb1\u3078\u79fb\u3057\u307e\u3059\u304b\uff1f"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -29402,7 +29445,7 @@
 
     if-eqz v2, :cond_0
 
-    const-string v2, "\n\u30d5\u30a9\u30eb\u30c0\u5185\u306e\u30d5\u30a1\u30a4\u30eb\u3082\u524a\u9664\u3055\u308c\u307e\u3059\u3002"
+    const-string v2, "\n\u30d5\u30a9\u30eb\u30c0\u5185\u306e\u30d5\u30a1\u30a4\u30eb\u3082\u79fb\u3055\u308c\u307e\u3059\u3002"
 
     goto :goto_0
 
@@ -29422,6 +29465,37 @@
 
     move-result-object v0
 
+    :try_start_trash
+    invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v5
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v2, p0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x3
+
+    const/4 v6, 0x0
+
+    invoke-direct/range {v1 .. v6}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    const-string v3, "\u5b8c\u5168\u306b\u524a\u9664"
+
+    invoke-virtual {v0, v3, v1}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+    :try_end_trash
+    .catch Ljava/lang/Exception; {:try_start_trash .. :try_end_trash} :catch_trash
+
+    goto :goto_trash
+
+    :catch_trash
+    move-exception v3
+
+    :goto_trash
     new-instance v1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda71;
 
     invoke-direct {v1, p0, p1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda71;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
@@ -37633,6 +37707,16 @@
 
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->closeDrawer()V
 
+    const/4 v0, 0x7
+
+    if-ne p1, v0, :cond_trash
+
+    invoke-static {p0}, Ljp/melodyfiles/app/TrashBox;->showTrash(Ljp/melodyfiles/app/MainActivity;)V
+
+    return-void
+
+    :cond_trash
+
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -39403,7 +39487,7 @@
 
     check-cast p3, Ljava/io/File;
 
-    invoke-direct {p0, p3}, Ljp/melodyfiles/app/MainActivity;->deleteRecursive(Ljava/io/File;)Z
+    invoke-static {p0, p3}, Ljp/melodyfiles/app/TrashBox;->moveToTrash(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Z
 
     move-result p3
 
@@ -39417,12 +39501,12 @@
     :cond_1
     if-eqz p2, :cond_2
 
-    const-string p1, "\u524a\u9664\u3057\u307e\u3057\u305f"
+    const-string p1, "\u3054\u307f\u7bb1\u3078\u79fb\u3057\u307e\u3057\u305f"
 
     goto :goto_1
 
     :cond_2
-    const-string p1, "\u4e00\u90e8\u306e\u524a\u9664\u306b\u5931\u6557\u3057\u307e\u3057\u305f"
+    const-string p1, "\u4e00\u90e8\u3092\u3054\u307f\u7bb1\u3078\u79fb\u305b\u307e\u305b\u3093\u3067\u3057\u305f"
 
     :goto_1
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -42947,13 +43031,13 @@
     .locals 0
 
     .line 2163
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->deleteRecursive(Ljava/io/File;)Z
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/TrashBox;->moveToTrash(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Z
 
     move-result p1
 
     if-eqz p1, :cond_0
 
-    const-string p1, "\u524a\u9664\u3057\u307e\u3057\u305f"
+    const-string p1, "\u3054\u307f\u7bb1\u3078\u79fb\u3057\u307e\u3057\u305f"
 
     const/4 p2, 0x0
 
@@ -42967,7 +43051,7 @@
 
     .line 2164
     :cond_0
-    const-string p1, "\u524a\u9664\u306b\u5931\u6557\u3057\u307e\u3057\u305f"
+    const-string p1, "\u3054\u307f\u7bb1\u3078\u79fb\u305b\u307e\u305b\u3093\u3067\u3057\u305f"
 
     const/4 p2, 0x1
 
