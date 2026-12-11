@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v130.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v130.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -48209,6 +48209,212 @@
     return-void
 .end method
 
+.method public static storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    .locals 14
+
+    move-object v0, p1
+
+    :try_start_0
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    const/16 v1, 0x25
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v1
+
+    if-lez v1, :cond_return
+
+    move v2, v1
+
+    :goto_scan
+    if-lez v2, :cond_scan_done
+
+    add-int/lit8 v3, v2, -0x1
+
+    invoke-virtual {p1, v3}, Ljava/lang/String;->charAt(I)C
+
+    move-result v3
+
+    const/16 v4, 0x30
+
+    if-lt v3, v4, :cond_scan_done
+
+    const/16 v4, 0x39
+
+    if-gt v3, v4, :cond_scan_done
+
+    add-int/lit8 v2, v2, -0x1
+
+    goto :goto_scan
+
+    :cond_scan_done
+    if-ge v2, v1, :cond_return
+
+    invoke-virtual {p1, v2, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v1
+
+    if-gez v1, :cond_pct_low
+
+    const/4 v1, 0x0
+
+    :cond_pct_low
+    const/16 v2, 0x64
+
+    if-le v1, v2, :cond_pct_high
+
+    move v1, v2
+
+    :cond_pct_high
+    const/16 v2, 0xf0
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {v2, v3, v4}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object v4
+
+    new-instance v5, Landroid/graphics/Canvas;
+
+    invoke-direct {v5, v4}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    new-instance v13, Landroid/graphics/Paint;
+
+    const/4 v6, 0x1
+
+    invoke-direct {v13, v6}, Landroid/graphics/Paint;-><init>(I)V
+
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-nez v6, :cond_dark
+
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    if-eqz v6, :cond_light
+
+    :cond_dark
+    const v6, -0xb2b2b3
+
+    goto :goto_track
+
+    :cond_light
+    const v6, -0x1f1f20
+
+    :goto_track
+    invoke-virtual {v13, v6}, Landroid/graphics/Paint;->setColor(I)V
+
+    move-object v6, v5
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    int-to-float v9, v2
+
+    int-to-float v10, v3
+
+    int-to-float v11, v3
+
+    const/high16 v12, 0x3f000000    # 0.5f
+
+    mul-float/2addr v11, v12
+
+    move v12, v11
+
+    move-object v13, v13
+
+    invoke-virtual/range {v6 .. v13}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
+
+    if-eqz v1, :cond_bar_done
+
+    mul-int v1, v1, v2
+
+    div-int/lit8 v1, v1, 0x64
+
+    if-ge v1, v3, :cond_fill_min
+
+    move v1, v3
+
+    :cond_fill_min
+    const v9, -0xc47d0a
+
+    invoke-virtual {v13, v9}, Landroid/graphics/Paint;->setColor(I)V
+
+    int-to-float v9, v1
+
+    invoke-virtual/range {v6 .. v13}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
+
+    :cond_bar_done
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    new-instance v5, Landroid/graphics/drawable/BitmapDrawable;
+
+    invoke-direct {v5, v1, v4}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v5, v1, v1, v2, v3}, Landroid/graphics/drawable/BitmapDrawable;->setBounds(IIII)V
+
+    new-instance v1, Landroid/text/style/ImageSpan;
+
+    const/4 v2, 0x1
+
+    invoke-direct {v1, v5, v2}, Landroid/text/style/ImageSpan;-><init>(Landroid/graphics/drawable/Drawable;I)V
+
+    new-instance v2, Landroid/text/SpannableStringBuilder;
+
+    invoke-direct {v2}, Landroid/text/SpannableStringBuilder;-><init>()V
+
+    invoke-virtual {v2, v0}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "\n\u3000\ufffc"
+
+    invoke-virtual {v2, v3}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v3
+
+    add-int/lit8 v4, v3, -0x1
+
+    const/16 v5, 0x21
+
+    invoke-virtual {v2, v1, v4, v3, v5}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    return-object v2
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    move-exception v1
+
+    :cond_return
+    return-object v0
+.end method
+
 .method private static storageRow(Ljava/lang/String;JJ)Ljava/lang/String;
     .locals 8
 
@@ -48254,48 +48460,6 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "\n\u5272\u5408: "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    long-to-int v4, v0
-
-    div-int/lit8 v4, v4, 0xa
-
-    if-gez v4, :cond_storage_bar_low
-
-    const/4 v4, 0x0
-
-    :cond_storage_bar_low
-    const/16 v6, 0xa
-
-    if-le v4, v6, :cond_storage_bar_high
-
-    move v4, v6
-
-    :cond_storage_bar_high
-    const/4 v5, 0x0
-
-    :goto_storage_bar
-    if-ge v5, v6, :cond_storage_bar_done
-
-    if-ge v5, v4, :cond_storage_bar_empty
-
-    const-string v3, "\u25a0"
-
-    goto :goto_storage_bar_append
-
-    :cond_storage_bar_empty
-    const-string v3, "\u25a1"
-
-    :goto_storage_bar_append
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    add-int/lit8 v5, v5, 0x1
-
-    goto :goto_storage_bar
-
-    :cond_storage_bar_done
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
@@ -48358,7 +48522,7 @@
 
     move-result-object v10
 
-    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
@@ -48376,7 +48540,7 @@
 
     move-result-object v10
 
-    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
@@ -48394,7 +48558,7 @@
 
     move-result-object v10
 
-    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
@@ -48412,7 +48576,7 @@
 
     move-result-object v10
 
-    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
@@ -48430,7 +48594,7 @@
 
     move-result-object v10
 
-    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
@@ -48448,7 +48612,7 @@
 
     move-result-object v10
 
-    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
@@ -48503,7 +48667,7 @@
 
     move-result-object v10
 
-    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
@@ -48517,7 +48681,7 @@
 
     move-result-object v10
 
-    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {p0, v10}, Ljp/melodyfiles/app/MainActivity;->storageDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
