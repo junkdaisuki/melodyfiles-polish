@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v130.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v130.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -48254,6 +48254,48 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    const-string v3, "\n\u5272\u5408: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    long-to-int v4, v0
+
+    div-int/lit8 v4, v4, 0xa
+
+    if-gez v4, :cond_storage_bar_low
+
+    const/4 v4, 0x0
+
+    :cond_storage_bar_low
+    const/16 v6, 0xa
+
+    if-le v4, v6, :cond_storage_bar_high
+
+    move v4, v6
+
+    :cond_storage_bar_high
+    const/4 v5, 0x0
+
+    :goto_storage_bar
+    if-ge v5, v6, :cond_storage_bar_done
+
+    if-ge v5, v4, :cond_storage_bar_empty
+
+    const-string v3, "\u25a0"
+
+    goto :goto_storage_bar_append
+
+    :cond_storage_bar_empty
+    const-string v3, "\u25a1"
+
+    :goto_storage_bar_append
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_storage_bar
+
+    :cond_storage_bar_done
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
