@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v130"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v130.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -125,10 +125,6 @@
 .field private static final VIEW_HOME:I
 
 .field public static matDesign:Z
-
-.field public static storageDialog:Landroid/app/AlertDialog;
-
-.field public static storagePollCount:I
 
 .field public static trashNames:[Ljava/lang/String;
 
@@ -447,13 +443,13 @@
 
 .field private listDialog:Landroid/app/AlertDialog;
 
-.field private listView:Landroid/widget/ListView;
-
 .field private listGuardDownX:F
 
 .field private listGuardDownY:F
 
 .field private listGuardMoved:Z
+
+.field private listView:Landroid/widget/ListView;
 
 .field private lyricLabel:Landroid/widget/TextView;
 
@@ -20416,11 +20412,10 @@
     if-eqz v0, :cond_3
 
     invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
-
-    :cond_3
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
+    :cond_3
     return-void
 
     :catch_0
@@ -21546,7 +21541,7 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
 
-    if-eqz v0, :cond_guard_ok
+    if-eqz v0, :cond_0
 
     const/4 v0, 0x0
 
@@ -21554,13 +21549,13 @@
 
     return-void
 
-    :cond_guard_ok
+    :cond_0
     const/4 v0, 0x0
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
     .line 1704
-    if-ltz p1, :cond_d
+    if-ltz p1, :cond_e
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
 
@@ -21568,12 +21563,12 @@
 
     move-result v0
 
-    if-lt p1, v0, :cond_0
+    if-lt p1, v0, :cond_1
 
     goto/16 :goto_2
 
     .line 1705
-    :cond_0
+    :cond_1
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -21585,64 +21580,64 @@
     .line 1707
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->selectionMode:Z
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->rangeMode:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->onRangeItemClick(Ljava/io/File;)V
 
     return-void
 
-    :cond_1
+    :cond_2
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->toggleSelection(Ljava/io/File;)V
 
     return-void
 
     .line 1709
-    :cond_2
+    :cond_3
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isAudioCategory()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_5
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
-    if-nez v0, :cond_4
+    if-nez v0, :cond_5
 
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_5
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_4
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->isAudioArtist(Ljava/io/File;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_4
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->enterAudioArtist(Ljava/io/File;)V
 
     return-void
 
-    :cond_3
+    :cond_4
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->enterAudioGroup(Ljava/io/File;)V
 
     return-void
 
-    :cond_4
+    :cond_5
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
-    if-nez v0, :cond_5
+    if-nez v0, :cond_6
 
     sget-object v0, Ljp/melodyfiles/app/MainActivity;->IMAGE_EXTS:Ljava/util/Set;
 
@@ -21654,19 +21649,19 @@
 
     move-result v0
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_6
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->openImageViewer(Ljava/io/File;)V
 
     return-void
 
     .line 1710
-    :cond_5
+    :cond_6
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
-    if-nez v0, :cond_6
+    if-nez v0, :cond_7
 
     sget-object v0, Ljp/melodyfiles/app/MainActivity;->TEXT_EXTS:Ljava/util/Set;
 
@@ -21678,19 +21673,19 @@
 
     move-result v0
 
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_7
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->openTextEditor(Ljava/io/File;)V
 
     return-void
 
     .line 1711
-    :cond_6
+    :cond_7
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
-    if-nez v0, :cond_7
+    if-nez v0, :cond_8
 
     const-string v0, "zip"
 
@@ -21702,34 +21697,34 @@
 
     move-result v0
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_8
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->showZipPrompt(Ljava/io/File;)V
 
     return-void
 
     .line 1712
-    :cond_7
+    :cond_8
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
-    if-eqz v0, :cond_b
+    if-eqz v0, :cond_c
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homeEntryDir:Ljava/io/File;
 
-    if-eqz v0, :cond_9
+    if-eqz v0, :cond_a
 
     move-object v1, p1
 
     :goto_0
-    if-eqz v1, :cond_8
+    if-eqz v1, :cond_9
 
     invoke-virtual {v1, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :cond_9
+    if-nez v2, :cond_a
 
     invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
@@ -21737,13 +21732,13 @@
 
     goto :goto_0
 
-    :cond_8
+    :cond_9
     const/4 v1, 0x0
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->homeEntryDir:Ljava/io/File;
 
     .line 1713
-    :cond_9
+    :cond_a
     const/4 v0, 0x0
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
@@ -21774,11 +21769,11 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
 
-    if-eqz v0, :cond_a
+    if-eqz v0, :cond_b
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
-    if-eqz v0, :cond_a
+    if-eqz v0, :cond_b
 
     iget v1, p0, Ljp/melodyfiles/app/MainActivity;->folderAnimGen:I
 
@@ -21798,16 +21793,16 @@
 
     invoke-virtual {v4, v2}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    :cond_a
+    :cond_b
     goto :goto_1
 
     .line 1718
-    :cond_b
+    :cond_c
     invoke-static {p1}, Ljp/melodyfiles/app/AudioUtil;->isAudio(Ljava/io/File;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_c
+    if-eqz v0, :cond_d
 
     .line 1720
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->buildQueueAndPlay(Ljava/io/File;)V
@@ -21815,7 +21810,7 @@
     goto :goto_1
 
     .line 1721
-    :cond_c
+    :cond_d
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->openFile(Ljava/io/File;)V
 
     .line 1722
@@ -21823,7 +21818,7 @@
     return-void
 
     .line 1704
-    :cond_d
+    :cond_e
     :goto_2
     return-void
 .end method
@@ -22464,7 +22459,7 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
 
-    if-eqz v0, :cond_guard_ok
+    if-eqz v0, :cond_0
 
     const/4 v0, 0x0
 
@@ -22472,10 +22467,9 @@
 
     return-void
 
-    :cond_guard_ok
-
     .line 1567
-    if-ltz p1, :cond_1
+    :cond_0
+    if-ltz p1, :cond_2
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
 
@@ -22483,12 +22477,12 @@
 
     move-result v0
 
-    if-lt p1, v0, :cond_0
+    if-lt p1, v0, :cond_1
 
     goto :goto_1
 
     .line 1568
-    :cond_0
+    :cond_1
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -22560,7 +22554,7 @@
     return-void
 
     .line 1567
-    :cond_1
+    :cond_2
     :goto_1
     return-void
 .end method
@@ -24875,18 +24869,6 @@
     const-string v1, "\u3054\u307f\u7bb1"
 
     const/4 v5, 0x7
-
-    const/4 v6, 0x0
-
-    invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const-string v1, "\u30b9\u30c8\u30ec\u30fc\u30b8\u5206\u6790"
-
-    const/16 v5, 0x8
 
     const/4 v6, 0x0
 
@@ -35183,6 +35165,138 @@
     return v0
 .end method
 
+.method public static trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
+    .locals 8
+
+    if-eqz p1, :cond_2
+
+    :try_start_0
+    const/16 v0, 0xa
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v0
+
+    if-lez v0, :cond_2
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v1
+
+    add-int/lit8 v2, v0, 0x1
+
+    invoke-virtual {p1, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "/storage/emulated/0/"
+
+    const-string v4, ""
+
+    invoke-virtual {v2, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "\n"
+
+    const-string v4, "\n\u3000"
+
+    invoke-virtual {v2, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\n\u3000"
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/text/SpannableString;
+
+    invoke-direct {v3, v2}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
+
+    const/16 v1, 0x21
+
+    new-instance v4, Landroid/text/style/StyleSpan;
+
+    const/4 v5, 0x1
+
+    invoke-direct {v4, v5}, Landroid/text/style/StyleSpan;-><init>(I)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v3, v4, v5, v0, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+
+    new-instance v4, Landroid/text/style/RelativeSizeSpan;
+
+    const v5, 0x3f8ccccd    # 1.1f
+
+    invoke-direct {v4, v5}, Landroid/text/style/RelativeSizeSpan;-><init>(F)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v3, v4, v5, v0, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    add-int/lit8 v5, v0, 0x1
+
+    new-instance v6, Landroid/text/style/RelativeSizeSpan;
+
+    const v7, 0x3f59999a    # 0.85f
+
+    invoke-direct {v6, v7}, Landroid/text/style/RelativeSizeSpan;-><init>(F)V
+
+    invoke-virtual {v3, v6, v5, v4, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-nez v6, :cond_0
+
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
+    if-eqz v6, :cond_1
+
+    :cond_0
+    const v6, -0x424243
+
+    goto :goto_0
+
+    :cond_1
+    const v6, -0x8a8a8b
+
+    :goto_0
+    new-instance v7, Landroid/text/style/ForegroundColorSpan;
+
+    invoke-direct {v7, v6}, Landroid/text/style/ForegroundColorSpan;-><init>(I)V
+
+    invoke-virtual {v3, v7, v5, v4, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v3
+
+    :catch_0
+    move-exception v0
+
+    :cond_2
+    return-object p1
+.end method
+
 .method public static trashDeleteOne(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Z
     .locals 5
 
@@ -36142,558 +36256,6 @@
 
     .line 178
     return-void
-.end method
-
-
-.method public static storageRow(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;JJ)Ljava/lang/CharSequence;
-    .locals 6
-
-    :try_start_0
-    const-wide/16 v0, 0x0
-
-    cmp-long v2, p4, v0
-
-    if-lez v2, :cond_pct
-
-    const-wide/16 v0, 0x64
-
-    mul-long v0, p2, v0
-
-    div-long/2addr v0, p4
-
-    :cond_pct
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v3, "\n\u5bb9\u91cf: "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static {p2, p3}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v3, "\uff08"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v0, v1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    const-string v3, "%\uff09"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {p0, v2}, Ljp/melodyfiles/app/MainActivity;->trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v2
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-object v2
-
-    :catch_0
-    move-exception v0
-
-    return-object p1
-.end method
-
-.method public static storageItems(Ljp/melodyfiles/app/MainActivity;)[Ljava/lang/CharSequence;
-    .locals 15
-
-    :try_start_0
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->catSizes:[J
-
-    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
-
-    invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
-
-    move-result-object v4
-
-    new-instance v5, Landroid/os/StatFs;
-
-    invoke-direct {v5, v4}, Landroid/os/StatFs;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v5}, Landroid/os/StatFs;->getTotalBytes()J
-
-    move-result-wide v4
-
-    invoke-virtual {v5}, Landroid/os/StatFs;->getAvailableBytes()J
-
-    move-result-wide v6
-
-    const/16 v3, 0x8
-
-    new-array v2, v3, [Ljava/lang/CharSequence;
-
-    const-string v1, "\u753b\u50cf"
-
-    const-string v3, "\u97f3\u6e90"
-
-    const-string v8, "\u52d5\u753b"
-
-    const-string v9, "\u66f8\u985e"
-
-    const-string v10, "\u30a2\u30d7\u30ea"
-
-    filled-new-array {v1, v3, v8, v9, v10}, [Ljava/lang/String;
-
-    move-result-object v1
-
-    move-object v9, p0
-
-    new-instance v10, Ljava/lang/StringBuilder;
-
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "\u4f7f\u7528\u4e2d / \u5408\u8a08 "
-
-    invoke-virtual {v10, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static {v4, v5}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v10, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v10
-
-    sub-long v11, v4, v6
-
-    move-wide v13, v4
-
-    invoke-static/range {v9 .. v14}, Ljp/melodyfiles/app/MainActivity;->storageRow(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;JJ)Ljava/lang/CharSequence;
-
-    move-result-object v3
-
-    const/4 v8, 0x0
-
-    aput-object v3, v2, v8
-
-    const/4 v3, 0x0
-
-    :goto_rows
-    const/4 v8, 0x5
-
-    if-ge v3, v8, :cond_rows
-
-    move-object v9, p0
-
-    aget-object v10, v1, v3
-
-    aget-wide v11, v0, v3
-
-    sub-long v13, v4, v6
-
-    invoke-static/range {v9 .. v14}, Ljp/melodyfiles/app/MainActivity;->storageRow(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;JJ)Ljava/lang/CharSequence;
-
-    move-result-object v8
-
-    add-int/lit8 v9, v3, 0x1
-
-    aput-object v8, v2, v9
-
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_rows
-
-    :cond_rows
-    const-wide/16 v11, 0x0
-
-    const/4 v3, 0x0
-
-    :goto_sum
-    const/4 v8, 0x5
-
-    if-ge v3, v8, :cond_sum
-
-    aget-wide v13, v0, v3
-
-    add-long/2addr v11, v13
-
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_sum
-
-    :cond_sum
-    sub-long v13, v4, v6
-
-    sub-long v11, v13, v11
-
-    const-wide/16 v13, 0x0
-
-    cmp-long v3, v11, v13
-
-    if-gez v3, :cond_other
-
-    const-wide/16 v11, 0x0
-
-    :cond_other
-    move-object v9, p0
-
-    const-string v10, "\u305d\u306e\u4ed6"
-
-    sub-long v13, v4, v6
-
-    invoke-static/range {v9 .. v14}, Ljp/melodyfiles/app/MainActivity;->storageRow(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;JJ)Ljava/lang/CharSequence;
-
-    move-result-object v3
-
-    const/4 v8, 0x6
-
-    aput-object v3, v2, v8
-
-    move-object v9, p0
-
-    const-string v10, "\u7a7a\u304d"
-
-    move-wide v11, v6
-
-    move-wide v13, v4
-
-    invoke-static/range {v9 .. v14}, Ljp/melodyfiles/app/MainActivity;->storageRow(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;JJ)Ljava/lang/CharSequence;
-
-    move-result-object v3
-
-    const/4 v8, 0x7
-
-    aput-object v3, v2, v8
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-object v2
-
-    :catch_0
-    move-exception v0
-
-    const/4 v0, 0x1
-
-    new-array v0, v0, [Ljava/lang/CharSequence;
-
-    const-string v1, "\u8868\u793a\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f"
-
-    const/4 v2, 0x0
-
-    aput-object v1, v0, v2
-
-    return-object v0
-.end method
-
-.method public static storageShowDialog(Ljp/melodyfiles/app/MainActivity;)V
-    .locals 8
-
-    :try_start_0
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadHomeStats()V
-
-    new-instance v0, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    const-string v1, "\u30b9\u30c8\u30ec\u30fc\u30b8\u5206\u6790"
-
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    const/4 v2, 0x0
-
-    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->homeStatsDone:Z
-
-    if-eqz v3, :cond_wait
-
-    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->catSizes:[J
-
-    if-eqz v3, :cond_wait
-
-    invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->storageItems(Ljp/melodyfiles/app/MainActivity;)[Ljava/lang/CharSequence;
-
-    move-result-object v3
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v0, v3, v4}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    goto :goto_btn
-
-    :cond_wait
-    const/4 v2, 0x1
-
-    const-string v3, "\u6570\u3048\u3066\u3044\u307e\u3059\u2026"
-
-    invoke-virtual {v0, v3}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    :goto_btn
-    const-string v3, "\u9589\u3058\u308b"
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v0, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-
-    move-result-object v1
-
-    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->trashPubShape(Landroid/app/AlertDialog;)V
-
-    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->trashPubDark(Landroid/app/AlertDialog;)V
-
-    if-eqz v2, :cond_done
-
-    sput-object v1, Ljp/melodyfiles/app/MainActivity;->storageDialog:Landroid/app/AlertDialog;
-
-    const/4 v2, 0x0
-
-    sput v2, Ljp/melodyfiles/app/MainActivity;->storagePollCount:I
-
-    invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->storageSchedulePoll(Ljp/melodyfiles/app/MainActivity;)V
-
-    :cond_done
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-void
-
-    :catch_0
-    move-exception v0
-
-    return-void
-.end method
-
-.method public static storageSchedulePoll(Ljp/melodyfiles/app/MainActivity;)V
-    .locals 8
-
-    :try_start_0
-    new-instance v0, Landroid/os/Handler;
-
-    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
-
-    move-result-object v1
-
-    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
-
-    new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
-
-    move-object v2, p0
-
-    const/4 v3, 0x0
-
-    const/16 v4, 0x14
-
-    const/4 v5, 0x0
-
-    const/4 v6, 0x0
-
-    invoke-direct/range {v1 .. v6}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
-
-    const-wide/16 v2, 0x3e8
-
-    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-void
-
-    :catch_0
-    move-exception v0
-
-    return-void
-.end method
-
-.method public static storagePoll(Ljp/melodyfiles/app/MainActivity;)V
-    .locals 4
-
-    :try_start_0
-    sget-object v0, Ljp/melodyfiles/app/MainActivity;->storageDialog:Landroid/app/AlertDialog;
-
-    if-eqz v0, :cond_done
-
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->isShowing()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_done
-
-    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->homeStatsDone:Z
-
-    if-eqz v1, :cond_wait
-
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->catSizes:[J
-
-    if-eqz v1, :cond_wait
-
-    const/4 v1, 0x0
-
-    sput-object v1, Ljp/melodyfiles/app/MainActivity;->storageDialog:Landroid/app/AlertDialog;
-
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
-
-    invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->storageShowDialog(Ljp/melodyfiles/app/MainActivity;)V
-
-    goto :cond_done
-
-    :cond_wait
-    sget v1, Ljp/melodyfiles/app/MainActivity;->storagePollCount:I
-
-    add-int/lit8 v1, v1, 0x1
-
-    sput v1, Ljp/melodyfiles/app/MainActivity;->storagePollCount:I
-
-    const/16 v2, 0x3c
-
-    if-gt v1, v2, :cond_done
-
-    invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->storageSchedulePoll(Ljp/melodyfiles/app/MainActivity;)V
-
-    :cond_done
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-void
-
-    :catch_0
-    move-exception v0
-
-    return-void
-.end method
-
-.method public static trashDecorateItem(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)Ljava/lang/CharSequence;
-    .locals 8
-
-    if-eqz p1, :cond_plain
-
-    :try_start_0
-    const/16 v0, 0xa
-
-    invoke-virtual {p1, v0}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v0
-
-    if-lez v0, :cond_plain
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v1
-
-    add-int/lit8 v2, v0, 0x1
-
-    invoke-virtual {p1, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    const-string v3, "/storage/emulated/0/"
-
-    const-string v4, ""
-
-    invoke-virtual {v2, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
-
-    move-result-object v2
-
-    const-string v3, "\n"
-
-    const-string v4, "\n\u3000"
-
-    invoke-virtual {v2, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
-
-    move-result-object v2
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, "\n\u3000"
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    new-instance v3, Landroid/text/SpannableString;
-
-    invoke-direct {v3, v2}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
-
-    const/16 v1, 0x21
-
-    new-instance v4, Landroid/text/style/StyleSpan;
-
-    const/4 v5, 0x1
-
-    invoke-direct {v4, v5}, Landroid/text/style/StyleSpan;-><init>(I)V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v3, v4, v5, v0, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
-
-    new-instance v4, Landroid/text/style/RelativeSizeSpan;
-
-    const v5, 0x3f8ccccd
-
-    invoke-direct {v4, v5}, Landroid/text/style/RelativeSizeSpan;-><init>(F)V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v3, v4, v5, v0, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
-
-    invoke-virtual {v2}, Ljava/lang/String;->length()I
-
-    move-result v4
-
-    add-int/lit8 v5, v0, 0x1
-
-    new-instance v6, Landroid/text/style/RelativeSizeSpan;
-
-    const v7, 0x3f59999a
-
-    invoke-direct {v6, v7}, Landroid/text/style/RelativeSizeSpan;-><init>(F)V
-
-    invoke-virtual {v3, v6, v5, v4, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
-
-    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
-
-    if-nez v6, :cond_dark
-
-    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
-
-    if-eqz v6, :cond_light
-
-    :cond_dark
-    const v6, -0x424243
-
-    goto :goto_color
-
-    :cond_light
-    const v6, -0x8a8a8b
-
-    :goto_color
-    new-instance v7, Landroid/text/style/ForegroundColorSpan;
-
-    invoke-direct {v7, v6}, Landroid/text/style/ForegroundColorSpan;-><init>(I)V
-
-    invoke-virtual {v3, v7, v5, v4, v1}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-object v3
-
-    :catch_0
-    move-exception v0
-
-    :cond_plain
-    return-object p1
 .end method
 
 .method public static trashSize(Ljava/io/File;)J
@@ -39065,104 +38627,6 @@
 
 
 # virtual methods
-.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 4
-
-    :try_start_0
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
-
-    move-result v0
-
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
-
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
-
-    move-result v0
-
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
-
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v1, 0x2
-
-    if-ne v0, v1, :goto_0
-
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
-
-    if-nez v0, :goto_0
-
-    const/4 v0, 0x4
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v0
-
-    int-to-float v0, v0
-
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
-
-    move-result v1
-
-    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
-
-    sub-float v1, v1, v2
-
-    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
-
-    move-result v1
-
-    cmpg-float v3, v1, v0
-
-    if-gtz v3, :cond_1
-
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
-
-    move-result v1
-
-    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
-
-    sub-float v1, v1, v2
-
-    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
-
-    move-result v1
-
-    cmpg-float v3, v1, v0
-
-    if-lez v3, :goto_0
-
-    :cond_1
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
-
-    :goto_0
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    const/4 v0, 0x0
-
-    return v0
-
-    :catch_0
-    move-exception v0
-
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
 .method public audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
     .locals 3
 
@@ -40083,15 +39547,6 @@
     return-void
 
     :cond_0
-    const/16 v0, 0x8
-
-    if-ne p1, v0, :cond_1
-
-    invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->storageShowDialog(Ljp/melodyfiles/app/MainActivity;)V
-
-    return-void
-
-    :cond_1
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -48455,6 +47910,104 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePermBar()V
 
     return-void
+.end method
+
+.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .locals 4
+
+    :try_start_0
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_2
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-nez v0, :cond_2
+
+    const/4 v0, 0x4
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    sub-float v1, v1, v2
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v1
+
+    cmpg-float v3, v1, v0
+
+    if-gtz v3, :cond_1
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    sub-float v1, v1, v2
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v1
+
+    cmpg-float v3, v1, v0
+
+    if-lez v3, :cond_2
+
+    :cond_1
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_2
+    :goto_0
+    const/4 v0, 0x0
+
+    return v0
+
+    :catch_0
+    move-exception v0
+
+    const/4 v0, 0x0
+
+    return v0
 .end method
 
 .method public overflowNavTap(FF)Z
