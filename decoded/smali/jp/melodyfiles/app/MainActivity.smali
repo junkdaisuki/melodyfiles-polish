@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -15398,7 +15398,85 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
     return-object v0
+.end method
+
+.method private guardWalk(Landroid/view/View;)V
+    .locals 5
+
+    if-eqz p1, :cond_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eq p1, v0, :cond_children
+
+    invoke-virtual {p1}, Landroid/view/View;->hasOnClickListeners()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_children
+
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v1, -0x2
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, p0, v1, v2}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    :cond_children
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_done
+
+    check-cast p1, Landroid/view/ViewGroup;
+
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :goto_loop
+    if-ge v2, v1, :cond_done
+
+    invoke-virtual {p1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_loop
+
+    :cond_done
+    return-void
+.end method
+
+.method private installTapGuards()V
+    .locals 2
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_done
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :cond_done
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
 .end method
 
 .method private drawerSelectedCode()I
@@ -23456,6 +23534,8 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->hideHomeStorageCard()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->installTapGuards()V
+
     :cond_0
     return-void
 .end method
@@ -29386,6 +29466,8 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSearchIconVisibility()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->hideHomeStorageCard()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->installTapGuards()V
 
     return-void
 .end method
