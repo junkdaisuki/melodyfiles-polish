@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v126.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -2169,38 +2169,6 @@
     goto :goto_1
 
     :cond_4
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
-    const v0, -0xd9d9da
-
-    goto :goto_3
-
-    :cond_5
-    const v0, -0x1f1f20
-
-    :goto_3
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->drawerDivider(I)Landroid/view/View;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const-string v0, "\u5c65\u6b74\u3092\u6d88\u53bb"
-
-    const/16 v1, 0xc8
-
-    const/4 v2, 0x0
-
-    invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
     return-void
 .end method
 
@@ -24146,7 +24114,80 @@
 
     invoke-virtual {v1, v5, v6, v5, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v8, Landroid/widget/LinearLayout;
+
+    invoke-direct {v8, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v8, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v5, 0x10
+
+    invoke-virtual {v8, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v6, 0x0
+
+    const/4 v7, -0x2
+
+    const/high16 v9, 0x3f800000    # 1.0f
+
+    invoke-direct {v5, v6, v7, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v8, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    iget v5, p0, Ljp/melodyfiles/app/MainActivity;->drawerTab:I
+
+    const/4 v6, 0x2
+
+    if-ne v5, v6, :cond_title_done
+
+    const-string v5, "\u5c65\u6b74\u3092\u6d88\u53bb"
+
+    const/16 v6, 0xc8
+
+    const/4 v7, 0x0
+
+    invoke-direct {p0, v5, v6, v7}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
+
+    move-result-object v5
+
+    const/high16 v6, 0x41600000    # 14.0f
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/16 v6, 0x8
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    const/16 v7, 0x12
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    const/16 v9, 0x14
+
+    invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v9
+
+    const/4 v10, 0x4
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    invoke-virtual {v5, v6, v7, v9, v10}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {v8, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    :cond_title_done
+    invoke-virtual {v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerTabRow()Landroid/widget/LinearLayout;
 
