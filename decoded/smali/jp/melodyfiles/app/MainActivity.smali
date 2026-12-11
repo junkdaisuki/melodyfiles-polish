@@ -83,7 +83,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v127.9"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30147,8 +30147,13 @@
 
     iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
+    if-nez v4, :cond_0d
+
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
     if-eqz v4, :cond_0
 
+    :cond_0d
     invoke-virtual {v3}, Landroid/widget/LinearLayout;->getBackground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v4
@@ -30219,8 +30224,13 @@
 
     iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
+    if-nez v8, :cond_1d
+
+    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+
     if-eqz v8, :cond_1
 
+    :cond_1d
     const v8, -0x111112
 
     goto :goto_1
