@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -568,6 +568,8 @@
 .field private remoteBrowseDirs:[Z
 
 .field private remoteBrowseError:Ljava/lang/String;
+
+.field private static remoteDiagText:Ljava/lang/String;
 
 .field private remoteBrowseGen:I
 
@@ -29788,7 +29790,9 @@
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteSave(Lorg/json/JSONArray;)V
 
     .line 265
-    const-string p1, "\u4fdd\u5b58\u3057\u307e\u3057\u305f"
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->remoteSaveDiag(I)Ljava/lang/String;
+
+    move-result-object p1
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
 
@@ -37624,6 +37628,425 @@
     return-object p0
 .end method
 
+
+.method private static remoteDiagLen(Ljava/lang/String;)I
+    .locals 1
+
+    if-nez p0, :cond_diag_len
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_diag_len
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method private static remoteDiagReset(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 3
+
+    :try_start_diag_reset
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u8a3a\u65ad:\n\u5165\u529b: \u30db\u30b9\u30c8 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->remoteDiagLen(Ljava/lang/String;)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, "\u6587\u5b57 / \u5171\u6709\u540d "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->remoteDiagLen(Ljava/lang/String;)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, "\u6587\u5b57 / \u30e6\u30fc\u30b6\u30fc\u540d "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p2}, Ljp/melodyfiles/app/MainActivity;->remoteDiagLen(Ljava/lang/String;)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, "\u6587\u5b57 / \u30d1\u30b9\u30ef\u30fc\u30c9 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p3}, Ljp/melodyfiles/app/MainActivity;->remoteDiagLen(Ljava/lang/String;)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, "\u6587\u5b57 / \u30d5\u30a9\u30eb\u30c0 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p4}, Ljp/melodyfiles/app/MainActivity;->remoteDiagLen(Ljava/lang/String;)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, "\u6587\u5b57"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Ljp/melodyfiles/app/MainActivity;->remoteDiagText:Ljava/lang/String;
+    :try_end_diag_reset
+    .catchall {:try_start_diag_reset .. :try_end_diag_reset} :catchall_diag_reset
+
+    return-void
+
+    :catchall_diag_reset
+    move-exception v0
+
+    return-void
+.end method
+
+.method private static remoteDiagAdd(JLjava/lang/String;)V
+    .locals 3
+
+    :try_start_diag_add
+    sget-object v0, Ljp/melodyfiles/app/MainActivity;->remoteDiagText:Ljava/lang/String;
+
+    if-nez v0, :cond_diag_add
+
+    const-string v0, ""
+
+    :cond_diag_add
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "\n"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ": 0x"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p0, p1}, Ljava/lang/Long;->toHexString(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Ljp/melodyfiles/app/MainActivity;->remoteDiagText:Ljava/lang/String;
+    :try_end_diag_add
+    .catchall {:try_start_diag_add .. :try_end_diag_add} :catchall_diag_add
+
+    return-void
+
+    :catchall_diag_add
+    move-exception v0
+
+    return-void
+.end method
+
+.method private static remoteDiagNote(Ljava/lang/String;)V
+    .locals 2
+
+    :try_start_diag_note
+    sget-object v0, Ljp/melodyfiles/app/MainActivity;->remoteDiagText:Ljava/lang/String;
+
+    if-nez v0, :cond_diag_note
+
+    const-string v0, ""
+
+    :cond_diag_note
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "\n"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Ljp/melodyfiles/app/MainActivity;->remoteDiagText:Ljava/lang/String;
+    :try_end_diag_note
+    .catchall {:try_start_diag_note .. :try_end_diag_note} :catchall_diag_note
+
+    return-void
+
+    :catchall_diag_note
+    move-exception v0
+
+    return-void
+.end method
+
+.method private static remoteDiagNoteEx(Ljava/lang/String;Ljava/lang/Throwable;)V
+    .locals 3
+
+    :try_start_diag_ex
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, ": "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, ": "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->remoteDiagNote(Ljava/lang/String;)V
+    :try_end_diag_ex
+    .catchall {:try_start_diag_ex .. :try_end_diag_ex} :catchall_diag_ex
+
+    return-void
+
+    :catchall_diag_ex
+    move-exception v0
+
+    return-void
+.end method
+
+.method private static remoteDiagWith(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    :try_start_diag_with
+    sget-object v0, Ljp/melodyfiles/app/MainActivity;->remoteDiagText:Ljava/lang/String;
+
+    if-eqz v0, :cond_diag_with_ret
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_diag_with
+
+    :cond_diag_with_ret
+    return-object p0
+
+    :cond_diag_with
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "\n\n"
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_diag_with
+    .catchall {:try_start_diag_with .. :try_end_diag_with} :catchall_diag_with
+
+    return-object v0
+
+    :catchall_diag_with
+    move-exception v0
+
+    return-object p0
+.end method
+
+.method private static remotePassLen(Lorg/json/JSONObject;)I
+    .locals 2
+
+    :try_start_pass_len
+    if-nez p0, :cond_pass_len
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_pass_len
+    const-string v0, "pass"
+
+    const-string v1, ""
+
+    invoke-virtual {p0, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->remoteDiagLen(Ljava/lang/String;)I
+
+    move-result v0
+    :try_end_pass_len
+    .catchall {:try_start_pass_len .. :try_end_pass_len} :catchall_pass_len
+
+    return v0
+
+    :catchall_pass_len
+    move-exception v0
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private static remotePassLabel(I)Ljava/lang/String;
+    .locals 2
+
+    if-gtz p0, :cond_pass_label
+
+    const-string v0, "\n\u30d1\u30b9\u30ef\u30fc\u30c9: \u672a\u4fdd\u5b58"
+
+    return-object v0
+
+    :cond_pass_label
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\n\u30d1\u30b9\u30ef\u30fc\u30c9: \u4fdd\u5b58\u6e08\u307f\uff08"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, "\u6587\u5b57\uff09"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private remoteSaveDiag(I)Ljava/lang/String;
+    .locals 4
+
+    :try_start_save_diag
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteLoad()Lorg/json/JSONArray;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_save_diag_0
+
+    const-string v0, "\u4fdd\u5b58\u3057\u307e\u3057\u305f\uff08\u78ba\u8a8d: \u63a5\u7d9a\u5148\u306a\u3057\uff09"
+
+    return-object v0
+
+    :cond_save_diag_0
+    if-ltz p1, :cond_save_diag_1
+
+    if-lt p1, v1, :cond_save_diag_2
+
+    :cond_save_diag_1
+    add-int/lit8 p1, v1, -0x1
+
+    :cond_save_diag_2
+    invoke-virtual {v0, p1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->remotePassLen(Lorg/json/JSONObject;)I
+
+    move-result v2
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "\u4fdd\u5b58\u3057\u307e\u3057\u305f\uff08\u78ba\u8a8d: \u30d1\u30b9\u30ef\u30fc\u30c9 "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u6587\u5b57\u3001\u63a5\u7d9a\u5148 "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u4ef6\uff09"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_save_diag
+    .catchall {:try_start_save_diag .. :try_end_save_diag} :catchall_save_diag
+
+    return-object v0
+
+    :catchall_save_diag
+    move-exception v0
+
+    const-string v0, "\u4fdd\u5b58\u3057\u307e\u3057\u305f"
+
+    return-object v0
+.end method
+
 .method private static smbBefore(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
     .locals 1
 
@@ -37677,6 +38100,8 @@
     invoke-static {p0, v0}, Ljp/melodyfiles/app/MainActivity;->get32([BI)J
 
     move-result-wide v0
+
+    invoke-static {v0, v1, p1}, Ljp/melodyfiles/app/MainActivity;->remoteDiagAdd(JLjava/lang/String;)V
 
     .line 386
     const-wide/16 v2, 0x0
@@ -38139,6 +38564,8 @@
 
     move-object/from16 v2, p5
 
+    invoke-static/range {p1 .. p5}, Ljp/melodyfiles/app/MainActivity;->remoteDiagReset(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
     const-string v3, ""
 
     if-nez p1, :cond_0
@@ -38479,7 +38906,8 @@
     .catchall {:try_start_3 .. :try_end_3} :catchall_6
 
     .line 534
-    nop
+    const-string v6, "TCP\u63a5\u7d9a: \u6210\u529f"
+    invoke-static {v6}, Ljp/melodyfiles/app/MainActivity;->remoteDiagNote(Ljava/lang/String;)V
 
     .line 535
     :try_start_4
@@ -38579,6 +39007,15 @@
     invoke-static {v6, v14}, Ljp/melodyfiles/app/MainActivity;->get16([BI)I
 
     move-result v6
+
+    int-to-long v7, v6
+
+    const-string v9, "SMB\u5f62\u5f0f"
+    invoke-static {v7, v8, v9}, Ljp/melodyfiles/app/MainActivity;->remoteDiagAdd(JLjava/lang/String;)V
+
+    const/4 v7, 0x1
+
+    const/4 v8, 0x0
 
     .line 553
     const/16 v9, 0x202
@@ -38714,6 +39151,11 @@
     invoke-static {v9, v15}, Ljp/melodyfiles/app/MainActivity;->get32([BI)J
 
     move-result-wide v7
+
+    const-string v2, "\u8a8d\u8a3c\uff08\u6700\u521d\u306e\u5fdc\u7b54\uff09"
+    invoke-static {v7, v8, v2}, Ljp/melodyfiles/app/MainActivity;->remoteDiagAdd(JLjava/lang/String;)V
+
+    const/4 v8, 0x0
 
     .line 572
     move-object/from16 v23, v12
@@ -39381,6 +39823,9 @@
 
     move-result-wide v5
 
+    const-string v2, "\u8a8d\u8a3c\uff08\u30d1\u30b9\u30ef\u30fc\u30c9\u306e\u5fdc\u7b54\uff09"
+    invoke-static {v5, v6, v2}, Ljp/melodyfiles/app/MainActivity;->remoteDiagAdd(JLjava/lang/String;)V
+
     .line 649
     const-wide/16 v2, 0x0
 
@@ -39767,6 +40212,9 @@
     invoke-static {v0, v10}, Ljp/melodyfiles/app/MainActivity;->get32([BI)J
 
     move-result-wide v12
+
+    const-string v3, "\u4e00\u89a7\u306e\u53d6\u5f97"
+    invoke-static {v12, v13, v3}, Ljp/melodyfiles/app/MainActivity;->remoteDiagAdd(JLjava/lang/String;)V
 
     .line 704
     const-wide v14, 0x80000006L
@@ -40314,6 +40762,9 @@
     :catch_0
     move-exception v0
 
+    const-string v2, "TCP\u63a5\u7d9a\u306e\u5931\u6557"
+    invoke-static {v2, v0}, Ljp/melodyfiles/app/MainActivity;->remoteDiagNoteEx(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     .line 533
     new-instance v0, Ljava/lang/Exception;
 
@@ -40330,6 +40781,9 @@
     move-exception v0
 
     move-object v2, v0
+
+    const-string v3, "\u4f8b\u5916"
+    invoke-static {v3, v0}, Ljp/melodyfiles/app/MainActivity;->remoteDiagNoteEx(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     :try_start_b
     iget-object v0, v1, Ljp/melodyfiles/app/MainActivity;->remoteSmbSocket:Ljava/net/Socket;
@@ -59081,6 +59535,10 @@
 
     move-object v1, v0
 
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->remoteDiagWith(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     .line 273
     :goto_9
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseGen:I
@@ -60517,6 +60975,10 @@
 
     .line 71
     :goto_4
+    invoke-static {v4}, Ljp/melodyfiles/app/MainActivity;->remotePassLen(Lorg/json/JSONObject;)I
+
+    move-result v9
+
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -60573,6 +61035,12 @@
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->remotePassLabel(I)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
