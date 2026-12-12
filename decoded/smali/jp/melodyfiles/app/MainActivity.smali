@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v135"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -38711,7 +38711,7 @@
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p0, "\u3067\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u30e6\u30fc\u30b6\u30fc\u540d\u3068\u30d1\u30b9\u30ef\u30fc\u30c9\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044"
+    const-string p0, "\u3067\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u30e6\u30fc\u30b6\u30fc\u540d\u3068\u30d1\u30b9\u30ef\u30fc\u30c9\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\uff08PIN\u306f\u4f7f\u3048\u307e\u305b\u3093\uff09"
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -39612,6 +39612,46 @@
 
     if-lt v8, v9, :cond_2e
 
+    const/16 v9, 0x14
+
+    aget-byte v20, v7, v9
+
+    const/16 v8, 0xff
+
+    and-int v20, v20, v8
+
+    add-int/lit8 v9, v9, 0x1
+
+    aget-byte v8, v7, v9
+
+    const/16 v14, 0xff
+
+    and-int v8, v8, v14
+
+    shl-int/lit8 v8, v8, 0x8
+
+    or-int v20, v20, v8
+
+    add-int/lit8 v9, v9, 0x1
+
+    aget-byte v8, v7, v9
+
+    and-int v8, v8, v14
+
+    shl-int/lit8 v8, v8, 0x10
+
+    or-int v20, v20, v8
+
+    add-int/lit8 v9, v9, 0x1
+
+    aget-byte v8, v7, v9
+
+    and-int v8, v8, v14
+
+    shl-int/lit8 v8, v8, 0x18
+
+    or-int v20, v20, v8
+
     .line 583
     const/16 v14, 0x18
 
@@ -40043,7 +40083,7 @@
     .line 631
     array-length v8, v0
 
-    const/16 v9, 0x40
+    const/16 v9, 0x48
 
     add-int/2addr v8, v9
 
@@ -40096,7 +40136,7 @@
 
     array-length v14, v0
 
-    const/16 v11, 0x40
+    const/16 v11, 0x48
 
     invoke-static {v8, v13, v14, v11}, Ljp/melodyfiles/app/MainActivity;->putSecBuf([BIII)V
 
@@ -40191,11 +40231,33 @@
     .line 646
     const/16 v0, 0x3c
 
-    const v5, 0x20888215
+    const v5, 0x22888215
+
+    and-int v5, v5, v20
+
+    const v6, 0x2888211
+
+    or-int/2addr v5, v6
 
     int-to-long v5, v5
 
     invoke-static {v8, v0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const/16 v2, 0x40
+
+    const v5, 0x4a61000a
+
+    int-to-long v5, v5
+
+    invoke-static {v8, v2, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const/16 v2, 0x44
+
+    const v5, 0xf000000
+
+    int-to-long v5, v5
+
+    invoke-static {v8, v2, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
 
     .line 647
     move-object v0, v8
