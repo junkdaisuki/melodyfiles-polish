@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37628,7 +37628,19 @@
 
     if-nez v2, :cond_1
 
-    const-string p0, "\u5171\u6709\u540d\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002\u5171\u6709\u540d\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044"
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "\u3067\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u5171\u6709\u540d\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002\u5171\u6709\u540d\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 
@@ -37723,14 +37735,38 @@
     .line 377
     :cond_5
     :goto_1
-    const-string p0, "\u30d5\u30a9\u30eb\u30c0\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "\u3067\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u30d5\u30a9\u30eb\u30c0\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 
     .line 375
     :cond_6
     :goto_2
-    const-string p0, "\u8a8d\u8a3c\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u30e6\u30fc\u30b6\u30fc\u540d\u3068\u30d1\u30b9\u30ef\u30fc\u30c9\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044"
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "\u3067\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u30e6\u30fc\u30b6\u30fc\u540d\u3068\u30d1\u30b9\u30ef\u30fc\u30c9\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 .end method
@@ -38545,9 +38581,7 @@
     invoke-static {v11, v14, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
 
     .line 570
-    invoke-static {v11}, Ljp/melodyfiles/app/MainActivity;->spnegoInit([B)[B
-
-    move-result-object v9
+    move-object v9, v11
 
     invoke-direct {v1, v9}, Ljp/melodyfiles/app/MainActivity;->smbSessionSetup([B)[B
 
@@ -38597,7 +38631,7 @@
     :cond_11
     new-instance v0, Ljava/lang/Exception;
 
-    const-string v2, "\u8a8d\u8a3c"
+    const-string v2, "\u8a8d\u8a3c\uff08\u6700\u521d\u306e\u5fdc\u7b54\uff09"
 
     invoke-static {v7, v8, v2}, Ljp/melodyfiles/app/MainActivity;->smbError(JLjava/lang/String;)Ljava/lang/String;
 
@@ -39211,9 +39245,7 @@
     invoke-static {v8, v0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
 
     .line 647
-    invoke-static {v8}, Ljp/melodyfiles/app/MainActivity;->spnegoResp([B)[B
-
-    move-result-object v0
+    move-object v0, v8
 
     invoke-direct {v1, v0}, Ljp/melodyfiles/app/MainActivity;->smbSessionSetup([B)[B
 
@@ -40135,7 +40167,7 @@
     .line 651
     new-instance v0, Ljava/lang/Exception;
 
-    const-string v2, "\u8a8d\u8a3c"
+    const-string v2, "\u8a8d\u8a3c\uff08\u30d1\u30b9\u30ef\u30fc\u30c9\u306e\u5fdc\u7b54\uff09"
 
     invoke-static {v5, v6, v2}, Ljp/melodyfiles/app/MainActivity;->smbError(JLjava/lang/String;)Ljava/lang/String;
 
@@ -60522,6 +60554,7 @@
 
     return-void
 .end method
+
 
 .method public searchUiAction(ILjava/lang/String;)V
     .locals 1
