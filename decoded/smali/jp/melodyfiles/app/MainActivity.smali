@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.10"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4655,9 +4655,176 @@
 .end method
 
 .method public extTileRefresh()V
-    .locals 0
+    .locals 8
+
+    :try_start_0
+    const/4 v0, 0x0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sdCardRoot()Ljava/io/File;
+
+    move-result-object v1
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->tileCaptions:Ljava/util/Map;
+
+    const-string v3, "SD\u30ab\u30fc\u30c9"
+
+    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/widget/TextView;
+
+    if-eqz v2, :cond_changed_sd
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/View;
+
+    if-eqz v3, :cond_changed_sd
+
+    invoke-virtual {v3}, Landroid/view/View;->getVisibility()I
+
+    move-result v3
+
+    if-eqz v1, :cond_sd_absent
+
+    if-eqz v3, :cond_sd_done
+
+    goto :cond_changed_sd
+
+    :cond_sd_absent
+    if-nez v3, :cond_sd_done
+
+    :cond_changed_sd
+    const/4 v0, 0x1
+
+    :cond_sd_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v1
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->tileCaptions:Ljava/util/Map;
+
+    const-string v3, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/widget/TextView;
+
+    if-eqz v2, :cond_changed_usb
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/View;
+
+    if-eqz v3, :cond_changed_usb
+
+    invoke-virtual {v3}, Landroid/view/View;->getVisibility()I
+
+    move-result v3
+
+    if-eqz v1, :cond_usb_absent
+
+    if-nez v3, :cond_changed_usb
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_changed_usb
+
+    invoke-static {v4}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_usb_done
+
+    const-string v6, "\n"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_usb_done
+
+    goto :cond_changed_usb
+
+    :cond_usb_absent
+    if-nez v3, :cond_usb_done
+
+    :cond_changed_usb
+    const/4 v0, 0x1
+
+    :cond_usb_done
+    if-eqz v0, :cond_no_change
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
+
+    if-eqz v1, :cond_no_change
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+
+    :cond_no_change
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :sched_0
+    :try_start_1
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_sched_done
+
+    const-string v7, "extTileRefresh"
+
+    invoke-virtual {v0, v7}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v2, p0
+
+    const/4 v3, 0x0
+
+    const/16 v4, 0x63
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    invoke-direct/range {v1 .. v6}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    const-wide/16 v2, 0xbb8
+
+    invoke-virtual {v0, v1, v7, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;Ljava/lang/Object;J)Z
+
+    :cond_sched_done
+    :try_end_1
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_1
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    goto :sched_0
+
+    :catch_1
+    move-exception v0
 
     return-void
 .end method
@@ -4775,6 +4942,8 @@
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
 
+    if-nez v1, :cond_2
+
     const-string v5, "\u5229\u7528\u53ef\u80fd"
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -4785,6 +4954,10 @@
     const/16 v5, 0x8
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
+
+    const-string v5, "\u5229\u7528\u53ef\u80fd"
+
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     :cond_2
     add-int/lit8 v1, v1, 0x1
@@ -4900,6 +5073,285 @@
     const-string v0, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
 
     return-object v0
+.end method
+
+.method private usbStatsStart(Ljava/io/File;)V
+    .locals 7
+
+    :try_start_0
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v5
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v2, p0
+
+    const/4 v3, 0x0
+
+    const/16 v4, 0x64
+
+    const/4 v6, 0x0
+
+    invoke-direct/range {v1 .. v6}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    new-instance v0, Ljava/lang/Thread;
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    :try_start_1
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "\n\u6570\u3048\u3089\u308c\u307e\u305b\u3093"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_1
+    :try_end_1
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_1
+
+    return-void
+
+    :catch_1
+    move-exception v0
+
+    return-void
+.end method
+
+.method public usbStatsCompute(Ljava/lang/String;)V
+    .locals 13
+
+    :try_start_0
+    if-eqz p1, :cond_ret
+
+    new-instance v0, Ljava/io/File;
+
+    invoke-direct {v0, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->isDirectory()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_fail
+
+    new-instance v1, Ljava/util/ArrayDeque;
+
+    invoke-direct {v1}, Ljava/util/ArrayDeque;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/util/ArrayDeque;->push(Ljava/lang/Object;)V
+
+    const/4 v2, 0x0
+
+    const-wide/16 v3, 0x0
+
+    :goto_loop
+    invoke-virtual {v1}, Ljava/util/ArrayDeque;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_done
+
+    invoke-virtual {v1}, Ljava/util/ArrayDeque;->pop()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/io/File;
+
+    invoke-virtual {v5}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v5
+
+    if-eqz v5, :goto_loop
+
+    array-length v6, v5
+
+    const/4 v7, 0x0
+
+    :goto_files
+    if-ge v7, v6, :goto_loop
+
+    aget-object v8, v5, v7
+
+    if-eqz v8, :cond_next
+
+    invoke-virtual {v8}, Ljava/io/File;->isDirectory()Z
+
+    move-result v9
+
+    if-eqz v9, :cond_file
+
+    invoke-virtual {v1, v8}, Ljava/util/ArrayDeque;->push(Ljava/lang/Object;)V
+
+    goto :cond_next
+
+    :cond_file
+    invoke-virtual {v8}, Ljava/io/File;->isFile()Z
+
+    move-result v9
+
+    if-eqz v9, :cond_next
+
+    add-int/lit8 v2, v2, 0x1
+
+    invoke-virtual {v8}, Ljava/io/File;->length()J
+
+    move-result-wide v9
+
+    add-long/2addr v3, v9
+
+    :cond_next
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_files
+
+    :cond_done
+    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v5
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v5, "\n"
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v5, "\u4ef6 \u30fb "
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-static {v3, v4}, Ljp/melodyfiles/app/AudioUtil;->formatSize(J)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    goto :cond_post
+
+    :cond_fail
+    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v6
+
+    const-string v5, "\n\u6570\u3048\u3089\u308c\u307e\u305b\u3093"
+
+    invoke-virtual {v6, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    :cond_post
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_ret
+
+    new-instance v7, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v8, p0
+
+    const/4 v9, 0x0
+
+    const/16 v10, 0x65
+
+    move-object v11, p1
+
+    move-object v12, v6
+
+    invoke-direct/range {v7 .. v12}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v0, v7}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    :cond_ret
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public usbStatsApply(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 3
+
+    :try_start_0
+    if-eqz p1, :cond_0
+
+    if-eqz p2, :cond_0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string v0, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    invoke-direct {p0, v0, p2}, Ljp/melodyfiles/app/MainActivity;->setTileCaption(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
 .end method
 
 .method private repackHomeTiles()V
@@ -5127,21 +5579,61 @@
     goto :cond_force_apply
 
     :cond_force_usb_name
+    invoke-virtual {v11}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_force_usb_count
+
+    invoke-static {v10}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v10
+
     invoke-virtual {v8}, Ljava/io/File;->getName()Ljava/lang/String;
 
-    move-result-object v8
+    move-result-object v9
 
-    if-eqz v8, :cond_force_usb_title
+    if-eqz v9, :cond_force_usb_count
 
-    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+    const-string v8, "\n"
+
+    invoke-virtual {v9, v8}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v10, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v10
 
     if-nez v10, :cond_force_usb_title
 
-    invoke-virtual {v11, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :cond_force_usb_count
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_force_usb_title
+
+    invoke-virtual {v8}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_force_usb_start
+
+    const-string v10, "\n\u6570\u3048\u3066\u3044\u307e\u3059\u2026"
+
+    invoke-virtual {v9, v10}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v11, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_force_usb_start
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->usbStatsStart(Ljava/io/File;)V
 
     :cond_force_usb_title
+    const/4 v9, 0x0
+
     instance-of v8, v7, Landroid/view/ViewGroup;
 
     if-eqz v8, :cond_force_apply
@@ -48703,6 +49195,32 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
     .line 1305
+    return-void
+.end method
+
+.method protected onPause()V
+    .locals 2
+
+    invoke-super {p0}, Landroid/app/Activity;->onPause()V
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "extTileRefresh"
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
     return-void
 .end method
 

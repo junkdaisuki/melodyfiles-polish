@@ -120,18 +120,50 @@
 .end method
 
 .method public run()V
-    .locals 2
+    .locals 3
 
     :try_start_0
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x63
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_1
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
     invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->extTileRefresh()V
+
+    goto :cond_0
+
+    :cond_1
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x64
+
+    if-ne v0, v1, :cond_2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleId:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->usbStatsCompute(Ljava/lang/String;)V
+
+    goto :cond_0
+
+    :cond_2
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x65
+
+    if-ne v0, v1, :cond_0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleId:Ljava/lang/String;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleName:Ljava/lang/String;
+
+    invoke-virtual {v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->usbStatsApply(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     :try_end_0
