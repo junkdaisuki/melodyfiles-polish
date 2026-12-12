@@ -57,6 +57,31 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
+    const/16 v1, 0x6e
+
+    if-lt v0, v1, :cond_remote_done
+
+    const/16 v1, 0x71
+
+    if-gt v0, v1, :cond_remote_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    move v2, p2
+
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    move-object v4, p1
+
+    invoke-virtual/range {v0 .. v4}, Ljp/melodyfiles/app/MainActivity;->remoteAction(IIILandroid/content/DialogInterface;)V
+
+    return-void
+
+    :cond_remote_done
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
     const/16 v1, 0x69
 
     if-ne v0, v1, :cond_usb_settings_done
