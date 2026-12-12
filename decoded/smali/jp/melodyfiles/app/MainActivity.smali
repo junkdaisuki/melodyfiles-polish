@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.14"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.15"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23873,6 +23873,28 @@
 
     invoke-virtual {v1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v2
+
+    const-string v3, "apk"
+
+    invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {p1}, Ljp/melodyfiles/app/ShareProvider;->uriFor(Ljava/io/File;)Landroid/net/Uri;
+
+    move-result-object v4
+
+    invoke-static {v2, v3, v4}, Landroid/content/ClipData;->newUri(Landroid/content/ContentResolver;Ljava/lang/CharSequence;Landroid/net/Uri;)Landroid/content/ClipData;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->pinInstaller(Landroid/content/Intent;)V
+
     invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catch Landroid/content/ActivityNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
@@ -23931,6 +23953,178 @@
     return-void
 .end method
 
+
+
+.method private pinInstaller(Landroid/content/Intent;)V
+    .locals 8
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    const/high16 v1, 0x20000
+
+    invoke-virtual {v0, p1, v1}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_done
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    :goto_loop
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_pick
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/content/pm/ResolveInfo;
+
+    iget-object v3, v3, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+
+    if-eqz v3, :goto_loop
+
+    iget-object v4, v3, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+
+    if-eqz v4, :goto_loop
+
+    const-string v5, "jp.melodyfiles.app"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :goto_loop
+
+    if-nez v1, :cond_check_installer
+
+    move-object v1, v4
+
+    iget-object v2, v3, Landroid/content/pm/ActivityInfo;->name:Ljava/lang/String;
+
+    :cond_check_installer
+    const-string v5, "packageinstaller"
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-eqz v5, :goto_loop
+
+    iget-object v5, v3, Landroid/content/pm/ActivityInfo;->name:Ljava/lang/String;
+
+    invoke-virtual {p1, v4, v5}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    return-void
+
+    :cond_pick
+    if-eqz v1, :cond_done
+
+    if-eqz v2, :cond_done
+
+    invoke-virtual {p1, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    :cond_done
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private apkIntentForward(Ljava/lang/String;)V
+    .locals 5
+
+    :try_start_0
+    invoke-static {p1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/content/Intent;
+
+    const-string v2, "android.intent.action.VIEW"
+
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v2, "application/vnd.android.package-archive"
+
+    invoke-virtual {v1, v0, v2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
+
+    const v2, 0x10000001
+
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v2
+
+    const-string v3, "apk"
+
+    invoke-static {v2, v3, v0}, Landroid/content/ClipData;->newUri(Landroid/content/ContentResolver;Ljava/lang/CharSequence;Landroid/net/Uri;)Landroid/content/ClipData;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->pinInstaller(Landroid/content/Intent;)V
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->startActivity(Landroid/content/Intent;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "開けませんでした: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+
+    return-void
+.end method
 
 .method private handleApkIntent(Landroid/content/Intent;)V
     .locals 7
@@ -24037,6 +24231,28 @@
     :cond_0
     if-eqz p2, :cond_1
 
+    const-string v0, "content://"
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_forward
+
+    const-string v0, "file://"
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_toast
+
+    :cond_forward
+    invoke-direct {p0, p2}, Ljp/melodyfiles/app/MainActivity;->apkIntentForward(Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_toast
     const/4 v0, 0x1
 
     invoke-static {p0, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -24078,13 +24294,15 @@
 
     if-eqz v2, :cond_fail
 
-    invoke-virtual {p0}, Landroid/content/Context;->getExternalCacheDir()Ljava/io/File;
+    const/4 v3, 0x0
+
+    invoke-virtual {p0, v3}, Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v3
 
     if-nez v3, :cond_dir
 
-    invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+    invoke-virtual {p0}, Landroid/content/Context;->getExternalCacheDir()Ljava/io/File;
 
     move-result-object v3
 
@@ -24177,6 +24395,31 @@
 
     if-lez v0, :cond_fail
 
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageManager;->getPackageArchiveInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object v0
+
+    if-nez v0, :cond_archive_ok
+
+    const/4 v0, 0x0
+
+    const-string v1, "APKファイルではありません"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->apkIntentPost(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_ret
+
+    :cond_archive_ok
     invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v0
@@ -24190,7 +24433,7 @@
     :cond_fail
     const/4 v0, 0x0
 
-    const-string v1, "\u958b\u3051\u307e\u305b\u3093\u3067\u3057\u305f"
+    move-object v1, p1
 
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->apkIntentPost(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -24206,7 +24449,7 @@
     :try_start_1
     const/4 v0, 0x0
 
-    const-string v1, "\u958b\u3051\u307e\u305b\u3093\u3067\u3057\u305f"
+    move-object v1, p1
 
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->apkIntentPost(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_1
