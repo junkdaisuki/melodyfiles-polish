@@ -5293,3 +5293,23 @@
 - ビルド: MelodyFiles_3.2_polish-v131.5.apk（200,909 bytes、SHA-256 7146bebb24193a0c118e1f390fbe292fd1f98b1771d09897150004a24439bc96）。上限 5MB 内。上書き元は v131.4。不具合時は v131.3 が正常版（実機確認済）。
 - 実機確認ポイント: アプリが起動するか。USBメモリーを挿すとUSBストレージのタイルが出て、SDカードのタイルが出ないか。パネルの場所タブでもUSBストレージとして出るか。タイルを押して中身が開けるか。SDカードだけの時はSDカードとして出るか。両方挿した時は両方のタイルが出るか。抜くと消えるか。設定画面のバージョン行が「v131.5」になっているか。
 - 実行回数カウンタ: 246 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約196KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+
+## 実行247（2026-12-12）: USB媒体の拾い直しと接続入口 → v131.6
+- 版数: 修正のみのため v131.6。POLISH_VERSION は恒常ルールに従い "v131.6" へ更新した。バージョン記録は従来形式（版数・実行番号・日付・変更概要・差分詳細・APK名／サイズ／SHA-256・上書き元・実機確認状況）を本エントリでも踏襲する。
+- 経緯: 実機確認済みは v131.3 のまま。USBメモリーを挿しても SDカードとUSBストレージのどちらのタイルも出ない形を、認識経路から見直す。
+- 変更内容:
+  - 媒体の収集で、フォルダとして読めるかどうか（isDirectory）で除外していた判定を3か所とも外した。対象は StorageVolume の媒体フォルダ、外部ファイルフォルダから導いた媒体ルート、/storage 配下の走査。権限の状態で読めないと判定される媒体も、接続状態が mounted／mounted_ro であれば拾う。/storage 走査では emulated／self に加えて sdcard0 も除外する。
+  - 画面へ戻った時（onResume）と新しいインテントを受けた時（onNewIntent）に、タイル表示の付け直しを即時と1.5秒後・4秒後の遅延でも行う形にした。接続直後は媒体の準備が終わっておらず判定に間に合わない場合があるため、戻ってから少し待つ間に付け直される。遅延の受け口は既存の ExtDeleteListener（action 99）に Runnable を足した形で、新規クラスは作っていない。全体を例外ハンドラで受け止める。
+  - USB機器の接続を受け取る入口を足した。MainActivity に USB_DEVICE_ATTACHED の intent-filter と device_filter の meta-data（res/xml/usb_device_filter.xml、全機器対象）を追加した。接続時にこのアプリが選ばれる／開かれる場合があり、開いた時点でタイル表示が付け直される。ほかのアプリが既定で起動する設定になっている場合、その起動自体はこのアプリ側では止められない。既定アプリの変更は端末側の設定による。
+  - 本物のSDカードは従来通り SDカードとして出る。抜いた時は媒体一覧から消えるため従来通りタイルも消える。
+  - 最小限の差し込み。構築コードには触れていない。新規クラスは無し。Material は入れていない。
+- 差分詳細:
+  - UsbRoots.smali: collect の3か所の isDirectory 除外を削除し、/storage 走査へ sdcard0 の除外を追加。振り分け（pickRoot／hasUsbMassStorage）は無変更。
+  - MainActivity.smali: POLISH_VERSION 行（"v131.5" → "v131.6"）、新規メソッド extTileRefresh（橋渡し）と scheduleExtTileRefresh（1.5秒後・4秒後の付け直し予約、例外を受け止める）を追加、onResume と onNewIntent へ付け直しと予約の呼び出しを追加。構築コードは無変更。
+  - MainActivity$ExtDeleteListener.smali: Runnable の実装を追加し、run（action 99 の時だけ extTileRefresh を呼ぶ、例外を受け止める）を追加。
+  - AndroidManifest.xml: MainActivity へ USB_DEVICE_ATTACHED の intent-filter と meta-data を追加。res/xml/usb_device_filter.xml を新規追加し、public.xml へ xml 型の項目（0x7f030000）を追加。カスタムアイコンは本ビルドにも入れていない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v131.5 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v131.6 と v131.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、AndroidManifest.xml、res/values/public.xml、res/xml/usb_device_filter.xml（新規）、MainActivity.smali、MainActivity$ExtDeleteListener.smali、UsbRoots.smali のみ。実機での表示は未確認。
+- ビルド: MelodyFiles_3.2_polish-v131.6.apk（200,984 bytes、SHA-256 daff7763da01c71cccca9f38b30f407de97231c8a24910841bbc80a5b3f2b7f5）。上限 5MB 内。上書き元は v131.5。不具合時は v131.3 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。USBメモリーを挿して画面へ戻るとUSBストレージのタイルが出るか（数秒待つ場合がある）。パネルの場所タブにも出るか。タイルを押して中身が開けるか。SDカードだけの時はSDカードとして出るか。抜くと消えるか。設定画面のバージョン行が「v131.6」になっているか。
+- 実行回数カウンタ: 247 / 256。フェーズ進捗: P0 完了、P1 完了、P2 進行中、P3 完了、P4 完了、P5 進行中（実装分は完了）、P6 完了、P7 完了、P8 未着手（8/9）。容量は約196KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行247分）: 送信前にリモート head を確認したところ、同期記録の最新 8d912eea94bc29139097819f994491790b3b880f の後に履歴の日本語化と記録内のコミット番号更新が入り、head は cbfd123a3cd552e9a3fc406e55114517d1718af2 になっていた。WORKLOG.md／CHANGELOG.md／VERSIONS.md のリモート内容がローカルと異なるため、記録ファイルは上書きせず、今回変更したソース6件（AndroidManifest.xml、public.xml、usb_device_filter.xml、MainActivity.smali、MainActivity$ExtDeleteListener.smali、UsbRoots.smali）だけを送信した。新 head は 20ee2263c985306804ab13d25e96fd6f956cc9c1。同期記録は211件目として追記した。記録ファイルの突き合わせは次回以降に行う。
