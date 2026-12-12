@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4606,6 +4606,18 @@
     const v1, -0x555556
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHintTextColor(I)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    instance-of v1, v2, Landroid/graphics/drawable/GradientDrawable;
+
+    if-nez v1, :cond_0
+
+    instance-of v1, v2, Landroid/graphics/drawable/ColorDrawable;
+
+    if-nez v1, :cond_0
 
     const v1, -0x111112
 
