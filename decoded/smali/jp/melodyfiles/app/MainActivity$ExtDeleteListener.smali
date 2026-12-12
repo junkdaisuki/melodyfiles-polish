@@ -6,6 +6,7 @@
 .implements Landroid/view/View$OnLongClickListener;
 .implements Ljava/lang/Runnable;
 .implements Landroid/content/DialogInterface$OnClickListener;
+.implements Landroid/widget/AdapterView$OnItemLongClickListener;
 
 
 # annotations
@@ -155,6 +156,34 @@
 
     :cond_2
     return-void
+.end method
+
+
+.method public onItemLongClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)Z
+    .locals 3
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x7a
+
+    if-ne v0, v1, :cond_0
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    if-ge p3, v0, :cond_0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0, p3}, Ljp/melodyfiles/app/MainActivity;->remoteListLongPress(I)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
 .end method
 
 .method public onLongClick(Landroid/view/View;)Z

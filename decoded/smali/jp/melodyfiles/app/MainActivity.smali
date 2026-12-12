@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -39174,6 +39174,10 @@
     .line 646
     const/16 v0, 0x3c
 
+    const v5, 0x888205
+
+    int-to-long v5, v5
+
     invoke-static {v8, v0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
 
     .line 647
@@ -58923,6 +58927,34 @@
     return-void
 .end method
 
+.method public remoteListLongPress(I)V
+    .locals 1
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_0
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->remoteItemMenu(I)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    :goto_0
+    return-void
+.end method
+
 .method public remoteShowDialog()V
     .locals 10
 
@@ -59091,6 +59123,8 @@
 
     .line 75
     :cond_5
+    move v9, v1
+
     const-string v0, "\uff0b \u63a5\u7d9a\u5148\u3092\u8ffd\u52a0"
 
     aput-object v0, v2, v1
@@ -59136,8 +59170,34 @@
 
     move-result-object v0
 
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
+
     .line 82
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteStyle(Landroid/app/AlertDialog;)V
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_remote_long_done
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v4, p0
+
+    move v5, v9
+
+    const/16 v6, 0x7a
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    invoke-direct/range {v3 .. v8}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v2, v3}, Landroid/widget/ListView;->setOnItemLongClickListener(Landroid/widget/AdapterView$OnItemLongClickListener;)V
+
+    :cond_remote_long_done
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
