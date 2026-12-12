@@ -93,11 +93,19 @@
 
     .line 32
     :cond_0
-    const-string v4, "mounted"
-
     invoke-virtual {v3}, Landroid/os/storage/StorageVolume;->getState()Ljava/lang/String;
 
     move-result-object v5
+
+    const-string v4, "mounted"
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_1
+
+    const-string v4, "mounted_ro"
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -340,12 +348,6 @@
 
     if-eqz v5, :cond_a
 
-    invoke-virtual {v4}, Ljava/io/File;->canRead()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_a
-
     invoke-virtual {v4, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v5
@@ -487,10 +489,12 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-nez v4, :cond_1
 
-    .line 114
-    const/4 v3, 0x1
+    if-nez v3, :cond_1
+
+    add-int/lit8 v3, v2, 0x1
+
 
     .line 108
     :cond_1
@@ -500,13 +504,9 @@
 
     .line 117
     :cond_2
-    if-nez v3, :cond_3
+    if-eqz v3, :cond_3
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_3
+    add-int/lit8 p0, v3, -0x1
 
     .line 118
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -594,10 +594,12 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-nez v4, :cond_1
 
-    .line 135
-    const/4 v3, 0x1
+    if-nez v3, :cond_1
+
+    add-int/lit8 v3, v2, 0x1
+
 
     .line 129
     :cond_1
@@ -607,13 +609,9 @@
 
     .line 138
     :cond_2
-    if-nez v3, :cond_3
+    if-eqz v3, :cond_3
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_3
+    add-int/lit8 p0, v3, -0x1
 
     .line 139
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;

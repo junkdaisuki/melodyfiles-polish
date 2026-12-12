@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -48489,6 +48489,8 @@
 
     .line 1307
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePermBar()V
 
