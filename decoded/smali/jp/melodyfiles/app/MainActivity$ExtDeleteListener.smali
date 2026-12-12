@@ -206,21 +206,6 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
-    const/16 v1, 0x82
-
-    if-ne v0, v1, :cond_remote_tap_done
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
-
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
-
-    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteTap(I)V
-
-    return-void
-
-    :cond_remote_tap_done
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
-
     const/16 v1, 0x81
 
     if-ne v0, v1, :cond_0
@@ -305,27 +290,8 @@
 .end method
 
 .method public onLongClick(Landroid/view/View;)Z
-    .locals 3
+    .locals 2
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
-
-    const/16 v1, 0x83
-
-    if-ne v0, v1, :cond_remote_row_done
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
-
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
-
-    const/4 v2, 0x2
-
-    invoke-virtual {v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->remoteFileAction(II)V
-
-    const/4 v0, 0x1
-
-    return v0
-
-    :cond_remote_row_done
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x68
