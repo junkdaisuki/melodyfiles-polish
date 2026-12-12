@@ -56,6 +56,14 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 5
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+    const/16 v1, 0x7d
+    if-ne v0, v1, :cond_dl_cancel_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteDownloadCancel(I)V
+    return-void
+    :cond_dl_cancel_done
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
     const/16 v1, 0x72
     if-lt v0, v1, :cond_browse_done
     const/16 v1, 0x77
@@ -219,6 +227,22 @@
     .locals 3
 
     :try_start_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+    const/16 v1, 0x7b
+    if-ne v0, v1, :cond_dl_compute_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteDownloadCompute(I)V
+    goto :cond_0
+    :cond_dl_compute_done
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+    const/16 v1, 0x7c
+    if-ne v0, v1, :cond_dl_apply_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteDownloadApply(I)V
+    goto :cond_0
+    :cond_dl_apply_done
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
     const/16 v1, 0x78
     if-ne v0, v1, :cond_browse_compute_done
