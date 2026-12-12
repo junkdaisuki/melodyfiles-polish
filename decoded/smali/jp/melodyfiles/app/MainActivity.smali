@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -39279,6 +39279,8 @@
 
     .line 565
     :goto_a
+    const/16 v21, 0x0
+
     const v9, 0x20888215
 
     .line 566
@@ -39774,7 +39776,7 @@
 
     move-result-object v0
 
-    iput-object v0, v1, Ljp/melodyfiles/app/MainActivity;->remoteSmbSignKey:[B
+    move-object/from16 v21, v0
 
     .line 626
     :cond_1b
@@ -40019,6 +40021,10 @@
     .line 658
     :cond_1d
     :goto_11
+    move-object/from16 v0, v21
+
+    iput-object v0, v1, Ljp/melodyfiles/app/MainActivity;->remoteSmbSignKey:[B
+
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
