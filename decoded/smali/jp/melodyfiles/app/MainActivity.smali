@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -39368,112 +39368,6 @@
 
     .line 577
     :cond_11
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v4, v1, Ljp/melodyfiles/app/MainActivity;->remoteBrowseError:Ljava/lang/String;
-
-    if-eqz v4, :cond_diag1_skip
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_diag1_skip
-    const-string v4, "\n\u5fdc\u7b541: \u9577\u3055"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    array-length v4, v9
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    array-length v4, v9
-
-    const/16 v10, 0x48
-
-    if-lt v4, v10, :cond_diag1_done
-
-    const-string v4, " \u547d\u4ee4"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0xc
-
-    invoke-static {v9, v4}, Ljp/melodyfiles/app/MainActivity;->get16([BI)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, " \u65d7"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x10
-
-    invoke-static {v9, v4}, Ljp/melodyfiles/app/MainActivity;->get32([BI)J
-
-    move-result-wide v10
-
-    invoke-virtual {v3, v10, v11}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    const-string v4, " \u30bb\u30c3\u30b7\u30e7\u30f3"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x28
-
-    invoke-static {v9, v4}, Ljp/melodyfiles/app/MainActivity;->get64([BI)J
-
-    move-result-wide v10
-
-    const-wide/16 v12, 0x0
-
-    cmp-long v4, v10, v12
-
-    if-eqz v4, :cond_diag1_sess0
-
-    const/4 v4, 0x1
-
-    goto :goto_diag1_sess
-
-    :cond_diag1_sess0
-    const/4 v4, 0x0
-
-    :goto_diag1_sess
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, " \u5b89\u5168\u6b04"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x44
-
-    invoke-static {v9, v4}, Ljp/melodyfiles/app/MainActivity;->get16([BI)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, "/"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x46
-
-    invoke-static {v9, v4}, Ljp/melodyfiles/app/MainActivity;->get16([BI)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    :cond_diag1_done
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    iput-object v4, v1, Ljp/melodyfiles/app/MainActivity;->remoteBrowseError:Ljava/lang/String;
-
     new-instance v0, Ljava/lang/Exception;
 
     const-string v2, "\u8a8d\u8a3c\uff08\u6700\u521d\u306e\u5fdc\u7b54\uff09"
@@ -40088,35 +39982,6 @@
     int-to-long v5, v5
 
     invoke-static {v8, v0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
-
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v9, v1, Ljp/melodyfiles/app/MainActivity;->remoteBrowseError:Ljava/lang/String;
-
-    if-eqz v9, :cond_diag3_skip
-
-    invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_diag3_skip
-    const-string v9, "\n\u9001\u4fe1: \u8a8d\u8a3c\u5fdc\u7b54"
-
-    invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    array-length v9, v8
-
-    invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v9, "\u5b57"
-
-    invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v9
-
-    iput-object v9, v1, Ljp/melodyfiles/app/MainActivity;->remoteBrowseError:Ljava/lang/String;
 
     .line 647
     move-object v0, v8
@@ -41038,112 +40903,6 @@
 
     .line 650
     :cond_2d
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v4, v1, Ljp/melodyfiles/app/MainActivity;->remoteBrowseError:Ljava/lang/String;
-
-    if-eqz v4, :cond_diag2_skip
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_diag2_skip
-    const-string v4, "\n\u5fdc\u7b542: \u9577\u3055"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    array-length v4, v0
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    array-length v4, v0
-
-    const/16 v7, 0x48
-
-    if-lt v4, v7, :cond_diag2_done
-
-    const-string v4, " \u547d\u4ee4"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0xc
-
-    invoke-static {v0, v4}, Ljp/melodyfiles/app/MainActivity;->get16([BI)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, " \u65d7"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x10
-
-    invoke-static {v0, v4}, Ljp/melodyfiles/app/MainActivity;->get32([BI)J
-
-    move-result-wide v7
-
-    invoke-virtual {v3, v7, v8}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    const-string v4, " \u30bb\u30c3\u30b7\u30e7\u30f3"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x28
-
-    invoke-static {v0, v4}, Ljp/melodyfiles/app/MainActivity;->get64([BI)J
-
-    move-result-wide v7
-
-    const-wide/16 v9, 0x0
-
-    cmp-long v4, v7, v9
-
-    if-eqz v4, :cond_diag2_sess0
-
-    const/4 v4, 0x1
-
-    goto :goto_diag2_sess
-
-    :cond_diag2_sess0
-    const/4 v4, 0x0
-
-    :goto_diag2_sess
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, " \u5b89\u5168\u6b04"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x44
-
-    invoke-static {v0, v4}, Ljp/melodyfiles/app/MainActivity;->get16([BI)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, "/"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x46
-
-    invoke-static {v0, v4}, Ljp/melodyfiles/app/MainActivity;->get16([BI)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    :cond_diag2_done
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    iput-object v4, v1, Ljp/melodyfiles/app/MainActivity;->remoteBrowseError:Ljava/lang/String;
-
     const/4 v0, 0x0
 
     iput-object v0, v1, Ljp/melodyfiles/app/MainActivity;->remoteSmbSignKey:[B
@@ -59812,39 +59571,9 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v4, "\u5b57 \u30d5\u30a9\u30eb\u30c0"
+    const-string v4, "\u5b57"
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v10}, Ljava/lang/String;->length()I
-
-    move-result v4
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, "\u5b57 \u533a\u5207\u308a"
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x5c
-
-    invoke-virtual {v8, v4}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v4
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, "/"
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v4, 0x40
-
-    invoke-virtual {v8, v4}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v4
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -60010,9 +59739,9 @@
 
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseError:Ljava/lang/String;
 
-    if-eqz v2, :cond_diag_done
+    if-eqz v2, :cond_6
 
-    if-eqz v0, :cond_diag_done
+    if-eqz v0, :cond_6
 
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -60026,20 +59755,20 @@
 
     move-result-object v0
 
-    :cond_diag_done
     .line 271
-    if-eqz v0, :cond_6
+    :cond_6
+    if-eqz v0, :cond_7
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v2
 
-    if-nez v2, :cond_7
-
-    :cond_6
-    const-string v0, "\u63a5\u7d9a\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f"
+    if-nez v2, :cond_8
 
     :cond_7
+    const-string v0, "\u63a5\u7d9a\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f"
+
+    :cond_8
     move-object v4, v1
 
     move-object v1, v0
@@ -60048,12 +59777,12 @@
     :goto_9
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseGen:I
 
-    if-eq p1, v0, :cond_8
+    if-eq p1, v0, :cond_9
 
     return-void
 
     .line 274
-    :cond_8
+    :cond_9
     iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseTitle:Ljava/lang/String;
 
     .line 275
