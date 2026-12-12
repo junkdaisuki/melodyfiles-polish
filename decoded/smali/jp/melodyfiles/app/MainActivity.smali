@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.14"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -40216,6 +40216,13 @@
 
     add-int/lit8 v5, v5, 0x38
 
+    array-length v3, v0
+
+    if-nez v3, :cond_33
+
+    add-int/lit8 v5, v5, 0x1
+
+    :cond_33
     invoke-direct {v1, v2, v5}, Ljp/melodyfiles/app/MainActivity;->smbHeader(II)[B
 
     move-result-object v2
@@ -40267,6 +40274,13 @@
 
     const-wide/16 v10, 0x21
 
+    iget-object v3, v1, Ljp/melodyfiles/app/MainActivity;->remoteDlOut:Ljava/io/File;
+
+    if-eqz v3, :cond_34
+
+    const/16 v10, 0x60
+
+    :cond_34
     invoke-static {v2, v5, v10, v11}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
 
     .line 679
