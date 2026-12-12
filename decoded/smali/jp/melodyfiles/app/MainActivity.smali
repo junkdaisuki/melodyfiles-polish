@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -5022,6 +5022,8 @@
     goto :goto_2
 
     :cond_8
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->installUsbTileLongPress()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->repackHomeTiles()V
 
     :try_end_0
@@ -7051,11 +7053,21 @@
 
     move-result v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_usb_root_seg
 
     invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v3
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_usb_seg_name_done
+
+    move-object v3, v4
+
+    :cond_usb_seg_name_done
 
     if-eqz v3, :cond_0
 
@@ -7087,6 +7099,21 @@
     if-ge v3, v4, :cond_1
 
     goto :goto_0
+
+    :cond_usb_root_seg
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_1
+
+    const/4 v4, 0x0
+
+    invoke-interface {v0, v4, v3}, Ljava/util/List;->add(ILjava/lang/Object;)V
+
+    const/4 v4, 0x0
+
+    invoke-interface {v1, v4, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
     :cond_1
     new-instance v5, Landroid/text/SpannableStringBuilder;
@@ -7505,11 +7532,21 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_usb_root_seg
 
     invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v2
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_usb_seg_name_done
+
+    move-object v2, v3
+
+    :cond_usb_seg_name_done
 
     if-eqz v2, :cond_0
 
@@ -7537,6 +7574,17 @@
     if-ge v2, v3, :cond_1
 
     goto :goto_0
+
+    :cond_usb_root_seg
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_1
+
+    const/4 v3, 0x0
+
+    invoke-interface {v0, v3, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
     :cond_1
     new-instance v1, Ljava/lang/StringBuilder;
@@ -23740,6 +23788,527 @@
     return-void
 .end method
 
+
+.method private handleApkIntent(Landroid/content/Intent;)V
+    .locals 7
+
+    :try_start_0
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "android.intent.action.VIEW"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p1}, Landroid/content/Intent;->getData()Landroid/net/Uri;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v2, p0
+
+    const/4 v3, 0x0
+
+    const/16 v4, 0x66
+
+    const/4 v6, 0x0
+
+    invoke-direct/range {v1 .. v6}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    new-instance v0, Ljava/lang/Thread;
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private apkIntentPost(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 6
+
+    :try_start_0
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v1, p0
+
+    const/4 v2, 0x0
+
+    const/16 v3, 0x67
+
+    move-object v4, p1
+
+    move-object v5, p2
+
+    invoke-direct/range {v0 .. v5}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public apkIntentApply(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 3
+
+    :try_start_0
+    if-eqz p1, :cond_0
+
+    new-instance v0, Ljava/io/File;
+
+    invoke-direct {v0, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openApk(Ljava/io/File;)V
+
+    goto :goto_0
+
+    :cond_0
+    if-eqz p2, :cond_1
+
+    const/4 v0, 0x1
+
+    invoke-static {p0, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    :cond_1
+    :goto_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public apkIntentCompute(Ljava/lang/String;)V
+    .locals 12
+
+    :try_start_0
+    if-eqz p1, :cond_fail
+
+    invoke-static {p1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_fail
+
+    invoke-virtual {p0}, Landroid/content/Context;->getExternalCacheDir()Ljava/io/File;
+
+    move-result-object v3
+
+    if-nez v3, :cond_dir
+
+    invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+
+    move-result-object v3
+
+    :cond_dir
+    invoke-virtual {v3}, Ljava/io/File;->mkdirs()Z
+
+    new-instance v4, Ljava/io/File;
+
+    const-string v5, "install.apk"
+
+    invoke-direct {v4, v3, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    new-instance v5, Ljava/io/FileOutputStream;
+
+    invoke-direct {v5, v4}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    const/16 v6, 0x2000
+
+    new-array v6, v6, [B
+
+    const/4 v7, 0x1
+
+    const-wide/16 v8, 0x0
+
+    :goto_loop
+    invoke-virtual {v2, v6}, Ljava/io/InputStream;->read([B)I
+
+    move-result v10
+
+    if-ltz v10, :cond_done
+
+    if-eqz v10, :goto_loop
+
+    if-eqz v7, :cond_write
+
+    const/4 v7, 0x0
+
+    const/4 v11, 0x2
+
+    if-lt v10, v11, :cond_not_apk
+
+    const/4 v11, 0x0
+
+    aget-byte v11, v6, v11
+
+    const/16 v0, 0x50
+
+    if-ne v11, v0, :cond_not_apk
+
+    const/4 v11, 0x1
+
+    aget-byte v11, v6, v11
+
+    const/16 v0, 0x4b
+
+    if-ne v11, v0, :cond_not_apk
+
+    :cond_write
+    const/4 v11, 0x0
+
+    invoke-virtual {v5, v6, v11, v10}, Ljava/io/FileOutputStream;->write([BII)V
+
+    int-to-long v10, v10
+
+    add-long/2addr v8, v10
+
+    goto :goto_loop
+
+    :cond_not_apk
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+
+    invoke-virtual {v5}, Ljava/io/FileOutputStream;->close()V
+
+    const/4 v0, 0x0
+
+    const-string v1, "APK\u30d5\u30a1\u30a4\u30eb\u3067\u306f\u3042\u308a\u307e\u305b\u3093"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->apkIntentPost(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_ret
+
+    :cond_done
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+
+    invoke-virtual {v5}, Ljava/io/FileOutputStream;->close()V
+
+    const-wide/16 v0, 0x0
+
+    cmp-long v0, v8, v0
+
+    if-lez v0, :cond_fail
+
+    invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->apkIntentPost(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_ret
+
+    :cond_fail
+    const/4 v0, 0x0
+
+    const-string v1, "\u958b\u3051\u307e\u305b\u3093\u3067\u3057\u305f"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->apkIntentPost(Ljava/lang/String;Ljava/lang/String;)V
+
+    :goto_ret
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    :try_start_1
+    const/4 v0, 0x0
+
+    const-string v1, "\u958b\u3051\u307e\u305b\u3093\u3067\u3057\u305f"
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->apkIntentPost(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_1
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_1
+
+    return-void
+
+    :catch_1
+    move-exception v0
+
+    return-void
+.end method
+
+
+.method private installUsbLongPress(Landroid/view/View;)V
+    .locals 6
+
+    :try_start_0
+    if-eqz p1, :cond_0
+
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v1, p0
+
+    const/4 v2, 0x0
+
+    const/16 v3, 0x68
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-direct/range {v0 .. v5}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setLongClickable(Z)V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private installUsbTileLongPress()V
+    .locals 4
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->tileCaptions:Ljava/util/Map;
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->installUsbLongPress(Landroid/view/View;)V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public usbStorageMenu()V
+    .locals 8
+
+    :try_start_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbDisplayName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    const/4 v0, 0x1
+
+    new-array v0, v0, [Ljava/lang/CharSequence;
+
+    const/4 v2, 0x0
+
+    const-string v3, "\u8a2d\u5b9a"
+
+    aput-object v3, v0, v2
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v3, p0
+
+    const/4 v4, 0x0
+
+    const/16 v5, 0x69
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-direct/range {v2 .. v7}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public openUsbStorageSettings()V
+    .locals 4
+
+    :try_start_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.settings.INTERNAL_STORAGE_SETTINGS"
+
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "volume_uuid"
+
+    invoke-virtual {v0, v2, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    :cond_0
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    :try_start_1
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.settings.MEMORY_CARD_SETTINGS"
+
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :try_end_1
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_1
+
+    return-void
+
+    :catch_1
+    move-exception v0
+
+    :try_start_2
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.settings.SETTINGS"
+
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :try_end_2
+    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_2} :catch_2
+
+    return-void
+
+    :catch_2
+    move-exception v0
+
+    :try_start_3
+    const-string v0, "\u8a2d\u5b9a\u753b\u9762\u3092\u958b\u3051\u307e\u305b\u3093\u3067\u3057\u305f"
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :try_end_3
+    .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_3} :catch_3
+
+    return-void
+
+    :catch_3
+    move-exception v0
+
+    return-void
+.end method
+
 .method private openAppSettings(I)V
     .locals 3
 
@@ -26112,6 +26681,8 @@
     invoke-direct {p0, v1, v5, v6}, Ljp/melodyfiles/app/MainActivity;->drawerRow(Ljava/lang/String;IZ)Landroid/widget/TextView;
 
     move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->installUsbLongPress(Landroid/view/View;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -48879,6 +49450,12 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->handleApkIntent(Landroid/content/Intent;)V
+
     .line 279
     return-void
 .end method
@@ -49129,6 +49706,8 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleExtTileRefresh()V
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->handleApkIntent(Landroid/content/Intent;)V
 
     if-nez p1, :cond_0
 

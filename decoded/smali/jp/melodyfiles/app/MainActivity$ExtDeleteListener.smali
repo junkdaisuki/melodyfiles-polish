@@ -57,6 +57,19 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
+    const/16 v1, 0x69
+
+    if-ne v0, v1, :cond_usb_settings_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->openUsbStorageSettings()V
+
+    return-void
+
+    :cond_usb_settings_done
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
     const/4 v1, 0x3
 
     if-lt v0, v1, :cond_0
@@ -108,6 +121,21 @@
 .method public onLongClick(Landroid/view/View;)Z
     .locals 2
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x68
+
+    if-ne v0, v1, :cond_usb_menu_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->usbStorageMenu()V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_usb_menu_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
     iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
@@ -151,6 +179,38 @@
     goto :cond_0
 
     :cond_2
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x66
+
+    if-ne v0, v1, :cond_3
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleId:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->apkIntentCompute(Ljava/lang/String;)V
+
+    goto :cond_0
+
+    :cond_3
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x67
+
+    if-ne v0, v1, :cond_4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleId:Ljava/lang/String;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleName:Ljava/lang/String;
+
+    invoke-virtual {v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->apkIntentApply(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :cond_0
+
+    :cond_4
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x65
