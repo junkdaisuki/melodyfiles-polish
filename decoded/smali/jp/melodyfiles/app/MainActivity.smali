@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v135"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.10"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -29382,12 +29382,12 @@
     .line 206
     if-ltz v0, :cond_2
 
-    const-string v1, "\u4fdd\u5b58\u6e08\u307f\u306e\u5834\u5408\u306f\u7a7a\u6b04\u3067\u4fdd\u6301"
+    const-string v1, "\u4fdd\u5b58\u6e08\u307f\u306f\u7a7a\u6b04\u3067\u4fdd\u6301\uff08PIN\u4e0d\u53ef\uff09"
 
     goto :goto_1
 
     :cond_2
-    const-string v1, "\u7a7a\u6b04\u3067\u3082\u53ef"
+    const-string v1, "\u30a2\u30ab\u30a6\u30f3\u30c8\u306e\u30d1\u30b9\u30ef\u30fc\u30c9\uff08PIN\u4e0d\u53ef\uff09"
 
     :goto_1
     move-object v5, v1
@@ -38567,6 +38567,12 @@
 
     cmp-long v2, p0, v0
 
+    if-eqz v2, :cond_6
+
+    const-wide v0, 0xc000000dL
+
+    cmp-long v2, p0, v0
+
     if-nez v2, :cond_0
 
     goto/16 :goto_2
@@ -39498,7 +39504,7 @@
     const v9, 0x20888215
 
     .line 566
-    const/16 v11, 0x20
+    const/16 v11, 0x28
 
     new-array v11, v11, [B
 
@@ -39530,6 +39536,22 @@
     const/16 v14, 0xc
 
     int-to-long v5, v9
+
+    invoke-static {v11, v14, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const/16 v14, 0x20
+
+    const v5, 0x4a61000a
+
+    int-to-long v5, v5
+
+    invoke-static {v11, v14, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const/16 v14, 0x24
+
+    const v5, 0xf000000
+
+    int-to-long v5, v5
 
     invoke-static {v11, v14, v5, v6}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
 
