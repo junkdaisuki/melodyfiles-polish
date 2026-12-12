@@ -1454,6 +1454,9 @@
     .line 3152
     invoke-virtual {v7, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    invoke-virtual {v10, v9}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+
     .line 3153
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -1904,6 +1907,10 @@
     .line 3180
     :goto_11
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    move/from16 v11, p1
+
+    invoke-virtual {v9, v10, v11}, Ljp/melodyfiles/app/MainActivity;->searchResultDecor(Landroid/widget/TextView;I)V
 
     invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$2300(Ljp/melodyfiles/app/MainActivity;)Z
 
