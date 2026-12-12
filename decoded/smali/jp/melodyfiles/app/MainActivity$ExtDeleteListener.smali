@@ -54,6 +54,20 @@
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 5
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+    const/16 v1, 0x72
+    if-lt v0, v1, :cond_browse_done
+    const/16 v1, 0x77
+    if-gt v0, v1, :cond_browse_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+    move v2, p2
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+    move-object v4, p1
+    invoke-virtual/range {v0 .. v4}, Ljp/melodyfiles/app/MainActivity;->remoteBrowseAction(IIILandroid/content/DialogInterface;)V
+    return-void
+    :cond_browse_done
+
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
@@ -176,6 +190,23 @@
     .locals 3
 
     :try_start_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+    const/16 v1, 0x78
+    if-ne v0, v1, :cond_browse_compute_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteBrowseCompute(I)V
+    goto :cond_0
+    :cond_browse_compute_done
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+    const/16 v1, 0x79
+    if-ne v0, v1, :cond_browse_apply_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteBrowseApply(I)V
+    goto :cond_0
+    :cond_browse_apply_done
+
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x63
