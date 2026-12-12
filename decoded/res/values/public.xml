@@ -51,5 +51,6 @@
     <public type="drawable" name="ic_notif_repeat_off" id="0x7f02002f" />
     <public type="drawable" name="ic_notif_repeat_all" id="0x7f020030" />
     <public type="drawable" name="ic_notif_repeat_one" id="0x7f020031" />
+    <public type="drawable" name="ic_tile_remote" id="0x7f020032" />
     <public type="xml" name="usb_device_filter" id="0x7f030000" />
 </resources>

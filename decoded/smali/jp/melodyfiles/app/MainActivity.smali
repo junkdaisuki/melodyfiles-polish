@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v133"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.1"
 .field private remoteBrowseIndex:I
 
 .field private remoteBrowseGen:I
@@ -53440,15 +53440,7 @@
 
     invoke-virtual {v0, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    .line 78
-    if-nez v1, :cond_6
-
-    const-string v1, "SMB\u306e\u63a5\u7d9a\u5148\u306f\u307e\u3060\u3042\u308a\u307e\u305b\u3093\u3002\n\uff0b \u63a5\u7d9a\u5148\u3092\u8ffd\u52a0\u304b\u3089\u767b\u9332\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
-
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
     .line 79
-    :cond_6
     new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
 
     const/4 v5, -0x1
@@ -58378,73 +58370,35 @@
 
     .line 88
     :cond_8f
-    const/high16 v5, 0x41500000    # 13.0f
+    new-instance v5, Landroid/widget/ImageView;
 
-    const/4 v6, -0x1
+    invoke-direct {v5, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    invoke-direct {p0, v0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
-
-    move-result-object v5
-
-    .line 89
-    const/16 v7, 0x11
-
-    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 90
-    invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v8
-
-    const/4 v9, 0x0
-
-    if-lez v8, :cond_ca
-
-    .line 91
-    invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v8
 
-    .line 92
-    invoke-virtual {v8}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+    const-string v9, "ic_tile_remote"
 
-    move-result-object v10
+    const-string v10, "drawable"
 
-    .line 93
-    if-eqz v10, :cond_bd
-
-    invoke-virtual {v10}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v11
 
-    if-eqz v11, :cond_bd
-
-    invoke-virtual {v10}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
-
-    move-result-object v10
-
-    invoke-virtual {v10}, Landroid/graphics/drawable/Drawable$ConstantState;->newDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v10
-
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 94
-    :cond_bd
-    instance-of v10, v8, Landroid/widget/TextView;
-
-    if-eqz v10, :cond_ca
-
-    check-cast v8, Landroid/widget/TextView;
-
-    invoke-virtual {v8}, Landroid/widget/TextView;->getCurrentTextColor()I
+    invoke-virtual {v8, v9, v10, v11}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v8
 
-    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextColor(I)V
+    if-eqz v8, :cond_ca
 
-    .line 96
+    invoke-virtual {v5, v8}, Landroid/widget/ImageView;->setImageResource(I)V
+
     :cond_ca
+    const/16 v7, 0x11
+
+    const/4 v9, 0x0
+
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v10, 0x2a
