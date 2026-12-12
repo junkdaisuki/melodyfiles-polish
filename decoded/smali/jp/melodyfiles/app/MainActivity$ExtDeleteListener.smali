@@ -7,6 +7,8 @@
 .implements Ljava/lang/Runnable;
 .implements Landroid/content/DialogInterface$OnClickListener;
 .implements Landroid/widget/AdapterView$OnItemLongClickListener;
+.implements Landroid/widget/AdapterView$OnItemClickListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -190,7 +192,9 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
-    invoke-virtual {v0, p3}, Ljp/melodyfiles/app/MainActivity;->remoteFileMenu(I)V
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, p3, v1}, Ljp/melodyfiles/app/MainActivity;->remoteFileAction(II)V
 
     const/4 v0, 0x1
 
@@ -370,5 +374,45 @@
     :catch_0
     move-exception v0
 
+    return-void
+.end method
+
+.method public onClick(Landroid/view/View;)V
+    .locals 2
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x81
+
+    if-ne v0, v1, :cond_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remotePanelButton(I)V
+
+    :cond_done
+    return-void
+.end method
+
+.method public onItemClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
+    .locals 5
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x80
+
+    if-ne v0, v1, :cond_done
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    if-ge p3, v0, :cond_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+invoke-virtual {v0, p3}, Ljp/melodyfiles/app/MainActivity;->remoteTap(I)V
+
+    :cond_done
     return-void
 .end method
