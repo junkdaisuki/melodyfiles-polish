@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -5053,7 +5053,7 @@
 
     move-result v7
 
-    if-ge v6, v7, :cond_fill
+    if-ge v6, v7, :cond_clear
 
     invoke-interface {v5, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -5077,6 +5077,28 @@
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_detach_h
+
+    :cond_clear
+    const/4 v6, 0x0
+
+    :goto_clear_rows
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    if-ge v6, v7, :cond_fill
+
+    invoke-interface {v1, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v7}, Landroid/widget/LinearLayout;->removeAllViews()V
+
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_clear_rows
 
     :cond_fill
     const/4 v6, 0x0
