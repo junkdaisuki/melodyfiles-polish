@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -32618,6 +32618,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    const-string v1, "\u30b9\u30c8\u30ec\u30fc\u30b8\u8a3a\u65ad"
+
+    const-string v2, "\u203a"
+
+    const/16 v3, 0x14
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     const-string v1, "\u30d0\u30fc\u30b8\u30e7\u30f3"
 
     sget-object v2, Ljp/melodyfiles/app/MainActivity;->POLISH_VERSION:Ljava/lang/String;
@@ -44986,10 +44998,19 @@
 
     if-eq p1, v0, :cond_17
 
+    const/16 v0, 0x14
+
+    if-eq p1, v0, :cond_1a
+
     return-void
 
     :cond_1
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
+
+    return-void
+
+    :cond_1a
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->storageDiagShowDialog()V
 
     return-void
 
@@ -49354,6 +49375,48 @@
     invoke-virtual {p0, v9}, Ljp/melodyfiles/app/MainActivity;->trashPubShape(Landroid/app/AlertDialog;)V
 
     invoke-virtual {p0, v9}, Ljp/melodyfiles/app/MainActivity;->trashPubDark(Landroid/app/AlertDialog;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private storageDiagShowDialog()V
+    .locals 4
+
+    :try_start_0
+    invoke-static {p0}, Ljp/melodyfiles/app/UsbRoots;->diagnosticText(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v2, "\u30b9\u30c8\u30ec\u30fc\u30b8\u8a3a\u65ad"
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    const-string v2, "\u9589\u3058\u308b"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v2, v3}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
