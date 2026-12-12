@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v132"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v132.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4011,8 +4011,57 @@
     :goto_11
     invoke-virtual {v1, v2}, Landroid/widget/GridView;->setBackgroundColor(I)V
 
-    .line 398
     :cond_1b
+    :try_start_apps
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->appsListView:Landroid/widget/ListView;
+
+    if-eqz v1, :cond_apps_done
+
+    if-eqz v0, :cond_apps_light
+
+    move v4, v2
+
+    goto :goto_apps_bg
+
+    :cond_apps_light
+    move v4, v3
+
+    :goto_apps_bg
+    invoke-virtual {v1, v4}, Landroid/widget/ListView;->setBackgroundColor(I)V
+
+    invoke-virtual {v1}, Landroid/widget/ListView;->getDivider()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    instance-of v5, v4, Landroid/graphics/drawable/ColorDrawable;
+
+    if-eqz v5, :cond_apps_done
+
+    check-cast v4, Landroid/graphics/drawable/ColorDrawable;
+
+    if-eqz v0, :cond_apps_div_light
+
+    const v5, -0xb2b2b3
+
+    goto :goto_apps_div
+
+    :cond_apps_div_light
+    const v5, -0x1f1f20
+
+    :goto_apps_div
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/ColorDrawable;->setColor(I)V
+
+    :cond_apps_done
+    :try_end_apps
+    .catch Ljava/lang/Exception; {:try_start_apps .. :try_end_apps} :catch_apps
+
+    goto :goto_apps_ok
+
+    :catch_apps
+    move-exception v1
+
+    :goto_apps_ok
+    .line 398
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->adapter:Ljp/melodyfiles/app/MainActivity$FileAdapter;
 
     if-eqz v0, :cond_1c
@@ -4029,6 +4078,13 @@
 
     .line 400
     :cond_1d
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appAdapter:Ljp/melodyfiles/app/MainActivity$AppAdapter;
+
+    if-eqz v0, :cond_1e
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity$AppAdapter;->notifyDataSetChanged()V
+
+    :cond_1e
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyMaterialOverrides()V
 
     return-void
@@ -21291,7 +21347,7 @@
 
     new-instance v0, Ljp/melodyfiles/app/MainActivity$DrawerListener;
 
-    const/4 v1, -0x2
+    const/4 v1, -0x3
 
     const/4 v2, 0x0
 
@@ -21986,36 +22042,24 @@
 .end method
 
 .method private isDarkUi()Z
-    .locals 2
+    .locals 1
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
-    if-eqz v0, :cond_0
+    if-nez v0, :cond_0
 
-    const/4 v0, 0x1
-
-    return v0
-
-    .line 306
-    :cond_0
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
 
     if-eqz v0, :cond_1
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
-
-    const/4 v1, 0x2
-
-    if-eq v0, v1, :cond_1
-
+    :cond_0
     const/4 v0, 0x1
 
-    goto :goto_0
+    return v0
 
     :cond_1
     const/4 v0, 0x0
 
-    :goto_0
     return v0
 .end method
 

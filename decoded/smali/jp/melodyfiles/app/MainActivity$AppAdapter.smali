@@ -158,8 +158,22 @@
     invoke-virtual {p3, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 3208
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$AppAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->access$2500(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_row_light
+
+    const/high16 v1, -0x1000000
+
+    goto :goto_row_bg
+
+    :cond_row_light
     const/4 v1, -0x1
 
+    :goto_row_bg
     invoke-virtual {p3, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
     .line 3209
@@ -241,7 +255,22 @@
 
     const/high16 v4, 0x41700000    # 15.0f
 
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity$AppAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v6}, Ljp/melodyfiles/app/MainActivity;->access$2500(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_title_light
+
+    const v5, -0xd0d0e
+
+    goto :goto_title_color
+
+    :cond_title_light
     const v5, -0xdededf
+
+    :goto_title_color
 
     invoke-static {v3, p2, v4, v5}, Ljp/melodyfiles/app/MainActivity;->access$2900(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;FI)Landroid/widget/TextView;
 
@@ -265,7 +294,22 @@
 
     const/high16 v2, 0x41400000    # 12.0f
 
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity$AppAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v4}, Ljp/melodyfiles/app/MainActivity;->access$2500(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_sub_light
+
+    const v3, -0x555556
+
+    goto :goto_sub_color
+
+    :cond_sub_light
     const v3, -0x8a8a8b
+
+    :goto_sub_color
 
     invoke-static {p2, p1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->access$2900(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;FI)Landroid/widget/TextView;
 
@@ -289,7 +333,22 @@
 
     const/high16 p2, 0x41b00000    # 22.0f
 
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity$AppAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->access$2500(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_chev_light
+
+    const v0, -0x555556
+
+    goto :goto_chev_color
+
+    :cond_chev_light
     const v0, -0x424243
+
+    :goto_chev_color
 
     const-string v1, "\u203a"
 
