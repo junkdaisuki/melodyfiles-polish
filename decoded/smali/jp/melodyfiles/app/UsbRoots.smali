@@ -419,212 +419,290 @@
     return-object p0
 .end method
 
-.method public static sdRoot(Landroid/content/Context;)Ljava/io/File;
-    .locals 6
+.method private static hasUsbMassStorage(Landroid/content/Context;)Z
+    .locals 7
 
-    .line 104
+    :try_start_0
+    const-string v0, "usb"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/hardware/usb/UsbManager;
+
+    if-eqz v0, :cond_none
+
+    invoke-virtual {v0}, Landroid/hardware/usb/UsbManager;->getDeviceList()Ljava/util/HashMap;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_none
+
+    invoke-virtual {v0}, Ljava/util/HashMap;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_dev
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_none
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/hardware/usb/UsbDevice;
+
+    invoke-virtual {v1}, Landroid/hardware/usb/UsbDevice;->getDeviceClass()I
+
+    move-result v2
+
+    const/16 v3, 0x8
+
+    if-eq v2, v3, :cond_found
+
+    invoke-virtual {v1}, Landroid/hardware/usb/UsbDevice;->getInterfaceCount()I
+
+    move-result v2
+
+    const/4 v4, 0x0
+
+    :goto_iface
+    if-ge v4, v2, :goto_dev
+
+    invoke-virtual {v1, v4}, Landroid/hardware/usb/UsbDevice;->getInterface(I)Landroid/hardware/usb/UsbInterface;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_iface_next
+
+    invoke-virtual {v5}, Landroid/hardware/usb/UsbInterface;->getInterfaceClass()I
+
+    move-result v5
+
+    const/16 v6, 0x8
+
+    if-eq v5, v6, :cond_found
+
+    :cond_iface_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_iface
+
+    :cond_found
+    const/4 v0, 0x1
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return v0
+
+    :catch_0
+    move-exception v0
+
+    :cond_none
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private static pickRoot(Landroid/content/Context;Z)Ljava/io/File;
+    .locals 10
+
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 105
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 106
     invoke-static {p0, v0, v1}, Ljp/melodyfiles/app/UsbRoots;->collect(Landroid/content/Context;Ljava/util/ArrayList;Ljava/util/ArrayList;)V
 
-    .line 107
-    nop
-
-    .line 108
-    const/4 p0, 0x0
-
-    move v2, p0
-
-    move v3, v2
-
-    :goto_0
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
-    move-result v4
+    move-result v2
 
-    if-ge v2, v4, :cond_2
+    if-nez v2, :cond_have
 
-    .line 109
-    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    const/4 v0, 0x0
 
-    move-result-object v4
+    return-object v0
 
-    check-cast v4, Ljava/lang/String;
+    :cond_have
+    invoke-static {p0}, Ljp/melodyfiles/app/UsbRoots;->hasUsbMassStorage(Landroid/content/Context;)Z
 
-    invoke-virtual {v4}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
+    move-result v3
 
-    move-result-object v4
+    const/4 v4, -0x1
 
-    .line 110
-    const-string v5, "SD"
+    move v5, v4
 
-    invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move v6, v4
 
-    move-result v5
+    move v7, v4
 
-    if-eqz v5, :cond_0
+    move v8, v4
 
-    .line 111
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    const/4 v4, 0x0
 
-    move-result-object p0
+    :goto_loop
+    if-ge v4, v2, :cond_loop_done
 
-    check-cast p0, Ljava/io/File;
+    invoke-virtual {v1, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    return-object p0
+    move-result-object v9
 
-    .line 113
-    :cond_0
-    const-string v5, "USB"
+    check-cast v9, Ljava/lang/String;
 
-    invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v9}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
 
-    move-result v4
+    move-result-object v9
 
-    if-nez v4, :cond_1
+    const-string p0, "USB"
 
-    if-nez v3, :cond_1
+    invoke-virtual {v9, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    add-int/lit8 v3, v2, 0x1
+    move-result p0
 
+    if-eqz p0, :cond_not_usb
 
-    .line 108
-    :cond_1
-    add-int/lit8 v2, v2, 0x1
+    if-gez v6, :cond_next
 
-    goto :goto_0
+    move v6, v4
 
-    .line 117
-    :cond_2
-    if-eqz v3, :cond_3
+    goto :cond_next
 
-    add-int/lit8 p0, v3, -0x1
+    :cond_not_usb
+    const-string p0, "SD"
 
-    .line 118
-    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v9, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    move-result-object p0
+    move-result p0
 
-    check-cast p0, Ljava/io/File;
+    if-eqz p0, :cond_unknown
 
-    return-object p0
+    if-gez v5, :cond_next
 
-    .line 120
-    :cond_3
-    const/4 p0, 0x0
+    move v5, v4
 
-    return-object p0
+    goto :cond_next
+
+    :cond_unknown
+    if-gez v7, :cond_unknown_last
+
+    move v7, v4
+
+    :cond_unknown_last
+    move v8, v4
+
+    :cond_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_loop
+
+    :cond_loop_done
+    if-eqz p1, :cond_want_sd
+
+    # want USB
+    if-ltz v6, :cond_usb_no_explicit
+
+    move v4, v6
+
+    goto :cond_return_idx
+
+    :cond_usb_no_explicit
+    if-eqz v3, :cond_none
+
+    const/4 p0, 0x1
+
+    if-ne v2, p0, :cond_usb_multi
+
+    const/4 v4, 0x0
+
+    goto :cond_return_idx
+
+    :cond_usb_multi
+    if-ltz v7, :cond_usb_last
+
+    if-ltz v5, :cond_usb_unknown_last
+
+    move v4, v7
+
+    goto :cond_return_idx
+
+    :cond_usb_unknown_last
+    move v4, v8
+
+    goto :cond_return_idx
+
+    :cond_usb_last
+    add-int/lit8 v4, v2, -0x1
+
+    goto :cond_return_idx
+
+    :cond_want_sd
+    if-eqz v3, :cond_sd_normal
+
+    const/4 p0, 0x1
+
+    if-ne v2, p0, :cond_sd_normal
+
+    goto :cond_none
+
+    :cond_sd_normal
+    if-ltz v5, :cond_sd_unknown
+
+    move v4, v5
+
+    goto :cond_return_idx
+
+    :cond_sd_unknown
+    if-ltz v7, :cond_none
+
+    move v4, v7
+
+    :cond_return_idx
+    invoke-virtual {v0, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/io/File;
+
+    return-object v0
+
+    :cond_none
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public static sdRoot(Landroid/content/Context;)Ljava/io/File;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/UsbRoots;->pickRoot(Landroid/content/Context;Z)Ljava/io/File;
+
+    move-result-object v0
+
+    return-object v0
 .end method
 
 .method public static usbRoot(Landroid/content/Context;)Ljava/io/File;
-    .locals 6
+    .locals 1
 
-    .line 125
-    new-instance v0, Ljava/util/ArrayList;
+    const/4 v0, 0x1
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/UsbRoots;->pickRoot(Landroid/content/Context;Z)Ljava/io/File;
 
-    .line 126
-    new-instance v1, Ljava/util/ArrayList;
+    move-result-object v0
 
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    .line 127
-    invoke-static {p0, v0, v1}, Ljp/melodyfiles/app/UsbRoots;->collect(Landroid/content/Context;Ljava/util/ArrayList;Ljava/util/ArrayList;)V
-
-    .line 128
-    nop
-
-    .line 129
-    const/4 p0, 0x0
-
-    move v2, p0
-
-    move v3, v2
-
-    :goto_0
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-    move-result v4
-
-    if-ge v2, v4, :cond_2
-
-    .line 130
-    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Ljava/lang/String;
-
-    invoke-virtual {v4}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 131
-    const-string v5, "USB"
-
-    invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_0
-
-    .line 132
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Ljava/io/File;
-
-    return-object p0
-
-    .line 134
-    :cond_0
-    const-string v5, "SD"
-
-    invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v4
-
-    if-nez v4, :cond_1
-
-    if-nez v3, :cond_1
-
-    add-int/lit8 v3, v2, 0x1
-
-
-    .line 129
-    :cond_1
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_0
-
-    .line 138
-    :cond_2
-    if-eqz v3, :cond_3
-
-    add-int/lit8 p0, v3, -0x1
-
-    .line 139
-    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Ljava/io/File;
-
-    return-object p0
-
-    .line 141
-    :cond_3
-    const/4 p0, 0x0
-
-    return-object p0
+    return-object v0
 .end method
