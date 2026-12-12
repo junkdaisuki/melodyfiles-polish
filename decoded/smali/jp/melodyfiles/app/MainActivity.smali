@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -5075,6 +5075,46 @@
     return-object v0
 .end method
 
+.method private usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+    .locals 2
+
+    :try_start_0
+    if-eqz p1, :cond_0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p1, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbDisplayName()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :catch_0
+    move-exception v0
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
 .method private usbStatsStart(Ljava/io/File;)V
     .locals 7
 
@@ -5115,15 +5155,7 @@
     :try_start_1
     if-eqz p1, :cond_1
 
-    invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "\n\u6570\u3048\u3089\u308c\u307e\u305b\u3093"
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
+    const-string v1, "\u6570\u3048\u3089\u308c\u307e\u305b\u3093"
 
     const-string v0, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
 
@@ -5228,23 +5260,9 @@
     goto :goto_files
 
     :cond_done
-    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
-
-    move-result-object v5
-
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    const-string v5, "\n"
-
-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
 
     invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -5271,15 +5289,7 @@
     goto :cond_post
 
     :cond_fail
-    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
-
-    move-result-object v6
-
-    const-string v5, "\n\u6570\u3048\u3089\u308c\u307e\u305b\u3093"
-
-    invoke-virtual {v6, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
+    const-string v6, "\u6570\u3048\u3089\u308c\u307e\u305b\u3093"
 
     :cond_post
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
@@ -5589,17 +5599,25 @@
 
     move-result-object v10
 
-    invoke-virtual {v8}, Ljava/io/File;->getName()Ljava/lang/String;
+    const-string v9, "\u4ef6 \u30fb "
 
-    move-result-object v9
+    invoke-virtual {v10, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    if-eqz v9, :cond_force_usb_count
+    move-result v10
 
-    const-string v8, "\n"
+    if-nez v10, :cond_force_usb_title
 
-    invoke-virtual {v9, v8}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v11}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
-    move-result-object v9
+    move-result-object v10
+
+    if-eqz v10, :cond_force_usb_count
+
+    invoke-static {v10}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v9, "\u6570\u3048"
 
     invoke-virtual {v10, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -5614,17 +5632,7 @@
 
     if-eqz v8, :cond_force_usb_title
 
-    invoke-virtual {v8}, Ljava/io/File;->getName()Ljava/lang/String;
-
-    move-result-object v9
-
-    if-eqz v9, :cond_force_usb_start
-
-    const-string v10, "\n\u6570\u3048\u3066\u3044\u307e\u3059\u2026"
-
-    invoke-virtual {v9, v10}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
+    const-string v9, "\u6570\u3048\u3066\u3044\u307e\u3059\u2026"
 
     invoke-virtual {v11, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -7177,6 +7185,17 @@
 
     if-nez v3, :cond_5
 
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_usb_name_none
+
+    move-object v2, v3
+
+    goto :goto_1
+
+    :cond_usb_name_none
     invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v2
@@ -7552,6 +7571,17 @@
 
     if-nez v3, :cond_3
 
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_usb_name_none
+
+    move-object v2, v3
+
+    goto :goto_1
+
+    :cond_usb_name_none
     invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v2
@@ -22285,6 +22315,17 @@
     goto :goto_3
 
     :cond_6
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_usb_title_none
+
+    goto :cond_7
+
+    :cond_usb_title_none
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
     invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
