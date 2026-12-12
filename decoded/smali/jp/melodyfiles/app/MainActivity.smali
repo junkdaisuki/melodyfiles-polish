@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -38199,9 +38199,41 @@
 
     .line 386
     :cond_0
+    array-length v3, p0
+
     new-instance p0, Ljava/lang/Exception;
 
     invoke-static {v0, v1, p1}, Ljp/melodyfiles/app/MainActivity;->smbError(JLjava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, "\n\u8a3a\u65ad2: \u5fdc\u7b54\u9577"
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, " \u72b6\u614b0x"
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->toHexString(J)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
 
@@ -40512,7 +40544,7 @@
     move-result-object v0
 
     .line 683
-    const-string v2, "\u30d5\u30a9\u30eb\u30c0\u3092\u958b\u304f\u64cd\u4f5c"
+    const-string v2, "\u30d5\u30a9\u30eb\u30c0\u3092\u958b\u304f\u64cd\u4f5c\uff08\u9001\u4fe1 \u30a2\u30af\u30bb\u30b90x100081 \u5171\u67097 \u533a\u52061 \u6307\u5b9a0x21 \u540d\u524d\u4f4d\u7f6e0x78\uff09"
 
     invoke-static {v0, v2}, Ljp/melodyfiles/app/MainActivity;->smbCheck([BLjava/lang/String;)V
 
@@ -59866,6 +59898,16 @@
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v9}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v4, "\u5b57 \u30d5\u30a9\u30eb\u30c0"
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v10}, Ljava/lang/String;->length()I
 
     move-result v4
 
