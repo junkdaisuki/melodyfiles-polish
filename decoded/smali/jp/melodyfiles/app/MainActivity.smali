@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v132.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v132.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4178,7 +4178,58 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
 
+    if-nez v0, :cond_0
+
+    :try_start_mat_light
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
     if-eqz v0, :cond_a
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v1, :mat_light_flat
+
+    const/4 v1, -0x1
+
+    const/high16 v2, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_a
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setClipToOutline(Z)V
+
+    goto :cond_a
+
+    :mat_light_flat
+    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
+
+    const/4 v2, -0x1
+
+    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+    :try_end_mat_light
+    .catch Ljava/lang/Exception; {:try_start_mat_light .. :try_end_mat_light} :catch_mat_light
+
+    goto :cond_a
+
+    :catch_mat_light
+    move-exception v0
+
+    goto :cond_a
 
     :cond_0
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
@@ -4187,6 +4238,33 @@
 
     if-eqz v0, :cond_2
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v1, :mat_frame_flat
+
+    const v1, -0xe0e0e1
+
+    const/high16 v2, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setClipToOutline(Z)V
+
+    goto :cond_2
+
+    :mat_frame_flat
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
     const v2, -0xe0e0e1
@@ -4668,17 +4746,7 @@
     .locals 3
 
     :try_start_0
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
-
-    if-eqz v0, :cond_0
-
     if-eqz p1, :cond_0
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
 
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
@@ -4686,9 +4754,34 @@
 
     if-eqz v0, :cond_0
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :mat_shape_light
+
+    const v1, -0xe0e0e1
+
+    goto :mat_shape_color
+
+    :mat_shape_light
     const/4 v1, -0x1
 
+    :mat_shape_color
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v2, :mat_shape_flat
+
     const/high16 v2, 0x41e00000    # 28.0f
+
+    goto :mat_shape_radius
+
+    :mat_shape_flat
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
+
+    :mat_shape_radius
 
     invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
@@ -26839,12 +26932,6 @@
 
     if-eqz v7, :mat_drawer_flat
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v7
-
-    if-nez v7, :mat_drawer_flat
-
     const/16 v7, 0x10
 
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -31489,11 +31576,6 @@
 
     if-eqz v1, :cond_0
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
 
     const/4 v1, -0x1
 
@@ -32184,11 +32266,6 @@
 
     if-eqz v2, :cond_0
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v2
-
-    if-nez v2, :cond_0
 
     const/4 v2, -0x1
 
@@ -32832,15 +32909,6 @@
 
     move-result v5
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v6
-
-    if-eqz v6, :mat_menu_done_1
-
-    const/high16 v5, 0x41000000    # 8.0f
-
-    :mat_menu_done_1
     invoke-static {p0, v4, v5}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v4
@@ -33894,15 +33962,6 @@
 
     move-result v5
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v6
-
-    if-eqz v6, :mat_menu_done_2
-
-    const/high16 v5, 0x41000000    # 8.0f
-
-    :mat_menu_done_2
     invoke-static {p0, v4, v5}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v4
@@ -34103,11 +34162,6 @@
 
     if-eqz v1, :cond_0
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
 
     const/4 v1, -0x1
 
@@ -34559,11 +34613,6 @@
 
     if-eqz v1, :cond_0
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
 
     const/4 v1, -0x1
 
@@ -34810,11 +34859,6 @@
 
     if-eqz v2, :cond_3
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v2
-
-    if-nez v2, :cond_3
 
     const/high16 v2, 0x41e00000    # 28.0f
 
