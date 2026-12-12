@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4651,6 +4651,56 @@
     invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     :cond_0
+    return-void
+.end method
+
+.method public extTileRefresh()V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
+
+    return-void
+.end method
+
+.method private scheduleExtTileRefresh()V
+    .locals 7
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_0
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v2, p0
+
+    const/4 v3, 0x0
+
+    const/16 v4, 0x63
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    invoke-direct/range {v1 .. v6}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    const-wide/16 v2, 0x5dc
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    const-wide/16 v2, 0xfa0
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
     return-void
 .end method
 
@@ -48375,6 +48425,10 @@
 
     invoke-virtual {p0, p1}, Landroid/app/Activity;->setIntent(Landroid/content/Intent;)V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleExtTileRefresh()V
+
     if-nez p1, :cond_0
 
     return-void
@@ -48491,6 +48545,8 @@
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleExtTileRefresh()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePermBar()V
 

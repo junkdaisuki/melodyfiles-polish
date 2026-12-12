@@ -4,6 +4,7 @@
 
 # interfaces
 .implements Landroid/view/View$OnLongClickListener;
+.implements Ljava/lang/Runnable;
 .implements Landroid/content/DialogInterface$OnClickListener;
 
 
@@ -116,4 +117,30 @@
     const/4 v0, 0x1
 
     return v0
+.end method
+
+.method public run()V
+    .locals 2
+
+    :try_start_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x63
+
+    if-ne v0, v1, :cond_0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->extTileRefresh()V
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
 .end method

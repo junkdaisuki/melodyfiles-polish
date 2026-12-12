@@ -125,12 +125,6 @@
     .line 36
     if-eqz v4, :cond_3
 
-    invoke-virtual {v4}, Ljava/io/File;->isDirectory()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_3
-
     invoke-virtual {v4, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v5
@@ -251,12 +245,6 @@
     :cond_6
     if-eqz v4, :cond_7
 
-    invoke-virtual {v4}, Ljava/io/File;->isDirectory()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_7
-
     invoke-virtual {v4, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v5
@@ -342,11 +330,17 @@
 
     .line 82
     :cond_9
-    invoke-virtual {v4}, Ljava/io/File;->isDirectory()Z
+    invoke-virtual {v4}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v5
+
+    const-string v6, "sdcard0"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_a
+    if-nez v5, :cond_a
 
     invoke-virtual {v4, v0}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
