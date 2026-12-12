@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4655,7 +4655,7 @@
 .end method
 
 .method private applyExtTileVisibility()V
-    .locals 6
+    .locals 7
 
     :try_start_0
     const/4 v0, 0x2
@@ -4738,6 +4738,63 @@
     goto :goto_0
 
     :cond_3
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_8
+
+    const/4 v1, 0x0
+
+    :goto_2
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_8
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/widget/LinearLayout;
+
+    if-eqz v4, :cond_7
+
+    check-cast v3, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v3}, Landroid/widget/LinearLayout;->getOrientation()I
+
+    move-result v4
+
+    if-nez v4, :cond_7
+
+    invoke-virtual {v3}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v4
+
+    const/4 v5, 0x2
+
+    if-lt v4, v5, :cond_7
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    instance-of v6, v5, Landroid/view/ViewGroup;
+
+    if-eqz v6, :cond_7
+
+    int-to-float v4, v4
+
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setWeightSum(F)V
+
+    :cond_7
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :cond_8
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
