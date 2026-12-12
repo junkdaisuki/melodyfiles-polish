@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -606,6 +606,18 @@
 .field private remoteDlState:I
 
 .field private remoteDlText:Landroid/widget/TextView;
+
+.field private remoteFormName:Landroid/widget/EditText;
+
+.field private remoteFormHost:Landroid/widget/EditText;
+
+.field private remoteFormShare:Landroid/widget/EditText;
+
+.field private remoteFormUser:Landroid/widget/EditText;
+
+.field private remoteFormPass:Landroid/widget/EditText;
+
+.field private remoteFormPassSaved:Z
 
 .field private remoteSmbIn:Ljava/io/InputStream;
 
@@ -28790,6 +28802,10 @@
 
     invoke-direct/range {v1 .. v7}, Ljp/melodyfiles/app/MainActivity;->remoteField(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)Landroid/widget/EditText;
 
+    move-result-object v1
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormName:Landroid/widget/EditText;
+
     .line 200
     const-string v3, "\u30db\u30b9\u30c8"
 
@@ -28806,6 +28822,10 @@
     move-object v4, v9
 
     invoke-direct/range {v1 .. v7}, Ljp/melodyfiles/app/MainActivity;->remoteField(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)Landroid/widget/EditText;
+
+    move-result-object v1
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormHost:Landroid/widget/EditText;
 
     .line 202
     const-string v3, "\u5171\u6709\u540d"
@@ -28824,6 +28844,10 @@
 
     invoke-direct/range {v1 .. v7}, Ljp/melodyfiles/app/MainActivity;->remoteField(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)Landroid/widget/EditText;
 
+    move-result-object v1
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormShare:Landroid/widget/EditText;
+
     .line 204
     const-string v3, "\u30e6\u30fc\u30b6\u30fc\u540d"
 
@@ -28841,10 +28865,14 @@
 
     invoke-direct/range {v1 .. v7}, Ljp/melodyfiles/app/MainActivity;->remoteField(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)Landroid/widget/EditText;
 
+    move-result-object v1
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormUser:Landroid/widget/EditText;
+
     .line 206
     if-ltz v0, :cond_2
 
-    const-string v1, "\u5909\u66f4\u3057\u306a\u3044\u5834\u5408\u306f\u7a7a\u6b04"
+    const-string v1, "\u4fdd\u5b58\u6e08\u307f\u306e\u5834\u5408\u306f\u7a7a\u6b04\u3067\u4fdd\u6301"
 
     goto :goto_1
 
@@ -28868,6 +28896,10 @@
     move-object v4, v12
 
     invoke-direct/range {v1 .. v7}, Ljp/melodyfiles/app/MainActivity;->remoteField(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)Landroid/widget/EditText;
+
+    move-result-object v1
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormPass:Landroid/widget/EditText;
 
     .line 209
     new-instance v1, Landroid/widget/ScrollView;
@@ -29434,7 +29466,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -29492,6 +29526,87 @@
 
     move-result-object p2
 
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormName:Landroid/widget/EditText;
+
+    if-eqz v5, :cond_form_0
+
+    invoke-virtual {v5}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v5
+
+    invoke-interface {v5}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    :cond_form_0
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormHost:Landroid/widget/EditText;
+
+    if-eqz v5, :cond_form_1
+
+    invoke-virtual {v5}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v5
+
+    invoke-interface {v5}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
+
+    :cond_form_1
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormShare:Landroid/widget/EditText;
+
+    if-eqz v5, :cond_form_2
+
+    invoke-virtual {v5}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v5
+
+    invoke-interface {v5}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v3
+
+    :cond_form_2
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormUser:Landroid/widget/EditText;
+
+    if-eqz v5, :cond_form_3
+
+    invoke-virtual {v5}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v5
+
+    invoke-interface {v5}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v4
+
+    :cond_form_3
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormPass:Landroid/widget/EditText;
+
+    if-eqz v5, :cond_form_4
+
+    invoke-virtual {v5}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v5
+
+    invoke-interface {v5}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    :cond_form_4
     .line 241
     const-string v5, "smb://"
 
@@ -31297,7 +31412,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
 
     .line 1480
     return-void
@@ -31359,7 +31476,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
 
     return-void
 .end method
@@ -31394,7 +31513,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
 
     .line 2800
     return-void
@@ -31447,7 +31568,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
 
     .line 2809
     return-void
@@ -38542,7 +38665,7 @@
 
     .line 565
     :goto_a
-    const v9, 0x888205
+    const v9, 0x20888215
 
     .line 566
     const/16 v11, 0x20
@@ -39238,7 +39361,7 @@
     .line 646
     const/16 v0, 0x3c
 
-    const v5, 0x888205
+    const v5, 0x20888215
 
     int-to-long v5, v5
 
@@ -43622,7 +43745,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
 
@@ -44359,7 +44484,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
@@ -44533,7 +44660,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
     :try_end_3
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
 
@@ -50294,7 +50423,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
 
     .line 813
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->gridToggleButton:Landroid/widget/Button;
@@ -50408,7 +50539,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
 
     .line 853
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->groupButton:Landroid/widget/Button;
@@ -54031,7 +54164,9 @@
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
 
     .line 2845
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshPlaylists()V
