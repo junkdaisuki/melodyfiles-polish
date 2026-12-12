@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -28778,7 +28778,7 @@
     .line 202
     const-string v3, "\u5171\u6709\u540d"
 
-    const-string v5, "\u4f8b: \u540c\u4eba\u7528"
+    const-string v5, "\u4f8b: \u5171\u6709\u30d5\u30a9\u30eb\u30c0"
 
     const/4 v6, 0x1
 
@@ -38596,6 +38596,8 @@
     if-lt v8, v9, :cond_2c
 
     .line 583
+    const/16 v14, 0x18
+
     invoke-static {v7, v14, v15}, Ljp/melodyfiles/app/MainActivity;->slice([BII)[B
 
     move-result-object v8
@@ -49037,73 +49039,21 @@
 
     .line 88
     :cond_6
-    const/high16 v5, 0x41500000    # 13.0f
+    new-instance v5, Landroid/widget/ImageView;
+
+    invoke-direct {v5, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    const v8, 0x7f020019
+
+    invoke-virtual {v5, v8}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/16 v7, 0x11
 
     const/4 v6, -0x1
 
-    invoke-direct {p0, v0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
-
-    move-result-object v5
-
-    .line 89
-    const/16 v7, 0x11
-
-    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 90
-    invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v8
-
     const/4 v9, 0x0
 
-    if-lez v8, :cond_8
-
-    .line 91
-    invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v8
-
-    .line 92
-    invoke-virtual {v8}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v10
-
-    .line 93
-    if-eqz v10, :cond_7
-
-    invoke-virtual {v10}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
-
-    move-result-object v11
-
-    if-eqz v11, :cond_7
-
-    invoke-virtual {v10}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
-
-    move-result-object v10
-
-    invoke-virtual {v10}, Landroid/graphics/drawable/Drawable$ConstantState;->newDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v10
-
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 94
-    :cond_7
-    instance-of v10, v8, Landroid/widget/TextView;
-
-    if-eqz v10, :cond_8
-
-    check-cast v8, Landroid/widget/TextView;
-
-    invoke-virtual {v8}, Landroid/widget/TextView;->getCurrentTextColor()I
-
-    move-result v8
-
-    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextColor(I)V
-
     .line 96
-    :cond_8
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v10, 0x2a
