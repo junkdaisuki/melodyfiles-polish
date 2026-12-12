@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -59143,15 +59143,7 @@
 
     invoke-virtual {v0, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    .line 78
-    if-nez v1, :cond_6
-
-    const-string v1, "SMB\u306e\u63a5\u7d9a\u5148\u306f\u307e\u3060\u3042\u308a\u307e\u305b\u3093\u3002\n\uff0b \u63a5\u7d9a\u5148\u3092\u8ffd\u52a0\u304b\u3089\u767b\u9332\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
-
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
     .line 79
-    :cond_6
     new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
 
     const/4 v5, -0x1
