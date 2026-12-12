@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v135.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v135.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30601,7 +30601,19 @@
 
     const v4, 0x1090003
 
-    invoke-direct {v3, p0, v4, v9}, Landroid/widget/ArrayAdapter;-><init>(Landroid/content/Context;ILjava/util/List;)V
+    if-eqz v10, :cond_d
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->darkCtx()Landroid/content/Context;
+
+    move-result-object v1
+
+    goto :goto_6
+
+    :cond_d
+    move-object v1, p0
+
+    :goto_6
+    invoke-direct {v3, v1, v4, v9}, Landroid/widget/ArrayAdapter;-><init>(Landroid/content/Context;ILjava/util/List;)V
 
     invoke-virtual {v2, v3}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
 
