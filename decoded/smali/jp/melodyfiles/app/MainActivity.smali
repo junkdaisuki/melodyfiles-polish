@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v133.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -21702,6 +21702,12 @@
     if-eqz v0, :cond_3
 
     invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_3
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -29239,8 +29245,6 @@
     .line 121
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    .line 122
-    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     .line 123
     const/4 v0, 0x2
@@ -47770,15 +47774,25 @@
 .end method
 
 .method public bcSpanHome()V
-    .locals 0
+    .locals 1
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-nez v0, :cond_bc_home_done
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
+
+    :cond_bc_home_done
 
     return-void
 .end method
 
 .method public bcSpanOpen(Ljava/io/File;)V
     .locals 2
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-nez v0, :cond_4
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isAudioCategory()Z
 
@@ -57875,8 +57889,13 @@
     :cond_0
     const/4 v1, 0x2
 
+    if-eq v0, v1, :cond_move
+
+    const/4 v1, 0x1
+
     if-ne v0, v1, :cond_2
 
+    :cond_move
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
 
     if-nez v0, :cond_2
