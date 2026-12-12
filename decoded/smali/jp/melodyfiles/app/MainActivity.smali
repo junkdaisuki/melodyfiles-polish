@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v135.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v135.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30189,7 +30189,7 @@
 
     invoke-direct {v12, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    const-string v13, "\u4e0a\u3078"
+    const-string v13, "\u2191"
 
     invoke-virtual {v12, v13}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -30240,15 +30240,15 @@
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, " / "
+    const-string v3, " > "
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const/16 v3, 0x5c
+    const-string v3, "\\"
 
-    const/16 v1, 0x2f
+    const-string v1, " > "
 
-    invoke-virtual {v4, v3, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+    invoke-virtual {v4, v3, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -30259,6 +30259,22 @@
     move-result-object v3
 
     :cond_3
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "\u2302 > \ud83d\udcc1 "
+
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    const/4 v1, 0x1
+
     const/high16 v4, 0x41900000    # 18.0f
 
     invoke-direct {p0, v3, v4, v11}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
@@ -30267,6 +30283,17 @@
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
+    sget-object v4, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    if-eqz v10, :cond_e
+
+    const/16 v4, -0x4d00
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :cond_e
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, 0x0
@@ -30342,6 +30369,36 @@
     invoke-virtual {v12, v3}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     invoke-virtual {v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v12, Landroid/view/View;
+
+    invoke-direct {v12, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    if-eqz v10, :cond_f
+
+    const v13, -0xb2b2b3
+
+    goto :goto_7
+
+    :cond_f
+    const v13, -0x2f2f30
+
+    :goto_7
+    invoke-virtual {v12, v13}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/4 v13, 0x1
+
+    invoke-direct {p0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v13, -0x1
+
+    invoke-direct {v4, v13, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v12, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v2, Landroid/widget/LinearLayout;
 
