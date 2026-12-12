@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4795,6 +4795,390 @@
     goto :goto_2
 
     :cond_8
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->repackHomeTiles()V
+
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private repackHomeTiles()V
+    .locals 12
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_done
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v1
+
+    const/16 v2, 0x8
+
+    if-lt v1, v2, :cond_done
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x4
+
+    :goto_rows
+    const/16 v4, 0x8
+
+    if-ge v3, v4, :cond_rows_done
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    instance-of v5, v4, Landroid/widget/LinearLayout;
+
+    if-eqz v5, :cond_row_next
+
+    check-cast v4, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getOrientation()I
+
+    move-result v5
+
+    if-nez v5, :cond_row_next
+
+    invoke-interface {v1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v5
+
+    if-le v5, v2, :cond_row_next
+
+    move v2, v5
+
+    :cond_row_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_rows
+
+    :cond_rows_done
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_done
+
+    if-eqz v2, :cond_done
+
+    const/16 v3, 0xc
+
+    new-array v3, v3, [Ljava/lang/String;
+
+    const/4 v4, 0x0
+
+    const-string v5, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    aput-object v5, v3, v4
+
+    const/4 v4, 0x1
+
+    const-string v5, "SD\u30ab\u30fc\u30c9"
+
+    aput-object v5, v3, v4
+
+    const/4 v4, 0x2
+
+    const-string v5, "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9"
+
+    aput-object v5, v3, v4
+
+    const/4 v4, 0x3
+
+    const-string v5, "\u753b\u50cf"
+
+    aput-object v5, v3, v4
+
+    const/4 v4, 0x4
+
+    const-string v5, "\u97f3\u6e90"
+
+    aput-object v5, v3, v4
+
+    const/4 v4, 0x5
+
+    const-string v5, "\u52d5\u753b"
+
+    aput-object v5, v3, v4
+
+    const/4 v4, 0x6
+
+    const-string v5, "\u66f8\u985e"
+
+    aput-object v5, v3, v4
+
+    const/16 v4, 0x7
+
+    const-string v5, "\u30a2\u30d7\u30ea"
+
+    aput-object v5, v3, v4
+
+    const/16 v4, 0x8
+
+    const-string v5, "\u65b0\u3057\u3044\u30d5\u30a1\u30a4\u30eb"
+
+    aput-object v5, v3, v4
+
+    const/16 v4, 0x9
+
+    const-string v5, "\u5927\u304d\u306a\u30d5\u30a1\u30a4\u30eb"
+
+    aput-object v5, v3, v4
+
+    const/16 v4, 0xa
+
+    const-string v5, "PC\u304b\u3089\u30a2\u30af\u30bb\u30b9"
+
+    aput-object v5, v3, v4
+
+    const/16 v4, 0xb
+
+    const-string v5, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    aput-object v5, v3, v4
+
+    new-instance v4, Ljava/util/ArrayList;
+
+    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v5, Ljava/util/ArrayList;
+
+    invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
+
+    const/4 v6, 0x0
+
+    :goto_names
+    array-length v7, v3
+
+    if-ge v6, v7, :cond_names_done
+
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->tileCaptions:Ljava/util/Map;
+
+    aget-object v8, v3, v6
+
+    invoke-interface {v7, v8}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/TextView;
+
+    if-eqz v7, :cond_name_next
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/view/View;
+
+    if-eqz v7, :cond_name_next
+
+    invoke-virtual {v7}, Landroid/view/View;->getVisibility()I
+
+    move-result v8
+
+    if-nez v8, :cond_hidden
+
+    invoke-interface {v4, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :cond_name_next
+
+    :cond_hidden
+    invoke-interface {v5, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_name_next
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_names
+
+    :cond_names_done
+    invoke-interface {v4}, Ljava/util/List;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :cond_done
+
+    const/4 v6, 0x0
+
+    :goto_detach_v
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    if-ge v6, v7, :cond_detach_h
+
+    invoke-interface {v4, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/view/View;
+
+    invoke-virtual {v7}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v8
+
+    instance-of v9, v8, Landroid/view/ViewGroup;
+
+    if-eqz v9, :cond_detach_v_next
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    invoke-virtual {v8, v7}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :cond_detach_v_next
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_detach_v
+
+    :cond_detach_h
+    const/4 v6, 0x0
+
+    :goto_detach_h
+    invoke-interface {v5}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    if-ge v6, v7, :cond_fill
+
+    invoke-interface {v5, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/view/View;
+
+    invoke-virtual {v7}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v8
+
+    instance-of v9, v8, Landroid/view/ViewGroup;
+
+    if-eqz v9, :cond_detach_h_next
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    invoke-virtual {v8, v7}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :cond_detach_h_next
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_detach_h
+
+    :cond_fill
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    :goto_fill_rows
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v8
+
+    if-ge v7, v8, :cond_hidden_add
+
+    invoke-interface {v1, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/widget/LinearLayout;
+
+    int-to-float v9, v2
+
+    invoke-virtual {v8, v9}, Landroid/widget/LinearLayout;->setWeightSum(F)V
+
+    const/4 v9, 0x0
+
+    :goto_fill_cols
+    if-ge v9, v2, :cond_fill_row_done
+
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v10
+
+    if-ge v6, v10, :cond_fill_row_done
+
+    invoke-interface {v4, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v10
+
+    check-cast v10, Landroid/view/View;
+
+    invoke-virtual {v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    add-int/lit8 v6, v6, 0x1
+
+    add-int/lit8 v9, v9, 0x1
+
+    goto :goto_fill_cols
+
+    :cond_fill_row_done
+    if-eqz v9, :cond_row_gone
+
+    const/4 v10, 0x0
+
+    invoke-virtual {v8, v10}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    goto :cond_fill_next
+
+    :cond_row_gone
+    const/16 v10, 0x8
+
+    invoke-virtual {v8, v10}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :cond_fill_next
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_fill_rows
+
+    :cond_hidden_add
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    add-int/lit8 v7, v7, -0x1
+
+    invoke-interface {v1, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Landroid/widget/LinearLayout;
+
+    const/4 v6, 0x0
+
+    :goto_hidden
+    invoke-interface {v5}, Ljava/util/List;->size()I
+
+    move-result v8
+
+    if-ge v6, v8, :cond_done
+
+    invoke-interface {v5, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/view/View;
+
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_hidden
+
+    :cond_done
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
