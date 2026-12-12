@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v131.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4855,7 +4855,47 @@
     :catch_0
     move-exception v0
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->repackHomeTiles()V
+
     return-void
+.end method
+
+.method private usbDisplayName()Ljava/lang/String;
+    .locals 2
+
+    :try_start_0
+    invoke-static {p0}, Ljp/melodyfiles/app/UsbRoots;->usbLabel(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    return-object v0
+
+    :cond_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    const-string v0, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    return-object v0
+
+    :catch_0
+    move-exception v0
+
+    const-string v0, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    return-object v0
 .end method
 
 .method private repackHomeTiles()V
@@ -4878,14 +4918,16 @@
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v11
+
     const/4 v2, 0x0
 
-    const/4 v3, 0x4
+    const/4 v3, 0x0
 
     :goto_rows
-    const/16 v4, 0x8
-
-    if-ge v3, v4, :cond_rows_done
+    if-ge v3, v11, :cond_rows_done
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
@@ -4905,14 +4947,6 @@
 
     invoke-interface {v1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v5
-
-    if-le v5, v2, :cond_row_next
-
-    move v2, v5
-
     :cond_row_next
     add-int/lit8 v3, v3, 0x1
 
@@ -4925,8 +4959,25 @@
 
     if-nez v3, :cond_done
 
-    if-eqz v2, :cond_done
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v3
+
+    iget v3, v3, Landroid/content/res/Configuration;->orientation:I
+
+    const/4 v2, 0x3
+
+    const/4 v4, 0x2
+
+    if-ne v3, v4, :cond_cols_done
+
+    const/4 v2, 0x6
+
+    :cond_cols_done
     const/16 v3, 0xc
 
     new-array v3, v3, [Ljava/lang/String;
@@ -5030,6 +5081,8 @@
 
     if-eqz v7, :cond_name_next
 
+    move-object v11, v7
+
     invoke-virtual {v7}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v7
@@ -5037,6 +5090,94 @@
     check-cast v7, Landroid/view/View;
 
     if-eqz v7, :cond_name_next
+
+    const/4 v9, 0x0
+
+    const/4 v8, 0x1
+
+    if-ne v6, v8, :cond_force_usb
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sdCardRoot()Ljava/io/File;
+
+    move-result-object v8
+
+    if-nez v8, :cond_force_apply
+
+    const/16 v9, 0x8
+
+    goto :cond_force_apply
+
+    :cond_force_usb
+    const/16 v8, 0xb
+
+    if-ne v6, v8, :cond_force_apply
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbRoot()Ljava/io/File;
+
+    move-result-object v8
+
+    if-nez v8, :cond_force_usb_name
+
+    const/16 v9, 0x8
+
+    goto :cond_force_apply
+
+    :cond_force_usb_name
+    invoke-virtual {v8}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_force_usb_title
+
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v10
+
+    if-nez v10, :cond_force_usb_title
+
+    invoke-virtual {v11, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_force_usb_title
+    instance-of v8, v7, Landroid/view/ViewGroup;
+
+    if-eqz v8, :cond_force_apply
+
+    move-object v8, v7
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    invoke-virtual {v8}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v10
+
+    const/4 v8, 0x1
+
+    if-le v10, v8, :cond_force_apply
+
+    move-object v8, v7
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v8, v10}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    instance-of v10, v8, Landroid/widget/TextView;
+
+    if-eqz v10, :cond_force_apply
+
+    check-cast v8, Landroid/widget/TextView;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbDisplayName()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_force_apply
+    invoke-virtual {v7, v9}, Landroid/view/View;->setVisibility(I)V
 
     invoke-virtual {v7}, Landroid/view/View;->getVisibility()I
 
@@ -25418,7 +25559,9 @@
 
     if-eqz v1, :cond_a
 
-    const-string v1, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->usbDisplayName()Ljava/lang/String;
+
+    move-result-object v1
 
     const/4 v5, 0x3
 
