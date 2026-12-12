@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.15"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v134.16"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -40213,6 +40213,12 @@
     const/4 v2, 0x5
 
     array-length v5, v0
+
+    const/4 v3, 0x1
+
+    invoke-static {v5, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v5
 
     add-int/lit8 v5, v5, 0x38
 
