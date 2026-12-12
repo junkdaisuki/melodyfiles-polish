@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v135"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v135.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -60595,6 +60595,14 @@
     const-string v6, "[\\\\/:*?\"<>|]"
 
     const-string v11, "_"
+
+    invoke-virtual {v4, v6, v11}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v6, "^(.*)(\\.[^.\\s]+)\\s*[\\(\uff08](\\d+)[\\)\uff09]$"
+
+    const-string v11, "$1 ($3)$2"
 
     invoke-virtual {v4, v6, v11}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

@@ -415,7 +415,7 @@
 .end method
 
 .method public static extOf(Ljava/io/File;)Ljava/lang/String;
-    .locals 1
+    .locals 2
 
     .line 22
     invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
@@ -441,6 +441,14 @@
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v0, "\\s*[\\(\uff08]\\d+[\\)\uff09]$"
+
+    const-string v1, ""
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
