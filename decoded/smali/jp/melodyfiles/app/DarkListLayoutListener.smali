@@ -289,13 +289,48 @@
 
     float-to-int v5, v2
 
-    const/4 v1, 0x1
+    invoke-virtual {v0}, Landroid/widget/ListView;->getDividerHeight()I
 
-    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDividerHeight(I)V
+    move-result v1
 
+    const/4 v10, 0x1
+
+    if-eq v1, v10, :cond_divider_ok
+
+    invoke-virtual {v0, v10}, Landroid/widget/ListView;->setDividerHeight(I)V
+
+    :cond_divider_ok
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v1
+
+    if-nez v1, :cond_padding_set
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v1
+
+    if-eqz v1, :cond_padding_ok
+
+    :cond_padding_set
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_padding_ok
+    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v11
+
+    if-eqz v11, :cond_fg_ok
+
+    const/4 v10, 0x0
+
+    invoke-virtual {v0, v10}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v0, v10}, Landroid/view/View;->setClipToOutline(Z)V
+
+    :cond_fg_ok
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 

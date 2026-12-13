@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.42"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.43"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24145,7 +24145,7 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    const/16 v1, 0x14
+    const/4 v1, 0x0
 
     invoke-direct {p0, p1, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
@@ -24154,10 +24154,6 @@
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setClipToOutline(Z)V
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, v1}, Landroid/widget/Button;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     invoke-virtual {p1}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
 
@@ -24292,6 +24288,23 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setHeight(I)V
 
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v11
+
+    if-eqz v11, :cond_btn_lp_ok
+
+    const/16 v1, 0x2c
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    iput v1, v11, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {p1, v11}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_btn_lp_ok
     invoke-virtual {p1}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
 
     move-result-object v2
