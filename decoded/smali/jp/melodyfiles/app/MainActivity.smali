@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v140.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v140.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -34449,6 +34449,72 @@
 .end method
 
 
+.method private remoteInFolder()Z
+    .locals 4
+
+    :try_start_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    const/4 v1, 0x3
+
+    if-ne v0, v1, :cond_check
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_check
+    const/4 v1, 0x4
+
+    if-eq v0, v1, :cond_no
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseNames:[Ljava/lang/String;
+
+    if-eqz v0, :cond_no
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseIndex:I
+
+    if-ltz v0, :cond_no
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    if-eqz v0, :cond_no
+
+    invoke-virtual {v0}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "/remote-view/"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_no
+
+    const/4 v0, 0x3
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_no
+    const/4 v0, 0x0
+
+    return v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    move-exception v0
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method private remoteCreateDialog(Z)V
     .locals 8
 
@@ -44983,11 +45049,11 @@
 .method private showNewFileDialog()V
     .locals 3
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteInFolder()Z
 
-    const/4 v1, 0x3
+    move-result v0
 
-    if-ne v0, v1, :cond_not_remote_file
+    if-eqz v0, :cond_not_remote_file
 
     const/4 v0, 0x0
 
@@ -44996,6 +45062,8 @@
     return-void
 
     :cond_not_remote_file
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
     if-eqz v0, :cond_0
 
     const-string v0, "\u30d5\u30a9\u30eb\u30c0\u3092\u958b\u3044\u3066\u304b\u3089\u4f5c\u6210\u3057\u3066\u304f\u3060\u3055\u3044"
@@ -45069,11 +45137,11 @@
 .method private showNewFolderDialog()V
     .locals 3
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteInFolder()Z
 
-    add-int/lit8 v0, v0, -0x3
+    move-result v0
 
-    if-nez v0, :cond_0
+    if-eqz v0, :cond_0
 
     const/4 v0, 0x1
 
