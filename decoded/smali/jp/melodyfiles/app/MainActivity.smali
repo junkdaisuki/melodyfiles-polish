@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -6336,7 +6336,7 @@
 
     if-eqz v0, :cond_0
 
-    const/16 v1, 0x30
+    const/16 v1, 0x2c
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -6361,7 +6361,7 @@
 
     move-result v1
 
-    const/4 v2, 0x4
+    const/4 v2, 0x2
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -6468,7 +6468,7 @@
 
     move-result v4
 
-    const/16 v5, 0x8
+    const/4 v5, 0x4
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -6476,7 +6476,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x30
+    const/16 v4, 0x28
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -6555,41 +6555,6 @@
 
     move-result-object v2
 
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v2
-
-    iget v3, v2, Landroid/util/DisplayMetrics;->heightPixels:I
-
-    mul-int/lit16 v3, v3, 0x56
-
-    div-int/lit8 v3, v3, 0x64
-
-    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
-
-    move-result v4
-
-    if-lez v4, :cond_fit_ret
-
-    if-le v4, v3, :cond_fit_ret
-
-    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
-
-    move-result-object v5
-
-    iget v6, v5, Landroid/view/WindowManager$LayoutParams;->width:I
-
-    if-gtz v6, :cond_fit_width
-
-    const/4 v6, -0x2
-
-    :cond_fit_width
-    invoke-virtual {v0, v6, v3}, Landroid/view/Window;->setLayout(II)V
-
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
     const-string v7, "custom"
 
     const-string v8, "id"
@@ -6600,13 +6565,13 @@
 
     move-result v9
 
-    if-eqz v9, :cond_fit_ret
+    if-eqz v9, :cond_fit_wrap
 
     invoke-virtual {p1, v9}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
 
     move-result-object v7
 
-    if-eqz v7, :cond_fit_ret
+    if-eqz v7, :cond_fit_wrap
 
     instance-of v9, v7, Landroid/widget/ScrollView;
 
@@ -6619,7 +6584,7 @@
     :cond_fit_group
     instance-of v9, v7, Landroid/view/ViewGroup;
 
-    if-eqz v9, :cond_fit_ret
+    if-eqz v9, :cond_fit_wrap
 
     move-object v8, v7
 
@@ -6629,7 +6594,7 @@
 
     move-result v9
 
-    if-eqz v9, :cond_fit_ret
+    if-eqz v9, :cond_fit_wrap
 
     const/4 v9, 0x0
 
@@ -6639,42 +6604,97 @@
 
     instance-of v9, v8, Landroid/widget/ScrollView;
 
-    if-eqz v9, :cond_fit_ret
+    if-eqz v9, :cond_fit_wrap
 
     :cond_fit_scroll
     check-cast v8, Landroid/widget/ScrollView;
 
-    const/4 v9, 0x1
+    const/4 v9, 0x0
 
     invoke-virtual {v8, v9}, Landroid/widget/ScrollView;->setFillViewport(Z)V
 
-    invoke-virtual {v8}, Landroid/widget/ScrollView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {v8}, Landroid/widget/ScrollView;->getChildCount()I
+
+    move-result v9
+
+    if-eqz v9, :cond_fit_wrap
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v8, v9}, Landroid/widget/ScrollView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v7
 
-    if-eqz v7, :cond_fit_ret
+    if-eqz v7, :cond_fit_wrap
 
-    const/16 v4, 0x84
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v3, v2, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    iget v4, v2, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    const v9, -0x80000000
+
+    or-int/2addr v4, v9
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v7, v4, v9}, Landroid/view/View;->measure(II)V
+
+    invoke-virtual {v7}, Landroid/view/View;->getMeasuredHeight()I
 
     move-result v4
 
-    sub-int v4, v3, v4
+    mul-int/lit16 v3, v3, 0x56
 
-    const/16 v9, 0xa0
+    div-int/lit8 v3, v3, 0x64
+
+    const/16 v9, 0x6e
 
     invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v9
 
-    if-lt v4, v9, :cond_fit_ret
+    sub-int/2addr v3, v9
+
+    if-le v4, v3, :cond_fit_content
+
+    move v4, v3
+
+    :cond_fit_content
+    invoke-virtual {v8}, Landroid/widget/ScrollView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_fit_wrap
 
     iput v4, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v8, v7}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v8}, Landroid/widget/ScrollView;->requestLayout()V
+
+    :cond_fit_wrap
+    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v5
+
+    iget v6, v5, Landroid/view/WindowManager$LayoutParams;->width:I
+
+    if-gtz v6, :cond_fit_width
+
+    const/4 v6, -0x2
+
+    :cond_fit_width
+    const/4 v3, -0x2
+
+    invoke-virtual {v0, v6, v3}, Landroid/view/Window;->setLayout(II)V
 
     :cond_fit_ret
     return-void
@@ -6757,7 +6777,7 @@
 
     if-eqz v9, :cond_1
 
-    const/high16 v1, 0x41c00000    # 24.0f
+    const/high16 v1, 0x41b00000    # 22.0f
 
     goto :goto_0
 
@@ -6793,13 +6813,13 @@
 
     move-result v1
 
-    const/16 v2, 0x10
+    const/16 v2, 0xc
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v2
 
-    const/16 v3, 0x8
+    const/4 v3, 0x4
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
