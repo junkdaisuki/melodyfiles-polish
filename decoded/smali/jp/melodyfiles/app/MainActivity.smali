@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.28"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.29"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24967,7 +24967,7 @@
     :cond_7
     move v9, v3
 
-    const/16 v3, 0x51
+    const/16 v3, 0x11
 
     invoke-virtual {v0, v3}, Landroid/view/Window;->setGravity(I)V
 
