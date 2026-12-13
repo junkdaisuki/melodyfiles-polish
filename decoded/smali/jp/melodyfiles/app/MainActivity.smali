@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.43"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.44"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23958,7 +23958,7 @@
 
     if-eqz v9, :cond_2
 
-    const/high16 v1, 0x41b00000    # 22.0f
+    const/high16 v1, 0x41800000    # 16.0f
 
     goto :goto_0
 
@@ -24014,7 +24014,7 @@
 
     invoke-virtual {v0, v1, v2, v4, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const/16 v1, 0x2c
+    const/16 v1, 0x28
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24192,7 +24192,7 @@
 
     if-eqz v0, :cond_2
 
-    const/16 v1, 0x2c
+    const/16 v1, 0x28
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24280,7 +24280,7 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
 
-    const/16 v1, 0x2c
+    const/16 v1, 0x28
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24294,7 +24294,7 @@
 
     if-eqz v11, :cond_btn_lp_ok
 
-    const/16 v1, 0x2c
+    const/16 v1, 0x28
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24973,7 +24973,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x2c
+    const/16 v4, 0x28
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -25850,12 +25850,12 @@
 
     if-eqz v0, :cond_0
 
-    const v0, 0x33ffffff
+    const v0, 0x59ffffff
 
     return v0
 
     :cond_0
-    const v0, 0x1f000000
+    const v0, 0x38000000
 
     return v0
     :try_end_0
@@ -25864,7 +25864,7 @@
     :catch_0
     move-exception v0
 
-    const v0, 0x1f000000
+    const v0, 0x38000000
 
     return v0
 .end method

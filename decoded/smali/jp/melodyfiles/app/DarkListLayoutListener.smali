@@ -257,7 +257,7 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v2, 0x42300000    # 44.0f
+    const/high16 v2, 0x42200000    # 40.0f
 
     mul-float/2addr v2, v1
 
@@ -331,6 +331,52 @@
     invoke-virtual {v0, v10}, Landroid/view/View;->setClipToOutline(Z)V
 
     :cond_fg_ok
+    const/4 v1, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v0}, Landroid/widget/AbsListView;->getSelector()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v11
+
+    instance-of v10, v11, Landroid/graphics/drawable/RippleDrawable;
+
+    if-nez v10, :cond_sel_ok
+
+    new-instance v11, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v11}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v10, -0x1
+
+    invoke-virtual {v11, v10}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    if-eqz v9, :cond_sel_light
+
+    const v10, 0x59ffffff
+
+    goto :goto_sel_color
+
+    :cond_sel_light
+    const v10, 0x38000000
+
+    :goto_sel_color
+    invoke-static {v10}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    new-instance v7, Landroid/graphics/drawable/RippleDrawable;
+
+    const/4 v10, 0x0
+
+    invoke-direct {v7, v1, v10, v11}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v0, v7}, Landroid/widget/AbsListView;->setSelector(Landroid/graphics/drawable/Drawable;)V
+
+    :cond_sel_ok
+    const/4 v10, 0x1
+
+    invoke-virtual {v0, v10}, Landroid/widget/AbsListView;->setDrawSelectorOnTop(Z)V
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
