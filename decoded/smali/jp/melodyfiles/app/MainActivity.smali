@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.25"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.26"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24143,88 +24143,73 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    invoke-virtual {p1}, Landroid/widget/TextView;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {p1}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v5
 
-    const-string v6, "titleDivider"
+    instance-of v8, v5, Landroid/view/View;
 
-    const-string v7, "id"
+    if-eqz v8, :cond_div_0
 
-    const-string v8, "android"
+    check-cast v5, Landroid/view/View;
 
-    invoke-virtual {v5, v6, v7, v8}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v6
-
-    if-eqz v6, :cond_div_0
-
-    invoke-virtual {p1}, Landroid/widget/TextView;->getRootView()Landroid/view/View;
+    invoke-virtual {v5}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v5
 
-    if-eqz v5, :cond_div_0
+    instance-of v8, v5, Landroid/widget/LinearLayout;
 
-    invoke-virtual {v5, v6}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    if-eqz v8, :cond_div_0
 
-    move-result-object v5
+    check-cast v5, Landroid/widget/LinearLayout;
 
-    if-eqz v5, :cond_div_0
+    const-string v6, "materialTitleDivider"
 
-    const/4 v6, 0x0
+    invoke-virtual {v5, v6}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
-    invoke-virtual {v5, v6}, Landroid/view/View;->setVisibility(I)V
+    move-result-object v6
+
+    if-nez v6, :cond_div_0
+
+    new-instance v6, Landroid/view/View;
+
+    invoke-direct {v6, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    const-string v3, "materialTitleDivider"
+
+    invoke-virtual {v6, v3}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
-    move-result v6
+    move-result v8
 
-    if-eqz v6, :cond_div_1
+    if-eqz v8, :cond_div_1
 
-    const v6, -0xb2b2b3
+    const v8, -0xb2b2b3
 
     goto :goto_div_0
 
     :cond_div_1
-    const v6, -0x1f1f20
+    const v8, -0x1f1f20
 
     :goto_div_0
-    invoke-virtual {v5, v6}, Landroid/view/View;->setBackgroundColor(I)V
+    invoke-virtual {v6, v8}, Landroid/view/View;->setBackgroundColor(I)V
 
-    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v6
+    const/4 v1, -0x1
 
-    if-eqz v6, :cond_div_0
+    const/4 v2, 0x1
 
-    const/4 v7, -0x1
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
-    iput v7, v6, Landroid/view/ViewGroup$LayoutParams;->width:I
+    move-result v2
 
-    const/4 v7, 0x1
+    invoke-direct {v7, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    iput v7, v6, Landroid/view/ViewGroup$LayoutParams;->height:I
+    const/4 v1, 0x1
 
-    instance-of v7, v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    if-eqz v7, :cond_div_2
-
-    move-object v7, v6
-
-    check-cast v7, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v8, 0x0
-
-    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
-
-    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    :cond_div_2
-    invoke-virtual {v5, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v6, v1, v7}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     :cond_div_0
     const/4 v5, 0x0
@@ -24234,6 +24219,14 @@
     const/4 v7, 0x0
 
     const/4 v8, 0x0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
 
     invoke-virtual {p1}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
