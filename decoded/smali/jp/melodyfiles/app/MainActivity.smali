@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24544,6 +24544,8 @@
     invoke-virtual {v8, v9, v9}, Landroid/widget/ScrollView;->scrollTo(II)V
 
     :cond_7
+    move v9, v3
+
     const/16 v3, 0x51
 
     invoke-virtual {v0, v3}, Landroid/view/Window;->setGravity(I)V
@@ -24566,9 +24568,9 @@
 
     invoke-virtual {v0, v5}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
-    if-lez v3, :cond_8
+    if-lez v9, :cond_8
 
-    if-lt v4, v3, :cond_8
+    if-lt v4, v9, :cond_8
 
     add-int/2addr v4, v6
 
