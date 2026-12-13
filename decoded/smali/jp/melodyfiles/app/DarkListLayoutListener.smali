@@ -1,5 +1,7 @@
 .class public Ljp/melodyfiles/app/DarkListLayoutListener;
 .super Ljava/lang/Object;
+
+# interfaces
 .implements Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
 
 
@@ -18,63 +20,6 @@
     return-void
 .end method
 
-.method private static recolor(Landroid/view/View;)V
-    .locals 3
-
-    instance-of v0, p0, Landroid/widget/TextView;
-
-    if-eqz v0, :cond_dll_group
-
-    instance-of v0, p0, Landroid/widget/CheckedTextView;
-
-    if-eqz v0, :cond_dll_text
-
-    move-object v0, p0
-
-    check-cast v0, Landroid/widget/CheckedTextView;
-
-    invoke-static {v0}, Ljp/melodyfiles/app/DarkListLayoutListener;->applyRadioMark(Landroid/widget/CheckedTextView;)V
-
-    :cond_dll_text
-    check-cast p0, Landroid/widget/TextView;
-
-    const v0, -0x111112
-
-    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setTextColor(I)V
-
-    return-void
-
-    :cond_dll_group
-    instance-of v0, p0, Landroid/view/ViewGroup;
-
-    if-eqz v0, :cond_dll_done
-
-    check-cast p0, Landroid/view/ViewGroup;
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
-
-    move-result v1
-
-    :goto_dll_loop
-    if-ge v0, v1, :cond_dll_done
-
-    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v2
-
-    invoke-static {v2}, Ljp/melodyfiles/app/DarkListLayoutListener;->recolor(Landroid/view/View;)V
-
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_dll_loop
-
-    :cond_dll_done
-    return-void
-.end method
-
-
 .method private static applyRadioMark(Landroid/widget/CheckedTextView;)V
     .locals 10
 
@@ -90,7 +35,7 @@
 
     const/4 v4, 0x0
 
-    if-eqz v2, :arm_from_check
+    if-eqz v2, :cond_0
 
     invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
 
@@ -100,18 +45,18 @@
 
     move-result v4
 
-    if-lez v3, :arm_from_check
+    if-lez v3, :cond_0
 
-    if-lez v4, :arm_from_check
+    if-lez v4, :cond_0
 
-    goto :arm_create
+    goto :goto_0
 
-    :arm_from_check
+    :cond_0
     invoke-virtual {p0}, Landroid/widget/CheckedTextView;->getCheckMarkDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v2
 
-    if-eqz v2, :arm_fallback
+    if-eqz v2, :cond_1
 
     invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
 
@@ -121,13 +66,13 @@
 
     move-result v4
 
-    if-lez v3, :arm_fallback
+    if-lez v3, :cond_1
 
-    if-lez v4, :arm_fallback
+    if-lez v4, :cond_1
 
-    goto :arm_create
+    goto :goto_0
 
-    :arm_fallback
+    :cond_1
     invoke-virtual {p0}, Landroid/widget/CheckedTextView;->getContext()Landroid/content/Context;
 
     move-result-object v2
@@ -142,11 +87,11 @@
 
     iget v2, v2, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v3, 0x42000000
+    const/high16 v3, 0x42000000    # 32.0f
 
     mul-float/2addr v2, v3
 
-    const/high16 v3, 0x3f000000
+    const/high16 v3, 0x3f000000    # 0.5f
 
     add-float/2addr v2, v3
 
@@ -154,7 +99,7 @@
 
     move v4, v3
 
-    :arm_create
+    :goto_0
     new-instance v5, Ljp/melodyfiles/app/RadioMarkDrawable;
 
     const v6, -0xff6978
@@ -190,6 +135,62 @@
     return-void
 .end method
 
+.method private static recolor(Landroid/view/View;)V
+    .locals 3
+
+    instance-of v0, p0, Landroid/widget/TextView;
+
+    if-eqz v0, :cond_1
+
+    instance-of v0, p0, Landroid/widget/CheckedTextView;
+
+    if-eqz v0, :cond_0
+
+    move-object v0, p0
+
+    check-cast v0, Landroid/widget/CheckedTextView;
+
+    invoke-static {v0}, Ljp/melodyfiles/app/DarkListLayoutListener;->applyRadioMark(Landroid/widget/CheckedTextView;)V
+
+    :cond_0
+    check-cast p0, Landroid/widget/TextView;
+
+    const v0, -0x111112
+
+    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setTextColor(I)V
+
+    return-void
+
+    :cond_1
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_2
+
+    check-cast p0, Landroid/view/ViewGroup;
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    :goto_0
+    if-ge v0, v1, :cond_2
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-static {v2}, Ljp/melodyfiles/app/DarkListLayoutListener;->recolor(Landroid/view/View;)V
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    return-void
+.end method
+
 
 # virtual methods
 .method public onGlobalLayout()V
@@ -197,7 +198,7 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/DarkListLayoutListener;->listView:Landroid/widget/ListView;
 
-    if-eqz v0, :cond_dll2_done
+    if-eqz v0, :cond_7
 
     invoke-virtual {v0}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
@@ -205,7 +206,7 @@
 
     instance-of v1, v1, Ljava/lang/String;
 
-    if-eqz v1, :cond_dll2_recolor
+    if-eqz v1, :cond_6
 
     invoke-virtual {v0}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
@@ -219,7 +220,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_dll2_shrink_dark
+    if-nez v2, :cond_0
 
     const-string v2, "mfMaterialLight"
 
@@ -227,25 +228,25 @@
 
     move-result v2
 
-    if-eqz v2, :cond_dll2_recolor
+    if-eqz v2, :cond_6
 
     const/4 v9, 0x0
 
-    goto :goto_dll2_shrink
+    goto :goto_0
 
-    :cond_dll2_shrink_dark
+    :cond_0
     const/4 v9, 0x1
 
-    :goto_dll2_shrink
+    :goto_0
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v6
 
-    if-nez v6, :cond_dll2_has_children
+    if-nez v6, :cond_1
 
     return-void
 
-    :cond_dll2_has_children
+    :cond_1
     invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -256,21 +257,21 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v2, 0x42300000
+    const/high16 v2, 0x42300000    # 44.0f
 
     mul-float/2addr v2, v1
 
-    const/high16 v3, 0x3f000000
+    const/high16 v3, 0x3f000000    # 0.5f
 
     add-float/2addr v2, v3
 
     float-to-int v3, v2
 
-    const/high16 v2, 0x41800000
+    const/high16 v2, 0x41800000    # 16.0f
 
     mul-float/2addr v2, v1
 
-    const/high16 v4, 0x3f000000
+    const/high16 v4, 0x3f000000    # 0.5f
 
     add-float/2addr v2, v4
 
@@ -282,74 +283,19 @@
 
     mul-float/2addr v2, v1
 
-    const/high16 v5, 0x3f000000
+    const/high16 v5, 0x3f000000    # 0.5f
 
     add-float/2addr v2, v5
 
     float-to-int v5, v2
 
-    invoke-virtual {v0}, Landroid/widget/ListView;->getDividerHeight()I
+    const/4 v1, 0x1
 
-    move-result v1
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDividerHeight(I)V
 
-    const/4 v10, 0x1
-
-    if-eq v1, v10, :cond_dll2_div_done
-
-    invoke-virtual {v0, v10}, Landroid/widget/ListView;->setDividerHeight(I)V
-
-    :cond_dll2_div_done
-    invoke-virtual {v0}, Landroid/view/View;->getPaddingTop()I
-
-    move-result v1
-
-    if-nez v1, :cond_dll2_pad_set
-
-    invoke-virtual {v0}, Landroid/view/View;->getPaddingBottom()I
-
-    move-result v1
-
-    if-eqz v1, :cond_dll2_pad_done
-
-    :cond_dll2_pad_set
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
-
-    :cond_dll2_pad_done
-    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v10
-
-    if-eqz v10, :cond_dll2_fg_done
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
-
-    :cond_dll2_fg_done
-    invoke-virtual {v0}, Landroid/view/View;->isClipToOutline()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_dll2_clip_done
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setClipToOutline(Z)V
-
-    :cond_dll2_clip_done
-    invoke-virtual {v0}, Landroid/widget/ListView;->getItemsCanFocus()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_dll2_focus_done
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setItemsCanFocus(Z)V
-
-    :cond_dll2_focus_done
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -357,40 +303,18 @@
 
     const/4 v7, 0x0
 
-    :goto_dll2_loop
-    if-ge v7, v6, :cond_dll2_shrunk
+    :goto_1
+    if-ge v7, v6, :cond_5
 
     invoke-virtual {v0, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v8
 
-    invoke-virtual {v8}, Landroid/view/View;->isClickable()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_dll2_row_click_done
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v8, v1}, Landroid/view/View;->setClickable(Z)V
-
-    :cond_dll2_row_click_done
-    invoke-virtual {v8}, Landroid/view/View;->isFocusable()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_dll2_row_focus_done
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v8, v1}, Landroid/view/View;->setFocusable(Z)V
-
-    :cond_dll2_row_focus_done
     invoke-virtual {v8}, Landroid/view/View;->getHeight()I
 
     move-result v1
 
-    if-eq v1, v3, :cond_dll2_next
+    if-eq v1, v3, :cond_4
 
     invoke-virtual {v8, v3}, Landroid/view/View;->setMinimumHeight(I)V
 
@@ -398,22 +322,22 @@
 
     move-result-object v10
 
-    if-eqz v10, :cond_dll2_lp_done
+    if-eqz v10, :cond_2
 
     iget v1, v10, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    if-eq v1, v3, :cond_dll2_lp_done
+    if-eq v1, v3, :cond_2
 
     iput v3, v10, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v8, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_dll2_lp_done
+    :cond_2
     invoke-virtual {v8, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
     instance-of v1, v8, Landroid/widget/TextView;
 
-    if-eqz v1, :cond_dll2_wrap
+    if-eqz v1, :cond_3
 
     move-object v11, v8
 
@@ -421,12 +345,12 @@
 
     invoke-virtual {v11, v3}, Landroid/widget/TextView;->setHeight(I)V
 
-    goto :cond_dll2_text
+    goto :goto_2
 
-    :cond_dll2_wrap
+    :cond_3
     instance-of v1, v8, Landroid/view/ViewGroup;
 
-    if-eqz v1, :cond_dll2_next
+    if-eqz v1, :cond_4
 
     move-object v10, v8
 
@@ -436,7 +360,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_dll2_next
+    if-eqz v1, :cond_4
 
     const/4 v1, 0x0
 
@@ -446,7 +370,7 @@
 
     instance-of v1, v11, Landroid/widget/TextView;
 
-    if-eqz v1, :cond_dll2_next
+    if-eqz v1, :cond_4
 
     check-cast v11, Landroid/widget/TextView;
 
@@ -454,8 +378,8 @@
 
     invoke-virtual {v11, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
 
-    :cond_dll2_text
-    const/high16 v1, 0x41800000
+    :goto_2
+    const/high16 v1, 0x41800000    # 16.0f
 
     invoke-virtual {v11, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
@@ -467,24 +391,22 @@
 
     invoke-virtual {v11, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    if-eqz v9, :cond_dll2_next
+    if-eqz v9, :cond_4
 
     const v1, -0x111112
 
     invoke-virtual {v11, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    :cond_dll2_next
+    :cond_4
     add-int/lit8 v7, v7, 0x1
 
-    goto :goto_dll2_loop
+    goto :goto_1
 
-    :cond_dll2_shrunk
-    goto :cond_dll2_done
+    :cond_5
+    goto :goto_3
 
-    :cond_dll2_recolor
+    :cond_6
     invoke-static {v0}, Ljp/melodyfiles/app/DarkListLayoutListener;->recolor(Landroid/view/View;)V
-
-    :cond_dll2_remove
 
     invoke-virtual {v0}, Landroid/widget/ListView;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
@@ -492,6 +414,7 @@
 
     invoke-virtual {v0, p0}, Landroid/view/ViewTreeObserver;->removeOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    :cond_dll2_done
+    :cond_7
+    :goto_3
     return-void
 .end method
