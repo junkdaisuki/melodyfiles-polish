@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.22"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.23"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23988,19 +23988,19 @@
 
     if-eqz v9, :cond_4
 
-    const/16 v1, 0x14
+    const/16 v1, 0x10
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v1
 
-    const/4 v2, 0x4
+    const/16 v2, 0x8
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v2
 
-    const/16 v3, 0xc
+    const/16 v3, 0x8
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24153,7 +24153,7 @@
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v4, v4, v4, v3}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
 
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -24179,7 +24179,7 @@
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v4, v4, v4, v3}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
 
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -24205,7 +24205,7 @@
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v4, v4, v4, v3}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
 
     :cond_3
     return-void
@@ -24277,7 +24277,7 @@
 
     if-eqz v0, :cond_2
 
-    const/16 v1, 0x2c
+    const/16 v1, 0x28
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24302,7 +24302,7 @@
 
     move-result v1
 
-    const/4 v2, 0x2
+    const/4 v2, 0x0
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24787,7 +24787,7 @@
 
     if-eqz v4, :cond_0
 
-    const/16 v4, 0x14
+    const/16 v4, 0x10
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24801,7 +24801,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x24
+    const/16 v4, 0x2c
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
