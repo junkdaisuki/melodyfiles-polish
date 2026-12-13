@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -6748,8 +6748,17 @@
 
     invoke-virtual {v5}, Landroid/view/View;->getMeasuredHeight()I
 
+    move-result v9
+
+    invoke-virtual {v5}, Landroid/view/View;->getHeight()I
+
     move-result v5
 
+    if-ge v5, v9, :cond_fit_panel_h1
+
+    move v5, v9
+
+    :cond_fit_panel_h1
     add-int/2addr v6, v5
 
     :cond_fit_button_panel
@@ -6795,8 +6804,17 @@
 
     invoke-virtual {v5}, Landroid/view/View;->getMeasuredHeight()I
 
+    move-result v9
+
+    invoke-virtual {v5}, Landroid/view/View;->getHeight()I
+
     move-result v5
 
+    if-ge v5, v9, :cond_fit_panel_h2
+
+    move v5, v9
+
+    :cond_fit_panel_h2
     add-int/2addr v6, v5
 
     :cond_fit_decor_pad
@@ -6812,7 +6830,7 @@
 
     add-int/2addr v6, v5
 
-    const/16 v9, 0x6
+    const/16 v9, 0xc
 
     invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -6843,6 +6861,10 @@
     invoke-virtual {v8, v7}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v8}, Landroid/widget/ScrollView;->requestLayout()V
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v8, v9, v9}, Landroid/widget/ScrollView;->scrollTo(II)V
 
     :cond_fit_wrap
     const/16 v3, 0x51
@@ -7001,7 +7023,7 @@
 
     move-result v2
 
-    const/4 v3, 0x4
+    const/16 v3, 0xc
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
