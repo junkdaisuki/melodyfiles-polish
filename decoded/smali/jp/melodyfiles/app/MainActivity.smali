@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -6635,8 +6635,6 @@
 
     move-result-object v2
 
-    iget v3, v2, Landroid/util/DisplayMetrics;->heightPixels:I
-
     iget v4, v2, Landroid/util/DisplayMetrics;->widthPixels:I
 
     const v9, -0x80000000
@@ -6651,14 +6649,141 @@
 
     move-result v4
 
-    const/16 v9, 0x8e
+    new-instance v7, Landroid/graphics/Rect;
+
+    invoke-direct {v7}, Landroid/graphics/Rect;-><init>()V
+
+    invoke-virtual {v1, v7}, Landroid/view/View;->getWindowVisibleDisplayFrame(Landroid/graphics/Rect;)V
+
+    iget v3, v7, Landroid/graphics/Rect;->bottom:I
+
+    iget v9, v7, Landroid/graphics/Rect;->top:I
+
+    sub-int/2addr v3, v9
+
+    const/4 v6, 0x0
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    const-string v7, "topPanel"
+
+    const-string v9, "id"
+
+    const-string v5, "android"
+
+    invoke-virtual {v2, v7, v9, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v9
+
+    if-eqz v9, :cond_fit_button_panel
+
+    invoke-virtual {p1, v9}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_fit_button_panel
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v7, v2, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    const v9, -0x80000000
+
+    or-int/2addr v7, v9
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v5, v7, v9}, Landroid/view/View;->measure(II)V
+
+    invoke-virtual {v5}, Landroid/view/View;->getMeasuredHeight()I
+
+    move-result v5
+
+    add-int/2addr v6, v5
+
+    :cond_fit_button_panel
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    const-string v7, "buttonPanel"
+
+    const-string v9, "id"
+
+    const-string v5, "android"
+
+    invoke-virtual {v2, v7, v9, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v9
+
+    if-eqz v9, :cond_fit_decor_pad
+
+    invoke-virtual {p1, v9}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_fit_decor_pad
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v7, v2, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    const v9, -0x80000000
+
+    or-int/2addr v7, v9
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v5, v7, v9}, Landroid/view/View;->measure(II)V
+
+    invoke-virtual {v5}, Landroid/view/View;->getMeasuredHeight()I
+
+    move-result v5
+
+    add-int/2addr v6, v5
+
+    :cond_fit_decor_pad
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v5
+
+    add-int/2addr v6, v5
+
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v5
+
+    add-int/2addr v6, v5
+
+    const/16 v9, 0x12
 
     invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v9
 
-    sub-int/2addr v3, v9
+    add-int/2addr v6, v9
 
+    sub-int/2addr v3, v6
+
+    if-gtz v3, :cond_fit_cap
+
+    const/4 v3, 0x0
+
+    :cond_fit_cap
     if-le v4, v3, :cond_fit_content
 
     move v4, v3
@@ -6677,7 +6802,7 @@
     invoke-virtual {v8}, Landroid/widget/ScrollView;->requestLayout()V
 
     :cond_fit_wrap
-    const/16 v3, 0x51
+    const/16 v3, 0x11
 
     invoke-virtual {v0, v3}, Landroid/view/Window;->setGravity(I)V
 
@@ -6687,9 +6812,13 @@
 
     const/4 v3, 0x0
 
+    iput v3, v5, Landroid/view/WindowManager$LayoutParams;->x:I
+
     iput v3, v5, Landroid/view/WindowManager$LayoutParams;->y:I
 
     int-to-float v3, v3
+
+    iput v3, v5, Landroid/view/WindowManager$LayoutParams;->horizontalMargin:F
 
     iput v3, v5, Landroid/view/WindowManager$LayoutParams;->verticalMargin:F
 
