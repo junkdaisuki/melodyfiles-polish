@@ -659,6 +659,18 @@
     .line 3074
     invoke-virtual {v8, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    invoke-virtual {v8, v5, v5, v5, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/16 v10, 0x38
+
+    invoke-static {v9, v10}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v9
+
+    invoke-virtual {v8, v9}, Landroid/view/View;->setMinimumHeight(I)V
+
     .line 3075
     if-eqz v7, :cond_3
 
