@@ -1663,7 +1663,9 @@
 
     if-eqz v12, :ext_gate_size_audio_off
 
-    invoke-virtual {v2}, Ljava/io/File;->length()J
+    iget-object v12, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v12, v2}, Ljp/melodyfiles/app/MainActivity;->remoteDisplaySize(Ljava/io/File;)J
 
     move-result-wide v15
 
@@ -1860,7 +1862,9 @@
 
     if-eqz v11, :ext_gate_size_file_off
 
-    invoke-virtual {v2}, Ljava/io/File;->length()J
+    iget-object v11, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v11, v2}, Ljp/melodyfiles/app/MainActivity;->remoteDisplaySize(Ljava/io/File;)J
 
     move-result-wide v5
 

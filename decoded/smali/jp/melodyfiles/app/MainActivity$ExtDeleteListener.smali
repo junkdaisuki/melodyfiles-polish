@@ -216,7 +216,22 @@
 
     invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remotePanelButton(I)V
 
+    return-void
+
     :cond_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x82
+
+    if-ne v0, v1, :cond_1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteConnAction(I)V
+
+    :cond_1
     return-void
 .end method
 
@@ -292,6 +307,23 @@
 .method public onLongClick(Landroid/view/View;)Z
     .locals 2
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x83
+
+    if-ne v0, v1, :cond_conn_long_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteConnLong(I)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_conn_long_done
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x68
