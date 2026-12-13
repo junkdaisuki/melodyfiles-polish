@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.31"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.32"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24452,7 +24452,7 @@
 
     if-eqz v0, :cond_btnsize_0
 
-    const/high16 v1, 0x41b00000    # 22.0f
+    const/high16 v1, 0x41800000    # 16.0f
 
     goto :goto_btnsize_0
 
@@ -24464,13 +24464,7 @@
 
     if-eqz v0, :cond_4
 
-    const-string v1, "sans-serif-medium"
-
-    const/4 v2, 0x0
-
-    invoke-static {v1, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v1
+    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     const/4 v2, 0x0
 
