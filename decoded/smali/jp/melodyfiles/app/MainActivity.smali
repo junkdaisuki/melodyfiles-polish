@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.21"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.22"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -43469,8 +43469,30 @@
 
     move-result v3
 
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v4, :cond_settings_pad
+
+    const/16 v4, 0x11
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    const/4 v5, 0x7
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    invoke-virtual {v1, v2, v4, v2, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    goto :goto_settings_pad
+
+    :cond_settings_pad
     invoke-virtual {v1, v2, v3, v2, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
+    :goto_settings_pad
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
