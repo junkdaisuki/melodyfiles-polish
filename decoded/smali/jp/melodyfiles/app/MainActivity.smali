@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v143.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v143.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -34639,7 +34639,7 @@
     :cond_4
     const/16 v0, 0xc
 
-    if-ne p1, v0, :cond_5
+    if-ne p1, v0, :cond_6
 
     if-eqz p2, :cond_5
 
@@ -34656,6 +34656,31 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
 
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteFavAddPath(Ljava/lang/String;Z)V
+
+    return-void
+
+    :cond_6
+    const/16 v0, 0xb
+
+    if-ne p1, v0, :cond_5
+
+    if-eqz p2, :cond_5
+
+    invoke-direct {p0, p2}, Ljp/melodyfiles/app/MainActivity;->remotePathOfPlaceholder(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_5
+
+    invoke-virtual {p2}, Ljava/io/File;->length()J
+
+    move-result-wide v1
+
+    invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->zipRemotePathTap(Ljava/lang/String;J)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
 
     return-void
 
@@ -44703,7 +44728,9 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v4
 
     if-eqz v4, :cond_6
 
@@ -44775,7 +44802,9 @@
 
     invoke-virtual {v7, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v8
 
     if-eqz v8, :cond_7
 
@@ -76607,13 +76636,13 @@
 
     invoke-virtual {v5, v3}, Landroid/widget/Button;->setGravity(I)V
 
-    const/high16 v3, 0x41600000    # 14.0f
+    const/high16 v3, 0x41500000    # 13.0f
 
     invoke-virtual {v6, v3}, Landroid/widget/Button;->setTextSize(F)V
 
     invoke-virtual {v5, v3}, Landroid/widget/Button;->setTextSize(F)V
 
-    const/16 v3, 0x3c
+    const/16 v3, 0x36
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -76780,6 +76809,74 @@
 
     check-cast v6, Landroid/widget/Button;
 
+    const/high16 v3, 0x41500000    # 13.0f
+
+    invoke-virtual {v5, v3}, Landroid/widget/Button;->setTextSize(F)V
+
+    invoke-virtual {v6, v3}, Landroid/widget/Button;->setTextSize(F)V
+
+    const/16 v3, 0x36
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v5, v3}, Landroid/widget/Button;->setMinimumHeight(I)V
+
+    invoke-virtual {v6, v3}, Landroid/widget/Button;->setMinimumHeight(I)V
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x2
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {v5, v3, v4, v3, v4}, Landroid/widget/Button;->setPadding(IIII)V
+
+    invoke-virtual {v6, v3, v4, v3, v4}, Landroid/widget/Button;->setPadding(IIII)V
+
+    const/16 v3, 0xc
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v0, v3, v4, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setTranslationY(F)V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->clipboardFiles:Ljava/util/List;
+
+    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :paste_visible
+
+    const/16 v3, 0x8
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    goto :paste_visibility_done
+
+    :paste_visible
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :paste_visibility_done
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->requestLayout()V
+
     const-string v3, "\u2715\n\u30ad\u30e3\u30f3\u30bb\u30eb"
 
     invoke-virtual {v5, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
@@ -76798,13 +76895,13 @@
 
     invoke-virtual {v6, v3}, Landroid/widget/Button;->setGravity(I)V
 
-    const/high16 v3, 0x41600000    # 14.0f
+    const/high16 v3, 0x41500000    # 13.0f
 
     invoke-virtual {v5, v3}, Landroid/widget/Button;->setTextSize(F)V
 
     invoke-virtual {v6, v3}, Landroid/widget/Button;->setTextSize(F)V
 
-    const/16 v3, 0x3c
+    const/16 v3, 0x36
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
