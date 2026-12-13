@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.49"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.50"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37659,6 +37659,26 @@
 
     invoke-virtual {v5, v8}, Landroid/widget/TextView;->setGravity(I)V
 
+    move-object v8, v5
+
+    const v5, 0x800015
+
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v6, -0x2
+
+    invoke-direct {v5, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v8, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setClickable(Z)V
+
     const/16 v5, 0x30
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -37675,9 +37695,9 @@
 
     const/4 v5, 0x0
 
-    invoke-direct {p0, v4, v5}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+    invoke-direct {p0, v8, v5}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
-    invoke-virtual {v4, v5}, Landroid/view/View;->setClipToOutline(Z)V
+    invoke-virtual {v8, v5}, Landroid/view/View;->setClipToOutline(Z)V
 
     const/16 v5, 0x9c
 
@@ -37685,7 +37705,7 @@
 
     move-result-object v5
 
-    invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v8, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     const/4 v6, -0x3
 
@@ -37695,7 +37715,7 @@
 
     invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
 
-    invoke-virtual {v4, v5}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    invoke-virtual {v8, v5}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     const/4 v5, 0x1
 

@@ -193,6 +193,17 @@
 
     move-result v0
 
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
+    const/4 v3, -0x3
+
+    if-ne v4, v3, :cond_mf376_slop
+
+    const/4 v3, 0x4
+
+    div-int/2addr v0, v3
+
+    :cond_mf376_slop
     int-to-float v0, v0
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
