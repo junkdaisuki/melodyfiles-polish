@@ -134,6 +134,14 @@
 
     const/4 v0, 0x1
 
+    invoke-virtual {p1, v0}, Landroid/view/View;->setPressed(Z)V
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->downX:F
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->downY:F
+
+    invoke-virtual {p1, v1, v2}, Landroid/view/View;->drawableHotspotChanged(FF)V
+
     return v0
 
     :cond_mf379_notdown
@@ -234,6 +242,10 @@
     return v0
 
     :cond_mf379_focus
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
+
     invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
 
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->activity:Ljp/melodyfiles/app/MainActivity;
@@ -261,6 +273,8 @@
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setPressed(Z)V
 
     const/4 v0, 0x1
 

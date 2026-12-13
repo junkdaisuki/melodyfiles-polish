@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.53"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.54"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37096,6 +37096,10 @@
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
     if-eqz v0, :cond_mf379_done
+
+    const/16 v0, 0x8
+
+    invoke-direct {p0, p2, v0}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     new-instance v6, Ljp/melodyfiles/app/MainActivity$DrawerListener;
 
