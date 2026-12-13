@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.29"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.30"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24014,6 +24014,18 @@
 
     invoke-virtual {v0, v1, v2, v4, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
+    const/16 v1, 0x2c
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setHeight(I)V
+
+    const v1, 0x800013
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialDialogTitleTop(Landroid/widget/TextView;)V
 
     :cond_4
@@ -24254,31 +24266,7 @@
 
     invoke-virtual {v0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
 
-    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v0
-
-    instance-of v1, v0, Landroid/view/View;
-
-    if-eqz v1, :cond_3
-
-    check-cast v0, Landroid/view/View;
-
-    invoke-virtual {v0}, Landroid/view/View;->getPaddingLeft()I
-
-    move-result v1
-
-    invoke-virtual {v0}, Landroid/view/View;->getPaddingRight()I
-
-    move-result v2
-
-    invoke-virtual {v0}, Landroid/view/View;->getPaddingBottom()I
-
-    move-result v3
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v4}, Landroid/view/View;->setMinimumHeight(I)V
 
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -24305,6 +24293,36 @@
     const/4 v4, 0x0
 
     invoke-virtual {v0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v0, v4}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/view/View;
+
+    if-eqz v1, :cond_3
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v1
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v0, v4}, Landroid/view/View;->setMinimumHeight(I)V
 
     :cond_3
     return-void
@@ -24432,8 +24450,16 @@
     :cond_3
     invoke-virtual {p1, v1, v3, v1, v4}, Landroid/widget/Button;->setPadding(IIII)V
 
+    if-eqz v0, :cond_btnsize_0
+
+    const/high16 v1, 0x41b00000    # 22.0f
+
+    goto :goto_btnsize_0
+
+    :cond_btnsize_0
     const/high16 v1, 0x41600000    # 14.0f
 
+    :goto_btnsize_0
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setTextSize(F)V
 
     if-eqz v0, :cond_4
@@ -24470,6 +24496,14 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
 
+    const/16 v1, 0x2c
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setHeight(I)V
+
     invoke-virtual {p1}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
 
     move-result-object v2
@@ -24491,6 +24525,8 @@
     const/4 v5, 0x0
 
     invoke-virtual {v2, v3, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v2, v5}, Landroid/view/View;->setMinimumHeight(I)V
 
     invoke-virtual {p1}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
 
@@ -24581,31 +24617,7 @@
 
     invoke-virtual {v6, v8, v10, v11, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v6
-
-    instance-of v8, v6, Landroid/view/View;
-
-    if-eqz v8, :cond_5
-
-    check-cast v6, Landroid/view/View;
-
-    invoke-virtual {v6}, Landroid/view/View;->getPaddingLeft()I
-
-    move-result v8
-
-    invoke-virtual {v6}, Landroid/view/View;->getPaddingTop()I
-
-    move-result v10
-
-    invoke-virtual {v6}, Landroid/view/View;->getPaddingRight()I
-
-    move-result v11
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v6, v8, v10, v11, v5}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v6, v5}, Landroid/view/View;->setMinimumHeight(I)V
 
     invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -24632,6 +24644,36 @@
     const/4 v5, 0x0
 
     invoke-virtual {v6, v8, v10, v11, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v6, v5}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v6
+
+    instance-of v8, v6, Landroid/view/View;
+
+    if-eqz v8, :cond_5
+
+    check-cast v6, Landroid/view/View;
+
+    invoke-virtual {v6}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v8
+
+    invoke-virtual {v6}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v10
+
+    invoke-virtual {v6}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v11
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v6, v8, v10, v11, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v6, v5}, Landroid/view/View;->setMinimumHeight(I)V
 
     :cond_5
     return-void
