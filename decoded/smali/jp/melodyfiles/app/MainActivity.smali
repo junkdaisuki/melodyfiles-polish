@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.17"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.18"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24656,8 +24656,6 @@
 
     invoke-virtual {v8, v9, v9}, Landroid/widget/ScrollView;->scrollTo(II)V
 
-    invoke-virtual {p0, v8}, Ljp/melodyfiles/app/MainActivity;->materialDialogScrollFix(Landroid/widget/ScrollView;)V
-
     :cond_7
     move v9, v3
 
@@ -24781,7 +24779,7 @@
 
     move-result v4
 
-    const/4 v5, 0x2
+    const/4 v5, 0x4
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24789,7 +24787,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x24
+    const/16 v4, 0x28
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24843,8 +24841,6 @@
 
     :try_start_0
     if-eqz p1, :cond_1
-
-    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->materialListScrollFix(Landroid/widget/AbsListView;)V
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
@@ -72524,110 +72520,8 @@
     return v0
 .end method
 
-.method public materialDialogScrollFix(Landroid/widget/ScrollView;)V
-    .locals 3
 
-    const/4 v0, 0x0
 
-    :try_start_0
-    if-eqz p1, :cond_0
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setFocusable(Z)V
-
-    const v0, 0x20000
-
-    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->setDescendantFocusability(I)V
-
-    const/4 v0, 0x2
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOverScrollMode(I)V
-
-    const/4 v0, 0x1
-
-    invoke-virtual {p1, v0}, Landroid/widget/ScrollView;->setSmoothScrollingEnabled(Z)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setClipToPadding(Z)V
-
-    :cond_0
-    return-void
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
-    move-exception v2
-
-    return-void
-.end method
-
-.method public materialListScrollFix(Landroid/widget/AbsListView;)V
-    .locals 3
-
-    const/4 v0, 0x0
-
-    :try_start_0
-    if-eqz p1, :cond_0
-
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
-
-    if-eqz v0, :cond_0
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setScrollingCacheEnabled(Z)V
-
-    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setCacheColorHint(I)V
-
-    const/4 v0, 0x1
-
-    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setSmoothScrollbarEnabled(Z)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setClipToPadding(Z)V
-
-    const/4 v0, 0x2
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOverScrollMode(I)V
-
-    :cond_0
-    return-void
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
-    move-exception v2
-
-    return-void
-.end method
-
-.method public materialRowReset(Landroid/view/View;)V
-    .locals 3
-
-    const/high16 v0, 0x0
-
-    :try_start_0
-    if-eqz p1, :cond_0
-
-    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationX(F)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationY(F)V
-
-    const/high16 v0, 0x3f800000    # 1.0f
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
-
-    :cond_0
-    return-void
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
-    move-exception v2
-
-    return-void
-.end method
 
 .method public materialRowBg(Landroid/view/View;II)V
     .locals 5
@@ -72670,9 +72564,13 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setClipToOutline(Z)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
 
     int-to-float v1, v0
 
