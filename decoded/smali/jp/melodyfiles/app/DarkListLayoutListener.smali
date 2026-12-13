@@ -198,7 +198,7 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/DarkListLayoutListener;->listView:Landroid/widget/ListView;
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_7
 
     invoke-virtual {v0}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
@@ -206,7 +206,7 @@
 
     instance-of v1, v1, Ljava/lang/String;
 
-    if-eqz v1, :cond_e
+    if-eqz v1, :cond_6
 
     invoke-virtual {v0}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
@@ -228,7 +228,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_e
+    if-eqz v2, :cond_6
 
     const/4 v9, 0x0
 
@@ -289,68 +289,14 @@
 
     float-to-int v5, v2
 
-    invoke-virtual {v0}, Landroid/widget/ListView;->getDividerHeight()I
+    const/4 v1, 0x1
 
-    move-result v1
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDividerHeight(I)V
 
-    const/4 v10, 0x1
-
-    if-eq v1, v10, :cond_2
-
-    invoke-virtual {v0, v10}, Landroid/widget/ListView;->setDividerHeight(I)V
-
-    :cond_2
-    invoke-virtual {v0}, Landroid/view/View;->getPaddingTop()I
-
-    move-result v1
-
-    if-nez v1, :cond_3
-
-    invoke-virtual {v0}, Landroid/view/View;->getPaddingBottom()I
-
-    move-result v1
-
-    if-eqz v1, :cond_4
-
-    :cond_3
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
 
-    :cond_4
-    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v10
-
-    if-eqz v10, :cond_5
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
-
-    :cond_5
-    invoke-virtual {v0}, Landroid/view/View;->isClipToOutline()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_6
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setClipToOutline(Z)V
-
-    :cond_6
-    invoke-virtual {v0}, Landroid/widget/ListView;->getItemsCanFocus()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_7
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setItemsCanFocus(Z)V
-
-    :cond_7
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v6
@@ -358,39 +304,17 @@
     const/4 v7, 0x0
 
     :goto_1
-    if-ge v7, v6, :cond_d
+    if-ge v7, v6, :cond_5
 
     invoke-virtual {v0, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v8
 
-    invoke-virtual {v8}, Landroid/view/View;->isClickable()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_8
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v8, v1}, Landroid/view/View;->setClickable(Z)V
-
-    :cond_8
-    invoke-virtual {v8}, Landroid/view/View;->isFocusable()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_9
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v8, v1}, Landroid/view/View;->setFocusable(Z)V
-
-    :cond_9
     invoke-virtual {v8}, Landroid/view/View;->getHeight()I
 
     move-result v1
 
-    if-eq v1, v3, :cond_c
+    if-eq v1, v3, :cond_4
 
     invoke-virtual {v8, v3}, Landroid/view/View;->setMinimumHeight(I)V
 
@@ -398,22 +322,22 @@
 
     move-result-object v10
 
-    if-eqz v10, :cond_a
+    if-eqz v10, :cond_2
 
     iget v1, v10, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    if-eq v1, v3, :cond_a
+    if-eq v1, v3, :cond_2
 
     iput v3, v10, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v8, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_a
+    :cond_2
     invoke-virtual {v8, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
     instance-of v1, v8, Landroid/widget/TextView;
 
-    if-eqz v1, :cond_b
+    if-eqz v1, :cond_3
 
     move-object v11, v8
 
@@ -423,10 +347,10 @@
 
     goto :goto_2
 
-    :cond_b
+    :cond_3
     instance-of v1, v8, Landroid/view/ViewGroup;
 
-    if-eqz v1, :cond_c
+    if-eqz v1, :cond_4
 
     move-object v10, v8
 
@@ -436,7 +360,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_c
+    if-eqz v1, :cond_4
 
     const/4 v1, 0x0
 
@@ -446,7 +370,7 @@
 
     instance-of v1, v11, Landroid/widget/TextView;
 
-    if-eqz v1, :cond_c
+    if-eqz v1, :cond_4
 
     check-cast v11, Landroid/widget/TextView;
 
@@ -467,21 +391,21 @@
 
     invoke-virtual {v11, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    if-eqz v9, :cond_c
+    if-eqz v9, :cond_4
 
     const v1, -0x111112
 
     invoke-virtual {v11, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    :cond_c
+    :cond_4
     add-int/lit8 v7, v7, 0x1
 
     goto :goto_1
 
-    :cond_d
+    :cond_5
     goto :goto_3
 
-    :cond_e
+    :cond_6
     invoke-static {v0}, Ljp/melodyfiles/app/DarkListLayoutListener;->recolor(Landroid/view/View;)V
 
     invoke-virtual {v0}, Landroid/widget/ListView;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -490,7 +414,7 @@
 
     invoke-virtual {v0, p0}, Landroid/view/ViewTreeObserver;->removeOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    :cond_f
+    :cond_7
     :goto_3
     return-void
 .end method
