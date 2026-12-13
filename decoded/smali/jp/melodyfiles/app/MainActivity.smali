@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.9"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -600,6 +600,8 @@
 .field private remoteDlFile:Ljava/io/File;
 
 .field private remoteDlGen:I
+
+.field private remoteDlHandledGen:I
 
 .field private remoteDlName:Ljava/lang/String;
 
@@ -62487,6 +62489,8 @@
 
     .line 138
     :cond_0
+    move v3, p1
+
     iget p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlState:I
 
     if-nez p1, :cond_b
@@ -62716,6 +62720,15 @@
 
     .line 147
     :cond_b
+    iget p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlHandledGen:I
+
+    if-ne p1, v3, :cond_handled308
+
+    return-void
+
+    :cond_handled308
+    iput v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlHandledGen:I
+
     :try_start_1
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlDialog:Landroid/app/AlertDialog;
 
