@@ -60,6 +60,36 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
+    const/16 v1, 0x8d
+
+    if-ne v0, v1, :cond_create_folder_skip
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteOpDialog(I)V
+
+    return-void
+
+    :cond_create_folder_skip
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x8e
+
+    if-ne v0, v1, :cond_create_file_skip
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/4 v1, 0x3
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteOpDialog(I)V
+
+    return-void
+
+    :cond_create_file_skip
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
     const/16 v1, 0x8c
 
     if-ne v0, v1, :cond_paste_cancel_skip
