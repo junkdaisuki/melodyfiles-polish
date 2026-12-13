@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.56"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.57"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37249,7 +37249,7 @@
 
     invoke-virtual {p2, v0}, Landroid/widget/EditText;->setTextSize(F)V
 
-    const/16 v0, 0x2c
+    const/16 v0, 0x28
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -37258,6 +37258,10 @@
     invoke-virtual {p2, v0}, Landroid/widget/EditText;->setHeight(I)V
 
     invoke-virtual {p2, v0}, Landroid/widget/EditText;->setMinimumHeight(I)V
+
+    iput v0, p3, Landroid/widget/LinearLayout$LayoutParams;->height:I
+
+    invoke-virtual {p2, p3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     const/16 v0, 0x10
 
