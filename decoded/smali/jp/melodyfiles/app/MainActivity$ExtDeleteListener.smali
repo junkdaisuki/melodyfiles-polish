@@ -60,6 +60,21 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
+    const/16 v1, 0x8c
+
+    if-ne v0, v1, :cond_paste_cancel_skip
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remotePasteCancel(I)V
+
+    return-void
+
+    :cond_paste_cancel_skip
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
     const/16 v1, 0x86
 
     if-ne v0, v1, :cond_op0
@@ -384,6 +399,36 @@
     .locals 3
 
     :try_start_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x8a
+
+    if-ne v0, v1, :cond_paste_prog_skip
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remotePasteProgress(I)V
+
+    goto/16 :goto_0
+
+    :cond_paste_prog_skip
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x8b
+
+    if-ne v0, v1, :cond_paste_apply_skip
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remotePasteApply(I)V
+
+    goto/16 :goto_0
+
+    :cond_paste_apply_skip
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x88
