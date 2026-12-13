@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -564,6 +564,8 @@
 .field private recursiveCheck:Landroid/widget/CheckBox;
 
 .field private remoteBrowseBusy:Z
+
+.field private remoteListCache:Ljava/util/HashMap;
 
 .field private remoteBrowseDialog:Landroid/app/AlertDialog;
 
@@ -24853,12 +24855,22 @@
     .line 2207
     invoke-virtual {v2, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
+    const-string v3, ""
+
+    invoke-static {v3, v1}, Landroid/content/ClipData;->newRawUri(Ljava/lang/CharSequence;Landroid/net/Uri;)Landroid/content/ClipData;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
+
     .line 2208
     const-string p1, "\u958b\u304f\u30a2\u30d7\u30ea\u3092\u9078\u629e"
 
     invoke-static {v2, p1}, Landroid/content/Intent;->createChooser(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;
 
     move-result-object p1
+
+    invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
     invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->startActivity(Landroid/content/Intent;)V
     :try_end_0
@@ -28712,7 +28724,7 @@
 .end method
 
 .method private remoteBuildItems(Ljava/io/File;)V
-    .locals 8
+    .locals 10
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseNames:[Ljava/lang/String;
 
@@ -28788,6 +28800,14 @@
 
     aget-wide v6, v5, v2
 
+    invoke-virtual {v4}, Ljava/io/File;->length()J
+
+    move-result-wide v8
+
+    cmp-long v1, v8, v6
+
+    if-eqz v1, :cond_same307
+
     new-instance v5, Ljava/io/RandomAccessFile;
 
     const-string v1, "rw"
@@ -28797,6 +28817,8 @@
     invoke-virtual {v5, v6, v7}, Ljava/io/RandomAccessFile;->setLength(J)V
 
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->close()V
+
+    :cond_same307
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -30175,7 +30197,7 @@
     iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlText:Landroid/widget/TextView;
 
     .line 73
-    const-string v5, "\u53d6\u5f97\u3057\u3066\u3044\u307e\u3059\u2026 0%\n\u901f\u5ea6: -\n\u4ef6\u6570: \u6b8b\u308a1\u4ef6"
+    const-string v5, "\u53d6\u5f97\u3057\u3066\u3044\u307e\u3059\u2026 0%\n\uff080 B\uff09\n\u901f\u5ea6: -\n\u4ef6\u6570: \u6b8b\u308a1\u4ef6"
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -41222,6 +41244,10 @@
 
     invoke-virtual {v2, v6}, Ljava/net/Socket;->setSoTimeout(I)V
 
+    const/4 v6, 0x1
+
+    invoke-virtual {v2, v6}, Ljava/net/Socket;->setTcpNoDelay(Z)V
+
     .line 536
     iget-object v2, v1, Ljp/melodyfiles/app/MainActivity;->remoteSmbSocket:Ljava/net/Socket;
 
@@ -43248,7 +43274,7 @@
 .end method
 
 .method private smbListSync(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[[Ljava/lang/String;
-    .locals 4
+    .locals 8
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -43259,6 +43285,62 @@
 
     monitor-enter v0
 
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlOut:Ljava/io/File;
+
+    if-nez v2, :cond_nocache307
+
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteListCache:Ljava/util/HashMap;
+
+    if-nez v5, :cond_cache307
+
+    new-instance v5, Ljava/util/HashMap;
+
+    invoke-direct {v5}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteListCache:Ljava/util/HashMap;
+
+    :cond_cache307
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, "\n"
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v5, v4}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_nocache307
+
+    check-cast v2, [[Ljava/lang/String;
+
+    monitor-exit v0
+
+    return-object v2
+
+    :cond_nocache307
     :try_start_0
     invoke-direct/range {p0 .. p5}, Ljp/melodyfiles/app/MainActivity;->smbList(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[[Ljava/lang/String;
 
@@ -43266,6 +43348,11 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
+    if-eqz v4, :cond_put307
+
+    invoke-virtual {v5, v4, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_put307
     monitor-exit v0
 
     return-object v1
@@ -43344,6 +43431,11 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
+    if-eqz v4, :cond_put308
+
+    invoke-virtual {v5, v4, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_put308
     monitor-exit v0
 
     return-object v1
@@ -61704,6 +61796,10 @@
 
     if-ne p1, p2, :cond_c
 
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteListCache:Ljava/util/HashMap;
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteBrowseStart()V
 
     return-void
@@ -62474,7 +62570,7 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "%\uff08"
+    const-string p1, "%\n\uff08"
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -62871,10 +62967,17 @@
     .line 112
     new-instance v2, Ljava/io/File;
 
+    invoke-virtual {p0}, Landroid/content/Context;->getExternalCacheDir()Ljava/io/File;
+
+    move-result-object v4
+
+    if-nez v4, :cond_ext307
+
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getCacheDir()Ljava/io/File;
 
     move-result-object v4
 
+    :cond_ext307
     const-string v5, "remote"
 
     invoke-direct {v2, v4, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
@@ -63483,6 +63586,8 @@
     const/4 p1, 0x0
 
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseNames:[Ljava/lang/String;
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteListCache:Ljava/util/HashMap;
 
     .line 134
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteBrowseStart()V
