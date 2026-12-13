@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.57"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.58"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37245,11 +37245,11 @@
 
     invoke-virtual {p2, v6}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    const/high16 v0, 0x41800000    # 16.0f
+    const/high16 v0, 0x41700000    # 15.0f
 
     invoke-virtual {p2, v0}, Landroid/widget/EditText;->setTextSize(F)V
 
-    const/16 v0, 0x28
+    const/16 v0, 0x22
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
