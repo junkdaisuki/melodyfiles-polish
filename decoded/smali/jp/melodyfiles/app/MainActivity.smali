@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.46"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.47"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37493,7 +37493,25 @@
 
     move-result-object v4
 
-    const/16 v5, 0x2c
+    check-cast v4, Landroid/view/ViewGroup;
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/widget/TextView;
+
+    const v8, 0x41880000    # 17.0f
+
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/4 v5, 0x0
+
+    const/4 v8, 0x0
+
+    const/16 v5, 0x30
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -40724,7 +40742,7 @@
 
     if-eqz v2, :cond_0
 
-    const v1, 0x103000a
+    const v1, 0x1030002
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -78550,6 +78568,10 @@
     const/4 v0, 0x0
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteSel:Ljava/lang/String;
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remotePanelHide()V
 
