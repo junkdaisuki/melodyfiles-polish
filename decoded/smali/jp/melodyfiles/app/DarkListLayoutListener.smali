@@ -288,13 +288,68 @@
 
     float-to-int v5, v2
 
-    const/4 v1, 0x1
+    invoke-virtual {v0}, Landroid/widget/ListView;->getDividerHeight()I
 
-    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDividerHeight(I)V
+    move-result v1
 
+    const/4 v10, 0x1
+
+    if-eq v1, v10, :cond_dll2_div_done
+
+    invoke-virtual {v0, v10}, Landroid/widget/ListView;->setDividerHeight(I)V
+
+    :cond_dll2_div_done
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v1
+
+    if-nez v1, :cond_dll2_pad_set
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v1
+
+    if-eqz v1, :cond_dll2_pad_done
+
+    :cond_dll2_pad_set
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_dll2_pad_done
+    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_dll2_fg_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    :cond_dll2_fg_done
+    invoke-virtual {v0}, Landroid/view/View;->isClipToOutline()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_dll2_clip_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setClipToOutline(Z)V
+
+    :cond_dll2_clip_done
+    invoke-virtual {v0}, Landroid/widget/ListView;->getItemsCanFocus()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_dll2_focus_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setItemsCanFocus(Z)V
+
+    :cond_dll2_focus_done
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -309,6 +364,28 @@
 
     move-result-object v8
 
+    invoke-virtual {v8}, Landroid/view/View;->isClickable()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_dll2_row_click_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v8, v1}, Landroid/view/View;->setClickable(Z)V
+
+    :cond_dll2_row_click_done
+    invoke-virtual {v8}, Landroid/view/View;->isFocusable()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_dll2_row_focus_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v8, v1}, Landroid/view/View;->setFocusable(Z)V
+
+    :cond_dll2_row_focus_done
     invoke-virtual {v8}, Landroid/view/View;->getHeight()I
 
     move-result v1

@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.36"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.37"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24355,7 +24355,7 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    const/16 v1, 0x14
+    const/4 v1, 0x0
 
     invoke-direct {p0, p1, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
@@ -24364,10 +24364,6 @@
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setClipToOutline(Z)V
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, v1}, Landroid/widget/Button;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     invoke-virtual {p1}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
 
@@ -25110,6 +25106,8 @@
 
     check-cast v5, Landroid/widget/ListView;
 
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->materialListSelector(Landroid/widget/AbsListView;)V
+
     invoke-direct {v4, v5}, Ljp/melodyfiles/app/DarkListLayoutListener;-><init>(Landroid/widget/ListView;)V
 
     invoke-virtual {p1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -25247,8 +25245,41 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
+    invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v1
+
+    instance-of v4, v1, Ljava/lang/String;
+
+    if-eqz v4, :cond_mls_radius
+
+    check-cast v1, Ljava/lang/String;
+
+    const-string v4, "mfMaterialDark"
+
+    invoke-virtual {v1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_mls_zero
+
+    const-string v4, "mfMaterialLight"
+
+    invoke-virtual {v1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_mls_radius
+
+    :cond_mls_zero
+    const/4 v1, 0x0
+
+    goto :goto_mls_radius
+
+    :cond_mls_radius
     const/16 v1, 0xc
 
+    :goto_mls_radius
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v1
@@ -25710,6 +25741,10 @@
     const/4 v0, 0x6
 
     if-gt p2, v0, :cond_1
+
+    instance-of v0, p1, Landroid/widget/AbsListView;
+
+    if-nez v0, :cond_0
 
     invoke-virtual {p1}, Landroid/view/View;->isClickable()Z
 
