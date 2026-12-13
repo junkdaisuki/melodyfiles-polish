@@ -654,6 +654,16 @@
 
     .line 3074
     :goto_2
+    const/4 v15, 0x0
+
+    int-to-float v15, v15
+
+    invoke-virtual {v8, v15}, Landroid/view/View;->setTranslationY(F)V
+
+    const/high16 v15, 0x3f800000    # 1.0f
+
+    invoke-virtual {v8, v15}, Landroid/view/View;->setAlpha(F)V
+
     invoke-virtual {v8, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     invoke-virtual {v8, v5, v5, v5, v5}, Landroid/view/View;->setPadding(IIII)V
@@ -668,7 +678,7 @@
 
     if-eqz v11, :cond_material_minheight
 
-    const/16 v10, 0x30
+    const/16 v10, 0x34
 
     :cond_material_minheight
     invoke-static {v9, v10}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
@@ -970,7 +980,7 @@
 
     if-eqz v11, :cond_material_rowpad
 
-    const/4 v13, 0x2
+    const/4 v13, 0x4
 
     :cond_material_rowpad
     invoke-static {v10, v13}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I

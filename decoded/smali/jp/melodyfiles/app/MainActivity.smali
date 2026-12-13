@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.18"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.19"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24656,6 +24656,20 @@
 
     invoke-virtual {v8, v9, v9}, Landroid/widget/ScrollView;->scrollTo(II)V
 
+    const/4 v9, 0x2
+
+    invoke-virtual {v8, v9}, Landroid/view/View;->setOverScrollMode(I)V
+
+    const/4 v9, 0x1
+
+    invoke-virtual {v8, v9}, Landroid/widget/ScrollView;->setSmoothScrollingEnabled(Z)V
+
+    invoke-virtual {v8, v9}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v8, v9}, Landroid/view/View;->setFocusable(Z)V
+
     :cond_7
     move v9, v3
 
@@ -24779,7 +24793,7 @@
 
     move-result v4
 
-    const/4 v5, 0x4
+    const/4 v5, 0x2
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24787,7 +24801,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x28
+    const/16 v4, 0x24
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24892,6 +24906,18 @@
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setDrawSelectorOnTop(Z)V
+
+    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setSmoothScrollbarEnabled(Z)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setScrollingCacheEnabled(Z)V
+
+    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setCacheColorHint(I)V
+
+    const/4 v0, 0x2
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setOverScrollMode(I)V
 
     :cond_1
     return-void
@@ -72564,7 +72590,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v0, 0x1
+    const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setClipToOutline(Z)V
 
