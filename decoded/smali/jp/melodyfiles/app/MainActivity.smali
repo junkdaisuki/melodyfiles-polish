@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.14"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23988,7 +23988,7 @@
 
     if-eqz v9, :cond_4
 
-    const/16 v1, 0x18
+    const/16 v1, 0x14
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24053,7 +24053,7 @@
 
     if-eqz v9, :cond_7
 
-    const/16 v1, 0x18
+    const/16 v1, 0x14
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24153,7 +24153,7 @@
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v1, v4, v2, v3}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v4, v4, v4, v3}, Landroid/view/View;->setPadding(IIII)V
 
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -24179,7 +24179,7 @@
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v1, v4, v2, v3}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v4, v4, v4, v3}, Landroid/view/View;->setPadding(IIII)V
 
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -24205,7 +24205,7 @@
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v1, v4, v2, v3}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v4, v4, v4, v3}, Landroid/view/View;->setPadding(IIII)V
 
     :cond_3
     return-void
@@ -72510,6 +72510,14 @@
 
     .line 1983
     return-void
+.end method
+
+.method public materialModeOn()Z
+    .locals 1
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    return v0
 .end method
 
 .method public materialRowBg(Landroid/view/View;II)V

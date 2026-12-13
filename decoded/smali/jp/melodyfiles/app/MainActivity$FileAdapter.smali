@@ -662,6 +662,15 @@
 
     const/16 v10, 0x38
 
+    invoke-virtual {v9}, Ljp/melodyfiles/app/MainActivity;->materialModeOn()Z
+
+    move-result v11
+
+    if-eqz v11, :cond_material_minheight
+
+    const/16 v10, 0x30
+
+    :cond_material_minheight
     invoke-static {v9, v10}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
     move-result v9
@@ -955,6 +964,15 @@
 
     const/16 v13, 0x6
 
+    invoke-virtual {v10}, Ljp/melodyfiles/app/MainActivity;->materialModeOn()Z
+
+    move-result v11
+
+    if-eqz v11, :cond_material_rowpad
+
+    const/4 v13, 0x2
+
+    :cond_material_rowpad
     invoke-static {v10, v13}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
     move-result v10
