@@ -701,6 +701,12 @@
     :goto_3
     invoke-virtual {v8, v10}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
+    iget-object v11, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/16 v12, 0xc
+
+    invoke-virtual {v11, v8, v10, v12}, Ljp/melodyfiles/app/MainActivity;->materialRowBg(Landroid/view/View;II)V
+
     .line 3079
     iget-object v10, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 

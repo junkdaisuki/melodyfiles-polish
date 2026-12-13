@@ -1316,6 +1316,10 @@
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setBackgroundColor(I)V
 
+    const/16 v5, 0x10
+
+    invoke-virtual {v0, v2, v4, v5}, Ljp/melodyfiles/app/MainActivity;->materialRowBg(Landroid/view/View;II)V
+
     goto :goto_return
 
     :cond_bg_normal
@@ -1334,6 +1338,10 @@
 
     :goto_bg_set
     invoke-virtual {v2, v4}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/16 v5, 0x10
+
+    invoke-virtual {v0, v2, v4, v5}, Ljp/melodyfiles/app/MainActivity;->materialRowBg(Landroid/view/View;II)V
 
     :goto_return
     return-object v2
