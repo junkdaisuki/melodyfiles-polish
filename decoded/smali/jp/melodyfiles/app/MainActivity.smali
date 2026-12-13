@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.59"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.60"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -636,6 +636,10 @@
 .field private remoteFormShare:Landroid/widget/EditText;
 
 .field private remoteFormUser:Landroid/widget/EditText;
+
+.field private remoteSaveBtn:Landroid/widget/Button;
+
+.field private remoteSaveInit:Ljava/lang/String;
 
 .field private remoteListCache:Ljava/util/HashMap;
 
@@ -1570,7 +1574,7 @@
 .end method
 
 .method static synthetic access$1500(Ljp/melodyfiles/app/MainActivity;)V
-    .locals 4
+    .locals 6
 
     .line 84
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
@@ -1587,6 +1591,127 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
+    const v4, 0x3eb33333    # 0.35f
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v5, 0x0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteSaveBtn:Landroid/widget/Button;
+
+    if-eqz v0, :cond_mf386_done
+
+    invoke-virtual {v0}, Landroid/view/View;->isShown()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_mf386_done
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormName:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormHost:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormShare:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormUser:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormPass:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteSaveInit:Ljava/lang/String;
+
+    if-eqz v5, :cond_mf386_done
+
+    invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    xor-int/lit8 v1, v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setEnabled(Z)V
+
+    if-eqz v1, :cond_mf386_alpha
+
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    :cond_mf386_alpha
+    invoke-virtual {v0, v4}, Landroid/widget/Button;->setAlpha(F)V
+
+    :cond_mf386_done
     return-void
 .end method
 
@@ -36478,6 +36603,137 @@
 
     .line 217
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteStyle(Landroid/app/AlertDialog;)V
+
+    const/4 v2, 0x0
+
+    const/4 v1, -0x1
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_mf386_setup_done
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteSaveBtn:Landroid/widget/Button;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormName:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormHost:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormShare:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormUser:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormPass:Landroid/widget/EditText;
+    invoke-virtual {v3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "\u0001"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteSaveInit:Ljava/lang/String;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Landroid/widget/Button;->setEnabled(Z)V
+
+    const v3, 0x3eb33333    # 0.35f
+
+    invoke-virtual {v1, v3}, Landroid/widget/Button;->setAlpha(F)V
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$2;
+
+    invoke-direct {v2, p0}, Ljp/melodyfiles/app/MainActivity$2;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormName:Landroid/widget/EditText;
+
+    invoke-virtual {v3, v2}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormHost:Landroid/widget/EditText;
+
+    invoke-virtual {v3, v2}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormShare:Landroid/widget/EditText;
+
+    invoke-virtual {v3, v2}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormUser:Landroid/widget/EditText;
+
+    invoke-virtual {v3, v2}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormPass:Landroid/widget/EditText;
+
+    invoke-virtual {v3, v2}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    :cond_mf386_setup_done
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
