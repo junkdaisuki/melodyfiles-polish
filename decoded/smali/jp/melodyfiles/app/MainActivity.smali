@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30175,7 +30175,7 @@
     iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlText:Landroid/widget/TextView;
 
     .line 73
-    const-string v5, "\u53d6\u5f97\u3057\u3066\u3044\u307e\u3059\u2026 0%"
+    const-string v5, "\u53d6\u5f97\u3057\u3066\u3044\u307e\u3059\u2026 0%\n\u901f\u5ea6: -\n\u4ef6\u6570: \u6b8b\u308a1\u4ef6"
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -30185,7 +30185,7 @@
 
     if-eqz v5, :cond_5
 
-    const/4 v5, -0x1
+    const v5, -0xdededf
 
     goto :goto_3
 
