@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.47"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.48"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37559,7 +37559,21 @@
 
     move-result-object v4
 
-    const/16 v5, 0x2c
+    check-cast v4, Landroid/view/ViewGroup;
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/widget/TextView;
+
+    const v8, 0x41880000    # 17.0f
+
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/16 v5, 0x30
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -37607,7 +37621,25 @@
 
     move-result-object v4
 
-    const/16 v5, 0x2c
+    check-cast v4, Landroid/view/ViewGroup;
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/widget/TextView;
+
+    const v8, 0x41880000    # 17.0f
+
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const v8, 0x800015
+
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/16 v5, 0x30
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -37704,6 +37736,46 @@
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->remoteStyle(Landroid/app/AlertDialog;)V
 
     if-eqz v9, :cond_mf372_done
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v1, "alertTitle"
+
+    const-string v2, "id"
+
+    const-string v3, "android"
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :cond_mf374_title_done
+
+    invoke-virtual {p1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/widget/TextView;
+
+    if-eqz v1, :cond_mf374_title_done
+
+    check-cast v0, Landroid/widget/TextView;
+
+    const v1, 0x41880000    # 17.0f
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/16 v1, 0x30
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setHeight(I)V
+
+    :cond_mf374_title_done
 
     invoke-virtual {v9, p1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
