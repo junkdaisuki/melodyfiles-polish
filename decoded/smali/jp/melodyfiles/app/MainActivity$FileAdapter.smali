@@ -660,6 +660,10 @@
 
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
+    invoke-virtual {v9, v8}, Ljp/melodyfiles/app/MainActivity;->materialRowReset(Landroid/view/View;)V
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
     const/16 v10, 0x38
 
     invoke-virtual {v9}, Ljp/melodyfiles/app/MainActivity;->materialModeOn()Z
@@ -668,7 +672,7 @@
 
     if-eqz v11, :cond_material_minheight
 
-    const/16 v10, 0x30
+    const/16 v10, 0x34
 
     :cond_material_minheight
     invoke-static {v9, v10}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
@@ -970,7 +974,7 @@
 
     if-eqz v11, :cond_material_rowpad
 
-    const/4 v13, 0x2
+    const/4 v13, 0x4
 
     :cond_material_rowpad
     invoke-static {v10, v13}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
