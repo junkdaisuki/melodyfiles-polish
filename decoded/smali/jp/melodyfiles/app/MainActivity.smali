@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -6578,6 +6578,12 @@
 
     if-eqz v4, :cond_fit_ret
 
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v6, 0x0
+
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
@@ -6856,7 +6862,9 @@
 
     if-eqz v7, :cond_fit_wrap
 
-    iput v4, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+    const/4 v9, -0x1
+
+    iput v9, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v8, v7}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -6889,6 +6897,26 @@
 
     invoke-virtual {v0, v5}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
+    if-lez v3, :cond_fit_wrap_h
+
+    if-lt v4, v3, :cond_fit_wrap_h
+
+    add-int/2addr v4, v6
+
+    const/16 v3, 0xc
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    sub-int v3, v4, v3
+
+    goto :cond_fit_height
+
+    :cond_fit_wrap_h
+    const/4 v3, -0x2
+
+    :cond_fit_height
     iget v6, v5, Landroid/view/WindowManager$LayoutParams;->width:I
 
     if-gtz v6, :cond_fit_width
@@ -6896,8 +6924,6 @@
     const/4 v6, -0x2
 
     :cond_fit_width
-    const/4 v3, -0x2
-
     invoke-virtual {v0, v6, v3}, Landroid/view/Window;->setLayout(II)V
 
     :cond_fit_ret
