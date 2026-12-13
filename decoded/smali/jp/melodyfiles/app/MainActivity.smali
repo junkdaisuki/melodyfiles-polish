@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.55"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.56"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -36242,15 +36242,9 @@
 
     if-eqz v1, :cond_mf381_form_pad_done
 
-    const/16 v1, 0x10
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v1
-
     const/4 v2, 0x0
 
-    invoke-virtual {v13, v2, v2, v2, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v13, v2, v2, v2, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     :cond_mf381_form_pad_done
     .line 198
@@ -36367,6 +36361,59 @@
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteFormPass:Landroid/widget/EditText;
 
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v3, :cond_mf382_divider_done
+
+    new-instance v1, Landroid/view/View;
+
+    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_mf382_divider_light
+
+    const v3, -0xb2b2b3
+
+    goto :goto_mf382_divider_color
+
+    :cond_mf382_divider_light
+    const v3, -0x1f1f20
+
+    :goto_mf382_divider_color
+    invoke-virtual {v1, v3}, Landroid/view/View;->setBackgroundColor(I)V
+
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, -0x1
+
+    const/4 v4, 0x1
+
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/16 v3, 0x10
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v13, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_mf382_divider_done
     .line 209
     new-instance v1, Landroid/widget/ScrollView;
 
