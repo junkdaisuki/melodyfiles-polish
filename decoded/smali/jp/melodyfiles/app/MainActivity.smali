@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.26"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.27"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24376,7 +24376,7 @@
 
     if-eqz v0, :cond_2
 
-    const/16 v1, 0x28
+    const/16 v1, 0x2c
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24437,6 +24437,38 @@
     xor-int/2addr v1, v0
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    if-eqz v0, :cond_5
+
+    const v1, 0x800015
+
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setGravity(I)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
+
+    invoke-virtual {p1}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    instance-of v1, v2, Landroid/view/View;
+
+    if-eqz v1, :cond_5
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v3
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v4
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v2, v3, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
     :cond_5
     return-void
@@ -24743,9 +24775,7 @@
 
     if-eqz v7, :cond_7
 
-    const/4 v9, -0x1
-
-    iput v9, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+    iput v4, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v8, v7}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
