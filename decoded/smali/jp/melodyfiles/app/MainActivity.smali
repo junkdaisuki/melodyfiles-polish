@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -6332,6 +6332,49 @@
 
     invoke-direct {p0, p1, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
+    if-eqz v0, :cond_btn_keep
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setClipToOutline(Z)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {p1}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_btn_keep
+
+    invoke-interface {v1}, Ljava/lang/CharSequence;->length()I
+
+    move-result v1
+
+    if-eqz v1, :cond_btn_keep
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setVisibility(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_btn_light
+
+    const v1, -0x111112
+
+    goto :goto_btn_color
+
+    :cond_btn_light
+    const v1, -0xff7685
+
+    :goto_btn_color
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setTextColor(I)V
+
+    :cond_btn_keep
     const/4 v1, 0x0
 
     if-eqz v0, :cond_0
@@ -6769,7 +6812,7 @@
 
     add-int/2addr v6, v5
 
-    const/16 v9, 0x12
+    const/16 v9, 0x6
 
     invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
