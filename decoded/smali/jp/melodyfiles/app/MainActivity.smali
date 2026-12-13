@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v140"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v140.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -808,6 +808,8 @@
 .field private textEditorFile:Ljava/io/File;
 
 .field private textEditorName:Landroid/widget/TextView;
+
+.field private textEditorOrig:Ljava/lang/String;
 
 .field private textPanel:Landroid/widget/FrameLayout;
 
@@ -25170,6 +25172,8 @@
 .method private openTextEditor(Ljava/io/File;)V
     .locals 6
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textAutoSave()V
+
     .line 3044
     invoke-virtual {p1}, Ljava/io/File;->length()J
 
@@ -25261,6 +25265,8 @@
     move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textEditorOrig:Ljava/lang/String;
 
     .line 3051
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textEditorTheme()V
@@ -32727,6 +32733,8 @@
     :cond_5
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textScrollFix()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textEditorChrome()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v0
@@ -34767,6 +34775,230 @@
     :catchall_0
     move-exception v0
 
+    return-void
+.end method
+
+.method private textAutoSave()V
+    .locals 5
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_ret
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v0
+
+    if-nez v0, :cond_ret
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textEditorFile:Ljava/io/File;
+
+    if-eqz v0, :cond_ret
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->textEditorEdit:Landroid/widget/EditText;
+
+    if-eqz v1, :cond_ret
+
+    invoke-virtual {v1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_ret
+
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->textEditorOrig:Ljava/lang/String;
+
+    if-nez v2, :cond_cmp
+
+    invoke-virtual {v0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
+
+    move-result-object v2
+
+    invoke-static {v2}, Ljava/nio/file/Files;->readAllBytes(Ljava/nio/file/Path;)[B
+
+    move-result-object v2
+
+    new-instance v3, Ljava/lang/String;
+
+    const-string v4, "UTF-8"
+
+    invoke-direct {v3, v2, v4}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
+
+    iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->textEditorOrig:Ljava/lang/String;
+
+    move-object v2, v3
+
+    :cond_cmp
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ret
+
+    :cond_write
+    new-instance v2, Ljava/io/FileOutputStream;
+
+    invoke-direct {v2, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    const-string v3, "UTF-8"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/io/OutputStream;->write([B)V
+
+    invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->textEditorOrig:Ljava/lang/String;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :cond_ret
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    :try_start_1
+    const-string v0, "保存に失敗しました"
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    return-void
+
+    :catchall_1
+    move-exception v0
+
+    return-void
+.end method
+
+.method private textEditorChrome()V
+    .locals 2
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textPanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->textHideButtons(Landroid/view/View;)V
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_ret
+
+    const/16 v1, 0x10
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setSoftInputMode(I)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :cond_ret
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private textHideButtons(Landroid/view/View;)V
+    .locals 4
+
+    instance-of v0, p1, Landroid/widget/Button;
+
+    if-eqz v0, :cond_group
+
+    check-cast p1, Landroid/widget/Button;
+
+    invoke-virtual {p1}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_ret
+
+    invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "保存"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_hide
+
+    const-string v1, "閉じる"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_ret
+
+    :cond_hide
+    const/16 v0, 0x8
+
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setVisibility(I)V
+
+    invoke-virtual {p1}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/view/View;
+
+    if-eqz v2, :cond_ret
+
+    check-cast v1, Landroid/view/View;
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_ret
+    return-void
+
+    :cond_group
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_ret2
+
+    check-cast p1, Landroid/view/ViewGroup;
+
+    const/4 v0, 0x0
+
+    :goto_0
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    if-ge v0, v1, :cond_ret2
+
+    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->textHideButtons(Landroid/view/View;)V
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_ret2
     return-void
 .end method
 
@@ -66835,6 +67067,8 @@
 
     if-nez v0, :cond_5
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textAutoSave()V
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textPanel:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
@@ -68402,6 +68636,8 @@
     .locals 2
 
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textAutoSave()V
 
     :try_start_0
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
