@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.23"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.24"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23988,25 +23988,31 @@
 
     if-eqz v9, :cond_4
 
-    const/16 v1, 0x10
+    const/16 v1, 0x11
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v1
 
-    const/16 v2, 0x8
+    const/16 v2, 0x9
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v2
 
-    const/16 v3, 0x8
+    const/4 v3, 0x7
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v3
 
-    invoke-virtual {v0, v1, v2, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/16 v4, 0x10
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {v0, v1, v2, v4, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialDialogTitleTop(Landroid/widget/TextView;)V
 
@@ -24670,6 +24676,8 @@
 
     invoke-virtual {v8, v9}, Landroid/view/View;->setFocusable(Z)V
 
+    invoke-virtual {v8, v9}, Landroid/view/View;->setVerticalScrollBarEnabled(Z)V
+
     :cond_7
     move v9, v3
 
@@ -24741,7 +24749,7 @@
     :try_start_0
     if-eqz p1, :cond_1
 
-    const/16 v4, 0x8
+    const/16 v4, 0x10
 
     if-gt p2, v4, :cond_1
 
