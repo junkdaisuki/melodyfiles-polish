@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -6361,7 +6361,7 @@
 
     move-result v1
 
-    const/16 v2, 0x8
+    const/4 v2, 0x4
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -6404,6 +6404,284 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+
+.method private materialDialogRows(Landroid/view/View;I)V
+    .locals 6
+
+    :try_start_0
+    if-eqz p1, :cond_rows_ret
+
+    const/16 v4, 0x8
+
+    if-gt p2, v4, :cond_rows_ret
+
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v4, :cond_rows_ret
+
+    instance-of v4, p1, Landroid/widget/LinearLayout;
+
+    if-eqz v4, :cond_rows_recurse
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getOrientation()I
+
+    move-result v4
+
+    if-nez v4, :cond_rows_recurse
+
+    invoke-virtual {p1}, Landroid/view/View;->isClickable()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_rows_recurse
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v4
+
+    const/4 v5, 0x2
+
+    if-lt v4, v5, :cond_rows_recurse
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/widget/TextView;
+
+    if-eqz v4, :cond_rows_recurse
+
+    const/16 v4, 0x14
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    const/16 v5, 0x8
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    const/16 v4, 0x30
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {p1, v4}, Landroid/view/View;->setMinimumHeight(I)V
+
+    :cond_rows_recurse
+    instance-of v4, p1, Landroid/view/ViewGroup;
+
+    if-eqz v4, :cond_rows_ret
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :goto_rows_loop
+    if-ge v2, v1, :cond_rows_ret
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    add-int/lit8 v5, p2, 0x1
+
+    invoke-direct {p0, v3, v5}, Ljp/melodyfiles/app/MainActivity;->materialDialogRows(Landroid/view/View;I)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_rows_loop
+
+    :cond_rows_ret
+    return-void
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_rows
+
+    :catch_rows
+    move-exception v0
+
+    return-void
+.end method
+
+.method private materialDialogFit(Landroid/app/AlertDialog;)V
+    .locals 10
+
+    :try_start_0
+    if-eqz p1, :cond_fit_ret
+
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v4, :cond_fit_ret
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_fit_ret
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_fit_ret
+
+    const/4 v4, 0x0
+
+    invoke-direct {p0, v1, v4}, Ljp/melodyfiles/app/MainActivity;->materialDialogRows(Landroid/view/View;I)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v3, v2, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    mul-int/lit16 v3, v3, 0x56
+
+    div-int/lit8 v3, v3, 0x64
+
+    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
+
+    move-result v4
+
+    if-lez v4, :cond_fit_ret
+
+    if-le v4, v3, :cond_fit_ret
+
+    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v5
+
+    iget v6, v5, Landroid/view/WindowManager$LayoutParams;->width:I
+
+    if-gtz v6, :cond_fit_width
+
+    const/4 v6, -0x2
+
+    :cond_fit_width
+    invoke-virtual {v0, v6, v3}, Landroid/view/Window;->setLayout(II)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    const-string v7, "custom"
+
+    const-string v8, "id"
+
+    const-string v9, "android"
+
+    invoke-virtual {v2, v7, v8, v9}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v9
+
+    if-eqz v9, :cond_fit_ret
+
+    invoke-virtual {p1, v9}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_fit_ret
+
+    instance-of v9, v7, Landroid/widget/ScrollView;
+
+    if-eqz v9, :cond_fit_group
+
+    move-object v8, v7
+
+    goto :cond_fit_scroll
+
+    :cond_fit_group
+    instance-of v9, v7, Landroid/view/ViewGroup;
+
+    if-eqz v9, :cond_fit_ret
+
+    move-object v8, v7
+
+    check-cast v8, Landroid/view/ViewGroup;
+
+    invoke-virtual {v8}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v9
+
+    if-eqz v9, :cond_fit_ret
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v8, v9}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    instance-of v9, v8, Landroid/widget/ScrollView;
+
+    if-eqz v9, :cond_fit_ret
+
+    :cond_fit_scroll
+    check-cast v8, Landroid/widget/ScrollView;
+
+    const/4 v9, 0x1
+
+    invoke-virtual {v8, v9}, Landroid/widget/ScrollView;->setFillViewport(Z)V
+
+    invoke-virtual {v8}, Landroid/widget/ScrollView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_fit_ret
+
+    const/16 v4, 0x84
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    sub-int v4, v3, v4
+
+    const/16 v9, 0xa0
+
+    invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v9
+
+    if-lt v4, v9, :cond_fit_ret
+
+    iput v4, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v8, v7}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v8}, Landroid/widget/ScrollView;->requestLayout()V
+
+    :cond_fit_ret
+    return-void
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_fit
+
+    :catch_fit
     move-exception v0
 
     return-void
@@ -6515,7 +6793,7 @@
 
     move-result v1
 
-    const/16 v2, 0x18
+    const/16 v2, 0x10
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -6612,6 +6890,8 @@
     move-result-object v0
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialDialogButton(Landroid/widget/Button;)V
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->materialDialogFit(Landroid/app/AlertDialog;)V
 
     :cond_6
     return-void
