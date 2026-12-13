@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.58"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.59"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37082,7 +37082,7 @@
 
     if-eqz v5, :cond_mf381_label_done
 
-    const/high16 v5, 0x41800000    # 16.0f
+    const/high16 v5, 0x41700000    # 15.0f
 
     invoke-virtual {p2, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
@@ -37096,9 +37096,15 @@
 
     iput v5, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    iput v5, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
     const/16 v6, 0x8
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    iput v6, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    const/4 v6, 0x4
 
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
