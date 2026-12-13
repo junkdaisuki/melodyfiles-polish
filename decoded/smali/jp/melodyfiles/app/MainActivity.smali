@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -28590,6 +28590,10 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseGen:I
 
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseNames:[Ljava/lang/String;
+
+    if-nez v1, :cond_browse_quiet
+
     .line 141
     nop
 
@@ -28639,6 +28643,7 @@
     .line 147
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteStyle(Landroid/app/AlertDialog;)V
 
+    :cond_browse_quiet
     .line 148
     new-instance v7, Ljava/lang/Thread;
 
@@ -31086,7 +31091,7 @@
 
     move-result v13
 
-    const/16 v14, 0xa
+    const/16 v14, 0xc
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31202,7 +31207,7 @@
 
     invoke-direct {v13, v14, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/16 v14, 0x38
+    const/16 v14, 0x3c
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31210,7 +31215,7 @@
 
     iput v14, v13, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    const/16 v14, 0x30
+    const/16 v14, 0x34
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31347,7 +31352,13 @@
 
     move-result v13
 
-    invoke-virtual {v9, v13, v13, v13, v13}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    const/16 v14, 0xe
+
+    invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v14
+
+    invoke-virtual {v9, v13, v14, v13, v14}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     const/4 v13, 0x1
 
@@ -31375,7 +31386,7 @@
 
     invoke-virtual {v13, v14}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/16 v14, 0x38
+    const/16 v14, 0x3c
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31407,7 +31418,25 @@
 
     invoke-virtual {v13, v14, v10, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {v9, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/4 v14, 0x1
+
+    invoke-virtual {v13, v14}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    sget-object v14, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v13, v14}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v10, 0x0
+
+    const/high16 v11, 0x3f800000    # 1.0f
+
+    const/4 v12, -0x2
+
+    invoke-direct {v14, v10, v12, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v9, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -63074,6 +63103,10 @@
     const-string p1, ""
 
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowsePath:Ljava/lang/String;
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseNames:[Ljava/lang/String;
 
     .line 134
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteBrowseStart()V
