@@ -399,12 +399,12 @@
 
     if-eqz v9, :cond_sel_light
 
-    const v10, 0x59ffffff
+    const v10, 0x29ffffff
 
     goto :goto_sel_color
 
     :cond_sel_light
-    const v10, 0x38000000
+    const v10, 0x1f000000
 
     :goto_sel_color
     invoke-static {v10}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;

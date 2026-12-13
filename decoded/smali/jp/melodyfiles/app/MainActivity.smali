@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.45"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.46"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24389,10 +24389,6 @@
 
     const/4 v10, 0x1
 
-    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v10
-
     invoke-direct {v9, v8, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v6, v2}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
@@ -25110,10 +25106,6 @@
 
     const/4 v2, 0x1
 
-    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v2
-
     invoke-direct {v7, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     const/4 v1, 0x1
@@ -25729,6 +25721,14 @@
 
     if-eqz v0, :cond_0
 
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/graphics/drawable/RippleDrawable;
+
+    if-nez v0, :cond_0
+
     invoke-direct {p0, p1, p3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     :cond_0
@@ -25825,7 +25825,7 @@
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v0, 0x1
+    const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setClipToOutline(Z)V
 
@@ -25850,12 +25850,12 @@
 
     if-eqz v0, :cond_0
 
-    const v0, 0x59ffffff
+    const v0, 0x29ffffff
 
     return v0
 
     :cond_0
-    const v0, 0x38000000
+    const v0, 0x1f000000
 
     return v0
     :try_end_0
@@ -25864,7 +25864,7 @@
     :catch_0
     move-exception v0
 
-    const v0, 0x38000000
+    const v0, 0x1f000000
 
     return v0
 .end method
@@ -37460,6 +37460,181 @@
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     .line 123
+
+    const/4 v9, 0x0
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v0, :cond_mf372_items
+
+    new-instance v9, Landroid/widget/LinearLayout;
+
+    invoke-direct {v9, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v9, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const-string v2, "\u7de8\u96c6"
+
+    const-string v3, ""
+
+    const/4 v4, 0x0
+
+    invoke-direct {p0, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    const/16 v5, 0x2c
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v7, -0x1
+
+    invoke-direct {v6, v7, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v5, 0x0
+
+    invoke-direct {p0, v4, v5}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setClipToOutline(Z)V
+
+    const/16 v5, 0x9a
+
+    invoke-direct {p0, p1, v5}, Ljp/melodyfiles/app/MainActivity;->remoteConnListener(II)Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v9, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v2, "\u524a\u9664"
+
+    const-string v3, ""
+
+    const/4 v4, 0x0
+
+    invoke-direct {p0, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    const/16 v5, 0x2c
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v7, -0x1
+
+    invoke-direct {v6, v7, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v5, 0x0
+
+    invoke-direct {p0, v4, v5}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setClipToOutline(Z)V
+
+    const/16 v5, 0x9b
+
+    invoke-direct {p0, p1, v5}, Ljp/melodyfiles/app/MainActivity;->remoteConnListener(II)Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v9, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v2, "\u9589\u3058\u308b"
+
+    const-string v3, ""
+
+    const/4 v4, 0x0
+
+    invoke-direct {p0, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    const/16 v5, 0x2c
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v7, -0x1
+
+    invoke-direct {v6, v7, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v5, 0x0
+
+    invoke-direct {p0, v4, v5}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setClipToOutline(Z)V
+
+    const/16 v5, 0x9c
+
+    invoke-direct {p0, p1, v5}, Ljp/melodyfiles/app/MainActivity;->remoteConnListener(II)Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v3, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    const/16 v6, 0x8
+
+    invoke-virtual {v5, v6}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {v9, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-virtual {v1, v9}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    goto :goto_mf372_show
+
+    :cond_mf372_items
+
     const/4 v0, 0x2
 
     new-array v0, v0, [Ljava/lang/CharSequence;
@@ -37501,6 +37676,7 @@
 
     invoke-virtual {v1, p1, v0}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
+    :goto_mf372_show
     .line 126
     invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
@@ -37508,6 +37684,56 @@
 
     .line 127
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->remoteStyle(Landroid/app/AlertDialog;)V
+
+    if-eqz v9, :cond_mf372_done
+
+    invoke-virtual {v9, p1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    invoke-virtual {v9}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v2, v0, Landroid/view/View;
+
+    if-eqz v2, :cond_mf372_done
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v0, v2, v4, v3, v4}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v2, v0, Landroid/view/View;
+
+    if-eqz v2, :cond_mf372_done
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v0, v2, v4, v3, v4}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_mf372_done
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 

@@ -318,8 +318,77 @@
 .end method
 
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 5
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x9a
+
+    if-lt v0, v1, :cond_mf372_not
+
+    const/16 v1, 0x9c
+
+    if-gt v0, v1, :cond_mf372_not
+
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    instance-of v3, v2, Landroid/view/View;
+
+    if-eqz v3, :cond_mf372_dismissed
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    instance-of v3, v2, Landroid/view/View;
+
+    if-eqz v3, :cond_mf372_dismissed
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v2
+
+    instance-of v3, v2, Landroid/app/AlertDialog;
+
+    if-eqz v3, :cond_mf372_dismissed
+
+    check-cast v2, Landroid/app/AlertDialog;
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_mf372_dismissed
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x9c
+
+    if-eq v0, v1, :cond_mf372_return
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v3, 0x9a
+
+    sub-int/2addr v2, v3
+
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    const/4 v4, 0x0
+
+    const/16 v1, 0x6f
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual/range {v0 .. v4}, Ljp/melodyfiles/app/MainActivity;->remoteAction(IIILandroid/content/DialogInterface;)V
+
+    :cond_mf372_return
+    return-void
+
+    :cond_mf372_not
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x81
