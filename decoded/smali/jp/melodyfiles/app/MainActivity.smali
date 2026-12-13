@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.15"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.16"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24656,22 +24656,6 @@
 
     invoke-virtual {v8, v9, v9}, Landroid/widget/ScrollView;->scrollTo(II)V
 
-    invoke-virtual {v8, v9}, Landroid/view/View;->setFocusable(Z)V
-
-    const v9, 0x20000
-
-    invoke-virtual {v8, v9}, Landroid/view/ViewGroup;->setDescendantFocusability(I)V
-
-    const/4 v9, 0x2
-
-    invoke-virtual {v8, v9}, Landroid/view/View;->setOverScrollMode(I)V
-
-    const/4 v9, 0x1
-
-    invoke-virtual {v8, v9}, Landroid/widget/ScrollView;->setSmoothScrollingEnabled(Z)V
-
-    invoke-virtual {v8, v9}, Landroid/view/View;->setClipToPadding(Z)V
-
     :cond_7
     move v9, v3
 
@@ -24795,7 +24779,7 @@
 
     move-result v4
 
-    const/4 v5, 0x2
+    const/4 v5, 0x4
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24803,7 +24787,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x24
+    const/16 v4, 0x28
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24857,22 +24841,6 @@
 
     :try_start_0
     if-eqz p1, :cond_1
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setScrollingCacheEnabled(Z)V
-
-    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setCacheColorHint(I)V
-
-    const/4 v0, 0x1
-
-    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setSmoothScrollbarEnabled(Z)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setClipToPadding(Z)V
-
-    const/4 v0, 0x2
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOverScrollMode(I)V
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
@@ -72593,9 +72561,13 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setClipToOutline(Z)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
 
     int-to-float v1, v0
 
