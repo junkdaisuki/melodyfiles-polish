@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.32"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.33"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -25084,6 +25084,41 @@
 
     if-eqz v4, :cond_1
 
+    instance-of v4, p1, Landroid/widget/ListView;
+
+    if-eqz v4, :cond_mdr_list_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_mdr_light
+
+    const-string v4, "mfMaterialDark"
+
+    goto :goto_mdr_tag
+
+    :cond_mdr_light
+    const-string v4, "mfMaterialLight"
+
+    :goto_mdr_tag
+    invoke-virtual {p1, v4}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    new-instance v4, Ljp/melodyfiles/app/DarkListLayoutListener;
+
+    move-object v5, p1
+
+    check-cast v5, Landroid/widget/ListView;
+
+    invoke-direct {v4, v5}, Ljp/melodyfiles/app/DarkListLayoutListener;-><init>(Landroid/widget/ListView;)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v4}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    :cond_mdr_list_done
     instance-of v4, p1, Landroid/widget/LinearLayout;
 
     if-eqz v4, :cond_0
