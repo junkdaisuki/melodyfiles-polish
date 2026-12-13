@@ -237,6 +237,15 @@
     const/4 v9, 0x1
 
     :goto_dll2_shrink
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v6
+
+    if-nez v6, :cond_dll2_has_children
+
+    return-void
+
+    :cond_dll2_has_children
     invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -306,6 +315,12 @@
 
     check-cast v8, Landroid/widget/TextView;
 
+    invoke-virtual {v8}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    if-eq v1, v3, :cond_dll2_next
+
     invoke-virtual {v8, v3}, Landroid/view/View;->setMinimumHeight(I)V
 
     invoke-virtual {v8, v3}, Landroid/widget/TextView;->setHeight(I)V
@@ -336,7 +351,7 @@
     goto :goto_dll2_loop
 
     :cond_dll2_shrunk
-    goto :cond_dll2_remove
+    goto :cond_dll2_done
 
     :cond_dll2_recolor
     invoke-static {v0}, Ljp/melodyfiles/app/DarkListLayoutListener;->recolor(Landroid/view/View;)V

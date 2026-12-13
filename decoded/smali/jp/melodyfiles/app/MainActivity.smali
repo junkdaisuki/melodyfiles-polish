@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.33"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.34"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -40455,7 +40455,7 @@
 .end method
 
 .method private remoteStyle(Landroid/app/AlertDialog;)V
-    .locals 2
+    .locals 8
 
     :try_start_0
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
@@ -40464,6 +40464,57 @@
 
     if-eqz v0, :cond_0
 
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v2, :cond_rs_off
+
+    const v1, 0x103000a
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_0
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setAlpha(F)V
+
+    const v3, 0x3f733333    # 0.95f
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setScaleX(F)V
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setScaleY(F)V
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-virtual {v5, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v3}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v3}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    const-wide/16 v6, 0xc8
+
+    invoke-virtual {v5, v6, v7}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    goto :cond_0
+
+    :cond_rs_off
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
