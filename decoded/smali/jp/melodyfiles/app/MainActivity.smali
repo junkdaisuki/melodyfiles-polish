@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.9"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7043,19 +7043,127 @@
 
     move-result v1
 
-    const/16 v2, 0xc
+    const/4 v2, 0x4
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v2
 
-    const/16 v3, 0xc
+    const/16 v3, 0x8
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v3
 
     invoke-virtual {v0, v1, v2, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v4
+
+    instance-of v1, v4, Landroid/view/View;
+
+    if-eqz v1, :cond_title_top_panel
+
+    check-cast v4, Landroid/view/View;
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v1
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v2
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v3
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v1, v5, v2, v3}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_title_top_panel
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    const-string v5, "topPanel"
+
+    const-string v6, "id"
+
+    const-string v7, "android"
+
+    invoke-virtual {v4, v5, v6, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v5
+
+    if-eqz v5, :cond_title_parent_panel
+
+    invoke-virtual {p1, v5}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_title_parent_panel
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v1
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v2
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v3
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v1, v5, v2, v3}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_title_parent_panel
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    const-string v5, "parentPanel"
+
+    const-string v6, "id"
+
+    const-string v7, "android"
+
+    invoke-virtual {v4, v5, v6, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v5
+
+    if-eqz v5, :cond_2
+
+    invoke-virtual {p1, v5}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_2
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v1
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v2
+
+    invoke-virtual {v4}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v3
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v1, v5, v2, v3}, Landroid/view/View;->setPadding(IIII)V
 
     :cond_2
     const v0, 0x102000b
