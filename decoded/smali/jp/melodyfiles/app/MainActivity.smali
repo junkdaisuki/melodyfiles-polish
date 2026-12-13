@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.19"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.20"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24741,7 +24741,7 @@
     :try_start_0
     if-eqz p1, :cond_1
 
-    const/16 v4, 0x8
+    const/16 v4, 0x14
 
     if-gt p2, v4, :cond_1
 
@@ -24801,7 +24801,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x24
+    const/16 v4, 0x20
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
