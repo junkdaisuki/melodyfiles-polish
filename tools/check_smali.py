@@ -11,7 +11,16 @@ import re,sys,pathlib
 #    64bit値の上位半分になり、合流点で add-int v9 すると型が衝突して
 #    クラス検証に失敗し、アプリが起動しない。
 #    型の流れを追い、「64bit値の上位半分」と「32bit値/参照」が合流した
-#    レジスタの使用を指摘する。例外ハンドラへの合流は追わない(近似)。
+#    レジスタの使用を指摘する。
+# 5. 例外ハンドラへの合流を含めた型の流れ (v142 の起動失敗の形)
+#    例外が起きうる各命令の直前の型がハンドラへ合流する。
+#    - new-instance 直後(コンストラクタ前)の未初期化オブジェクトを保持した
+#      レジスタが、初期化済みの参照や null とハンドラで合流して使われる形
+#      (remotePlaceholder の catch で return-object する形)。
+#    - 一部の経路でしか代入されていないレジスタが合流後に使われる形
+#      (remoteSearchCompute で StringBuilder を作る前の経路から合流点へ
+#      進み、未定義のまま使う形)。
+#    どちらもクラス検証に失敗し、アプリが起動しない。
 
 def declarations(lines):
     fields=set(); methods=set()
@@ -97,11 +106,15 @@ def _parse_params(sig):
 
 def _merge(a,b):
     if a==b: return a
-    if a=='uninit': return b
-    if b=='uninit': return a
+    if 'wconflict' in (a,b): return 'wconflict'
+    if 'conflict' in (a,b): return 'conflict'
+    if a.startswith('uninitobj') or b.startswith('uninitobj'):
+        return 'conflict'
+    if a=='uninit' or b=='uninit' or a=='maybeuninit' or b=='maybeuninit':
+        return 'maybeuninit'
     if a=='zero' and b in ('word','ref'): return b
     if b=='zero' and a in ('word','ref'): return a
-    if 'widehi' in (a,b) or a in ('long','double','wconflict') or b in ('long','double','wconflict'):
+    if 'widehi' in (a,b) or a in ('long','double') or b in ('long','double'):
         return 'wconflict'
     return 'conflict'
 
@@ -112,7 +125,7 @@ def _parse_methods(lines):
         m=re.match(r'\.method (.*) (\S+)\(([^)]*)\)(\S+)',s)
         if m:
             cur={'name':m.group(2),'flags':m.group(1),'params':_parse_params(m.group(3)),
-                 'ins':[],'labels':{},'locals':0}
+                 'ins':[],'labels':{},'locals':0,'catch':[]}
             methods.append(cur);continue
         if s.startswith('.end method'): cur=None;continue
         if cur is None: continue
@@ -120,6 +133,8 @@ def _parse_methods(lines):
         if m: cur['locals']=int(m.group(1));continue
         m=re.match(r':(\w+)$',s)
         if m: cur['labels'][m.group(1)]=len(cur['ins']);continue
+        m=re.match(r'\.(?:catch|catchall)(?: \S+)? \{:(\w+) \.\. :(\w+)\} :(\w+)',s)
+        if m: cur['catch'].append((m.group(1),m.group(2),m.group(3)));continue
         if not s or s.startswith('.') or s.startswith('#'): continue
         cur['ins'].append((i,s))
     return methods
@@ -134,6 +149,11 @@ def _check_method_flow(m):
     frame=locals_+len(pt); init=['uninit']*frame
     for k,t in enumerate(pt): init[locals_+k]=t
     ins,labels=m['ins'],m['labels']
+    handler_edges={}
+    for a,b,h in m.get('catch',[]):
+        if a in labels and b in labels and h in labels:
+            for k in range(labels[a],labels[b]):
+                handler_edges.setdefault(k,[]).append(labels[h])
     def rn(r): return int(r[1:]) if r[0]=='v' else locals_+int(r[1:])
     def succ(idx):
         s=ins[idx][1];op=s.split()[0];out=[]
@@ -172,14 +192,16 @@ def _check_method_flow(m):
             elif rs:
                 uses=[rn(r) for r in rs[1:]]
                 if op.startswith('const-wide'): t='long'
-                elif op.startswith(('const-string','const-class','new-instance','new-array')): t='ref'
+                elif op=='new-instance': t=f'uninitobj@{idx}'
+                elif op.startswith(('const-string','const-class','new-array')): t='ref'
                 elif op.startswith('const'):
                     val=s.rsplit(',',1)[-1].strip()
                     t='zero' if val in ('0x0','0') else 'word'
                 elif op.startswith('move-result-object') or op=='move-exception': t='ref'
                 elif op.startswith('move-result-wide'): t='long'
                 elif op.startswith('move-result'): t='word'
-                elif op.startswith('move-object'): t='ref'
+                elif op.startswith('move-object'):
+                    t=state[rn(rs[1])] if len(rs)>1 and rn(rs[1])<frame else 'conflict'
                 elif op.startswith('move-wide'): t='long'
                 elif op.startswith('move'):
                     t=state[rn(rs[1])] if len(rs)>1 and rn(rs[1])<frame else 'conflict'
@@ -192,9 +214,22 @@ def _check_method_flow(m):
                 elif '-double' in op or op.endswith('-to-double'): t='double'
                 else: t='word'
                 defs=[(rn(rs[0]),t)]
-            for n in uses:
-                if n<frame and state[n]=='wconflict':
+            is_init=op.startswith('invoke') and ';-><init>(' in s
+            for pos,n in enumerate(uses):
+                if n>=frame: continue
+                t=state[n]
+                if t=='wconflict':
                     problems.append(f"{m['name']}: wide-pair conflict use of v{n} line {ln}: {s}")
+                elif t in ('uninit','maybeuninit'):
+                    problems.append(f"{m['name']}: undefined register use of v{n} line {ln}: {s}")
+                elif t=='conflict':
+                    problems.append(f"{m['name']}: conflict register use of v{n} line {ln}: {s}")
+                elif t.startswith('uninitobj'):
+                    if not (op.startswith('move-object') or (is_init and pos==0)):
+                        problems.append(f"{m['name']}: uninitialized object use of v{n} line {ln}: {s}")
+            if is_init and uses and uses[0]<frame and state[uses[0]].startswith('uninitobj'):
+                site=state[uses[0]]
+                state=['ref' if x==site else x for x in state]
             for n,t in defs:
                 if n<frame:
                     state[n]=t
@@ -204,6 +239,12 @@ def _check_method_flow(m):
                     states[j]=list(state);changed=True
                 else:
                     mg=[_merge(a,b) for a,b in zip(states[j],state)]
+                    if mg!=states[j]: states[j]=mg;changed=True
+            for j in handler_edges.get(idx,[]):
+                if states[j] is None:
+                    states[j]=list(st);changed=True
+                else:
+                    mg=[_merge(a,b) for a,b in zip(states[j],st)]
                     if mg!=states[j]: states[j]=mg;changed=True
         if not changed: break
     seen=set();out=[]

@@ -62,7 +62,7 @@
 
     const/16 v1, 0x8d
 
-    if-ne v0, v1, :cond_create_folder_skip
+    if-ne v0, v1, :cond_0
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -72,12 +72,12 @@
 
     return-void
 
-    :cond_create_folder_skip
+    :cond_0
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x8e
 
-    if-ne v0, v1, :cond_create_file_skip
+    if-ne v0, v1, :cond_1
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -87,12 +87,12 @@
 
     return-void
 
-    :cond_create_file_skip
+    :cond_1
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x8c
 
-    if-ne v0, v1, :cond_paste_cancel_skip
+    if-ne v0, v1, :cond_2
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -102,12 +102,12 @@
 
     return-void
 
-    :cond_paste_cancel_skip
+    :cond_2
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x86
 
-    if-ne v0, v1, :cond_op0
+    if-ne v0, v1, :cond_3
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -117,12 +117,12 @@
 
     return-void
 
-    :cond_op0
+    :cond_3
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x87
 
-    if-ne v0, v1, :cond_op1
+    if-ne v0, v1, :cond_4
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -132,12 +132,12 @@
 
     return-void
 
-    :cond_op1
+    :cond_4
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x7f
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_5
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -147,12 +147,12 @@
 
     return-void
 
-    :cond_0
+    :cond_5
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x7d
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_6
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -162,16 +162,16 @@
 
     return-void
 
-    :cond_1
+    :cond_6
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x72
 
-    if-lt v0, v1, :cond_2
+    if-lt v0, v1, :cond_7
 
     const/16 v1, 0x77
 
-    if-gt v0, v1, :cond_2
+    if-gt v0, v1, :cond_7
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -187,16 +187,16 @@
 
     return-void
 
-    :cond_2
+    :cond_7
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x6e
 
-    if-lt v0, v1, :cond_3
+    if-lt v0, v1, :cond_8
 
     const/16 v1, 0x71
 
-    if-gt v0, v1, :cond_3
+    if-gt v0, v1, :cond_8
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -212,12 +212,12 @@
 
     return-void
 
-    :cond_3
+    :cond_8
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x69
 
-    if-ne v0, v1, :cond_4
+    if-ne v0, v1, :cond_9
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -225,12 +225,12 @@
 
     return-void
 
-    :cond_4
+    :cond_9
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/4 v1, 0x3
 
-    if-lt v0, v1, :cond_5
+    if-lt v0, v1, :cond_a
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -246,12 +246,12 @@
 
     return-void
 
-    :cond_5
+    :cond_a
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_6
+    if-ne v0, v1, :cond_b
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -259,20 +259,20 @@
 
     return-void
 
-    :cond_6
+    :cond_b
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_7
+    if-ne v0, v1, :cond_c
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->moduleId:Ljava/lang/String;
 
-    if-eqz v1, :cond_7
+    if-eqz v1, :cond_c
 
     invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->deleteExtModule(Ljava/lang/String;)V
 
-    :cond_7
+    :cond_c
     return-void
 .end method
 
@@ -433,7 +433,7 @@
 
     const/16 v1, 0x8f
 
-    if-ne v0, v1, :cond_text_compute_skip
+    if-ne v0, v1, :cond_0
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -443,42 +443,12 @@
 
     goto/16 :goto_0
 
-    :cond_text_compute_skip
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
-
-    const/16 v1, 0x91
-
-    if-ne v0, v1, :cond_search_compute_skip
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
-
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
-
-    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteSearchCompute(I)V
-
-    goto/16 :goto_0
-
-    :cond_search_compute_skip
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
-
-    const/16 v1, 0x92
-
-    if-ne v0, v1, :cond_search_apply_skip
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
-
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
-
-    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteSearchApply(I)V
-
-    goto/16 :goto_0
-
-    :cond_search_apply_skip
+    :cond_0
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x90
 
-    if-ne v0, v1, :cond_text_apply_skip
+    if-ne v0, v1, :cond_1
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -488,12 +458,12 @@
 
     goto/16 :goto_0
 
-    :cond_text_apply_skip
+    :cond_1
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x8a
 
-    if-ne v0, v1, :cond_paste_prog_skip
+    if-ne v0, v1, :cond_2
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -503,12 +473,12 @@
 
     goto/16 :goto_0
 
-    :cond_paste_prog_skip
+    :cond_2
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x8b
 
-    if-ne v0, v1, :cond_paste_apply_skip
+    if-ne v0, v1, :cond_3
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -518,12 +488,12 @@
 
     goto/16 :goto_0
 
-    :cond_paste_apply_skip
+    :cond_3
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x88
 
-    if-ne v0, v1, :cond_op0
+    if-ne v0, v1, :cond_4
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -533,12 +503,12 @@
 
     goto/16 :goto_0
 
-    :cond_op0
+    :cond_4
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x89
 
-    if-ne v0, v1, :cond_op1
+    if-ne v0, v1, :cond_5
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -548,12 +518,12 @@
 
     goto/16 :goto_0
 
-    :cond_op1
+    :cond_5
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x84
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_6
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -563,12 +533,12 @@
 
     goto/16 :goto_0
 
-    :cond_0
+    :cond_6
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x85
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_7
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -578,12 +548,12 @@
 
     goto/16 :goto_0
 
-    :cond_1
+    :cond_7
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x7b
 
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_8
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -593,12 +563,12 @@
 
     goto :goto_0
 
-    :cond_2
+    :cond_8
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x7c
 
-    if-ne v0, v1, :cond_3
+    if-ne v0, v1, :cond_9
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -608,12 +578,12 @@
 
     goto :goto_0
 
-    :cond_3
+    :cond_9
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x78
 
-    if-ne v0, v1, :cond_4
+    if-ne v0, v1, :cond_a
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -623,12 +593,12 @@
 
     goto :goto_0
 
-    :cond_4
+    :cond_a
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x79
 
-    if-ne v0, v1, :cond_5
+    if-ne v0, v1, :cond_b
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -638,12 +608,12 @@
 
     goto :goto_0
 
-    :cond_5
+    :cond_b
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x63
 
-    if-ne v0, v1, :cond_6
+    if-ne v0, v1, :cond_c
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -651,12 +621,12 @@
 
     goto :goto_0
 
-    :cond_6
+    :cond_c
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x64
 
-    if-ne v0, v1, :cond_7
+    if-ne v0, v1, :cond_d
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -666,12 +636,12 @@
 
     goto :goto_0
 
-    :cond_7
+    :cond_d
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x66
 
-    if-ne v0, v1, :cond_8
+    if-ne v0, v1, :cond_e
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -681,12 +651,12 @@
 
     goto :goto_0
 
-    :cond_8
+    :cond_e
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x67
 
-    if-ne v0, v1, :cond_9
+    if-ne v0, v1, :cond_f
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -698,12 +668,12 @@
 
     goto :goto_0
 
-    :cond_9
+    :cond_f
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x65
 
-    if-ne v0, v1, :cond_a
+    if-ne v0, v1, :cond_10
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -715,7 +685,7 @@
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    :cond_a
+    :cond_10
     :goto_0
     return-void
 
