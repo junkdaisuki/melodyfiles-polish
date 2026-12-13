@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.48"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.49"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -37539,6 +37539,16 @@
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/4 v6, -0x3
+
+    const/4 v7, 0x0
+
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
     invoke-virtual {v9, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     const-string v2, "\u524a\u9664"
@@ -37600,6 +37610,16 @@
     move-result-object v5
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/4 v6, -0x3
+
+    const/4 v7, 0x0
+
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     invoke-virtual {v9, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -37666,6 +37686,16 @@
     move-result-object v5
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/4 v6, -0x3
+
+    const/4 v7, 0x0
+
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     const/4 v5, 0x1
 
