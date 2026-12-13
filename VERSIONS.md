@@ -334,7 +334,61 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 | v144.3 | 実行329 | 2026-12-13 | Materialデザインのダイアログの置き方の修正 | 確認あり |
 | v144.4 | 実行330 | 2026-12-13 | Materialデザインのダイアログの余白を現行のデザインへ合わせる修正 | 確認あり |
 | v144.5 | 実行331 | 2026-12-13 | Materialデザインのダイアログボタンの表示修正 | 確認あり |
-| v144.6 | 実行332 | 2026-12-13 | Materialデザインのダイアログの上の余白の修正 | 未確認 |
+| v144.6 | 実行332 | 2026-12-13 | Materialデザインのダイアログの上の余白の修正 | 確認あり |
+| v144.7 | 実行333 | 2026-12-13 | Materialデザイン: 題の下の余白を4dpから12dpにした | 確認あり |
+| v144.8 | 実行334 | 2026-12-13 | Materialデザイン: ダイアログの中身の高さを親に合わせる形にした | 報告あり（起動しない） |
+| v144.9 | 実行335 | 2026-12-13 | Materialデザイン: 題の上余白を12dpから4dp、下余白を12dpから8dpにし、題の文字の行高の余白を切った | 報告あり（起動しない） |
+| v144.10 | 実行336 | 2026-12-13 | v144.8 の形へ丸ごと戻し、版の表示だけを v144.10 にした | 報告あり（起動しない） |
+| v144.11 | 実行337 | 2026-12-13 | v144.8 の形のまま版の表示を v144.11 にし、versionCode を6へ上げた | 報告あり（起動しない） |
+| v144.12 | 実行338 | 2026-12-13 | materialDialogFit の合流点の型の不整合を修正した | 確認あり |
+| v144.13 | 実行339 | 2026-12-13 | Materialデザイン: 題の上余白を12dpから4dpにした | 確認あり |
+| v144.14 | 実行340 | 2026-12-13 | Materialデザイン: フォルダ一覧の行の最小の高さを56dpから48dpにし、中身の上下の余白を6dpから2dpにした | 確認あり |
+| v144.15 | 実行341 | 2026-12-13 | Materialデザイン: フォルダとファイルの行の高さを52dpにした | 報告あり |
+| v144.16 | 実行342 | 2026-12-13 | 実機確認済みの v144.14 の形へ丸ごと戻し、版の表示だけを v144.16 にした | 確認あり |
+| v144.17 | 実行343 | 2026-12-13 | Materialデザイン: 設定の行とダイアログの余白の調整を入れ直した | 報告あり |
+| v144.18 | 実行344 | 2026-12-13 | 実機確認済みの v144.16 の形へ丸ごと戻し、版の表示だけを v144.18 にした | 確認あり |
+| v144.19 | 実行345 | 2026-12-13 | Materialデザイン: 設定の行とダイアログの余白の調整を入れ直した | 確認あり |
+| v144.20 | 実行346 | 2026-12-13 | Materialデザイン: 設定の行の余白の値を調整した | 確認あり |
+| v144.21 | 実行347 | 2026-12-13 | 設定の行の高さと余白を前の v144.19 の形へ戻した | 確認あり |
+| v144.22 | 実行348 | 2026-12-13 | Materialデザイン: 設定の行の上下の余白を調整した | 確認あり |
+| v144.23 | 実行349 | 2026-12-13 | Materialデザイン: 題の左右の余白を16dpにし、設定の行の文字の左端とそろえた | 確認あり |
+| v144.24 | 実行350 | 2026-12-13 | Materialデザイン: materialDialogRows の探索の深さの上限を8から16にし、設定の行まで届く形にした | 確認あり |
+| v144.25 | 実行351 | 2026-12-13 | Materialデザイン: ダイアログの題まわりの余白の調整題の下の区切りを表示する形にした | 確認あり |
+| v144.26 | 実行352 | 2026-12-14 | Materialデザイン: ダイアログの題まわりの余白の調整 | 確認あり |
+| v144.27 | 実行353 | 2026-12-14 | Materialデザイン: ダイアログの中身の高さを固定した | 確認あり |
+| v144.28 | 実行354 | 2026-12-14 | Materialデザイン: 「閉じる」の部分の枠を題の部分の枠と鏡合わせの形にした | 確認あり |
+| v144.29 | 実行355 | 2026-12-14 | Materialデザイン: ダイアログの窓を中央に置く形にした | 確認あり |
+| v144.30 | 実行356 | 2026-12-14 | Materialデザイン: 題の高さを44dpに固定し、文字を上下の真ん中・左寄せにそろえた | 確認あり |
+| v144.31 | 実行357 | 2026-12-14 | Materialデザイン: ダイアログボタンの文字の太さを通常へ戻した | 確認あり |
+| v144.32 | 実行358 | 2026-12-14 | Materialデザイン: 「閉じる」の文字の大きさを設定の行にそろえた | 確認あり |
+| v144.33 | 実行359 | 2026-12-14 | Materialデザイン: ダイアログ内の一覧の選択色の調整 | 確認あり |
+| v144.34 | 実行360 | 2026-12-14 | Materialデザイン: ダイアログの行の余白の調整 | 確認あり |
+| v144.35 | 実行361 | 2026-12-14 | showHome が戻る方向の印を受け取り、表示形式にかかわらず進む時と逆向き（左から）の動きでホームを出す形にした | 確認あり |
+| v144.36 | 実行362 | 2026-12-14 | Materialデザイン: ダイアログの行と「閉じる」の余白の調整 | 確認あり |
+| v144.37 | 実行363 | 2026-12-14 | Materialデザイン: 一覧全体への前景波紋を外し、ダイアログの一覧に行ごとの選択色を付けた | 報告あり |
+| v144.38 | 実行364 | 2026-12-14 | v144.36 の形へ丸ごと戻し、版の表示だけ v144.38 にした | 確認あり |
+| v144.39 | 実行365 | 2026-12-14 | v144.37 の修正全部を、初期化を終えてから差し込む形で再投入した | 報告あり |
+| v144.40 | 実行366 | 2026-12-14 | v144.38 の形へ丸ごと戻し、版の表示だけ v144.40 にした | 確認あり |
+| v144.41 | 実行367 | 2026-12-14 | 一覧の選択色の修正全部を入れ直した | 報告あり |
+| v144.42 | 実行368 | 2026-12-14 | v144.40 の形へ丸ごと戻し、版の表示だけ v144.42 にした | 確認あり |
+| v144.43 | 実行369 | 2026-12-14 | 一覧の選択色の差し込みを外し、安定した形へ戻した | 確認あり |
+| v144.44 | 実行370 | 2026-12-14 | ダイアログの行の余白と「閉じる」の位置の調整 | 確認あり |
+| v144.45 | 実行371 | 2026-12-14 | 題、ダイアログの行、「閉じる」の高さを設定の項目と同じ44dpにそろえた | 確認あり |
+| v144.46 | 実行372 | 2026-12-14 | Materialデザイン: リモートの接続先の面を作り替えた | 確認あり |
+| v144.47 | 実行373 | 2026-12-14 | ポップアップを閉じる時と前の画面へ戻る時のアニメーションを入れた | 確認あり |
+| v144.48 | 実行374 | 2026-12-14 | リモートの接続先の面の各行の高さを48dpにそろえた | 確認あり |
+| v144.49 | 実行375 | 2026-12-14 | Materialデザインの面の3行すべてに、既存のタッチガード（DrawerListener、番号-3）を付けた | 確認あり |
+| v144.50 | 実行376 | 2026-12-14 | 「閉じる」の文字を幅・高さとも文字の大きさに合わせ、右側に置いたまま、押下と光とタッチガードを文字の部品だけに付けた | 報告あり |
+| v144.51 | 実行377 | 2026-12-14 | 前の版へ丸ごと戻さず、入れ物を LinearLayout へ型変換してから setGravity を呼ぶ形にした | 確認あり |
+| v144.52 | 実行378 | 2026-12-14 | 「閉じる」行の上下の余白を0にして文字を行の真ん中に置いた（左右16dp、右側の位置、判定は文字のところだけの形は維持） | 確認あり |
+| v144.53 | 実行379 | 2026-12-14 | Materialデザイン: 入力の枠に既存のタッチガード（DrawerListener 番号-4）を付けた | 確認あり |
+| v144.54 | 実行380 | 2026-12-14 | Materialデザイン: 入力の枠に既存の materialRipple（角丸8dp、枠の背景と同じ角）で前景の波紋を付けた | 確認あり |
+| v144.55 | 実行381 | 2026-12-14 | Materialデザイン: 「キャンセル」と「保存」の上に区切り線を入れた | 確認あり |
+| v144.56 | 実行382 | 2026-12-14 | 編集画面を作り替える形にした | 確認あり |
+| v144.57 | 実行383 | 2026-12-14 | Materialデザイン: 入力の枠の高さを40dpにし、配置の高さ自体も40dpに固定して少し小さくした | 確認あり |
+| v144.58 | 実行384 | 2026-12-14 | Materialデザイン: 編集画面の入力の枠を34dp、文字を15spにした | 確認あり |
+| v144.59 | 実行385 | 2026-12-14 | Materialデザイン: 編集画面の見出しの文字と余白を小さく均一にした | 確認あり |
+| v144.60 | 実行386 | 2026-12-14 | 編集画面で何も内容を変更していない時は「保存」ボタンを押せない形にした | 確認あり |
 
 ### 新規 APK の無い実行
 
@@ -4697,7 +4751,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: リモートの共有・圧縮・お気に入り・検索という機能追加のため整数を上げて v142。 POLISH_VERSION は恒常ルールに従い "v142" へ更新した。
   - 変更内容: 選択したファイルを外部キャッシュ remote-aux へ取得してから、通常の共有の面（shareFile）を出す。複数選択とフォルダは通常のフォルダと同じ文言で止める。取得中は割合・大きさ・速度・残り件数を出す。失敗時は理由を出し、一覧とクリップボードはそのまま残す。 選択したファイルとフォルダ（中身含む）を外部キャッシュ remote-aux へ取得し、通常のフォルダと同じ形で archive.zip を作り、今いるリモートフォルダへ置く。同名がある場合は「archive (1).zip」のように番号を付ける。進捗は割合・大きさ・速度・残り件数を出し、成功時は一覧を更新する。失敗時は理由を出し、一覧はそのまま残す。 選択したフォルダはそのフォルダ、選択したファイルはその親フォルダ、今いるフォルダの入口からは今いるフォルダ（共有の最上位も可）を登録する。登録は既存の bookmarks 保存へ「remote、接続先番号、D、リモートパス、ホスト、共有名」の形で入れ、パスワードは入れない。表示名はフォルダ名（最上位は接続先名）、補助表示は「接続先名 / パス」。サイドパネルのお気に入りと編集一覧のどちらから押しても、その接続先のそのフォルダを開く。接続先が見つからない場合は理由を出して開かない。重複登録は「既にブックマーク済みです」と出す。削除は従来通り登録文字列そのものを消す。 通常のフォルダと同じ検索の面のまま、今いるフォルダとその中身を名前で探す。検索中は今いるフォルダ内の一致を先に出し、探し終わると中身の一致も含めて通常の並び替えで出す。結果には親の場所（接続先名と親フォルダのパス）と一致部分の強調を出す。フォルダの結果を押すとそのフォルダへ移動し、ファイルの結果を押すと通常のリモートファイルと同じく取得して開く。結果の上限は1000件、調べる上限は8000件、待ちフォルダの上限は2000件。隠しファイルは設定が切れている間は対象にしない。失敗時は理由を出し、今いるフォルダ内の検索結果はそのまま残す。検索結果から共有・圧縮・お気に入りに追加する場合は、結果の正確なパスで動く。 行ごとの区切り線表示をやめ、一覧全体で1本の区切り線（太さ1dp、不透明）を使う形にした。色は従来の行区切りと同じで、暗い表示は #4D4D4D、明るい表示は #A8A8A8。Material の明るい表示でも同じ色と太さにする。全ての行で同じ太さ、同じ色、同じ濃さになる。
-  - 差分詳細: 変更ファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件。新規クラスは作っていない。構築コードには触れていない。MainActivity に remoteAuxKind、remoteAuxFile、remoteAuxDst、remoteSearchGen、remoteSearchIndex、remoteSearchQuery、remoteSearchBase、remoteSearchResults、remoteSearchError の9フィールドと、remotePathOfPlaceholder、remotePlaceholder、remoteSelPackedFull、remoteAuxStart、remoteAuxCompute、remoteAuxApply、remoteConnName、remoteFavAddPath、remoteFavLabel、remoteFavSub、remoteFavOpen、remoteDownloadPath、remoteSearchCancel、remoteSearchClear、remoteSearchCollect、remoteSearchCompute、remoteSearchApply、remoteSearchParentLabel の18メソッドを追加した。差し込み先は addBookmark のリモート分岐、addDrawerFavorites の表示名、applyBrowseTheme と applyMaterialOverrides の区切り線、collectRecursiveSearch のリモート分岐、onItemClick のリモート分岐、refreshBookmarks の表示名と補助表示、remotePasteApply、remotePasteCompute、remotePasteProgress、remotePasteStart、remoteOpStart、remoteDownloadStart、remoteBrowseStart、remoteMoreAction、drawerFavOpen、ブックマーク一覧と削除確認の lambda、searchResultDecor の親表示。共有は取得種別8、圧縮は取得種別9として既存の取得進捗の仕組みを使い、検索は ExtDeleteListener の動作 0x91（探す）と 0x92（反映）を使う。FileAdapter は行内区切り線の高さを0にした。 変更ファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件。新規クラスは作っていない。構築コードには触れていない。MainActivity に remoteAuxKind、remoteAuxFile、remoteAuxDst、remoteSearchGen、remoteSearchIndex、remoteSearchQuery、remoteSearchBase、remoteSearchResults、remoteSearchError の9フィールドと、remotePathOfPlaceholder、remotePlaceholder、remoteSelPackedFull、remoteAuxStart、remoteAuxCompute、remoteAuxApply、remoteConnName、remoteFavAddPath、remoteFavLabel、remoteFavSub、remoteFavOpen、remoteDownloadPath、remoteSearchCancel、remoteSearchClear、remoteSearchCollect、remoteSearchCompute、remoteSearchApply、remoteSearchParentLabel の18メソッドを追加した。差し込み先は addBookmark のリモート分岐、addDrawerFavorites の表示名、applyBrowseTheme と applyMaterialOverrides の区切り線、collectRecursiveSearch のリモート分岐、onItemClick のリモート分岐、refreshBookmarks の表示名と補助表示、remotePasteApply、remotePasteCompute、remotePasteProgress、remotePasteStart、remoteOpStart、remoteDownloadStart、remoteBrowseStart、remoteMoreAction、drawerFavOpen、ブックマーク一覧と削除確認の lambda、searchResultDecor の親表示。共有は取得種別8、圧縮は取得種別9として既存の取得進捗の仕組みを使い、検索は ExtDeleteListener の動作 0x91（探す）と 0x92（反映）を使う。FileAdapter は行内区切り線の高さを0にした。
+  - 差分詳細: 変更ファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件。新規クラスは作っていない。構築コードには触れていない。MainActivity に remoteAuxKind、remoteAuxFile、remoteAuxDst、remoteSearchGen、remoteSearchIndex、remoteSearchQuery、remoteSearchBase、remoteSearchResults、remoteSearchError の9フィールドと、remotePathOfPlaceholder、remotePlaceholder、remoteSelPackedFull、remoteAuxStart、remoteAuxCompute、remoteAuxApply、remoteConnName、remoteFavAddPath、remoteFavLabel、remoteFavSub、remoteFavOpen、remoteDownloadPath、remoteSearchCancel、remoteSearchClear、remoteSearchCollect、remoteSearchCompute、remoteSearchApply、remoteSearchParentLabel の18メソッドを追加した。差し込み先は addBookmark のリモート分岐、addDrawerFavorites の表示名、applyBrowseTheme と applyMaterialOverrides の区切り線、collectRecursiveSearch のリモート分岐、onItemClick のリモート分岐、refreshBookmarks の表示名と補助表示、remotePasteApply、remotePasteCompute、remotePasteProgress、remotePasteStart、remoteOpStart、remoteDownloadStart、remoteBrowseStart、remoteMoreAction、drawerFavOpen、ブックマーク一覧と削除確認の lambda、searchResultDecor の親表示。共有は取得種別8、圧縮は取得種別9として既存の取得進捗の仕組みを使い、検索は ExtDeleteListener の動作 0x91（探す）と 0x92（反映）を使う。FileAdapter は行内区切り線の高さを0にした。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v142.apk / サイズ 241,944 bytes / SHA-256 acc2c89c8cc9175df47c995de21c05cb294e2b11fb4ac7770bc36fda2e1d0755
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v141 の上に上書きインストールできる
@@ -4710,7 +4764,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数を付けて v142.1。 POLISH_VERSION は恒常ルールに従い "v142.1" へ更新した。
   - 変更内容: 推測での修正はせず、実機確認済みの v141 の形へ丸ごと戻した。戻す元は out/ の v141 APK を展開した形で、POLISH_VERSION の行だけを v142.1 にした。v142 で追加したリモートの共有、圧縮、お気に入りに追加、フォルダ内検索、区切り線の均一化は本ビルドには入っていない。
-  - 差分詳細: v142 から戻したファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件で、内容は v141 の形そのまま（MainActivity.smali は POLISH_VERSION の行だけ v142.1）。あわせて tools/check_smali.py を強化した。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。 v142 から戻したファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件で、内容は v141 の形そのまま（MainActivity.smali は POLISH_VERSION の行だけ v142.1）。あわせて tools/check_smali.py を強化した。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+  - 差分詳細: v142 から戻したファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件で、内容は v141 の形そのまま（MainActivity.smali は POLISH_VERSION の行だけ v142.1）。あわせて tools/check_smali.py を強化した。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v142.1.apk / サイズ 237,848 bytes / SHA-256 1062fa09d6c2cb9d06ecc2e534211182c66912167e99b44066594eb650d879a3
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v142 の上に上書きインストールできる
@@ -4723,7 +4777,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数を付けて v142.2。 POLISH_VERSION は恒常ルールに従い "v142.2" へ更新した。
   - 変更内容: v142 の全部（リモートの共有、圧縮、お気に入りに追加、フォルダ内検索、区切り線の均一化）を再投入した。一部だけにはしていない。各機能の内容は v142 の記録と同じ形である。
-  - 差分詳細: 再展開した v142.2 と v142 の smali 全体の差分は MainActivity.smali のみで、POLISH_VERSION の行と上記2メソッドの対処だけだった。再展開した v142.2 と v142.1 の smali 全体の差分は MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件のみ。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 再展開した v142.2 と v142 の smali 全体の差分は MainActivity.smali のみで、POLISH_VERSION の行と上記2メソッドの対処だけだった。再展開した v142.2 と v142.1 の smali 全体の差分は MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件のみ。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 再展開した v142.2 と v142 の smali 全体の差分は MainActivity.smali のみで、POLISH_VERSION の行と上記2メソッドの対処だけだった。再展開した v142.2 と v142.1 の smali 全体の差分は MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件のみ。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v142.2.apk / サイズ 241,944 bytes / SHA-256 4601ad3dca6a04ab766b0a335cc8e86b72b5e901a8405bf0ace7effe558d932a
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v142.1 の上に上書きインストールできる
@@ -4736,7 +4790,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 新機能のため整数を上げて v143。 POLISH_VERSION は恒常ルールに従い "v143" へ更新した。
   - 変更内容: ZIPを解凍する時に、ZIPの名前を題にした選択肢「ここに解凍する」「（ZIPの名前）/へ解凍する」「次の場所に解凍する…」の3つを出す形にした。「ここに解凍する」は今いるフォルダへそのまま解凍する。「（ZIPの名前）/へ解凍する」はZIPと同じ名前のフォルダを作ってその中へ解凍し、同名のフォルダがある場合は番号を付ける。「次の場所に解凍する…」は行き先のフォルダを選ぶ面を出し、「ここに解凍する」「上へ」、フォルダ一覧、ローカルとリモートの切り替えで選んだ場所へ解凍する。リモートのZIP（検索結果のファイルを含む）でも同じ選択肢を出し、解凍先がリモートなら一時置き場で解凍してからその場所へ書き込む。同名のものがある場合は番号付きの名前で書き込み、上書きはしない。進捗は割合・大きさ・速度・残り件数を出し、「やめる」で止められる。失敗した時は理由を出し、一覧はそのまま残す。解凍の中身の名前は、置き場の外へ出る形（.. など）を受け付けない形にした。
-  - 差分詳細: MainActivity.smali に解凍用のフィールド39件とメソッド28件（zipIsZip、zipBaseName、zipReset、zipStartLocal、zipRemoteTap、zipRemotePathTap、zipShowChoice、zipChoiceAction、zipResolveAndStart、zipDownloadDone、zipBeginExtract、zipShowProgress、zipCancel、zipPostProgress、zipStageRoot、zipExtractCompute、zipEntryFile、zipExtractApply、zipRefresh、zipStartUpload、setZipAuxKind、zipUploadCleanup、zipPickShow、zipPickShowConns、zipPickCompute、zipPickApply、zipSortNames、zipPickAction）を追加した。extractZip と showZipPrompt は zipStartLocal を呼ぶ形にし、remoteBrowseAction のファイル分岐、remoteDownloadPath の先頭、remoteDownloadApply の成功・失敗、remotePasteProgress の文言（remoteAuxKind 10）、remoteAuxApply の後始末に最小限の差し込みをした。MainActivity$ExtDeleteListener.smali の onClick と run に解凍用の振り分け（0x93〜0x99）を追加した。再展開した v143 と v142.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali のみで、クラス数は同じ182件。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 MainActivity.smali に解凍用のフィールド39件とメソッド28件（zipIsZip、zipBaseName、zipReset、zipStartLocal、zipRemoteTap、zipRemotePathTap、zipShowChoice、zipChoiceAction、zipResolveAndStart、zipDownloadDone、zipBeginExtract、zipShowProgress、zipCancel、zipPostProgress、zipStageRoot、zipExtractCompute、zipEntryFile、zipExtractApply、zipRefresh、zipStartUpload、setZipAuxKind、zipUploadCleanup、zipPickShow、zipPickShowConns、zipPickCompute、zipPickApply、zipSortNames、zipPickAction）を追加した。extractZip と showZipPrompt は zipStartLocal を呼ぶ形にし、remoteBrowseAction のファイル分岐、remoteDownloadPath の先頭、remoteDownloadApply の成功・失敗、remotePasteProgress の文言（remoteAuxKind 10）、remoteAuxApply の後始末に最小限の差し込みをした。MainActivity$ExtDeleteListener.smali の onClick と run に解凍用の振り分け（0x93〜0x99）を追加した。再展開した v143 と v142.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali のみで、クラス数は同じ182件。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: MainActivity.smali に解凍用のフィールド39件とメソッド28件（zipIsZip、zipBaseName、zipReset、zipStartLocal、zipRemoteTap、zipRemotePathTap、zipShowChoice、zipChoiceAction、zipResolveAndStart、zipDownloadDone、zipBeginExtract、zipShowProgress、zipCancel、zipPostProgress、zipStageRoot、zipExtractCompute、zipEntryFile、zipExtractApply、zipRefresh、zipStartUpload、setZipAuxKind、zipUploadCleanup、zipPickShow、zipPickShowConns、zipPickCompute、zipPickApply、zipSortNames、zipPickAction）を追加した。extractZip と showZipPrompt は zipStartLocal を呼ぶ形にし、remoteBrowseAction のファイル分岐、remoteDownloadPath の先頭、remoteDownloadApply の成功・失敗、remotePasteProgress の文言（remoteAuxKind 10）、remoteAuxApply の後始末に最小限の差し込みをした。MainActivity$ExtDeleteListener.smali の onClick と run に解凍用の振り分け（0x93〜0x99）を追加した。再展開した v143 と v142.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali のみで、クラス数は同じ182件。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v143.apk / サイズ 246,040 bytes / SHA-256 1da17e03a60ad3f3f233c9dc7171070040a53f4535e9f27d431f2bec9b0557ad
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v142.2 の上に上書きインストールできる
@@ -4749,7 +4803,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数を付けて v143.1。 POLISH_VERSION は恒常ルールに従い "v143.1" へ更新した。
   - 変更内容: リモートのパスの各部分を押すとその場所へ戻れる形にした。接続先名を押すと最上位へ、途中のフォルダを押すとそこへ戻る。今いる場所の部分は従来通り押しても動かない。表示は通常のフォルダと同じ形で、ホームの絵、フォルダの絵と各部分、件数を出す。少しのスワイプでは反応しない形は通常のパスと同じ仕組みを使う。 解凍の選択肢、行き先を選ぶ面、接続先を選ぶ面の一覧の文字を、暗い表示と音楽モードで読める色にした。一覧の行の色付けは通常の一覧メニューと同じ仕組み（applyDarkListMenu）を使う形にそろえた。明るい表示は従来通り。 貼り付けバーはホームでも常に出る形にした。見た目は濃い青緑の面、上に細い青い線、左に✕と「キャンセル」、右に貼り付けの絵と「貼り付け」の形にした。ホームでは「貼り付け」を薄く表示して押せない形にし、「キャンセル」は押せる形のままにした。フォルダの中では「貼り付け」を明るく押せる形にし、従来通り貼り付けできる。コピー中・切り取り中の名前の表示はこの形に合わせて出さない。 「解凍しました」の表示は1回だけ出し、繰り返さない形にした。解凍の進捗通知が完了後にまとめて処理されても、完了の処理は世代ごとに1回だけ行う。リモートへの書き込み完了の表示も同じく1回だけ行う。
-  - 差分詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。MainActivity に zipHandledGen と remoteOpHandledGen の2フィールドと、remoteBreadcrumb() と pasteBarSync() の2メソッドを追加した。差し込み先は remotePanelShow のパスの組み立て、bcSpanOpen の冒頭（リモートの仮フォルダの部分を押した時の移動）、zipShowChoice と zipPickShow と zipPickShowConns と zipPickApply の一覧の色付け、zipExtractApply と remotePasteApply の完了処理の入口、updatePasteBar と showHome と showBrowse の末尾（貼り付けバーの形と押せる・押せないの反映）。再展開した v143.1 と v143 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。MainActivity に zipHandledGen と remoteOpHandledGen の2フィールドと、remoteBreadcrumb() と pasteBarSync() の2メソッドを追加した。差し込み先は remotePanelShow のパスの組み立て、bcSpanOpen の冒頭（リモートの仮フォルダの部分を押した時の移動）、zipShowChoice と zipPickShow と zipPickShowConns と zipPickApply の一覧の色付け、zipExtractApply と remotePasteApply の完了処理の入口、updatePasteBar と showHome と showBrowse の末尾（貼り付けバーの形と押せる・押せないの反映）。再展開した v143.1 と v143 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。MainActivity に zipHandledGen と remoteOpHandledGen の2フィールドと、remoteBreadcrumb() と pasteBarSync() の2メソッドを追加した。差し込み先は remotePanelShow のパスの組み立て、bcSpanOpen の冒頭（リモートの仮フォルダの部分を押した時の移動）、zipShowChoice と zipPickShow と zipPickShowConns と zipPickApply の一覧の色付け、zipExtractApply と remotePasteApply の完了処理の入口、updatePasteBar と showHome と showBrowse の末尾（貼り付けバーの形と押せる・押せないの反映）。再展開した v143.1 と v143 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v143.1.apk / サイズ 246,040 bytes / SHA-256 5f3251ffb69e8feb37c4bc16fc91dcb1ca43535ac14706ae5b6500fd2702650c
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143 の上に上書きインストールできる
@@ -4762,7 +4816,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数を付けて v143.2。 POLISH_VERSION は恒常ルールに従い "v143.2" へ更新した。
   - 変更内容: 仮フォルダのパスからリモートの場所が分かる場合は、browseKind の値によらずその場所へ戻る形にした。接続先名は最上位へ、途中のフォルダはそこへ戻る。スワイプ判定の印は押下を止めた時に消し、次の押下が効く形にした。取得中でも押下を受け付け、新しい取得として始める。リモート表示のたびに、パスの押下を受け付ける仕組み（LinkMovementMethod）と少しのスワイプ判定を取り付け直す形にした。 タグによる一度きりの判定をやめ、同期のたびに形を確かめる形にした。子が3つの古い形なら名前の表示を外して2つのボタンに組み替え、子が2つなら左に✕と「キャンセル」、右に貼り付けの絵と「貼り付け」、濃い青緑の面と上の細い青い線を毎回そろえる。幅は画面いっぱいにし、前面へ出す。テーマ適用の後にも同期し直す。ホームでも常に出し、ホームでは「貼り付け」を薄くして押せない形、「キャンセル」は押せる形のまま。フォルダの中では「貼り付け」を明るく押せる形にした。 smbReadChunk が状態を8バイト目から読む形にした。読み取りの終わりは空の結果として返し、0Bのファイルも貼り付けと圧縮ができる。ダウンロード側（smbDownloadLoop）は従来通り8バイト目を読んでいることを確かめた。 openFile の冒頭でZIPを判定し、3つの選択肢（「ここに解凍する」「（ZIPの名前）/へ解凍する」「次の場所に解凍する…」）を出す形にした。一覧を押す入口、選択「その他」の「ZIPを展開」、長押しメニュー、リモートのZIPを押す入口、検索結果のZIPは従来通り同じ選択肢を出す。ローカルとリモートの両方で古い面は出ない。
-  - 差分詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、applyBrowseTheme と applyMaterialOverrides の貼り付けバー色付けの後、openFile の冒頭、remotePanelShow のパス表示の後、smbReadChunk の状態読み取り位置、bcSpanOpen の冒頭、pasteBarSync の親への移動後と形の確定部分。再展開した v143.2 と v143.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、applyBrowseTheme と applyMaterialOverrides の貼り付けバー色付けの後、openFile の冒頭、remotePanelShow のパス表示の後、smbReadChunk の状態読み取り位置、bcSpanOpen の冒頭、pasteBarSync の親への移動後と形の確定部分。再展開した v143.2 と v143.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、applyBrowseTheme と applyMaterialOverrides の貼り付けバー色付けの後、openFile の冒頭、remotePanelShow のパス表示の後、smbReadChunk の状態読み取り位置、bcSpanOpen の冒頭、pasteBarSync の親への移動後と形の確定部分。再展開した v143.2 と v143.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v143.2.apk / サイズ 246,040 bytes / SHA-256 8eb34d32197ac743b5b754d1260388cdb00296674fa5a1b632b720cbd02f7ca7
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143.1 の上に上書きインストールできる
@@ -4775,7 +4829,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数を付けて v143.3。 POLISH_VERSION は恒常ルールに従い "v143.3" へ更新した。
   - 変更内容: 面と文字の色の判定を darkMode だけから isDarkUi()（暗い表示または音楽モード）に変えた。暗い表示と音楽モードでは面は #1F1F1F、文字は #EEEEEE で、通常の一覧メニューと同じ色になる。明るい表示は従来通り面が白、文字が #212121。 remoteMoreAction に動作11の分岐を追加した。選択した項目の仮フォルダから正確なリモートパスを取り、zipRemotePathTap でZIPを押した時と同じ3つの選択肢（「ここに解凍する」「（ZIPの名前）/へ解凍する」「次の場所に解凍する…」）を出す。検索結果のZIPでも正確なパスで動く。ローカルの「ZIPを展開」は従来通り extractZip から同じ3つの選択肢を出す。 pasteBarSync のたびに、コピー・切り取り中（clipboardFiles が空でない）なら表示し、空なら隠す形にした。あわせて不透明度と縦位置を元の値に戻し、配置のやり直しをかける。ホームでは「貼り付け」を薄くして押せない形、「キャンセル」は押せる形のまま。フォルダの中では「貼り付け」が明るく押せる。 選択時の下のバー（equalizeSelectionBar）に合わせ、ボタンの最小の高さを60dpから54dp、文字の大きさを14spから13spにした。ボタンの余白は上下2dp、バーの余白は左右12dp・上下2dpで、選択時の下のバーと同じ形にした。
-  - 差分詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、showSelectionMore の面と文字の色判定、remoteMoreAction の動作11の分岐、pasteBarSync の大きさと表示状態。再展開した v143.3 と v143.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、showSelectionMore の面と文字の色判定、remoteMoreAction の動作11の分岐、pasteBarSync の大きさと表示状態。再展開した v143.3 と v143.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、showSelectionMore の面と文字の色判定、remoteMoreAction の動作11の分岐、pasteBarSync の大きさと表示状態。再展開した v143.3 と v143.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v143.3.apk / サイズ 246,040 bytes / SHA-256 3cf25cc5f73682cbef0284e5dee954f63dfbf22cca43f2b85328e471347237b4
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143.2 の上に上書きインストールできる
@@ -4788,7 +4842,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数を付けて v143.4。 POLISH_VERSION は恒常ルールに従い "v143.4" へ更新した。
   - 変更内容: 接続先一覧（browseKind 4）の間は、貼り付けバーを rootFrame の下端へ移して前面に出す形にした。その場所では「貼り付け」を薄くして押せない形、「キャンセル」は押せる形にする。接続先一覧の表示完了時と、接続先一覧の面を閉じた時に pasteBarSync を呼び、接続先を開いた後やホームへ戻った後は通常の列へ戻って従来通り押せる。 貼り付けバーが隠れた状態から出る時と、親が変わって新たに出る時に、選択時の下のバー（animateSelectionEntry）と同じ動きを付けた。下へ8dpずらして不透明度0.5から始め、200msの減速で元の位置と不透明度1へ入る。すでに出ている間の同期では動きをやり直さず、コピーをやめた時は動きを止めて隠す。出た後に重なって残らない。
-  - 差分詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、pasteBarSync の親の決定と配置の形（接続先一覧では FrameLayout の下端、それ以外は従来の列）、表示状態と入る時のアニメーション、押せる・押せないの判定（接続先一覧でも押せない形）、remoteConnShow の末尾と remotePanelHide の末尾の pasteBarSync 呼び出し。再展開した v143.4 と v143.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、pasteBarSync の親の決定と配置の形（接続先一覧では FrameLayout の下端、それ以外は従来の列）、表示状態と入る時のアニメーション、押せる・押せないの判定（接続先一覧でも押せない形）、remoteConnShow の末尾と remotePanelHide の末尾の pasteBarSync 呼び出し。再展開した v143.4 と v143.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、pasteBarSync の親の決定と配置の形（接続先一覧では FrameLayout の下端、それ以外は従来の列）、表示状態と入る時のアニメーション、押せる・押せないの判定（接続先一覧でも押せない形）、remoteConnShow の末尾と remotePanelHide の末尾の pasteBarSync 呼び出し。再展開した v143.4 と v143.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v143.4.apk / サイズ 246,040 bytes / SHA-256 be4d9e666b638ee129132a44cd5019421591f0d47b4a5590c99d2f586fbdf565
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143.3 の上に上書きインストールできる
@@ -4801,7 +4855,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 新機能のため整数を上げて v144。 POLISH_VERSION は恒常ルールに従い "v144" へ更新した。
   - 変更内容: Materialデザインの時だけ、角丸に加えて形・余白・状態表現をそろえる形にした。色は現在のデザインと同じ決まりのまま変えていない。現在のデザインへ戻すと、押した時の反応、影、文字の大きさと余白は元の形へ戻る。
-  - 差分詳細: 変更ファイルは MainActivity.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali の3件。新規クラスは作っていない。構築コードには触れていない。MainActivity に materialStateColor、materialRipple、materialRefineTree、materialRowBg、materialBar、materialListSelector、materialMenu、materialDialogButton、materialDialog、materialRefine の10メソッドを追加した。差し込み先は POLISH_VERSION、applyMaterialOverrides の入口と末尾（暗い表示と音楽モードでも洗練を適用し、現在のデザインでは元の形へ戻す）、applyDesignLive の末尾、applyDialogShape の末尾、showOverflowPopup と showSelectionMore の表示直前、pasteBarSync の末尾、refreshDrawer の末尾、FileAdapter と ImageGridAdapter の行と項目の背景設定の直後。再展開した v144 と v143.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記3ファイルのみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali の3件。新規クラスは作っていない。構築コードには触れていない。MainActivity に materialStateColor、materialRipple、materialRefineTree、materialRowBg、materialBar、materialListSelector、materialMenu、materialDialogButton、materialDialog、materialRefine の10メソッドを追加した。差し込み先は POLISH_VERSION、applyMaterialOverrides の入口と末尾（暗い表示と音楽モードでも洗練を適用し、現在のデザインでは元の形へ戻す）、applyDesignLive の末尾、applyDialogShape の末尾、showOverflowPopup と showSelectionMore の表示直前、pasteBarSync の末尾、refreshDrawer の末尾、FileAdapter と ImageGridAdapter の行と項目の背景設定の直後。再展開した v144 と v143.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記3ファイルのみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali の3件。新規クラスは作っていない。構築コードには触れていない。MainActivity に materialStateColor、materialRipple、materialRefineTree、materialRowBg、materialBar、materialListSelector、materialMenu、materialDialogButton、materialDialog、materialRefine の10メソッドを追加した。差し込み先は POLISH_VERSION、applyMaterialOverrides の入口と末尾（暗い表示と音楽モードでも洗練を適用し、現在のデザインでは元の形へ戻す）、applyDesignLive の末尾、applyDialogShape の末尾、showOverflowPopup と showSelectionMore の表示直前、pasteBarSync の末尾、refreshDrawer の末尾、FileAdapter と ImageGridAdapter の行と項目の背景設定の直後。再展開した v144 と v143.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記3ファイルのみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.apk / サイズ 246,040 bytes / SHA-256 2245557aa13c90fcb49cc1e27521a566718c00b4b095d039e8359e87f93f5dca
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143.4 の上に上書きインストールできる
@@ -4814,7 +4868,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数点で v144.1。 POLISH_VERSION は恒常ルールに従い "v144.1" へ更新した。
   - 変更内容: Materialデザインの時だけ、ダイアログ表示後に行の余白を左右20dp・上下8dp、最小の高さ48dpにそろえ、題の上の余白を16dp、ボタンの上下余白を4dpにした。窓の高さが画面の86%を超える場合は窓の高さを画面の86%に収め、中身の ScrollView の高さを窓から題とボタンの分を引いた高さに制限してスクロールできる形にした。波紋、影、角丸、文字の階層は残した。現在のデザインでは何も変えていない。
-  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。MainActivity に materialDialogRows と materialDialogFit の2メソッドを追加し、materialDialog の末尾から呼ぶ形にした。あわせて materialDialog の題の上の余白と materialDialogButton のボタンの上下余白を小さくした。再展開した v144.1 と v144 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。MainActivity に materialDialogRows と materialDialogFit の2メソッドを追加し、materialDialog の末尾から呼ぶ形にした。あわせて materialDialog の題の上の余白と materialDialogButton のボタンの上下余白を小さくした。再展開した v144.1 と v144 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。MainActivity に materialDialogRows と materialDialogFit の2メソッドを追加し、materialDialog の末尾から呼ぶ形にした。あわせて materialDialog の題の上の余白と materialDialogButton のボタンの上下余白を小さくした。再展開した v144.1 と v144 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.1.apk / サイズ 250,136 bytes / SHA-256 2b08170d76ff505ddb478ff35ad60d1dd951f72bb9c5699d2f29557d1e6c5474
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144 の上に上書きインストールできる
@@ -4827,7 +4881,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数点で v144.2。 POLISH_VERSION は恒常ルールに従い "v144.2" へ更新した。
   - 変更内容: Materialデザインの時だけ、ダイアログの中身（ScrollView の子）の高さを測り、ScrollView の高さを中身の高さと、画面の86%から題とボタンの分（110dp）を引いた上限の小さい方にそろえた。fillViewport は切った。窓の高さは中身に合わせる形（WRAP_CONTENT）に戻し、上下に余白が残る通常のダイアログの大きさにした。収まらない時は上限で止めてスクロールできる。設定の行は最小の高さ40dp、上下余白4dpに詰め、題は22spで上の余白12dp・下4dp、ボタンは最小の高さ44dpで上下余白2dpにした。波紋、影、角丸、文字の階層は残した。同じ処理は中身が ScrollView の全ダイアログに効く。現在のデザインでは何も変えていない。
-  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit を中身の高さに合わせる形に書き換え、materialDialogRows の行の余白と最小の高さ、materialDialog の題の大きさと余白、materialDialogButton のボタンの最小の高さと余白を小さくした。再展開した v144.2 と v144.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit を中身の高さに合わせる形に書き換え、materialDialogRows の行の余白と最小の高さ、materialDialog の題の大きさと余白、materialDialogButton のボタンの最小の高さと余白を小さくした。再展開した v144.2 と v144.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit を中身の高さに合わせる形に書き換え、materialDialogRows の行の余白と最小の高さ、materialDialog の題の大きさと余白、materialDialogButton のボタンの最小の高さと余白を小さくした。再展開した v144.2 と v144.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.2.apk / サイズ 250,136 bytes / SHA-256 b8e5c3361a7a98908ea1fc7cbca7c9c32919f4e2fb1d797c8a5f3576fb997930
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.1 の上に上書きインストールできる
@@ -4840,7 +4894,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数点で v144.3。 POLISH_VERSION は恒常ルールに従い "v144.3" へ更新した。
   - 変更内容: Materialデザインの時だけ、ダイアログの窓を下に寄せる形にした。窓の重力（gravity）を下端・左右中央（0x51）にし、縦位置（y）と縦の余白（verticalMargin）を0にしたため、下の余白は完全になくなる。あわせて中身（ScrollView）の高さの上限を、画面の高さの86%から題とボタンの分（110dp）を引いた形から、画面の高さから題とボタンの分と上の小さな余白の分（合わせて142dp）を引いた形に変えたため、中身が多い設定の面では上の余白も小さくなる。中身は最後のバージョン行までスクロールで読める形を残した。同じ処理は applyDialogShape を通る全ダイアログに効くため、拡張機能や DAP機能など同じ形の面も置き方がそろう。波紋、影、角丸、文字の階層は残した。現在のデザインでは何も変えていない。
-  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの上限の計算と、窓の重力・縦位置・縦の余白の設定だけを変えた。再展開した v144.3 と v144.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの上限の計算と、窓の重力・縦位置・縦の余白の設定だけを変えた。再展開した v144.3 と v144.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの上限の計算と、窓の重力・縦位置・縦の余白の設定だけを変えた。再展開した v144.3 と v144.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.3.apk / サイズ 250,136 bytes / SHA-256 4f02313830eab83e54bcdceace9199e1235ec521e23ee6db6c83236fe0ff347f
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.2 の上に上書きインストールできる
@@ -4853,7 +4907,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数点で v144.4。 POLISH_VERSION は恒常ルールに従い "v144.4" へ更新した。
   - 変更内容: Materialデザインの時だけ、ダイアログの窓の置き方を現行のデザインと同じ中央置き（gravity 0x11）に戻し、縦横の位置と余白（x、y、horizontalMargin、verticalMargin）を0にそろえた。左右の幅は従来の窓の幅のまま変えていない。中身の高さの上限は、画面全体の高さではなく表示できる範囲（getWindowVisibleDisplayFrame）の高さから、題の部分（topPanel）とボタンの部分（buttonPanel）を実際に測った高さ、窓の装飾の上下の余白、上下の余白の分18dpを引いた値にした。これにより「閉じる」ボタンは常に見える位置に収まり、中身は最後のバージョン行までスクロールで読める。同じ処理は中身が ScrollView の全ダイアログに効くため、設定以外のダイアログでも同じ原因の形が直る。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
-  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの上限の計算と、窓の重力・位置・余白の設定だけを変えた。再展開した v144.4 と v144.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの上限の計算と、窓の重力・位置・余白の設定だけを変えた。再展開した v144.4 と v144.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの上限の計算と、窓の重力・位置・余白の設定だけを変えた。再展開した v144.4 と v144.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.4.apk / サイズ 250,136 bytes / SHA-256 4db86bb1b19ef0b2d36e05238df7804123c3c4a914fa3b3c55cd80379b29db6c
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.3 の上に上書きインストールできる
@@ -4866,7 +4920,7 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数点で v144.5。 POLISH_VERSION は恒常ルールに従い "v144.5" へ更新した。
   - 変更内容: Materialデザインの時だけ、ダイアログボタン（materialDialogButton）で切り抜きを外し、波紋の前景を外してテーマ側の反応に戻した。文字のあるボタンは表示状態を明示し、文字色も明示した（明るい表示は従来の青緑 -0xff7685、暗い表示と音楽モードは -0x111112）。文字の無いボタンは表示しない形を守った。同じ処理は全ダイアログのボタンに効くため、設定以外のダイアログでも同じ原因の形が直る。あわせて materialDialogFit の上下の余白の分を18dpから6dpにし、上の余白を少し小さくした。余白の置き方は現行のデザインと同じ中央置きのまま。中身は最後のバージョン行までスクロールで読める。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
-  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogButton のボタンの見え方の設定と、materialDialogFit の余白の分の値だけを変えた。再展開した v144.5 と v144.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogButton のボタンの見え方の設定と、materialDialogFit の余白の分の値だけを変えた。再展開した v144.5 と v144.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogButton のボタンの見え方の設定と、materialDialogFit の余白の分の値だけを変えた。再展開した v144.5 と v144.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.5.apk / サイズ 250,136 bytes / SHA-256 a0fa0c0729a38fcba993923f2d786ae3003d8572eecd72d300442baf90dcd86a
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.4 の上に上書きインストールできる
@@ -4879,9 +4933,724 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 差分・変更点:
   - 版数: 修正のみのため小数点で v144.6。 POLISH_VERSION は恒常ルールに従い "v144.6" へ更新した。
   - 変更内容: Materialデザインの時だけ、ダイアログの窓の重力を下端・左右中央（0x51）にし、縦位置と縦の余白は0のままにした。これにより下の余白は増えず、上の余白は中身の高さの上限で確保した分（6dp）だけになる。中身の高さの上限は表示できる範囲から題とボタンの部分を実際に測った高さと装飾の余白を引いた値のままのため、「閉じる」ボタンは常に見える位置に収まり、中身は最後のバージョン行までスクロールで読める。同じ処理は materialDialogFit を通る全ダイアログに効くため、設定以外のダイアログでも置き方がそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
-  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の窓の重力の値だけを変えた。再展開した v144.6 と v144.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の窓の重力の値だけを変えた。再展開した v144.6 と v144.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の窓の重力の値だけを変えた。再展開した v144.6 と v144.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
 - 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.6.apk / サイズ 250,136 bytes / SHA-256 aad83f5a5431884da8747bef261bc31477601651ac5d20bdca93e3b35712d89b
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.5 の上に上書きインストールできる
-- 実機確認: 未確認。
+- 実機確認: 確認あり。
 - GitHubコミット: 80adee7b462fac7203bbfc3e6f84c72459eee6fe
+
+### v144.7（実行333、2026-12-13）
+
+- 変更内容: Materialデザイン: 題の下の余白を4dpから12dpにした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.7。 POLISH_VERSION は恒常ルールに従い "v144.7" へ更新した。
+  - 変更内容: Materialデザインの時だけ、題の下の余白を4dpから12dpにした。materialDialogFit では題とボタンの部分の高さを、測った値と実際に配置された高さの大きい方で数える形にし、上下の余白の分を6dpから12dpにして窓が表示できる範囲に収まる形にした。あわせて中身のスクロール位置を表示のたびに先頭へ戻し、最初の行が切れない形にした。面の上の余白は小さいまま、「閉じる」ボタンは常に見える位置に収まり、中身は最後のバージョン行までスクロールで読める。同じ処理は materialDialog と materialDialogFit を通る全ダイアログに効くため、設定以外のダイアログでも同じ原因の形が直る。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialog の題の下の余白と、materialDialogFit の題・ボタンの高さの数え方、余白の分の値、スクロール位置の初期化だけを変えた。再展開した v144.7 と v144.6 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.7.apk / サイズ 250,136 bytes / SHA-256 567d514e53a995c40cc59cd64e21b9fd7cff123f38ab1213a33b2d0cb899e8e5
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.6 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 1f7499be9a9d40732f2e2d4379a3f90c26c7b1d3
+
+### v144.8（実行334、2026-12-13）
+
+- 変更内容: Materialデザイン: ダイアログの中身の高さを親に合わせる形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.8。 POLISH_VERSION は恒常ルールに従い "v144.8" へ更新した。
+  - 変更内容: Materialデザインの時だけ、中身の高さを固定値ではなく親に合わせる形（MATCH_PARENT）にし、中身が多い時は窓の高さ自体を表示できる範囲から上の余白12dpを引いた値に固定した。窓は下端寄せのままのため上の余白は12dpになり、題とボタンの部分は窓の中で先に場所を取り、中身の部分だけが縮んでスクロールするため、「閉じる」ボタンは常に見える位置に収まる。題と最初の行の重なりは題の下の余白12dpとスクロール位置の先頭戻しのまま守った。中身が少ないダイアログは従来通り中身に合わせた高さになる。同じ処理は materialDialogFit を通る全ダイアログに効くため、設定以外のダイアログでも同じ原因の形が直る。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの決め方と窓の高さの決め方だけを変えた。再展開した v144.8 と v144.7 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.8.apk / サイズ 250,136 bytes / SHA-256 1c81b344c5f73ef6f4d7050de7d5ed092cbbfa6c7df29f96ca4e4ea3861ebd8f
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.7 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: 68031857c323d1b353d3c9d17a7b3741ad2e0e62
+
+### v144.9（実行335、2026-12-13）
+
+- 変更内容: Materialデザイン: 題の上余白を12dpから4dp、下余白を12dpから8dpにし、題の文字の行高の余白を切った
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.9。 POLISH_VERSION は恒常ルールに従い "v144.9" へ更新した。
+  - 変更内容: Materialデザインの時だけ、題の上余白を12dpから4dp、下余白を12dpから8dpにし、題の文字の行高の余白を切った。あわせて題の親、topPanel、parentPanel の上余白を0にした（左右と下の余白はそのまま）。題と最初の行の重なりは題の下余白8dpとスクロール位置の先頭戻しのまま守り、「閉じる」ボタンは窓の下端寄せと中身の親合わせ（v144.8）のまま常に見える位置に収まる。中身は最後のバージョン行までスクロールで読める。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも同じ余白の形が直る。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialog の題の余白と、題を包む枠の上余白の初期化だけを変えた。再展開した v144.9 と v144.8 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.9.apk / サイズ 250,136 bytes / SHA-256 8aa767bc0895acdc10a1412ff909f3fddd8c14d181c19e18c67f317755dd68d2
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.8 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: c3777f222b487c2c22b26049e5a55127b33aaffd
+
+### v144.10（実行336、2026-12-13）
+
+- 変更内容: v144.8 の形へ丸ごと戻し、版の表示だけを v144.10 にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.10。 POLISH_VERSION は恒常ルールに従い "v144.10" へ更新した。
+  - 変更内容: v144.8 の形へ丸ごと戻し、版の表示だけを v144.10 にした。題の上の余白を小さくする変更は入れていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。再展開した v144.10 と v144.8 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、POLISH_VERSION の行のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.10.apk / サイズ 250,136 bytes / SHA-256 0d7711d7a07c2b7bb12b9f21f77efbc3ee04f2ad9303e63f28eb924eaab7d806
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.9 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: 7cad42213346d23c30351900cc9692fe9ec304e6
+
+### v144.11（実行337、2026-12-13）
+
+- 変更内容: v144.8 の形のまま版の表示を v144.11 にし、versionCode を6へ上げた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.11。 POLISH_VERSION は恒常ルールに従い "v144.11" へ更新した。
+  - 変更内容: v144.8 の形のまま版の表示を v144.11 にし、versionCode を6へ上げた。versionName 3.2、package、minSdk、targetSdk、署名は従来通り。題の上の余白を小さくする変更は入れていない。versionCode を上げたため、今後のビルドは 6 以上を保つ必要があり、versionCode 5 の古いAPKへは上書きで戻せない（戻す場合はアンインストールが必要で、データは引き継がれない）。
+  - 差分詳細: 変更ファイルは MainActivity.smali（POLISH_VERSION の行のみ）と decoded/apktool.yml（versionCode のみ）の2件。新規クラスは作っていない。構築コードには触れていない。再展開した v144.11 と v144.8 のツリー全体 diff は、apktool.yml、original/AndroidManifest.xml（versionCode の分）、署名ファイル、POLISH_VERSION の行のみで、クラス数は同じ182件。AndroidManifest.xml の他の項目、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.11.apk / サイズ 250,136 bytes / SHA-256 e9253adb1ce7959cc99921b586032f2531204ff50378f8839dfac9abb9370443
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.10 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: cd5dd49cea4aae643d3de4f1b440b1859e1efd67
+
+### v144.12（実行338、2026-12-13）
+
+- 変更内容: materialDialogFit の合流点の型の不整合を修正した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.12。 POLISH_VERSION は恒常ルールに従い "v144.12" へ更新した。
+  - 変更内容: materialDialogFit の合流点の型の不整合を修正した、窓の高さの判定は v9 で比べる形にした。v3 は余白の計算専用になり、float 型のまま整数比較に使われない。中身が上限に収まる時は従来通り中身に合わせた高さ、上限を超える時は窓の高さを表示できる範囲から上の余白12dpを引いた値に固定し、「閉じる」ボタンが見える位置に収まる形は v144.8 の意図のまま。設定と接続先の保存データには触れていない。題の上の余白を小さくする変更は入れていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali（POLISH_VERSION の行と materialDialogFit の3か所）と decoded/apktool.yml（versionCode のみ）の2件。新規クラスは作っていない。構築コードには触れていない。再展開した v144.12 と v144.11 のツリー全体 diff は、apktool.yml、original/AndroidManifest.xml（versionCode の分）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml の他の項目、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.12.apk / サイズ 250,136 bytes / SHA-256 7a0a7ab55efe003ed12ddfbbcdc229cfbd3960dac35e2aba9d6b969afee6ecaf
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.11 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 477cfb2a401f15081f87cfeccb595e344219fcf6
+
+### v144.13（実行339、2026-12-13）
+
+- 変更内容: Materialデザイン: 題の上余白を12dpから4dpにした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.13。 POLISH_VERSION は恒常ルールに従い "v144.13" へ更新した。
+  - 変更内容: Materialデザインの時だけ、題の上余白を12dpから4dpにした。下余白12dpはそのまま残し、題と最初の行が重ならない形を守った。あわせて、親枠をたどる処理を materialDialog 本体へ直接足さず、新規メソッド materialDialogTitleTop（TextView を受け取る形）に分けた。このメソッドは専用のレジスタで完結し、合流するレジスタは分岐前に初期化し、float 型のレジスタを整数の比較に使っていない。題の文字の行高の余白を切り、題の親、その親、その親の上余白を0にした（左右と下の余白はそのまま）。「閉じる」ボタンは窓の下端寄せと中身の親合わせのまま常に見える位置に収まり、中身は最後のバージョン行までスクロールで読める。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも同じ余白の形が直る。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、materialDialog の題の上余白と materialDialogTitleTop の呼び出し、新規メソッド materialDialogTitleTop。再展開した v144.13 と v144.12 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.13.apk / サイズ 250,136 bytes / SHA-256 6f93e1ecffec574123cf9a1127307fb38bca87c8db589e31562c2923f864a973
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.12 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 820735f7e3eb88f1cc65fe7775dc50b8e470b201
+
+### v144.14（実行340、2026-12-13）
+
+- 変更内容: Materialデザイン: フォルダ一覧の行の最小の高さを56dpから48dpにし、中身の上下の余白を6dpから2dpにした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.14。 POLISH_VERSION は恒常ルールに従い "v144.14" へ更新した。
+  - 変更内容: Materialデザインの時だけ、フォルダ一覧の行の最小の高さを56dpから48dpにし、中身の上下の余白を6dpから2dpにした。現行のデザインでは従来通りの高さと余白のまま。題の左と右の余白を24dpから20dpにし、本文の左と右の余白も20dpにそろえた。題を包む3つの枠は上だけでなく左と右の余白も0にし、題の左端が設定の行の文字の左端とそろう形にした。題の上の余白が小さい形、題と最初の行が重ならない形、「閉じる」ボタンが常に見える形、中身が最後のバージョン行までスクロールで読める形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも題の位置がそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$FileAdapter.smali の2件。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、materialDialog の題と本文の左右の余白、materialDialogTitleTop の枠の余白、新規メソッド materialModeOn（Materialデザインかどうかを返す形）、FileAdapter.getView の行の最小の高さと中身の上下の余白の決め方。再展開した v144.14 と v144.13 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$FileAdapter.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.14.apk / サイズ 250,136 bytes / SHA-256 35ddc93cb2252ca18bd9462c240b9ada0b3ae066a55a1a4f16ec2ce2c5ec0fa9
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.13 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: b4bf0eb1ae964d76111c8af98294054351fbebfc
+
+### v144.15（実行341、2026-12-13）
+
+- 変更内容: Materialデザイン: フォルダとファイルの行の高さを52dpにした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.15。 POLISH_VERSION は恒常ルールに従い "v144.15" へ更新した。
+  - 変更内容: Materialデザインの時だけ、フォルダとファイルの行の最小の高さを48dpから52dpにし、中身の上下の余白を2dpから4dpにした。現行のデザインの56dpと6dpよりは小さいまま。行の面の影と輪郭での切り抜きを無くし、再利用される行の位置と濃さを毎回戻す形にした。一覧はスクロール用キャッシュを切り、色の手がかりを透明にし、滑らかなスクロールバーを有効にし、余白での切り抜きを有効にし、端での跳ね返りを無くした。設定などダイアログの行は最小の高さを40dpから36dp、上下の余白を4dpから2dpにし、中身のスクロール量を減らした。ダイアログのスクロールする部分は焦点を受け取らず、滑らかなスクロールを有効にし、余白での切り抜きを有効にし、端での跳ね返りを無くし、表示のたびに先頭へ戻す形を守った。題の位置、題の上の余白、「閉じる」ボタン、中身が最後のバージョン行まで読める形は守った。波紋、角丸、文字の階層は残した。現行のデザインでは行の高さと余白は変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$FileAdapter.smali の2件。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、materialRowBg の影と切り抜き、materialListSelector のスクロール設定、materialDialogRows の行の高さと余白、materialDialogFit のスクロール設定、FileAdapter.getView の行の最小の高さと中身の上下の余白と再利用時の初期化。再展開した v144.15 と v144.14 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$FileAdapter.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.15.apk / サイズ 250,136 bytes / SHA-256 fadad86259634466b30d3d9aae747567580daa4dedda4fd2cd9338c8a28052fe
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.14 の上に上書きインストールできる
+- 実機確認: 報告あり。
+- GitHubコミット: 70660de5ad711bc4b91fe5d0645c85cffe589af0
+
+### v144.16（実行342、2026-12-13）
+
+- 変更内容: 実機確認済みの v144.14 の形へ丸ごと戻し、版の表示だけを v144.16 にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.16。 POLISH_VERSION は恒常ルールに従い "v144.16" へ更新した。
+  - 変更内容: 実機確認済みの v144.14 の形へ丸ごと戻し、版の表示だけを v144.16 にした。行の重なりとスクロールの挙動の変更は入れていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$FileAdapter.smali の2件。新規クラスは作っていない。構築コードには触れていない。再展開した v144.16 と v144.14 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali の POLISH_VERSION の行のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.16.apk / サイズ 250,136 bytes / SHA-256 f6917ed7626f9d9d7357cf144a0352c17a288517c113de85f4f9ea4ecd80b901
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.15 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 3382262cdc312b52796aa3a462517f8b4bd5e55f
+
+### v144.17（実行343、2026-12-13）
+
+- 変更内容: Materialデザイン: 設定の行とダイアログの余白の調整を入れ直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.17。 POLISH_VERSION は恒常ルールに従い "v144.17" へ更新した。
+  - 変更内容: Materialデザイン: 設定の行とダイアログの余白の調整を入れ直した。Materialデザインの時だけ、フォルダとファイルの行の最小の高さを48dpから52dpにし、中身の上下の余白を2dpから4dpにした。現行のデザインの56dpと6dpよりは小さいまま。行の面の影と輪郭での切り抜きを無くした。再利用される行の位置と濃さは、新規メソッド materialRowReset で毎回戻す形にした。一覧のスクロール設定は新規メソッド materialListScrollFix に分け、スクロール用キャッシュを切り、色の手がかりを透明にし、滑らかなスクロールバーを有効にし、余白での切り抜きを有効にし、端での跳ね返りを無くした。設定などダイアログの行は最小の高さを40dpから36dp、上下の余白を4dpから2dpにし、中身のスクロール量を減らした。ダイアログのスクロール設定は新規メソッド materialDialogScrollFix に分け、焦点を受け取らず、滑らかなスクロールを有効にし、余白での切り抜きを有効にし、端での跳ね返りを無くし、表示のたびに先頭へ戻す形を守った。追加処理は専用のレジスタで完結する別メソッドに分け、合流するレジスタは分岐前に初期化した。参照型のレジスタを float 型として使い直す形と、float 型のレジスタを整数の比較に使う形は入れていない。題の位置、題の上の余白、「閉じる」ボタン、中身が最後のバージョン行まで読める形は守った。波紋、角丸、文字の階層は残した。現行のデザインでは行の高さ、余白、スクロール設定は変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$FileAdapter.smali の2件。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、materialDialogFit の materialDialogScrollFix 呼び出し、materialDialogRows の行の高さと余白、materialListSelector の materialListScrollFix 呼び出し、materialRowBg の影と切り抜き、新規メソッド materialDialogScrollFix・materialListScrollFix・materialRowReset、FileAdapter.getView の materialRowReset 呼び出しと行の最小の高さと中身の上下の余白。再展開した v144.17 と v144.16 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$FileAdapter.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.17.apk / サイズ 250,136 bytes / SHA-256 b11494bc0436608f2da210ce057c758b3bb8b64703f5b47ac99c037c07f6b550
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.16 の上に上書きインストールできる
+- 実機確認: 報告あり。
+- GitHubコミット: 69b7e05004e083d7472387a8912bc342b3f9263a
+
+### v144.18（実行344、2026-12-13）
+
+- 変更内容: 実機確認済みの v144.16 の形へ丸ごと戻し、版の表示だけを v144.18 にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.18。 POLISH_VERSION は恒常ルールに従い "v144.18" へ更新した。
+  - 変更内容: 実機確認済みの v144.16 の形へ丸ごと戻し、版の表示だけを v144.18 にした。行の重なりとスクロールの挙動の変更は入れていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$FileAdapter.smali の2件。新規クラスは作っていない。構築コードには触れていない。再展開した v144.18 と v144.16 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali の POLISH_VERSION の行のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.18.apk / サイズ 250,136 bytes / SHA-256 c7209a18268075b0287c86def248fd3091f355b698330d9a06b22bb6515dbbe5
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.17 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: df71abccae726f7d1e82f9d352a9d39cacb9400c
+
+### v144.19（実行345、2026-12-13）
+
+- 変更内容: Materialデザイン: 設定の行とダイアログの余白の調整を入れ直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.19。 POLISH_VERSION は恒常ルールに従い "v144.19" へ更新した。
+  - 変更内容: Materialデザイン: 設定の行とダイアログの余白の調整を入れ直した。新規メソッドは足さず、値の変更と既にあるメソッドの中の最小限の差し込みだけで入れた。Materialの時だけ、フォルダとファイルの行の最小の高さを52dp、上下の余白を4dpにした（現行の56dp・6dpよりは小さいまま）。materialRowBg の値を変えて行の面の影と切り抜きを無くした。再利用される行の位置と濃さは FileAdapter.getView の中で毎回戻す形にした。materialListSelector の中で一覧のスクロール用キャッシュを切り、色の手がかりを透明にし、滑らかなスクロールバーを有効にし、端での跳ね返りを無くした。設定などダイアログの行は最小の高さ36dp・上下の余白2dpに詰め、materialDialogFit の中でスクロールする部分が焦点を受け取らず、滑らかなスクロールと余白での切り抜きを有効にし、端での跳ね返りを無くし、先頭へ戻す形を守った。題の位置、題の上の余白、「閉じる」ボタン、中身が最後のバージョン行まで読める形は守った。波紋、角丸、文字の階層は残した。現行のデザインでは行の高さ、余白、スクロール設定は変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$FileAdapter.smali の2件。新規クラスと新規メソッドは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、materialDialogFit のスクロール設定、materialDialogRows の行の高さと余白の値、materialListSelector のスクロール設定、materialRowBg の影と切り抜きの値、FileAdapter.getView の再利用時の初期化と行の最小の高さと中身の上下の余白の値。再展開した v144.19 と v144.18 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$FileAdapter.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.19.apk / サイズ 250,136 bytes / SHA-256 ffaaea926895ed2242c815725a6fabb5d35673bf5d623563a92777c760ccebf7
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.18 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: c304d4ec2839e5bdbbe99ccf30dac7b2a5a6c8c8
+
+### v144.20（実行346、2026-12-13）
+
+- 変更内容: Materialデザイン: 設定の行の余白の値を調整した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.20。 POLISH_VERSION は恒常ルールに従い "v144.20" へ更新した。
+  - 変更内容: Materialデザイン: 設定の行の余白の値を調整した。探索の深さの上限を8から20にし、設定などダイアログの行まで届く形にした。行の最小の高さを36dpから32dpに詰めた。上下の余白2dp、左右20dpはそのまま。同じ処理は materialDialogFit を通る全ダイアログに効くため、設定以外のダイアログの行も一緒に詰まる。最初の行が題の下で切れない形、題の位置、題の上の余白、「閉じる」ボタンが見える形、中身が最後のバージョン行までスクロールで読める形は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION と materialDialogRows の深さの上限と行の最小の高さの値。再展開した v144.20 と v144.19 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.20.apk / サイズ 250,136 bytes / SHA-256 2fd6bec8d3a7224137a92a97950e96d6c0c74a537db63d10e0c2bd4f72cb0056
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.19 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 5be55839c597017b0bea98c89d8db3e145e6829f
+
+### v144.21（実行347、2026-12-13）
+
+- 変更内容: 設定の行の高さと余白を前の v144.19 の形へ戻した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.21。 POLISH_VERSION は恒常ルールに従い "v144.21" へ更新した。
+  - 変更内容: 設定の行の高さと余白を前の v144.19 の形へ戻した。materialDialogRows の探索の深さの上限を20から8へ、行の最小の高さを32dpから36dpへ戻し、上下の余白2dp・左右20dpはそのまま。設定の行では、左右の文字の行高の余白を切り、上下の真ん中へそろえる形にした。最初の行が題の下で切れない形、題の位置、題の上の余白、「閉じる」ボタンが見える形、中身が最後のバージョン行までスクロールで読める形は守った。同じ行の作りを使うダイアログでも文字の上下がそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは行の高さと余白は変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialogRows の深さの上限と行の最小の高さの値、settingsRow の左右の文字の行高の余白と上下のそろえ方。再展開した v144.21 と v144.20 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.21.apk / サイズ 250,136 bytes / SHA-256 4d574c2b77b7eadb12f9e041525a0facca980b30400f5211c5758690316d2906
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.20 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 537bc17981536aa5b9800ac505f072ab7a3d88ee
+
+### v144.22（実行348、2026-12-13）
+
+- 変更内容: Materialデザイン: 設定の行の上下の余白を調整した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.22。 POLISH_VERSION は恒常ルールに従い "v144.22" へ更新した。
+  - 変更内容: Materialデザインの時だけ、settingsRow の行の上の余白を17dp、下の余白を7dpにし、合計24dpのまま文字を下へ寄せて上下の空きをそろえた。行の高さは v144.21 の形のまま。現行のデザインでは上下12dpずつのまま変えていない。題の位置、題の上の余白、「閉じる」ボタンが見える形、中身が最後のバージョン行までスクロールで読める形は守った。同じ settingsRow を使うダイアログ（DAP機能など）でも文字の上下がそろう。波紋、影、角丸、文字の階層は残した。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と settingsRow の行の余白の決め方（materialMode の判定と上下の余白の値）。再展開した v144.22 と v144.21 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.22.apk / サイズ 250,136 bytes / SHA-256 93d294b3fe405f8da9b34725181aa59820a11e8b9dfedeb05ff9ec1c12f57352
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.21 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: f4a92ab1bf36d4d86e3dd12b50253af58bd2037b
+
+### v144.23（実行349、2026-12-13）
+
+- 変更内容: Materialデザイン: 題の左右の余白を16dpにし、設定の行の文字の左端とそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.23。 POLISH_VERSION は恒常ルールに従い "v144.23" へ更新した。
+  - 変更内容: Materialデザインの時だけ、題の左右の余白を16dpにし、設定の行の文字の左端とそろえた。題の上の余白を8dp、下の余白を8dpにし、題を包む3つの枠の下の余白も0にした。ダイアログの行の左右の余白を16dp、最小の高さを44dpにし、設定の行とそろえた。「閉じる」ボタンの最小の高さを40dp、上下の余白を0にし、最後のバージョン行との境目をそろえた。文字が上下の真ん中に来る形、行の高さ、題の上の余白が小さい形、「閉じる」ボタンが見える形、中身が最後のバージョン行までスクロールで読める形は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialog の題の余白、materialDialogTitleTop の枠の余白、materialDialogButton の最小の高さと上下の余白、materialDialogRows の左右の余白と最小の高さの値。再展開した v144.23 と v144.22 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.23.apk / サイズ 250,136 bytes / SHA-256 7233ad8d85279b7311663aab241d690e92e01eeefdedd747df56b5b0f8c5ec54
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.22 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 50355c2a72348a2b8c6e192ffb285ee995c93702
+
+### v144.24（実行350、2026-12-13）
+
+- 変更内容: Materialデザイン: materialDialogRows の探索の深さの上限を8から16にし、設定の行まで届く形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.24。 POLISH_VERSION は恒常ルールに従い "v144.24" へ更新した。
+  - 変更内容: Materialデザインの時だけ、materialDialogRows の探索の深さの上限を8から16にし、設定の行まで届く形にした。行は左右の余白16dp、上下の余白2dp、最小の高さ44dpでそろい、「›」の行と最後のバージョン行も他の行と同じ高さになる。題の左の余白を17dp、右の余白を16dpにし、題の文字の左端を行の文字の左端とそろえた。題の上の余白を9dp、下の余白を7dpにし、上の空きと下の空きをそろえた。materialDialogFit で中身の ScrollView の縦スクロールバーを消し、右端の帯を無くした。文字が上下の真ん中に来る形、「閉じる」ボタンが見える形、中身が最後のバージョン行までスクロールで読める形は守った。同じ処理は materialDialogFit を通る全ダイアログに効くため、設定以外のダイアログでも行と題と右端がそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialog の題の余白、materialDialogFit のスクロールバーの設定、materialDialogRows の探索の深さの値。再展開した v144.24 と v144.23 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.24.apk / サイズ 250,136 bytes / SHA-256 759f8383fcacf82789382ad94bf7678959579b328d4d714b845067555354ff6b
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.23 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 263d43db270ee7bb830052df5ba5212316c31326
+
+### v144.25（実行351、2026-12-13）
+
+- 変更内容: Materialデザイン: ダイアログの題まわりの余白の調整題の下の区切りを表示する形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.25。 POLISH_VERSION は恒常ルールに従い "v144.25" へ更新した。
+  - 変更内容: Materialデザインの時だけ、既にある materialDialogTitleTop の中で題の下の区切りを表示する形にした。高さは行の区切りと同じ1px、幅は全幅、左右と上下の余白は0にした。色は行の区切りとそろえ、暗い表示では 0xFF4D4D4D、明るい表示では 0xFFE0E0E0 にした。行の高さが同じ形、題の左端と上下の空き、文字が上下の真ん中に来る形、「閉じる」ボタンが見える形、中身が最後のバージョン行までスクロールで読める形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも題の下に同じ線が入る。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と materialDialogTitleTop（レジスタ枠を5から9へ広げ、専用のレジスタで完結する形にした）。再展開した v144.25 と v144.24 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.25.apk / サイズ 250,136 bytes / SHA-256 0e9d063bcaae9c18b4b005ddc6b8557d1d4827eddd5a10183dd6d05ab2187c09
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.24 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: ef17a025e6723ab2e86f864b83ba4c4a20c5e4a4
+
+### v144.26（実行352、2026-12-14）
+
+- 変更内容: Materialデザイン: ダイアログの題まわりの余白の調整
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.26。 POLISH_VERSION は恒常ルールに従い "v144.26" へ更新した。
+  - 変更内容: Materialデザインの時だけ、既にある materialDialogTitleTop の中で、題の親の親（題の枠を包む縦並びの枠）の2番目に、線の部品を直接入れる形にした。高さは1dp、幅は全幅、色は行の区切りとそろえ、暗い表示では 0xFF4D4D4D、明るい表示では 0xFFE0E0E0 にした。印を付け、同じダイアログで処理が重なっても線が増えない形にした。行の高さが同じ形、題の左端と上下の空き、文字が上下の真ん中に来る形、「閉じる」ボタンが見える形、中身が最後のバージョン行までスクロールで読める形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも題の下に同じ線が入る。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と materialDialogTitleTop（既存の区切り部品を表示する形から、線の部品を直接入れる形へ置き換えた）。再展開した v144.26 と v144.25 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.26.apk / サイズ 250,136 bytes / SHA-256 164f3d4c4a7426639745b4b18f94efb6b63dbf76d46f3d0fef4c86ec95606488
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.25 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 29cf3d5bb2a05628c79dac4675e067a80cea5c05
+
+### v144.27（実行353、2026-12-14）
+
+- 変更内容: Materialデザイン: ダイアログの中身の高さを固定した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.27。 POLISH_VERSION は恒常ルールに従い "v144.27" へ更新した。
+  - 変更内容: Materialデザインの時だけ、中身の ScrollView の高さを測った中身の高さ（上限で止めた値）に固定し、最後のバージョン行の下の空きを無くした。「閉じる」ボタンの最小の高さを行と同じ44dpにし、文字を上下の真ん中・右寄せにそろえ、行高の余白を切り、ボタンの親枠の上下の余白を0にした。題の下の線、行の高さが同じ形、題の左端と上下の空き、中身が最後のバージョン行までスクロールで読める形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも下の形がそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialogButton（最小の高さの値と、末尾への最小限の差し込み）、materialDialogFit（ScrollView の高さの値）。再展開した v144.27 と v144.26 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.27.apk / サイズ 250,136 bytes / SHA-256 692c9ce265f3107383b9e242b80ffa5d0f9338bb68d256874f6619b05937929c
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.26 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 989c9cc8472eee3a77d95b0a00cddd74900dc8d6
+
+### v144.28（実行354、2026-12-14）
+
+- 変更内容: Materialデザイン: 「閉じる」の部分の枠を題の部分の枠と鏡合わせの形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.28。 POLISH_VERSION は恒常ルールに従い "v144.28" へ更新した。
+  - 変更内容: Materialデザインの時だけ、「閉じる」の部分の枠を題の部分の枠と鏡合わせの形にした。既にある materialDialogButton の中で、ボタンの上の余白を7dp、下の余白を9dpにし、題の上9dp・下7dpと上下の空きをそろえた（最小の高さ44dpはそのまま）。ボタンの親枠の直前に、題の下の線と同じ高さ1dp・全幅の区切りの線を直接入れる形にした。色は行の区切りとそろえ、暗い表示では 0xFF4D4D4D、明るい表示では 0xFFE0E0E0 にした。印を付け、同じダイアログで処理が重なっても線が増えない形にした。文字のあるボタンがある時だけ線を入れる。あわせて、ボタンの親枠を包む3つの枠の下の余白を0にし、面の下端の空きを無くした。題の下の線、行の高さが同じ形、題の左端と上下の空き、中身が最後のバージョン行までスクロールで読める形、下の空きが大きくない形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも下の枠が上の枠とそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と materialDialogButton（レジスタ枠を6から12へ広げ、専用のレジスタで完結する形にした。ボタンの上下の余白の値と、末尾への最小限の差し込み）。再展開した v144.28 と v144.27 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.28.apk / サイズ 250,136 bytes / SHA-256 99a695d40c5418d43ad436aa2492a3489bb505c0b6ae8c3e91ad658f37447a08
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.27 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: cc3667d1e0619a7f5f60b9ade4dc12cf4b9c387c
+
+### v144.29（実行355、2026-12-14）
+
+- 変更内容: Materialデザイン: ダイアログの窓を中央に置く形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.29。 POLISH_VERSION は恒常ルールに従い "v144.29" へ更新した。
+  - 変更内容: Materialデザインの時だけ、既にある materialDialogFit の中で窓の置き場所を上下左右の中央（gravity 0x11）に変えた。ポップアップ自体の上の余白と下の余白が同じになり、画面の上下の真ん中に来る形にした。中身の高さの上限は従来のまま（表示できる高さから題とボタンの高さと余白を引いた値）で、「閉じる」ボタンが見える形と、中身が最後のバージョン行までスクロールで読める形は守った。「閉じる」の枠が上と同じ形、題の下の線、行の高さが同じ形、題の左端と上下の空きも守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも上下の余白がそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と materialDialogFit（gravity の値1件のみ）。再展開した v144.29 と v144.28 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.29.apk / サイズ 250,136 bytes / SHA-256 b9b1ee668d78e62b290b9b3ed6331fa3289a043b9a054bea7521beaa7c8202da
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.28 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 9eb7a79fa7b72c32542f64bac21214c9e420cd2a
+
+### v144.30（実行356、2026-12-14）
+
+- 変更内容: Materialデザイン: 題の高さを44dpに固定し、文字を上下の真ん中・左寄せにそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.30。 POLISH_VERSION は恒常ルールに従い "v144.30" へ更新した。
+  - 変更内容: Materialデザインの時だけ、題の高さを44dpに固定し、文字を上下の真ん中・左寄せにそろえた。「閉じる」の文字の大きさを題と同じ22spにし、高さを同じ44dpに固定した。上下の余白は題が上9dp・下7dp、「閉じる」が上7dp・下9dpの鏡合わせのまま、文字はどちらも上下の真ん中に来る形にした。題とボタンを包む枠の最小の高さを0にし、枠の高さが44dpと区切りの線1dpでそろう形にした。ポップアップの上下の余白が同じ形、題の下の線、行の高さが同じ形、題の左端と上下の空き、中身が最後のバージョン行までスクロールで読める形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログでも題とボタンの枠がそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialog（題の高さと寄せ）、materialDialogTitleTop（包む枠の最小の高さ）、materialDialogButton（文字の大きさの値、高さ、包む枠の最小の高さ）。再展開した v144.30 と v144.29 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.30.apk / サイズ 250,136 bytes / SHA-256 a0c2650ca1bd79e0b8f83d519d8de017113bcd54c6b82cb48d7b322074235b79
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.29 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: e1c75d9c15f4bb3b334f732cc4b9e9c8a075f68d
+
+### v144.31（実行357、2026-12-14）
+
+- 変更内容: Materialデザイン: ダイアログボタンの文字の太さを通常へ戻した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.31。 POLISH_VERSION は恒常ルールに従い "v144.31" へ更新した。
+  - 変更内容: Materialデザインの時だけ、既にある materialDialogButton の中で書体と一緒に太さの指定を通常（0）へ戻す形にした。題「設定」と同じ太さになる。現行のデザインでは従来の形のまま変えていない。「閉じる」の枠の高さが題の枠と同じ形、ポップアップの上下の余白が同じ形、題の下の線、行の高さが同じ形、中身が最後のバージョン行までスクロールで読める形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログのボタンも同じ太さになる。波紋、影、角丸、文字の階層は残した。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と materialDialogButton（書体の設定の形のみ）。再展開した v144.31 と v144.30 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.31.apk / サイズ 250,136 bytes / SHA-256 0d5ccce40d03d049976fd4d23ef04f592f2be6236c316c5a9ddd15b371237ebb
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.30 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: a436ad9e2c5d5f167dd49caa77d65d6132dacb45
+
+### v144.32（実行358、2026-12-14）
+
+- 変更内容: Materialデザイン: 「閉じる」の文字の大きさを設定の行にそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.32。 POLISH_VERSION は恒常ルールに従い "v144.32" へ更新した。
+  - 変更内容: Materialデザインの時だけ、既にある materialDialogButton の中で「閉じる」の文字の大きさを設定の行の文字と同じ16spにし、書体を通常の書体、太さを通常（0）にした。現行のデザインでは従来の形のまま変えていない。「閉じる」の枠の高さが題の枠と同じ形、ポップアップの上下の余白が同じ形、題の下の線、行の高さが同じ形、中身が最後のバージョン行までスクロールで読める形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、設定以外のダイアログのボタンも同じ大きさと太さになる。波紋、影、角丸、文字の階層は残した。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と materialDialogButton（文字の大きさの値と書体の設定の形のみ）。再展開した v144.32 と v144.31 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.32.apk / サイズ 250,136 bytes / SHA-256 5e480d88e63fed3384a4a04d931039ccc8e072c0f8d8cfc108e6aecf0debe06a
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.31 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 68c303ed0a7e82b2420823288fd52c13a9b7dd2b
+
+### v144.33（実行359、2026-12-14）
+
+- 変更内容: Materialデザイン: ダイアログ内の一覧の選択色の調整
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.33。 POLISH_VERSION は恒常ルールに従い "v144.33" へ更新した。
+  - 変更内容: Materialデザインの時だけ、既にある materialDialogRows の中で一覧を見つけ、暗い表示か明るい表示かの印を付け、既にある DarkListLayoutListener を表示後の処理として登録する形にした。表示後に一覧の各行の高さを設定の行と同じ44dpに固定し、左右の余白16dp、上下の余白2dp、文字16sp、上下の真ん中・左寄せ、文字の行高の余白を切る形にそろえた。区切りの線は1px、一覧自体の余白は0にした。暗い表示では文字色を従来の明るい色にし、明るい表示では文字色を変えていない。印が無い場合（現行のデザインの暗い表示）は従来の色替えだけを行い、行の形は変えていない。題と「閉じる」の枠、ポップアップの上下の余白、題の下の線、行の高さが同じ形は守った。同じ処理は materialDialog を通る全ダイアログに効くため、同じ形のダイアログの行も一緒にそろう。波紋、影、角丸、文字の階層は残した。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialogRows（一覧への印付けと表示後処理の登録）、DarkListLayoutListener の onGlobalLayout（印がある時だけ行をそろえる形、レジスタ枠を2から10へ広げ専用のレジスタで完結）。再展開した v144.33 と v144.32 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.33.apk / サイズ 250,136 bytes / SHA-256 c02dad07f96cc51b99d4587e3609af9f93fe949259d407704eccb094db1d5c77
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.32 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 4721092e3db84450413638c74900c58c41b67969
+
+### v144.34（実行360、2026-12-14）
+
+- 変更内容: Materialデザイン: ダイアログの行の余白の調整
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.34。 POLISH_VERSION は恒常ルールに従い "v144.34" へ更新した。
+  - 変更内容: Materialデザインの時だけ、既にある DarkListLayoutListener の表示後の処理を、行の部品が作られるまで残し、行が作り直されても高さ44dpへそろえ直す形にした。既にそろっている行は触らないため、表示の繰り返しは起きない。あわせて、既にある remoteStyle の中で、Materialデザインの時だけ窓のアニメーションを通常のダイアログと同じ形に戻し、面が薄い状態と少し小さい状態から通常の大きさへ戻る動き（200ms）を入れた。現行のデザインでは従来どおりアニメーション無しのまま変えていない。題と「閉じる」の枠、ポップアップの上下の余白、題の下の線、行の高さが同じ形は守った。同じ形のダイアログも一緒にそろう。波紋、影、角丸、文字の階層は残した。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteStyle（レジスタ枠を2から8へ広げ専用のレジスタで完結）、DarkListLayoutListener の onGlobalLayout（行が無い時は処理を残す形、そろっている行を触らない形、処理を残す形）。再展開した v144.34 と v144.33 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.34.apk / サイズ 250,136 bytes / SHA-256 da02cd3d1c2d33021560c37893e62c55e09792907b7d55a3a1a3271f3f060980
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.33 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 4d791a747a33f60298434ee0928aac6ee3455b38
+
+### v144.35（実行361、2026-12-14）
+
+- 変更内容: showHome が戻る方向の印を受け取り、表示形式にかかわらず進む時と逆向き（左から）の動きでホームを出す形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.35。 POLISH_VERSION は恒常ルールに従い "v144.35" へ更新した。
+  - 変更内容: showHome が戻る方向の印を受け取り、表示形式にかかわらず進む時と逆向き（左から）の動きでホームを出す形にした。接続先一覧からホームへ戻る時は印を付けてから表示する形にし、リモートのフォルダから接続先一覧へ戻る時はホーム表示の後に印を付けて接続先一覧が逆向きの動きで出る形にした。通常のフォルダから戻るキーで直接ホームへ戻る経路にも印を付けた。フォルダを上へ戻る既存の動き（goUp の -1 と maybeAnimateNavSwap）はそのまま。リモートの行の高さ、ポップアップのアニメーション、題と「閉じる」の枠、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、showHome（印の読み取りと条件）、remotePanelButton（2か所）、onBackPressed（3か所）。再展開した v144.35 と v144.34 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.35.apk / サイズ 250,136 bytes / SHA-256 612b7b597b2c1b2fb9b35238e4a5bb28d9f3dd026c2cdc74576f19191cd1e232
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.34 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 380107669fd4a5db4241b76396b77e2a073a24b6
+
+### v144.36（実行362、2026-12-14）
+
+- 変更内容: Materialデザイン: ダイアログの行と「閉じる」の余白の調整
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.36。 POLISH_VERSION は恒常ルールに従い "v144.36" へ更新した。
+  - 変更内容: Materialデザインの時だけ、既にある DarkListLayoutListener の表示後の処理で、行そのもの（文字の部品でも包む枠でも）の最小の高さと配置の高さを設定の行と同じ44dpに固定し、左右の余白16dp、上下の余白2dpを付けた。文字は、行そのものが文字の部品ならその文字、包む枠なら中の文字に、大きさ16sp、上下の真ん中・左寄せ、行高の余白を切る形を付けた。暗い表示では文字色を従来の明るい色にし、明るい表示では文字色を変えていない。高さが既に44dpの行は触らないため、表示の繰り返しは起きない。戻るアニメーション、ポップアップのアニメーション、題と「閉じる」の枠、ポップアップの上下の余白、題の下の線は守った。同じ処理は materialDialog を通る全ダイアログに効くため、同じ形のダイアログも一緒にそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と DarkListLayoutListener の onGlobalLayout（レジスタ枠を10から12へ広げ専用のレジスタで完結、行そのものへの高さ固定と包む枠の中の文字への形付け）。再展開した v144.36 と v144.35 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.36.apk / サイズ 250,136 bytes / SHA-256 9bd039c6b4b72ae59d2d181d65e789709ce8807424cbe3a1af5b84b15f58405d
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.35 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 8c88e3fed6ae34a7ae268f6e2933209f12edf931
+
+### v144.37（実行363、2026-12-14）
+
+- 変更内容: Materialデザイン: 一覧全体への前景波紋を外し、ダイアログの一覧に行ごとの選択色を付けた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.37。 POLISH_VERSION は恒常ルールに従い "v144.37" へ更新した。
+  - 変更内容: Materialデザインの時だけ、一覧全体への前景波紋を付けない形にし、ダイアログの一覧には行ごとの選択色（materialListSelector）を付ける形にした。ダイアログの一覧では選択色の角を丸めず、行の枠の中に収まる形にした。表示後の処理は、区切りの高さと余白が既にそろっている時は設定し直さず、一覧全体に残った前景と輪郭切り取りを消し、行が押下や焦点を横取りしない形にした。ダイアログのボタンは前景の波紋を残し、角を丸めない形で押した時の反応が見える形にした。行の高さ、戻るアニメーション、ポップアップのアニメーション、題と「閉じる」の枠、ポップアップの上下の余白は守った。同じ処理は materialDialog を通る全ダイアログに効くため、同じ形のダイアログも一緒にそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialogButton（波紋の角の値と前景を消す処理の除去）、materialDialogRows（一覧への行ごと選択色の適用）、materialListSelector（印のあるダイアログ一覧では角を丸めない形）、materialRefineTree（一覧全体を除く形）、DarkListLayoutListener の onGlobalLayout（設定し直しの抑制、前景と輪郭切り取りの除去、行の押下・焦点の横取り防止）。再展開した v144.37 と v144.36 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.37.apk / サイズ 250,136 bytes / SHA-256 9f57fc8f495805a3aa6c534574aa44bc31651e5a070e2c2fbb87c28dbbb44b8e
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.36 の上に上書きインストールできる
+- 実機確認: 報告あり。
+- GitHubコミット: d5918a2e09671afc0aa5a7eea7005e7c708afa36
+
+### v144.38（実行364、2026-12-14）
+
+- 変更内容: v144.36 の形へ丸ごと戻し、版の表示だけ v144.38 にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.38。 POLISH_VERSION は恒常ルールに従い "v144.38" へ更新した。
+  - 変更内容: v144.36 の形へ丸ごと戻し、版の表示だけ v144.38 にした。押した時の色、行の背景、ボタンの反応の修正は入れていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件で、どちらも v144.36 の形に戻した。新規クラスと新規メソッドは作っていない。再展開した v144.38 と v144.36 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（POLISH_VERSION のみ）で、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.38.apk / サイズ 250,136 bytes / SHA-256 01d924a2ba38f122f5474db4b8f0021487022cd2ebbc3fb188659341b58a3ff2
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.37 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 5526f57ac5ff9d0e1ff89b570f669f81f40d1134
+
+### v144.39（実行365、2026-12-14）
+
+- 変更内容: v144.37 の修正全部を、初期化を終えてから差し込む形で再投入した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.39。 POLISH_VERSION は恒常ルールに従い "v144.39" へ更新した。
+  - 変更内容: v144.37 の修正全部を、初期化を終えてから差し込む形で再投入した。Materialデザインの時だけ、一覧全体への前景波紋を付けない形にし、ダイアログの一覧には行ごとの選択色（materialListSelector）を付ける形にした。適用位置は DarkListLayoutListener の初期化の直後で、未初期化のオブジェクトを呼び出しや例外処理の合流点へ残さない。ダイアログの一覧では選択色の角を丸めず、行の枠の中に収まる形にした。表示後の処理は、区切りの高さと余白が既にそろっている時は設定し直さず、一覧全体に残った前景と輪郭切り取りを消し、行が押下や焦点を横取りしない形にした。ダイアログのボタンは前景の波紋を残し、角を丸めない形で押した時の反応が見える形にした。行の高さ、戻るアニメーション、ポップアップのアニメーション、題と「閉じる」の枠、ポップアップの上下の余白は守った。同じ処理は materialDialog を通る全ダイアログに効くため、同じ形のダイアログも一緒にそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialogButton（波紋の角の値と前景を消す処理の除去）、materialDialogRows（一覧への行ごと選択色の適用、初期化の直後）、materialListSelector（印のあるダイアログ一覧では角を丸めない形）、materialRefineTree（一覧全体を除く形）、DarkListLayoutListener の onGlobalLayout（設定し直しの抑制、前景と輪郭切り取りの除去、行の押下・焦点の横取り防止）。再展開した v144.39 と v144.38 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.39.apk / サイズ 250,136 bytes / SHA-256 3b5fb31b98cef81d5f2b42c1c42a3a2af55b96965063e73abeee1bdda9663823
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.38 の上に上書きインストールできる
+- 実機確認: 報告あり。
+- GitHubコミット: 9e4e03e6fd6f696547e283e248b935dcff683db5
+
+### v144.40（実行366、2026-12-14）
+
+- 変更内容: v144.38 の形へ丸ごと戻し、版の表示だけ v144.40 にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.40。 POLISH_VERSION は恒常ルールに従い "v144.40" へ更新した。
+  - 変更内容: v144.38 の形へ丸ごと戻し、版の表示だけ v144.40 にした。押した時の色、行の背景、ボタンの反応の修正は入れていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件で、どちらも v144.38 の形に戻した。新規クラスと新規メソッドは作っていない。再展開した v144.40 と v144.38 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（POLISH_VERSION のみ）で、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.40.apk / サイズ 250,136 bytes / SHA-256 e6ed1742d0fe99227e1c6e6de6030ee2350e0694dbacc804f043fe2142ab9579
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.39 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: a0c18420b63876d53051ad88579bc3d68d9dc303
+
+### v144.41（実行367、2026-12-14）
+
+- 変更内容: 一覧の選択色の修正全部を入れ直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.41。 POLISH_VERSION は恒常ルールに従い "v144.41" へ更新した。
+  - 変更内容: 一覧の選択色の修正全部を入れ直した。Materialデザインの時だけ、一覧全体への前景波紋を付けない形にし、ダイアログの一覧には行ごとの選択色（materialListSelector）を付ける形にした。適用位置は DarkListLayoutListener の初期化の直後。ダイアログの一覧では選択色の角を丸めず、行の枠の中に収まる形にした。materialListSelector では角の値を v1、印の参照を v4、判定結果を v3 に分け、v1 は分岐前に整数12、v3 と v4 は分岐前に0で初期化し、合流点で型が合流しない形にした。表示後の処理は、区切りの高さと余白が既にそろっている時は設定し直さず、一覧全体に残った前景と輪郭切り取りを消し、行が押下や焦点を横取りしない形にした。ダイアログのボタンは前景の波紋を残し、角を丸めない形で押した時の反応が見える形にした。行の高さ、戻るアニメーション、ポップアップのアニメーション、題と「閉じる」の枠、ポップアップの上下の余白は守った。同じ処理は materialDialog を通る全ダイアログに効くため、同じ形のダイアログも一緒にそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialogButton（波紋の角の値と前景を消す処理の除去）、materialDialogRows（一覧への行ごと選択色の適用、初期化の直後）、materialListSelector（印のあるダイアログ一覧では角を丸めない形、判定用と値のレジスタ分離）、materialRefineTree（一覧全体を除く形）、DarkListLayoutListener の onGlobalLayout（設定し直しの抑制、前景と輪郭切り取りの除去、行の押下・焦点の横取り防止）。再展開した v144.41 と v144.40 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.41.apk / サイズ 250,136 bytes / SHA-256 81c5ca0883bf8acf8545b416e0941a4d6554f63301c1598f593c3239ca5a448d
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.40 の上に上書きインストールできる
+- 実機確認: 報告あり。
+- GitHubコミット: d66d8f3245ec6c8def5cdb4e12a397806a00de8a
+
+### v144.42（実行368、2026-12-14）
+
+- 変更内容: v144.40 の形へ丸ごと戻し、版の表示だけ v144.42 にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.42。 POLISH_VERSION は恒常ルールに従い "v144.42" へ更新した。
+  - 変更内容: v144.40 の形へ丸ごと戻し、版の表示だけ v144.42 にした。押した時の色、行の背景、ボタンの反応の修正は入れていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件で、どちらも v144.40 の形に戻した。新規クラスと新規メソッドは作っていない。再展開した v144.42 と v144.40 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali（POLISH_VERSION のみ）で、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.42.apk / サイズ 250,136 bytes / SHA-256 11b692a44bcc7b16add3a6585210da16e1905e4fffe5a2e771f687a593a65453
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.41 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: f20e4a5cf1f46137c83165d05debf18dab0e7de6
+
+### v144.43（実行369、2026-12-14）
+
+- 変更内容: 一覧の選択色の差し込みを外し、安定した形へ戻した
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.43。 POLISH_VERSION は恒常ルールに従い "v144.43" へ更新した。
+  - 変更内容: 一覧の選択色の差し込みを外し、安定した形へ戻した、materialListSelector の印判定、materialRefineTree の一覧除外）は繰り返さず、差分を分けた。DarkListLayoutListener の中で、区切りの高さと一覧の余白は既にそろっている時は設定し直さず、一覧全体に残った前景と輪郭切り取りはある時だけ消す形にした。行ごとの押した時の色は一覧の既定の選択色に戻る。materialDialogButton では波紋の角を丸めず、前景の波紋を消さない形にして押した時の反応が見える形にし、「閉じる」の配置の高さを設定の行と同じ44dpに固定した。行の高さ、戻るアニメーション、ポップアップのアニメーション、題と「閉じる」の枠、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialogButton（波紋の角の値、前景を消す処理の除去、配置の高さの固定）、DarkListLayoutListener の onGlobalLayout（設定し直しの抑制、前景と輪郭切り取りの除去）。合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.43 と v144.42 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.43.apk / サイズ 250,136 bytes / SHA-256 e26a73574e00f16621925ea5366245db6e675fa3f0e6b0a8134a166a98076786
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.42 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 062943442f7954de3ce7b09b9c25ec5f6239f641
+
+### v144.44（実行370、2026-12-14）
+
+- 変更内容: ダイアログの行の余白と「閉じる」の位置の調整
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.44。 POLISH_VERSION は恒常ルールに従い "v144.44" へ更新した。
+  - 変更内容: ダイアログの行の余白と「閉じる」の位置の調整、印のあるダイアログ一覧に角を丸めない波紋の選択色を付け、選択色を行の前面に描く形にした。選択色は既に波紋の時は付け直さない。波紋の色は暗い表示で白35%、明るい表示で黒22%に濃くし、行とボタンの両方で押した場所だけ色が出る形にした。題の文字を設定の項目と同じ16spにし、題、設定の行、ダイアログの行、「閉じる」の高さをそろえて40dpにした。「編集」と「削除」を押せる形、戻るアニメーション、ポップアップのアニメーション、題と「閉じる」の枠、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialog（題の文字の大きさと高さの値）、materialDialogButton（高さの値）、materialDialogRows（最小の高さの値）、materialStateColor（色の値）、DarkListLayoutListener の onGlobalLayout（行の高さの値と、既にある表示後処理の中への選択色の差し込み）。合流するレジスタは分岐前に0で初期化して型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.44 と v144.43 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.44.apk / サイズ 250,136 bytes / SHA-256 036f395d4c4c0c4f8c6d184c8df45ea6c438b69cb95c0c3b7b17af08ffb026bb
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.43 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: c6b4c27731401a643606031a566ab50070c550ee
+
+### v144.45（実行371、2026-12-14）
+
+- 変更内容: 題、ダイアログの行、「閉じる」の高さを設定の項目と同じ44dpにそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.45。 POLISH_VERSION は恒常ルールに従い "v144.45" へ更新した。
+  - 変更内容: 題、ダイアログの行、「閉じる」の高さを設定の項目と同じ44dpにそろえた。Materialデザインの時だけ、ダイアログ一覧の区切りを1pxにし、一覧の上下余白を0にし、表示後の処理で入れ物の上下余白も0にして、先頭行の上の余白を消した。接続画面では、接続先の行と「リモートロケーションを追加する」の行を作る時に角を丸めない前景の波紋を付け、右上の鉛筆にも前景の波紋を付けた。輪郭で切り取らない形にして、行や文字が消えない形にした。押した所が光る形、「編集」と「削除」を押せる形、題と「閉じる」の枠、戻るアニメーション、ポップアップのアニメーション、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と DarkListLayoutListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、materialDialog、materialDialogButton、materialDialogRows（高さの値を40dpから44dpへ）、trashPubDark（Materialの時だけ区切り1pxと一覧の上下余白0）、remoteConnShow（接続先の行、「リモートロケーションを追加する」の行、右上の鉛筆への前景波紋）、DarkListLayoutListener の onGlobalLayout（行の高さの値を40.0fから44.0fへ、入れ物の上下余白を0にする処理）。合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.45 と v144.44 の smali diff は MainActivity.smali と DarkListLayoutListener.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.45.apk / サイズ 250,136 bytes / SHA-256 7dbb8292c1803c4fe2444b4e7225910fa7da019ed43c3b3c542e8eb864b7e0e4
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.44 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 412cf37903e3c25d8bd14db95d98f03fcf0f7b82
+
+### v144.46（実行372、2026-12-14）
+
+- 変更内容: Materialデザイン: リモートの接続先の面を作り替えた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.46。 POLISH_VERSION は恒常ルールに従い "v144.46" へ更新した。
+  - 変更内容: Materialデザインの時だけ、リモートの接続先の面を作り替えた。一覧を使わず、設定の項目と同じ作り（settingsRow）の行で「編集」「削除」「閉じる」を作り、行の配置の高さを44dpに固定した。「閉じる」の下の区切りは隠し、題の下の区切りとボタンの上の区切りを1pxにして、題、「編集」、「削除」、「閉じる」の枠の高さをそろえた。入れ物の上下余白は表示直後に0にした。行の押下は既存の受け取り（ExtDeleteListener の onClick(View)）に番号154〜156を足して受け、面を閉じてから従来の編集・削除の動きへつなぐ形にした。光は行ごとに角を丸めない前景波紋を付け、輪郭で切り取らない形にし、波紋の色を暗い表示で白16%、明るい表示で黒12%に薄くした。materialRefineTree は既に波紋が付いている部品を上書きしない形にし、接続画面の接続先の行、「リモートロケーションを追加する」の行、右上の鉛筆の光も同じ形で残るようにした。表示後の処理で高さや光を変える形はこの面では使っていない。「編集」と「削除」を押せる形、戻るアニメーション、ポップアップのアニメーション、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは従来の一覧の形のまま何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、DarkListLayoutListener.smali の3件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteItemMenu（Materialの時だけ設定の行で作る面への作り替え）、materialRefineTree（既にある波紋の上書き防止）、materialRipple（輪郭切り取りの解除）、materialStateColor（波紋の色の値）、materialDialogTitleTop と materialDialogButton（区切りの高さ1px）、ExtDeleteListener の onClick(View)（番号154〜156の受け取り、レジスタ数を2から5へ）、DarkListLayoutListener の onGlobalLayout（波紋の色の値）。合流するレジスタは型をそろえ（入れ物は分岐前に0で初期化）、未初期化のオブジェクトは残していない。再展開した v144.46 と v144.45 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記3件のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.46.apk / サイズ 250,136 bytes / SHA-256 cc5bb0da2b7ef3998d85c05c44e3f3f470af7a85fd2e31f79dbc6188bef7a85c
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.45 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 0ee11fbdc4db5cf92da9523ebc33e712be15776d
+
+### v144.47（実行373、2026-12-14）
+
+- 変更内容: ポップアップを閉じる時と前の画面へ戻る時のアニメーションを入れた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.47。 POLISH_VERSION は恒常ルールに従い "v144.47" へ更新した。
+  - 変更内容: ポップアップを閉じる時と前の画面へ戻る時のアニメーションを入れた。ダイアログの窓のアニメーションを、入る時だけの形（0x103000a）から、入る時と閉じる時の両方があるダイアログの形（0x1030002）へ変えた。リモート画面からホームへ戻る経路（remotePanelButton の1番）では、戻る向きのアニメーションの印（pendingNavAnim=-1）を画面を切り替える前に立てる形にした。リモートの接続先の面では、「編集」の行だけ高さを44dpから48dpへ、文字を16spから17spへ少し大きくした。題、「削除」、「閉じる」は44dpと16spのまま。光り方、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteItemMenu（「編集」の行の高さの値と文字の大きさ）、remoteStyle（窓のアニメーションの値）、remotePanelButton（戻る向きの印を立てる位置）。文字の大きさの差し込みでは専用のレジスタで完結させ、合流点へ進む前に整数へ戻して型をそろえた。未初期化のオブジェクトは残していない。再展開した v144.47 と v144.46 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.47.apk / サイズ 250,136 bytes / SHA-256 e52b5e155931c7ca13e5146ebb840f7625a044868759d173dba6a66bfa909735
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.46 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 6afbdfaddd3c09d60367107b595abfb0628c0958
+
+### v144.48（実行374、2026-12-14）
+
+- 変更内容: リモートの接続先の面の各行の高さを48dpにそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.48。 POLISH_VERSION は恒常ルールに従い "v144.48" へ更新した。
+  - 変更内容: リモートの接続先の面の各行の高さを48dpにそろえた、文字を全部17spにして全体をほんの少し大きくした。「編集」は v144.47 で48dp・17sp、「削除」と「閉じる」は44dp・16sp、題は44dp・16spだったため、「削除」「閉じる」の行の高さと文字、題の高さと文字を「編集」に合わせた。「閉じる」の文字は右側に置き、題、「編集」、「削除」は左側のままにした。戻る時のアニメーション、光り方、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteItemMenu（「削除」「閉じる」の行の高さの値44dpから48dpへ、文字17spの差し込み、「閉じる」の文字の右寄せ、表示後に題を48dp・17spにする差し込み）。合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.48 と v144.47 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.48.apk / サイズ 250,136 bytes / SHA-256 eb66dc6e0f1758a2c186f980fe213b7c49010ee0eeaaff004031575dfd47e2bf
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.47 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: c1fa5cd43718a8b2306c33ea532ac16dd00ff4b8
+
+### v144.49（実行375、2026-12-14）
+
+- 変更内容: Materialデザインの面の3行すべてに、既存のタッチガード（DrawerListener、番号-3）を付けた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.49。 POLISH_VERSION は恒常ルールに従い "v144.49" へ更新した。
+  - 変更内容: Materialデザインの面の3行すべてに、既存のタッチガード（DrawerListener、番号-3）を付けた。指の移動がタッチスロップを超えた時は押下を取り消して光を消し、指を離しても反応しない。はっきり押した時だけ従来どおり反応する。題と行と「閉じる」の高さ、「閉じる」の右側の位置、戻る時のアニメーション、光り方、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteItemMenu（3行へのタッチガードの取り付け）。初期化を終えてから使う形にし、合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.49 と v144.48 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.49.apk / サイズ 250,136 bytes / SHA-256 5671c2577f686ecffc2a5fee771a067c7140e2fb78e2e7d02302c6e8b80ed26d
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.48 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 859cba8937f41e81b91883683afb73d108e582e6
+
+### v144.50（実行376、2026-12-14）
+
+- 変更内容: 「閉じる」の文字を幅・高さとも文字の大きさに合わせ、右側に置いたまま、押下と光とタッチガードを文字の部品だけに付けた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.50。 POLISH_VERSION は恒常ルールに従い "v144.50" へ更新した。
+  - 変更内容: 「閉じる」の文字を幅・高さとも文字の大きさに合わせ、右側に置いたまま、押下と光とタッチガードを文字の部品だけに付けた。行自体は押せない形にしたため、文字以外の場所では反応しない。タッチガードは番号-3の時だけ取り消し条件を通常のタッチスロップの4分の1にし、指が少し動いた時点で押下を取り消して光を消し、指を離しても反応しない形にした。題と行と「閉じる」の高さ、「閉じる」の右側の位置、戻る時のアニメーション、光り方、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$DrawerListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteItemMenu（「閉じる」の文字の配置と押下・光・タッチガードの付け先、行の押下無効化）、DrawerListener の onTouch（番号-3の時の取り消し条件の値）。初期化を終えてから使う形にし、合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.50 と v144.49 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.50.apk / サイズ 250,136 bytes / SHA-256 1741dfbee052e9390e6753f6172c290ecc2ab014205160351be30cc45759f847
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.49 の上に上書きインストールできる
+- 実機確認: 報告あり。
+- GitHubコミット: dbfc7b8c41d1b7af4fc09e1591ec13c5861308b7
+
+### v144.51（実行377、2026-12-14）
+
+- 変更内容: 前の版へ丸ごと戻さず、入れ物を LinearLayout へ型変換してから setGravity を呼ぶ形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.51。 POLISH_VERSION は恒常ルールに従い "v144.51" へ更新した。
+  - 変更内容: 前の版へ丸ごと戻さず、入れ物を LinearLayout へ型変換してから setGravity を呼ぶ形にした。「閉じる」の文字は v5 のまま保持し、配置と押下と光とタッチガードの付け先は文字の部品だけの形を残した。ちょっとスワイプしただけでは反応しない形も残した。題と行と「閉じる」の高さ、「閉じる」の右側の位置、戻る時のアニメーション、光り方、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION と remoteItemMenu（「閉じる」行の入れ物の型変換、文字の参照を保持するレジスタと値のレジスタの分離）。初期化を終えてから使う形にし、合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.51 と v144.50 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.51.apk / サイズ 250,136 bytes / SHA-256 826b167d3b365db6499d8fc1f9b787f3376b0887d176e542fd585a62b02b2eb1
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.50 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 9e52fd80ed4473e5e13be808564dfbd0486f0af0
+
+### v144.52（実行378、2026-12-14）
+
+- 変更内容: 「閉じる」行の上下の余白を0にして文字を行の真ん中に置いた（左右16dp、右側の位置、判定は文字のところだけの形は維持）
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.52。 POLISH_VERSION は恒常ルールに従い "v144.52" へ更新した。
+  - 変更内容: 「閉じる」行の上下の余白を0にして文字を行の真ん中に置いた（左右16dp、右側の位置、判定は文字のところだけの形は維持）。押下時の親の探索を1段追加し、文字の部品からでもダイアログへ届いて閉じる形にした。Materialデザインのダイアログボタン全般（編集画面の「キャンセル」「保存」を含む）に既存のタッチガード（番号-3、通常のタッチスロップの4分の1で取り消し）を付け、少しスワイプした時は押下を取り消して反応しない形にした。題と行と「閉じる」の高さ、戻る時のアニメーション、光り方、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$ExtDeleteListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteItemMenu の「閉じる」行（余白の設定）、materialDialogButton（タッチガードの差し込み）、ExtDeleteListener.onClick（親の探索を1段追加）。再展開した v144.52 と v144.51 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2ファイルのみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.52.apk / サイズ 250,136 bytes / SHA-256 734068f868fe846ed738aee5a4253bf1f60aeabd1a611ad7e6e4f52220886503
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.51 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 230883d461716b3c6037f1b8b3b5f149686f9964
+
+### v144.53（実行379、2026-12-14）
+
+- 変更内容: Materialデザイン: 入力の枠に既存のタッチガード（DrawerListener 番号-4）を付けた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.53。 POLISH_VERSION は恒常ルールに従い "v144.53" へ更新した。
+  - 変更内容: Materialデザインの時だけ、入力の枠に既存のタッチガード（DrawerListener 番号-4）を付けた。触れた時点では反応を保留し、指の移動が通常のタッチスロップの4分の1を超えた時は押下を取り消して、指を離してもフォーカスしない。はっきり押して指を離した時だけフォーカスを移し、キーボードを表示する。「閉じる」の上下と動作、題と行と「閉じる」の高さ、「閉じる」の右側の位置、判定は文字のところだけ、戻る時のアニメーション、光り方、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$DrawerListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteField（入力の枠へのタッチガードの差し込み）、DrawerListener.onTouch（番号-4の分岐）。合流するレジスタは分岐前に同じ型で初期化し、未初期化のオブジェクトは残していない。再展開した v144.53 と v144.52 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2ファイルのみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.53.apk / サイズ 250,136 bytes / SHA-256 ffea8bd7be910384074c73a29e88c8eab380ee23b7242e4ac06ade2a46fb5eeb
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.52 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 5cf3e47baa697f42a70cb1d8b704694ec7fdf76c
+
+### v144.54（実行380、2026-12-14）
+
+- 変更内容: Materialデザイン: 入力の枠に既存の materialRipple（角丸8dp、枠の背景と同じ角）で前景の波紋を付けた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.54。 POLISH_VERSION は恒常ルールに従い "v144.54" へ更新した。
+  - 変更内容: Materialデザインの時だけ、入力の枠に既存の materialRipple（角丸8dp、枠の背景と同じ角）で前景の波紋を付けた。タッチガードは触れた時点で押下の状態と指の位置を付け、押した枠だけ光る形にした。指の移動で取り消した時と指を離した時と取り消しの時は押下の状態を消して光を消す。入力の枠が少しのスワイプで反応しない形、はっきり押した時だけ入力できる形は守った。「閉じる」の上下と動作、題と行と「閉じる」の高さ、「閉じる」の右側の位置、判定は文字のところだけ、戻る時のアニメーション、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali と MainActivity$DrawerListener.smali の2件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteField（入力の枠への波紋の差し込み）、DrawerListener.onTouch（番号-4の触れた時・指を離した時・取り消しの時の押下の状態）。合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.54 と v144.53 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2ファイルのみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.54.apk / サイズ 250,136 bytes / SHA-256 7ea6cc9edad3b8d1f14183c10ef5f8fc52eaa6f7ed2ed90c6986b9c1643d7c5c
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.53 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 2a9e1948b321d847fe01114faa93b458b49171e3
+
+### v144.55（実行381、2026-12-14）
+
+- 変更内容: Materialデザイン: 「キャンセル」と「保存」の上に区切り線を入れた
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.55。 POLISH_VERSION は恒常ルールに従い "v144.55" へ更新した。
+  - 変更内容: Materialデザインの時だけ、ボタンの親を縦並びの枠までたどって、その直前に題の下の線と同じ高さ1px・全幅の区切りを入れる形にした。既にある線も表示・色・幅・高さを付け直す。色は暗い表示では 0xFF4D4D4D、明るい表示では 0xFFE0E0E0。題とボタンの高さ44dp・文字16spはそのまま、左右の余白を16dp、上下の余白を0にそろえた。編集画面の入れ物の余白は左右と上を0、下を16dpにし、見出しの文字を16sp、左右と上の余白を16dp、下の余白を8dpにした。入力の枠は高さ44dp、文字16sp、左右の余白16dp、上下の余白0、文字を上下の真ん中に置く形にし、入力の枠自体の左右の余白も16dpにそろえた。入力の枠の光、少しのスワイプで反応しない形、はっきり押した時だけ入力できる形は守った。「閉じる」の上下と動作、題と行と「閉じる」の高さ、「閉じる」の右側の位置、判定は文字のところだけ、戻る時のアニメーション、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、alignInputTree（Materialの時の入力の枠の左右の余白）、materialDialog（題の余白）、materialDialogButton（ボタンの余白、区切りの入れ先の探索と付け直し）、remoteEditDialog（入れ物の余白）、remoteField（見出しと入力の枠の文字・余白・高さ）。合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.55 と v144.54 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.55.apk / サイズ 250,136 bytes / SHA-256 d26f613e20eb90e274d9a26991cbdfd979e440ea43d6ee8e8d5833e5b844d876
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.54 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: b7c6a1bdf3993a7dc950948f282da1a4388bbb1f
+
+### v144.56（実行382、2026-12-14）
+
+- 変更内容: 編集画面を作り替える形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.56。 POLISH_VERSION は恒常ルールに従い "v144.56" へ更新した。
+  - 変更内容: 編集画面を作り替える形にした。Materialデザインの時だけ、入力欄の入れ物の最後に、題の下の線と同じ高さ1px・全幅の区切りを直接入れる形にした。色は暗い表示では 0xFF4D4D4D、明るい表示では 0xFFE0E0E0。区切りの上の余白は16dp、入れ物の下の余白は0にして、線が「キャンセル」と「保存」のすぐ上に来る形にした。題、見出し、入力の枠、線、ボタンの余白と高さと文字は v144.55 の均一な形（余白16dp、高さ44dp、文字16sp）を守った。入力の枠の光、少しのスワイプで反応しない形、はっきり押した時だけ入力できる形は守った。「閉じる」の上下と動作、題と行と「閉じる」の高さ、「閉じる」の右側の位置、判定は文字のところだけ、戻る時のアニメーション、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteEditDialog（入れ物の下の余白、入力欄の最後への区切りの差し込み）。合流するレジスタは分岐前に同じ型で初期化し、未初期化のオブジェクトは残していない。再展開した v144.56 と v144.55 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.56.apk / サイズ 250,136 bytes / SHA-256 6f967cc24ab9477c63f2a29fb19c870d7b095a80d9bada45d528d35b5db75890
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.55 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: b683d57d5ce8df998f6b1d6b58d5de1ba981434e
+
+### v144.57（実行383、2026-12-14）
+
+- 変更内容: Materialデザイン: 入力の枠の高さを40dpにし、配置の高さ自体も40dpに固定して少し小さくした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.57。 POLISH_VERSION は恒常ルールに従い "v144.57" へ更新した。
+  - 変更内容: Materialデザインの時だけ、入力の枠の高さを40dpにし、配置の高さ自体も40dpに固定して少し小さくした。左右の余白16dpと文字16spは題やボタンと均一な形のまま守った。「キャンセル」と「保存」の上の線、デザインの均一な形、入力の枠の光、少しのスワイプで反応しない形、はっきり押した時だけ入力できる形は守った。「閉じる」の上下と動作、題と行と「閉じる」の高さ、「閉じる」の右側の位置、判定は文字のところだけ、戻る時のアニメーション、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteField（入力の枠の高さの値と配置の高さの固定）。合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.57 と v144.56 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.57.apk / サイズ 250,136 bytes / SHA-256 ae5db218e9146abf93a233548a5d12130e0c4ffb39164d8fcc667f9dd5c22580
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.56 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 3d1685062cdc4ac760cf847713cc997a86511d9f
+
+### v144.58（実行384、2026-12-14）
+
+- 変更内容: Materialデザイン: 編集画面の入力の枠を34dp、文字を15spにした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.58。 POLISH_VERSION は恒常ルールに従い "v144.58" へ更新した。
+  - 変更内容: Materialデザインの時だけ、編集画面の入力の枠の高さを40dpから34dpにし、文字を16spから15spにして、もっと小さくした。左右の余白16dpは題やボタンと均一な形のまま守った。「キャンセル」と「保存」の上の線、デザインの均一な形、入力の枠の光、少しのスワイプで反応しない形、はっきり押した時だけ入力できる形は守った。「閉じる」の上下と動作、題と行と「閉じる」の高さ、「閉じる」の右側の位置、判定は文字のところだけ、戻る時のアニメーション、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteField（入力の枠の高さと文字の大きさの値）。合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.58 と v144.57 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.58.apk / サイズ 250,136 bytes / SHA-256 92b58a80523214bef31ea0ab6521108180a0998f7227917c3630b7a6a17f1682
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.57 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 94e79cada786f2792003d1f95fbb161707dde8f0
+
+### v144.59（実行385、2026-12-14）
+
+- 変更内容: Materialデザイン: 編集画面の見出しの文字と余白を小さく均一にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.59。 POLISH_VERSION は恒常ルールに従い "v144.59" へ更新した。
+  - 変更内容: Materialデザインの時だけ、編集画面の見出し（「名前」「ホスト」「共有名」「アカウント名」「パスワード」）の文字を16spから15spにし、入力の枠の文字15spと均一にした。見出しの上の余白を16dpから8dp、下の余白を8dpから4dpにして、見出しと入力の枠の間と入力の枠同士の間を小さく均一にした。左右の余白16dpは守った。入力の枠の大きさ、「キャンセル」と「保存」の上の線、デザインの均一な形、入力の枠の光、少しのスワイプで反応しない形、はっきり押した時だけ入力できる形は守った。「閉じる」の上下と動作、題と行と「閉じる」の高さ、「閉じる」の右側の位置、判定は文字のところだけ、戻る時のアニメーション、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。現行のデザインでは何も変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。差し込み先は POLISH_VERSION、remoteField（見出しの文字の大きさと上下の余白の値）。合流するレジスタは型をそろえ、未初期化のオブジェクトは残していない。再展開した v144.59 と v144.58 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.59.apk / サイズ 250,136 bytes / SHA-256 aa01280cc0a6240ee9d240e9cbcdf7173952faf3f37087a4dda5f7710abc8ca7
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.58 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 0170192778683b192c414d2c25cddcbbb671686e
+
+### v144.60（実行386、2026-12-14）
+
+- 変更内容: 編集画面で何も内容を変更していない時は「保存」ボタンを押せない形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.60。 POLISH_VERSION は恒常ルールに従い "v144.60" へ更新した。
+  - 変更内容: 編集画面で何も内容を変更していない時は「保存」ボタンを押せない形にした。表示直後は保存ボタンを無効にして薄さ0.35で見せ、5つの入力欄のどれかを変更した時だけ有効にして薄さ1.0に戻す。変更を元に戻すと再び無効で薄い形になる。判定は表示直後の5欄の内容の控えと現在の内容の比較で行う。見出しの文字と余白、入力の枠の大きさ、「キャンセル」と「保存」の上の線、デザインの均一な形、入力の枠の光、少しのスワイプで反応しない形、はっきり押した時だけ入力できる形は守った。「閉じる」の上下と動作、題と行と「閉じる」の高さ、「閉じる」の右側の位置、判定は文字のところだけ、戻る時のアニメーション、「編集」と「削除」を押せる形、ポップアップの上下の余白は守った。Materialの洗練は残し、現行のデザインの形は変えていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラスと新規メソッドは作っていない。保存ボタンと初期内容の控えを保持するフィールドを2件追加した。差し込み先は POLISH_VERSION、remoteEditDialog（保存ボタンの取得、初期内容の控え、無効・薄い表示、既存の文字変更監視 MainActivity$2 の5欄への登録）、access$1500（文字変更時の控えとの比較と保存ボタンの有効・薄さの切り替え。保存ボタンが表示されていない時は従来の検索処理のみ）。合流するレジスタは分岐前に同じ型で初期化し、未初期化のオブジェクトは残していない。再展開した v144.60 と v144.59 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 未記録（WORKLOG.md に新規ファイルの明記なし）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.60.apk / サイズ 250,136 bytes / SHA-256 17a1d8debe479f42e8908d9a75528cf207d704dc6d6f69ced4fb46797ec5b803
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.59 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 86b2200d94642780df313d7ab3b1d311e1be2b09
+
+### v144.61（実行387、2026-12-14）
+
+- 変更内容: 最終検証。実機確認済みの v144.60 の形のまま版表示だけを v144.61 にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数点で v144.61。 POLISH_VERSION は恒常ルールに従い "v144.61" へ更新した。
+  - 変更内容: POLISH_VERSION の文字列のみ。機能の変更は入れていない。
+  - 差分詳細: 変更ファイルは MainActivity.smali の1件。新規クラス、新規メソッド、新規フィールドは作っていない。再展開形のクラス数は182件で v144.60 と同じ。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v144.61.apk / サイズ 250,136 bytes / SHA-256 f9664fa353f694c4be444a6e93aaacf380b9d652e2c10323ff71e65d0d00ffe7
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.60 の上に上書きインストールできる
+- 実機確認: 未確認。
+- GitHubコミット: 未実施
