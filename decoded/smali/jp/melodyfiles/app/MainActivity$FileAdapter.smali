@@ -2050,7 +2050,7 @@
     :goto_16
     invoke-virtual {v10, v12}, Landroid/view/View;->setBackgroundColor(I)V
 
-    const/4 v11, 0x1
+    const/4 v11, 0x0
 
     invoke-static {v9, v11}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
