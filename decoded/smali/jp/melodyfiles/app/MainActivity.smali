@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.40"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.41"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24145,7 +24145,7 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    const/16 v1, 0x14
+    const/4 v1, 0x0
 
     invoke-direct {p0, p1, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
@@ -24154,10 +24154,6 @@
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setClipToOutline(Z)V
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, v1}, Landroid/widget/Button;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     invoke-virtual {p1}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
 
@@ -24901,6 +24897,8 @@
 
     invoke-direct {v4, v5}, Ljp/melodyfiles/app/DarkListLayoutListener;-><init>(Landroid/widget/ListView;)V
 
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->materialListSelector(Landroid/widget/AbsListView;)V
+
     invoke-virtual {p1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
     move-result-object v5
@@ -25223,7 +25221,7 @@
     .locals 5
 
     :try_start_0
-    if-eqz p1, :cond_1
+    if-eqz p1, :cond_3
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
@@ -25248,6 +25246,40 @@
 
     const/16 v1, 0xc
 
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v4
+
+    instance-of v3, v4, Ljava/lang/String;
+
+    if-eqz v3, :cond_2
+
+    check-cast v4, Ljava/lang/String;
+
+    const-string v3, "mfMaterialDark"
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_1
+
+    const-string v3, "mfMaterialLight"
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    :cond_1
+    const/4 v1, 0x0
+
+    :cond_2
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v1
@@ -25288,7 +25320,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOverScrollMode(I)V
 
-    :cond_1
+    :cond_3
     return-void
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
@@ -25709,6 +25741,10 @@
     const/4 v0, 0x6
 
     if-gt p2, v0, :cond_1
+
+    instance-of v0, p1, Landroid/widget/AbsListView;
+
+    if-nez v0, :cond_0
 
     invoke-virtual {p1}, Landroid/view/View;->isClickable()Z
 
