@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v143.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v143.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -31663,9 +31663,12 @@
 
     iput v13, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
-    if-eqz v9, :cond_f
+    if-eqz v9, :cond_f_sync
 
     invoke-direct {p0, v0, v9}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    :cond_f_sync
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->pasteBarSync()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -34952,6 +34955,8 @@
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     :cond_4
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->pasteBarSync()V
+
     return-void
 
     :catchall_0
@@ -76526,11 +76531,28 @@
 
     check-cast v2, Landroid/view/ViewGroup;
 
+    const/4 v11, 0x0
+
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    const/4 v4, 0x4
+
+    if-ne v3, v4, :paste_parent_column
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
+    if-eqz v3, :paste_parent_column
+
+    move-object v2, v3
+
+    :paste_parent_column
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
 
     move-result-object v3
 
     if-eq v3, v2, :cond_parent_ok
+
+    const/4 v11, 0x1
 
     instance-of v4, v3, Landroid/view/ViewGroup;
 
@@ -76559,6 +76581,31 @@
     invoke-virtual {v2, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     :cond_parent_ok
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    const/4 v4, 0x4
+
+    if-ne v3, v4, :paste_params_column
+
+    instance-of v3, v2, Landroid/widget/FrameLayout;
+
+    if-eqz v3, :paste_params_column
+
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v4, -0x1
+
+    const/4 v7, -0x2
+
+    const/16 v8, 0x50
+
+    invoke-direct {v3, v4, v7, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :paste_params_done
+
+    :paste_params_column
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x1
@@ -76568,6 +76615,8 @@
     invoke-direct {v3, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :paste_params_done
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->bringToFront()V
 
@@ -76845,6 +76894,24 @@
 
     invoke-virtual {v0, v3, v4, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
+
+    move-result v9
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->clipboardFiles:Ljava/util/List;
+
+    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :paste_visible
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
     const/high16 v3, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setAlpha(F)V
@@ -76854,14 +76921,6 @@
     int-to-float v3, v3
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setTranslationY(F)V
-
-    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->clipboardFiles:Ljava/util/List;
-
-    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
-
-    move-result v3
-
-    if-eqz v3, :paste_visible
 
     const/16 v3, 0x8
 
@@ -76873,6 +76932,67 @@
     const/4 v3, 0x0
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    if-nez v9, :paste_animate_in
+
+    if-eqz v11, :paste_visibility_done
+
+    :paste_animate_in
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setTranslationY(F)V
+
+    const/high16 v3, 0x3f000000    # 0.5f
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    const/4 v4, 0x0
+
+    int-to-float v4, v4
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    const/4 v8, 0x0
+
+    const-wide/16 v7, 0xc8
+
+    invoke-virtual {v3, v7, v8}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    new-instance v4, Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-direct {v4}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/view/ViewPropertyAnimator;->start()V
 
     :paste_visibility_done
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->requestLayout()V
@@ -76984,8 +77104,17 @@
 
     invoke-virtual {v5, v8}, Landroid/widget/Button;->setTextColor(I)V
 
-    if-nez v3, :cond_folder
+    if-eqz v3, :cond_disabled
 
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    const/4 v9, 0x4
+
+    if-eq v3, v9, :cond_disabled
+
+    goto :cond_folder
+
+    :cond_disabled
     const/4 v4, 0x0
 
     invoke-virtual {v6, v4}, Landroid/widget/Button;->setEnabled(Z)V
