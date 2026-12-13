@@ -193,7 +193,7 @@
 
 # virtual methods
 .method public onGlobalLayout()V
-    .locals 10
+    .locals 12
 
     iget-object v0, p0, Ljp/melodyfiles/app/DarkListLayoutListener;->listView:Landroid/widget/ListView;
 
@@ -309,12 +309,6 @@
 
     move-result-object v8
 
-    instance-of v1, v8, Landroid/widget/TextView;
-
-    if-eqz v1, :cond_dll2_next
-
-    check-cast v8, Landroid/widget/TextView;
-
     invoke-virtual {v8}, Landroid/view/View;->getHeight()I
 
     move-result v1
@@ -323,27 +317,84 @@
 
     invoke-virtual {v8, v3}, Landroid/view/View;->setMinimumHeight(I)V
 
-    invoke-virtual {v8, v3}, Landroid/widget/TextView;->setHeight(I)V
+    invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
+    move-result-object v10
+
+    if-eqz v10, :cond_dll2_lp_done
+
+    iget v1, v10, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq v1, v3, :cond_dll2_lp_done
+
+    iput v3, v10, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v8, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_dll2_lp_done
     invoke-virtual {v8, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/high16 v1, 0x41800000
+    instance-of v1, v8, Landroid/widget/TextView;
 
-    invoke-virtual {v8, v1}, Landroid/widget/TextView;->setTextSize(F)V
+    if-eqz v1, :cond_dll2_wrap
 
-    const v1, 0x800013
+    move-object v11, v8
 
-    invoke-virtual {v8, v1}, Landroid/widget/TextView;->setGravity(I)V
+    check-cast v11, Landroid/widget/TextView;
+
+    invoke-virtual {v11, v3}, Landroid/widget/TextView;->setHeight(I)V
+
+    goto :cond_dll2_text
+
+    :cond_dll2_wrap
+    instance-of v1, v8, Landroid/view/ViewGroup;
+
+    if-eqz v1, :cond_dll2_next
+
+    move-object v10, v8
+
+    check-cast v10, Landroid/view/ViewGroup;
+
+    invoke-virtual {v10}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    if-eqz v1, :cond_dll2_next
 
     const/4 v1, 0x0
 
-    invoke-virtual {v8, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+    invoke-virtual {v10, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v11
+
+    instance-of v1, v11, Landroid/widget/TextView;
+
+    if-eqz v1, :cond_dll2_next
+
+    check-cast v11, Landroid/widget/TextView;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v11, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_dll2_text
+    const/high16 v1, 0x41800000
+
+    invoke-virtual {v11, v1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const v1, 0x800013
+
+    invoke-virtual {v11, v1}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v11, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
     if-eqz v9, :cond_dll2_next
 
     const v1, -0x111112
 
-    invoke-virtual {v8, v1}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v11, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
     :cond_dll2_next
     add-int/lit8 v7, v7, 0x1
