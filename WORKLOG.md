@@ -6352,3 +6352,324 @@
 - 実機確認ポイント: アプリが起動するか。名前の変更ができるか。フォルダを中身ごと削除できるか。別のフォルダへ移動できるか。失敗した時に理由が出て一覧が残るか。コピーと閲覧が従来通りか。設定画面のバージョン行が「v138」になっているか。
 - 実行回数カウンタ: 312 / 512。容量は約224KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
 - GitHub スナップショット追記（実行312分）: 送信前にリモート head を確認したところ、同期記録の最新 e5722bacfaccf4c0756d6624e74cc57b3d209eb9 から記録の整理と Release 作業用ワークフローの追加・削除・追加の4件が進み、head は 42152264924799155592d08412f68d0fe01c8d81 になっていた。記録ファイルは上書きせず、今回変更したソース2件（MainActivity.smali、MainActivity$ExtDeleteListener.smali）だけを送信した。新 head は 34f4b5dead9ee81119a2a1642731b1c8595869df。同期記録は276件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+## 実行313（2026-12-13）: コピーと移動の貼り付け化、テキスト面の暗い表示 → v139
+- 版数: 新機能のため v139。POLISH_VERSION は恒常ルールに従い "v139" へ更新した。
+- 変更内容:
+  - コピーと移動の入口を通常のフォルダと同じ貼り付けの形にそろえた。リモートでコピー・移動を押すと貼り付けバーが出て、行き先のフォルダで「貼り付け」を押して初めて保存される。Downloadフォルダへ直接保存する形は無くした。長押しメニューの「コピー」と選択中のコピーも同じ形にした。
+  - リモートでコピー・移動して通常のフォルダへ貼り付けると、そのフォルダへ取得して保存する。移動の場合は保存が全部終わってから元の項目を消す。
+  - リモート内の別フォルダへコピーで貼り付けると、そのフォルダへ複製する。同じ接続先の移動は従来通り名前の変更の形で移す。別の接続先へは一時置き場を経由して複製し、移動の場合は複製が終わってから元の項目を消す。
+  - 通常のフォルダでコピー・移動してリモートへ貼り付けると、SMB2 の書き込みでそのフォルダへ送って保存する。移動の場合は送信が全部終わってから元の項目を消す。
+  - フォルダは中身ごと扱う。貼り付けの前に中身をたどって件数と合計容量を数える（合計20,000件まで）。同じ名前がある場合は通常の貼り付けと同じく「名前 (1)」の形で別名にする。フォルダの中への貼り付けは理由を出して止める。
+  - 進捗の面に割合、大きさ（済んだ分／全体）、速度、残り件数を出す。「やめる」で止められる。失敗した時は理由を出し、元の項目は消さず、貼り付けの状態も残す。成功した時は貼り付けの状態を消して一覧を取り直す。
+  - テキスト表示・編集の面を、ダークモードと音楽モードでは暗い表示にした（面、題、本文の地と文字、「閉じる」ボタン）。明るい表示は従来通り。開く時と表示の切り替え時に色を合わせる。
+  - パスワード自体は画面と記録に出していない。最小限の差し込み。構築コードには触れていない。新規クラスは無し。例外を受け止めて、失敗しても通常の操作は止まらない形にした。
+  - AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v138" → "v139"）、新規フィールド remoteClipCut、remotePasteAbort、remotePasteCut、remotePasteDone、remotePasteDst、remotePasteEntries、remotePasteIndex、remotePasteItems、remotePasteItemsDone、remotePasteMoveUi、remotePasteRunning、remotePasteSrc、remotePasteTotal、新規メソッド baseNameRemote、checkAbort、connInfo、copyRemoteOne、deleteRemoteOne、downloadOne、entriesBytes、existingRemoteNames、pasteLocalToRemote、pasteRemoteToRemote、postPasteProgress、remoteClipStart、remoteFileSize、remotePasteApply、remotePasteCancel、remotePasteCompute、remotePasteDispatch、remotePasteProgress、remotePasteStart、runEntries、smbOpenHandle、smbPasteRun、smbReadChunk、smbWriteChunk、textEditorTheme、textThemeButtons、topPackedRemote、uniqueName、uploadOne、walkLocal、walkLocalItem、walkRemote、walkRemoteDir。remotePasteMove は種類付きの控え（D/F）に合わせた形へ置き換えた。既存メソッドの差し込みは copySelection のリモート側の入口、doPaste の入口、remoteOpCompute と smbOpRun の貼り付け処理への分岐、長押しメニューと選択バーのコピー入口、openTextEditor と applyBrowseTheme でのテキスト面の色合わせのみ。構築コードは無変更。
+  - MainActivity$ExtDeleteListener.smali: run に処理コード 0x8a（貼り付け進捗の画面反映）と 0x8b（貼り付け結果の画面反映）、ダイアログの処理コード 0x8c（貼り付けの取消）を追加。
+  - AndroidManifest.xml、リソース・アイコンは無変更。
+- 渡す前の確認: tools/check_smali.py で編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、本ビルドの再展開形はいずれも課題0件だった。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v138 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK。再展開した v139 と v138 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali のみ。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v139.apk（233,752 bytes、SHA-256 8cdba2d3b2f144718bef0e49e2d8eb3cb50bc82f749ae8d36d06ec53225abe88）。上限 5MB 内。上書き元は v138。不具合時は v138 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。リモートでコピーを押すと貼り付けバーが出て、Downloadへ直接保存されないか。通常のフォルダへ貼り付けて保存できるか。リモート内の別フォルダへコピーと移動ができるか。通常のフォルダからリモートへコピーと移動ができるか。フォルダを中身ごと貼り付けできるか。進捗に割合・大きさ・速度・件数が出るか。テキスト面がダークモードで暗くなるか。設定画面のバージョン行が「v139」になっているか。
+- 実行回数カウンタ: 313 / 512。容量は約228KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行313分）: 送信前にリモート head を確認したところ、同期記録の最新 34f4b5dead9ee81119a2a1642731b1c8595869df から記録の整理と Release 作業用ワークフローの追加の2件が進み、head は 6f99dfb6125374da5592663cab0523f67013add2 になっていた。今回変更したソース2件がその間に変わっていないことを確かめ、記録ファイルは上書きせず、変更したソース2件（MainActivity.smali、MainActivity$ExtDeleteListener.smali）だけを送信した。新 head は 70b8c30d3ce0639b75e52db4801a79ef0d917c88。同期記録は277件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+## 実行314（2026-12-13）: リモートの新規作成、テキストのスクロール → v140
+- 版数: 新機能のため v140。POLISH_VERSION は恒常ルールに従い "v140" へ更新した。
+- 変更内容:
+  - リモートのフォルダで「新規作成」からフォルダとファイルを作れるようにした。入力面は通常のフォルダと同じ形（題「新規フォルダ作成」「新規ファイル作成」、名前の入力欄、「作成」「キャンセル」）で、暗い表示の色合わせも同じ形にした。
+  - 空、"."、".."、使えない文字（\ / : * ? " < > |）を含む名前は「その名前は使えません」、同じ名前が既にある場合は「同じ名前があります」と出して止める。作成は SMB2 の CREATE（新規作成のみの形）で行い、既にある名前では上書きしない。操作中は従来の「操作しています…」の面を出し、終わると「作成しました」か失敗の理由を出して一覧を取り直す。失敗しても一覧はそのまま残る。
+  - テキスト表示・編集の本文を縦スクロールの面に入れ、指で滑らかに送れる形にした。本文の高さは内容に合わせ、長い文でも最後まで送れる。横方向の折り返しは従来通りで、タップでのカーソル移動と選択はそのまま使える。スクロールバーは常に出す。面の構築コードは変えず、開く時と表示の切り替え時に一度だけ包む形にした。
+  - パスワード自体は画面と記録に出していない。最小限の差し込み。構築コードには触れていない。新規クラスは無し。例外を受け止めて、失敗しても通常の操作は止まらない形にした。
+  - AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v139" → "v140"）、新規メソッド remoteCreateDialog(Z)、remoteCreateConfirm(I)、textScrollFix()。既存メソッドの差し込みは showNewFolderDialog と showNewFileDialog のリモート側の入口、remoteOpDialog の作成確定への振り分け、remoteOpCompute と smbOpRun の操作種類の判定（貼り付けは3〜9、作成は10・11）と smbOpRun の作成処理、textEditorTheme でのスクロール面の組み込みのみ。構築コードは無変更。
+  - MainActivity$ExtDeleteListener.smali: ダイアログの処理コード 0x8d（フォルダ作成の確定）と 0x8e（ファイル作成の確定）を追加。
+  - AndroidManifest.xml、リソース・アイコンは無変更。
+- 渡す前の確認: tools/check_smali.py で編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、本ビルドの再展開形はいずれも指摘0件だった。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v139 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開した v140 と v139 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali のみ。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v140.apk（233,752 bytes、SHA-256 00f62d6ff5e96d5ead38adb1e0e9e6589a10bb0484bbf092ca3bdb3b60be59b9）。上限 5MB 内。上書き元は v139。不具合時は v139 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。リモートでフォルダを新規作成できるか。リモートでファイルを新規作成できるか。同じ名前や使えない名前で理由が出るか。作成後に一覧へ出るか。テキストが指で滑らかに送れて最後まで見えるか。カーソルの移動と選択ができるか。設定画面のバージョン行が「v140」になっているか。
+- 実行回数カウンタ: 314 / 512。容量は約228KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行314分）: 送信前にリモート head を確認したところ、同期記録の最新 70b8c30d3ce0639b75e52db4801a79ef0d917c88 から Release 作業用ワークフローの削除の1件が進み、head は 994cd053b2808817552961219fa17181ebf93db4 になっていた。記録ファイルは上書きせず、変更したソース2件（MainActivity.smali、MainActivity$ExtDeleteListener.smali）だけを送信した。新 head は 05656193f82effb777fe05dae240faa32b73644a。同期記録は278件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+## 実行315（2026-12-13）: テキスト面の保存・閉じるボタンの削除、変更時のみの自動保存 → v140.1
+- 版数: 修正のみのため v140.1。POLISH_VERSION は恒常ルールに従い "v140.1" へ更新した。
+- 変更内容:
+  - テキスト表示・編集の面から「保存」と「閉じる」のボタンを消した。面の構築コードは変えず、開く時と表示の切り替え時に、ボタンの行ごと非表示にする形にした。本文の表示範囲はその分広がる。
+  - 編集した内容が失われないよう、面を離れる時に自動で保存する。戻る操作で面を閉じる時、画面が止まる時（onPause）、別のファイルを開く時の3か所で保存する。
+  - 自動保存は内容に変更がある時だけ行う。開いた時の内容を控えて比べ、同じなら保存しない。ファイルの更新日時も変わらない。控えが無い場合（画面の作り直し後など）は、ファイルの現在の内容と比べてから決める。保存に失敗した時は理由を出す。
+  - キーボードが出ている時も本文が見えるよう、画面の大きさがキーボードに合わせて縮む形（adjustResize）にした。スクロール、カーソルの移動、選択は従来通り。
+  - 最小限の差し込み。構築コードには触れていない。新規クラスは無し。例外を受け止めて、失敗しても通常の操作は止まらない形にした。
+  - AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v140" → "v140.1"）、新規フィールド textEditorOrig、新規メソッド textAutoSave()、textEditorChrome()、textHideButtons(View)。既存メソッドの差し込みは openTextEditor の冒頭（自動保存）と本文設定後の控え、textEditorTheme でのボタン非表示とキーボード対応、onBackPressed のテキスト面を閉じる前、onPause の冒頭のみ。構築コードは無変更。
+  - AndroidManifest.xml、リソース・アイコンは無変更。
+- 渡す前の確認: tools/check_smali.py で編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、本ビルドの再展開形はいずれも指摘0件だった。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v140 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開した v140.1 と v140 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみ。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v140.1.apk（237,848 bytes、SHA-256 6a241e46167729dbac24275ac06aa5b6bafa2e5674ff3f42d68d5f7248ca75cb）。上限 5MB 内。上書き元は v140。不具合時は v140 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。テキスト面に「保存」「閉じる」ボタンが無いか。編集して戻ると保存されているか。編集せずに戻った時にファイルの更新日時が変わらないか。キーボードが出ても本文が見えるか。スクロール、カーソルの移動、選択ができるか。設定画面のバージョン行が「v140.1」になっているか。
+- 実行回数カウンタ: 315 / 512。容量は約232KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行315分）: 送信前にリモート head が同期記録の最新 05656193f82effb777fe05dae240faa32b73644a と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は d64fcd19760f18dcbeb68f2a8443506b0b524ffd。同期記録は279件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+## 実行316（2026-12-13）: リモートのファイル新規作成の入口判定 → v140.2
+- 版数: 修正のみのため v140.2。POLISH_VERSION は恒常ルールに従い "v140.2" へ更新した。
+- 原因: 新規作成の入口判定が browseKind の値（リモートのフォルダは3）だけで決まっていた。リモートの一覧を表示していても browseKind がずれていると、ファイル作成は「フォルダを開いてから作成してください」で止まる形だった。作成処理そのもの（SMB2 CREATE、新規作成のみ、ファイル用の開き方）はフォルダ作成と同じ経路で、名前の検査と同名の検査も共通だった。
+- 変更内容:
+  - リモートのフォルダにいるかどうかの判定を新規メソッド remoteInFolder() にまとめ、browseKind が3の場合に加えて、リモート一覧の実状態（remoteBrowseNames がある、remoteBrowseIndex が有効、currentDir が remote-view 配下の仮フォルダ）でも判定する形にした。実状態でリモートと判定した場合は browseKind を3へ戻し、その後の操作もそろう形にした。接続先一覧（browseKind 4）では従来通り作成できない。
+  - showNewFileDialog と showNewFolderDialog の入口をどちらも remoteInFolder() の判定にそろえた。今いるリモートのフォルダの中に直接ファイルとフォルダを作れる。同名や使えない名前は従来通り理由を出して止め、終わったら一覧を取り直し、失敗しても一覧は残る。
+  - パスワード自体は画面と記録に出していない。最小限の差し込み。構築コードには触れていない。新規クラスは無し。例外を受け止めて、失敗しても通常の操作は止まらない形にした。
+  - AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v140.1" → "v140.2"）、新規メソッド remoteInFolder()、showNewFileDialog と showNewFolderDialog の入口判定の置き換えのみ。構築コードは無変更。
+  - AndroidManifest.xml、リソース・アイコンは無変更。
+- 渡す前の確認: tools/check_smali.py で編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、本ビルドの再展開形はいずれも指摘0件だった。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v140.1 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開した v140.2 と v140.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみ。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v140.2.apk（237,848 bytes、SHA-256 8861acfd13fc4a34398d1fa019babe44202061e2a6570cc1877fe169c596ad28）。上限 5MB 内。上書き元は v140.1。不具合時は v140 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。リモートのフォルダでファイルを新規作成できるか。フォルダの新規作成が従来通りできるか。同じ名前や使えない名前で理由が出るか。作成後に一覧へ出るか。設定画面のバージョン行が「v140.2」になっているか。
+- 実行回数カウンタ: 316 / 512。容量は約232KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行316分）: 送信前にリモート head が同期記録の最新 d64fcd19760f18dcbeb68f2a8443506b0b524ffd と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は fe238367fe6219eba7f401ec812e21cf1542b109。同期記録は280件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+## 実行317（2026-12-13）: リモートのテキスト編集と書き戻し、ホームの表示切替の削除、リストとグリッドの枠の固定 → v141
+- 版数: 新規機能のため v141。POLISH_VERSION は恒常ルールに従い "v141" へ更新した。
+- 変更内容:
+  - リモートのテキストファイル（txt、lrc、m3u、m3u8、log、md、csv、json、xml、ini、512KBまで）を、通常のフォルダと同じテキスト表示・編集の面で開ける形にした。ダウンロード完了時にテキストかどうかを判定し、テキストなら外部アプリの選択面を出さずにこのアプリの中で開く。テキスト以外のファイルは従来通り「アプリで開く」の選択面になる。
+  - 編集して面を離れた時、変更がある時だけリモートへ書き戻す。変更がなければ書き戻さない。書き戻しは SMB2 CREATE（上書き、ファイル用の開き方）で開き、64KBずつ書く。空にした場合は切り詰められる。書き戻し中は「保存しています…」を出し、終わったら「保存しました」を出して一覧を取り直す。
+  - 書き戻しに失敗した時は理由を出し、編集内容を保持する。同じファイルをもう一度開くと保持した編集内容で開き、面を離れると再度書き戻す。書き戻しの最中にさらに編集された場合は、新しい内容を続けて書き戻す。元の内容へ戻した場合は保持を取り消す。
+  - ホームにいる時の右上メニューから「表示切替」を消した。フォルダの中では従来通り出る。
+  - リストとグリッドを行ききしても行の高さと枠が元の大きさに戻る形にした。リストの行は余白を毎回0に戻し、最小の高さを56dpにそろえた。グリッドの枠は向きと寄せと大きさの指定を毎回元の形に戻し、最小の高さを132dpにそろえた。表示を切り替えた時はリストとグリッドの両方に配置のやり直しをかける。
+  - パスワード自体は画面と記録に出していない。最小限の差し込み。構築コードには触れていない。新規クラスは無し。例外を受け止めて、失敗しても通常の操作は止まらない形にした。
+  - AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 差分詳細:
+  - MainActivity.smali: POLISH_VERSION 行（"v140.2" → "v141"）。新規フィールド remoteTextActive、remoteTextBusy、remoteTextConn、remoteTextDialog、remoteTextError、remoteTextFile、remoteTextGen、remoteTextOrigServer、remoteTextPath、remoteTextPending、remoteTextPendingConn、remoteTextPendingPath、remoteTextUploading。新規メソッド remoteTextOpen(File)、remoteTextReverted(String)、remoteTextSaveStart(String)、remoteTextUploadStart(String)、remoteTextCompute(I)、remoteTextApply(I)、remoteTextWrite()、remoteTextShowDialog()、remoteTextDismissDialog()。既存メソッドの差し込みは remoteDownloadApply の開く直前、openTextEditor の冒頭、textAutoSave の保存判定、smbOpRun の操作種別12、showOverflowMenu の「表示切替」の追加判定、updateGridVisibility の末尾のみ。構築コードは無変更。
+  - MainActivity$ExtDeleteListener.smali: run() に操作 0x8f（remoteTextCompute）と 0x90（remoteTextApply）を追加した。
+  - MainActivity$FileAdapter.smali: getView の行の根の余白と最小の高さを毎回そろえる差し込みのみ。
+  - MainActivity$ImageGridAdapter.smali: getViewInner の枠の向き、寄せ、大きさの指定、最小の高さを毎回そろえる差し込みのみ。
+  - AndroidManifest.xml、リソース・アイコンは無変更。
+- 渡す前の確認: tools/check_smali.py で編集後の MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali、本ビルドの再展開形はいずれも指摘0件だった。
+- 静的検証: apktool ビルド成功（classes.dex 330,136 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v140.2 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開した v141 と v140.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali のみ。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v141.apk（237,848 bytes、SHA-256 6f58463a6bfe9d104f07d6553184255f3e7a0358c8c3b2824773ea747f5d7e53）。上限 5MB 内。上書き元は v140.2。不具合時は v140.2 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。リモートのテキストファイルがこのアプリの中で開けるか。編集して戻るとリモートへ保存されるか。編集せずに戻った時に書き戻されないか。書き戻しに失敗した時に理由が出て、開き直すと編集内容が残っているか。テキスト以外のファイルは従来通り「アプリで開く」になるか。ホームの右上メニューに「表示切替」が無いか。フォルダの中では「表示切替」が出るか。リストとグリッドを行ききしても行の高さと枠の大きさが元に戻るか。設定画面のバージョン行が「v141」になっているか。
+- 実行回数カウンタ: 317 / 512。容量は約232KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行317分）: 送信前にリモート head が同期記録の最新 fe238367fe6219eba7f401ec812e21cf1542b109 と一致することを確認した。記録ファイルは上書きせず、変更したソース4件（MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali）だけを送信した。新 head は b2851bf78a2433271f3765f41cea3473e8e56615。同期記録は281件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v142（run 318、2026-12-13）
+
+- 版の扱い: リモートの共有・圧縮・お気に入り・検索という機能追加のため整数を上げて v142。設定画面のバージョン行（POLISH_VERSION）を「v142」に更新した。実機確認済は v141 へ前進した。
+- 変更前の実際の状態: リモートのお気に入りに追加は動いていなかった。選択「その他」→「お気に入りに追加」は remoteMoreAction に該当が無く「リモートではできません」になり、他の入口も addBookmark がリモート判定で同じ表示を出していた。
+- 変更内容（リモート選択「その他」→共有）: 選択したファイルを外部キャッシュ remote-aux へ取得してから、通常の共有の面（shareFile）を出す。複数選択とフォルダは通常のフォルダと同じ文言で止める。取得中は割合・大きさ・速度・残り件数を出す。失敗時は理由を出し、一覧とクリップボードはそのまま残す。
+- 変更内容（リモート選択「その他」→圧縮）: 選択したファイルとフォルダ（中身含む）を外部キャッシュ remote-aux へ取得し、通常のフォルダと同じ形で archive.zip を作り、今いるリモートフォルダへ置く。同名がある場合は「archive (1).zip」のように番号を付ける。進捗は割合・大きさ・速度・残り件数を出し、成功時は一覧を更新する。失敗時は理由を出し、一覧はそのまま残す。
+- 変更内容（リモートのお気に入りに追加）: 選択したフォルダはそのフォルダ、選択したファイルはその親フォルダ、今いるフォルダの入口からは今いるフォルダ（共有の最上位も可）を登録する。登録は既存の bookmarks 保存へ「remote、接続先番号、D、リモートパス、ホスト、共有名」の形で入れ、パスワードは入れない。表示名はフォルダ名（最上位は接続先名）、補助表示は「接続先名 / パス」。サイドパネルのお気に入りと編集一覧のどちらから押しても、その接続先のそのフォルダを開く。接続先が見つからない場合は理由を出して開かない。重複登録は「既にブックマーク済みです」と出す。削除は従来通り登録文字列そのものを消す。
+- 変更内容（リモートフォルダの検索）: 通常のフォルダと同じ検索の面のまま、今いるフォルダとその中身を名前で探す。検索中は今いるフォルダ内の一致を先に出し、探し終わると中身の一致も含めて通常の並び替えで出す。結果には親の場所（接続先名と親フォルダのパス）と一致部分の強調を出す。フォルダの結果を押すとそのフォルダへ移動し、ファイルの結果を押すと通常のリモートファイルと同じく取得して開く。結果の上限は1000件、調べる上限は8000件、待ちフォルダの上限は2000件。隠しファイルは設定が切れている間は対象にしない。失敗時は理由を出し、今いるフォルダ内の検索結果はそのまま残す。検索結果から共有・圧縮・お気に入りに追加する場合は、結果の正確なパスで動く。
+- 変更内容（フォルダ一覧の区切り線）: 行ごとの区切り線表示をやめ、一覧全体で1本の区切り線（太さ1dp、不透明）を使う形にした。色は従来の行区切りと同じで、暗い表示は #4D4D4D、明るい表示は #A8A8A8。Material の明るい表示でも同じ色と太さにする。全ての行で同じ太さ、同じ色、同じ濃さになる。
+- 差分の詳細: 変更ファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件。新規クラスは作っていない。構築コードには触れていない。MainActivity に remoteAuxKind、remoteAuxFile、remoteAuxDst、remoteSearchGen、remoteSearchIndex、remoteSearchQuery、remoteSearchBase、remoteSearchResults、remoteSearchError の9フィールドと、remotePathOfPlaceholder、remotePlaceholder、remoteSelPackedFull、remoteAuxStart、remoteAuxCompute、remoteAuxApply、remoteConnName、remoteFavAddPath、remoteFavLabel、remoteFavSub、remoteFavOpen、remoteDownloadPath、remoteSearchCancel、remoteSearchClear、remoteSearchCollect、remoteSearchCompute、remoteSearchApply、remoteSearchParentLabel の18メソッドを追加した。差し込み先は addBookmark のリモート分岐、addDrawerFavorites の表示名、applyBrowseTheme と applyMaterialOverrides の区切り線、collectRecursiveSearch のリモート分岐、onItemClick のリモート分岐、refreshBookmarks の表示名と補助表示、remotePasteApply、remotePasteCompute、remotePasteProgress、remotePasteStart、remoteOpStart、remoteDownloadStart、remoteBrowseStart、remoteMoreAction、drawerFavOpen、ブックマーク一覧と削除確認の lambda、searchResultDecor の親表示。共有は取得種別8、圧縮は取得種別9として既存の取得進捗の仕組みを使い、検索は ExtDeleteListener の動作 0x91（探す）と 0x92（反映）を使う。FileAdapter は行内区切り線の高さを0にした。
+- 既知の制限: 検索結果からの名前の変更、プロパティ、アプリで開くは、従来の名前による照合のままである。同じ名前の項目が今いるフォルダにもある場合はそちらを指すことがある。共有、圧縮、お気に入りに追加、結果を押す操作は正確なパスで動く。
+- 起動失敗の形の確認: tools/check_smali.py を変更した3ファイルと、再展開した v142 の同じ3ファイルに実行し、どちらも指摘0件。ビルド途中で、5レジスタを超える呼び出しと v15 を超えるレジスタ指定を2メソッドで直した。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v141 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開した v142 と v141 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali のみ。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v142.apk（241,944 bytes、SHA-256 acc2c89c8cc9175df47c995de21c05cb294e2b11fb4ac7770bc36fda2e1d0755）。上限 5MB 内。上書き元は v141。不具合時は v141 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。リモートでファイル1つを選んで「その他」→「共有」で、割合・大きさ・速度・件数が出て取得され、通常の共有の面が出て、選んだアプリへファイルが渡るか。複数選択とフォルダの共有が通常と同じ文言で止まるか。リモートでファイルやフォルダを選んで「その他」→「圧縮」で、今いるリモートフォルダに archive.zip ができ、中身が合っているか。同名がある時に番号付きになるか。お気に入りに追加が選択からも今いるフォルダからもでき、サイドパネルと編集一覧から開けるか。重複登録の表示が出るか。共有の最上位も登録して開けるか。リモートのフォルダで検索して、今いるフォルダと中身の両方から名前で見つかるか。結果に親の場所が出るか。フォルダの結果を押すとその場所へ行き、ファイルの結果を押すと開けるか。失敗した時に理由が出て一覧がそのまま残るか。フォルダ一覧の区切り線が全ての行で同じ太さ、同じ色、同じ濃さに見えるか。暗い表示と明るい表示の両方で確かめる。設定画面のバージョン行が「v142」になっているか。
+- 実行回数カウンタ: 318 / 512。容量は約242KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行318分）: 送信前にリモート head が同期記録の最新 b2851bf78a2433271f3765f41cea3473e8e56615 と一致することを確認した。記録ファイルは上書きせず、変更したソース3件（MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali）だけを送信した。新 head は 94bcd08a3dd02972dcb6026f48840e507a690ec4。同期記録は282件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v142.1（run 319、2026-12-13）
+
+- 版の扱い: 修正のみのため小数を付けて v142.1。設定画面のバージョン行（POLISH_VERSION）を「v142.1」に更新した。実機確認済は v141 のまま。
+- 変更内容: 推測での修正はせず、実機確認済みの v141 の形へ丸ごと戻した。戻す元は out/ の v141 APK を展開した形で、POLISH_VERSION の行だけを v142.1 にした。v142 で追加したリモートの共有、圧縮、お気に入りに追加、フォルダ内検索、区切り線の均一化は本ビルドには入っていない。
+- v142 が起動しなかった原因: MainActivity のクラス検証（VerifyError）に失敗していた。原因は2メソッドある。
+  - remotePlaceholder(String, boolean, long): catch の return-object v0 で、v0 の型が競合（conflict）になっていた。v0 は最初 null で、try の中で new-instance 直後の未初期化オブジェクトと、初期化済みの File の両方の状態を取りうる。例外ハンドラへは try 内の各命令直前の型が合流するため、未初期化オブジェクトと初期化済みの参照が合流して競合になり、return-object が検証を通らなかった。
+  - remoteSearchCompute(int): StringBuilder を保持する v3 が未定義のまま使われていた。検索語が無い場合など、v3 を作る前の経路から合流点へ進む形があり、合流点の v3.toString() で未定義レジスタの使用として検証を通らなかった。
+  - 確認方法: Android 14 のエミュレータ上で dalvikvm に classes.dex を読ませ、MainActivity を読み込ませた。v142 は上記2メソッドの VerifyError を出し、v142.1 は VerifyError を出さなかった。MainActivity$ExtDeleteListener と MainActivity$FileAdapter は v142、v142.1 のどちらも VerifyError を出さなかった。
+- tools/check_smali.py の強化: 例外ハンドラへの合流（try 内の各命令直前の型がハンドラへ合流する形）を型の流れに含めた。new-instance 直後の未初期化オブジェクトを追い、コンストラクタ呼び出しで初期化済みへ変える形にし、未初期化オブジェクトと初期化済みの参照や null の合流、一部の経路でしか代入されていないレジスタの使用、競合したレジスタの使用を指摘する。強化後の確認では、v142 の MainActivity.smali で上記2件だけを指摘し、v141 と v142.1 の再展開形、編集後の decoded の3ファイルはいずれも指摘0件だった。
+- 差分の詳細: v142 から戻したファイルは MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件で、内容は v141 の形そのまま（MainActivity.smali は POLISH_VERSION の行だけ v142.1）。あわせて tools/check_smali.py を強化した。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 静的検証: apktool ビルド成功。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v142 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開した v142.1 と v141 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、MainActivity.smali の差分は POLISH_VERSION の行だけだった。tools/check_smali.py は編集後の3ファイルと再展開形で指摘0件。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v142.1.apk（237,848 bytes、SHA-256 1062fa09d6c2cb9d06ecc2e534211182c66912167e99b44066594eb650d879a3）。上限 5MB 内。上書き元は v142。不具合時は v141 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。設定画面のバージョン行が「v142.1」になっているか。ホームとフォルダの表示、リモートの接続先一覧とフォルダ表示が v141 と同じ形か。
+- 実行回数カウンタ: 319 / 512。容量は約238KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行319分）: 送信前にリモート head が同期記録の最新 94bcd08a3dd02972dcb6026f48840e507a690ec4 と一致することを確認した。記録ファイルは上書きせず、変更したソース4件（MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali、tools/check_smali.py）だけを送信した。新 head は b069906feb56738fe19644a7bd27417297546997。同期記録は283件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v142.2（run 320、2026-12-13）
+
+- 版の扱い: 修正のみのため小数を付けて v142.2。設定画面のバージョン行（POLISH_VERSION）を「v142.2」に更新した。実機確認済は v142.1 へ前進した。
+- 変更内容: v142 の全部（リモートの共有、圧縮、お気に入りに追加、フォルダ内検索、区切り線の均一化）を再投入した。一部だけにはしていない。各機能の内容は v142 の記録と同じ形である。
+- 起動失敗の原因への対処: 実行319で特定した2件を直した。
+  - remotePlaceholder(String, boolean, long): 最初の File を別レジスタ（v2）で作って初期化を終えてから、戻すレジスタ（v0）へ移す形にした。catch で返すレジスタに未初期化オブジェクトを直接入れる形は無くなった。
+  - remoteSearchCompute(int): 結果用リスト（ArrayList）と StringBuilder を、検索語の有無による早期分岐より前に作る形にした。合流点で未定義のレジスタを使う形は無くなった。
+- 差分の詳細: 再展開した v142.2 と v142 の smali 全体の差分は MainActivity.smali のみで、POLISH_VERSION の行と上記2メソッドの対処だけだった。再展開した v142.2 と v142.1 の smali 全体の差分は MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali の3件のみ。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の3ファイルと再展開した v142.2 の同じ3ファイルに実行し、どちらも指摘0件だった。強化後の確認は v142 の形で上記2件を指摘する形になっているため、同じ形の再発は無い。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 336,340 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v142.1 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v142.2.apk（241,944 bytes、SHA-256 4601ad3dca6a04ab766b0a335cc8e86b72b5e901a8405bf0ace7effe558d932a）。上限 5MB 内。上書き元は v142.1。不具合時は v142.1 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。リモートでファイル1つを選んで「その他」→「共有」で、割合・大きさ・速度・件数が出て取得され、通常の共有の面が出て、選んだアプリへファイルが渡るか。複数選択とフォルダの共有が通常と同じ文言で止まるか。リモートでファイルやフォルダを選んで「その他」→「圧縮」で、今いるリモートフォルダに archive.zip ができ、中身が合っているか。同名がある時に番号付きになるか。お気に入りに追加が選択からも今いるフォルダからもでき、サイドパネルと編集一覧から開けるか。重複登録の表示が出るか。共有の最上位も登録して開けるか。リモートのフォルダで検索して、今いるフォルダと中身の両方から名前で見つかるか。結果に親の場所が出るか。フォルダの結果を押すとその場所へ行き、ファイルの結果を押すと開けるか。失敗した時に理由が出て一覧がそのまま残るか。フォルダ一覧の区切り線が全ての行で同じ太さ、同じ色、同じ濃さに見えるか。暗い表示と明るい表示の両方で確かめる。設定画面のバージョン行が「v142.2」になっているか。
+- 実行回数カウンタ: 320 / 512。容量は約242KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行320分）: 送信前にリモート head が同期記録の最新 b069906feb56738fe19644a7bd27417297546997 と一致することを確認した。記録ファイルは上書きせず、変更したソース3件（MainActivity.smali、MainActivity$ExtDeleteListener.smali、MainActivity$FileAdapter.smali）だけを送信した。新 head は f9f485d0e24422008fbbf4ae014605b1a293929b。同期記録は284件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v143（run 321、2026-12-13）
+
+- 版の扱い: 新機能のため整数を上げて v143。設定画面のバージョン行（POLISH_VERSION）を「v143」に更新した。実機確認済は v142.2 へ前進した。
+- 変更内容: ZIPを解凍する時に、ZIPの名前を題にした選択肢「ここに解凍する」「（ZIPの名前）/へ解凍する」「次の場所に解凍する…」の3つを出す形にした。「ここに解凍する」は今いるフォルダへそのまま解凍する。「（ZIPの名前）/へ解凍する」はZIPと同じ名前のフォルダを作ってその中へ解凍し、同名のフォルダがある場合は番号を付ける。「次の場所に解凍する…」は行き先のフォルダを選ぶ面を出し、「ここに解凍する」「上へ」、フォルダ一覧、ローカルとリモートの切り替えで選んだ場所へ解凍する。リモートのZIP（検索結果のファイルを含む）でも同じ選択肢を出し、解凍先がリモートなら一時置き場で解凍してからその場所へ書き込む。同名のものがある場合は番号付きの名前で書き込み、上書きはしない。進捗は割合・大きさ・速度・残り件数を出し、「やめる」で止められる。失敗した時は理由を出し、一覧はそのまま残す。解凍の中身の名前は、置き場の外へ出る形（.. など）を受け付けない形にした。
+- 差分の詳細: MainActivity.smali に解凍用のフィールド39件とメソッド28件（zipIsZip、zipBaseName、zipReset、zipStartLocal、zipRemoteTap、zipRemotePathTap、zipShowChoice、zipChoiceAction、zipResolveAndStart、zipDownloadDone、zipBeginExtract、zipShowProgress、zipCancel、zipPostProgress、zipStageRoot、zipExtractCompute、zipEntryFile、zipExtractApply、zipRefresh、zipStartUpload、setZipAuxKind、zipUploadCleanup、zipPickShow、zipPickShowConns、zipPickCompute、zipPickApply、zipSortNames、zipPickAction）を追加した。extractZip と showZipPrompt は zipStartLocal を呼ぶ形にし、remoteBrowseAction のファイル分岐、remoteDownloadPath の先頭、remoteDownloadApply の成功・失敗、remotePasteProgress の文言（remoteAuxKind 10）、remoteAuxApply の後始末に最小限の差し込みをした。MainActivity$ExtDeleteListener.smali の onClick と run に解凍用の振り分け（0x93〜0x99）を追加した。再展開した v143 と v142.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、MainActivity$ExtDeleteListener.smali のみで、クラス数は同じ182件。新規クラスは作っていない。構築コードには触れていない。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の2ファイルと再展開した v143 の同じ2ファイルに実行し、どちらも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 346,408 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v142.2 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。選択肢の3文言が完成品の中にあることを再展開形で確認した。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v143.apk（246,040 bytes、SHA-256 1da17e03a60ad3f3f233c9dc7171070040a53f4535e9f27d431f2bec9b0557ad）。上限 5MB 内。上書き元は v142.2。不具合時は v142.2 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。ローカルのZIPを押すと、ZIPの名前を題に「ここに解凍する」「（名前）/へ解凍する」「次の場所に解凍する…」の3つが出るか。「ここに解凍する」で今いるフォルダへ中身が出るか。「（名前）/へ解凍する」で同名フォルダの中へ解凍され、同名フォルダがある時に番号付きになるか。「次の場所に解凍する…」で行き先を選んで解凍できるか。リモートのZIPでも同じ3つが出るか。リモートのZIPを「ここに解凍する」で今いるリモートフォルダへ書き込まれるか。行き先をリモートにして書き込まれるか。進捗の割合・大きさ・速度・件数が出るか。「やめる」で止まるか。失敗した時に理由が出て一覧がそのまま残るか。設定画面のバージョン行が「v143」になっているか。
+- 実行回数カウンタ: 321 / 512。容量は約246KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行321分）: 送信前にリモート head が同期記録の最新 f9f485d0e24422008fbbf4ae014605b1a293929b と一致することを確認した。記録ファイルは上書きせず、変更したソース2件（MainActivity.smali、MainActivity$ExtDeleteListener.smali）だけを送信した。新 head は 12c726634eae43f5358065b6d8029b9633f1cb17。同期記録は285件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v143.1（run 322、2026-12-13）
+
+- 版の扱い: 修正のみのため小数を付けて v143.1。設定画面のバージョン行（POLISH_VERSION）を「v143.1」に更新した。実機確認済は v143 へ前進した。
+- 変更内容（リモートのパス）: リモートのパスの各部分を押すとその場所へ戻れる形にした。接続先名を押すと最上位へ、途中のフォルダを押すとそこへ戻る。今いる場所の部分は従来通り押しても動かない。表示は通常のフォルダと同じ形で、ホームの絵、フォルダの絵と各部分、件数を出す。少しのスワイプでは反応しない形は通常のパスと同じ仕組みを使う。
+- 変更内容（解凍の面の文字）: 解凍の選択肢、行き先を選ぶ面、接続先を選ぶ面の一覧の文字を、暗い表示と音楽モードで読める色にした。一覧の行の色付けは通常の一覧メニューと同じ仕組み（applyDarkListMenu）を使う形にそろえた。明るい表示は従来通り。
+- 変更内容（貼り付けバー）: 貼り付けバーはホームでも常に出る形にした。見た目は濃い青緑の面、上に細い青い線、左に✕と「キャンセル」、右に貼り付けの絵と「貼り付け」の形にした。ホームでは「貼り付け」を薄く表示して押せない形にし、「キャンセル」は押せる形のままにした。フォルダの中では「貼り付け」を明るく押せる形にし、従来通り貼り付けできる。コピー中・切り取り中の名前の表示はこの形に合わせて出さない。
+- 変更内容（解凍完了の表示）: 「解凍しました」の表示は1回だけ出し、繰り返さない形にした。解凍の進捗通知が完了後にまとめて処理されても、完了の処理は世代ごとに1回だけ行う。リモートへの書き込み完了の表示も同じく1回だけ行う。
+- 差分の詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。MainActivity に zipHandledGen と remoteOpHandledGen の2フィールドと、remoteBreadcrumb() と pasteBarSync() の2メソッドを追加した。差し込み先は remotePanelShow のパスの組み立て、bcSpanOpen の冒頭（リモートの仮フォルダの部分を押した時の移動）、zipShowChoice と zipPickShow と zipPickShowConns と zipPickApply の一覧の色付け、zipExtractApply と remotePasteApply の完了処理の入口、updatePasteBar と showHome と showBrowse の末尾（貼り付けバーの形と押せる・押せないの反映）。再展開した v143.1 と v143 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、再展開した v143.1 の同じ2ファイルに実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 347,828 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v143.1.apk（246,040 bytes、SHA-256 5f3251ffb69e8feb37c4bc16fc91dcb1ca43535ac14706ae5b6500fd2702650c）。上限 5MB 内。上書き元は v143。不具合時は v143 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。リモートで深いフォルダを開き、パスの接続先名を押すと最上位へ戻るか。途中のフォルダを押すとそこへ戻るか。暗い表示と音楽モードで解凍の選択肢と行き先を選ぶ面の文字が読めるか。コピーや切り取りをした後ホームへ戻っても貼り付けバーが出るか。ホームでは「貼り付け」が薄く押せず、「キャンセル」は押せるか。フォルダの中では「貼り付け」が明るく押せて貼り付けできるか。貼り付けバーの見た目が濃い青緑の面、上の細い青い線、左に✕と「キャンセル」、右に貼り付けの絵と「貼り付け」になっているか。解凍した後の「解凍しました」が1回だけ出るか。設定画面のバージョン行が「v143.1」になっているか。
+- 実行回数カウンタ: 322 / 512。容量は約246KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行322分）: 送信前にリモート head が同期記録の最新 12c726634eae43f5358065b6d8029b9633f1cb17 と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 6b111317277b163b953376bac02a743080f5441f。同期記録は286件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v143.2（run 323、2026-12-13）
+
+- 版の扱い: 修正のみのため小数を付けて v143.2。設定画面のバージョン行（POLISH_VERSION）を「v143.2」に更新した。実機確認済は v143.1 へ前進した。
+- 原因（リモートのパス）: bcSpanOpen のリモート分岐が browseKind==3 の時だけ動き、表示状態がずれると仮フォルダの部分を押しても通常のフォルダ移動へ落ちる形だった。あわせて、少しのスワイプ判定の印（listGuardMoved）が立ったまま残ると、以後のパスの押下が全て止まる形だった。取得中（remoteBrowseBusy）の間も押下を受け付けなかった。
+- 変更内容（リモートのパス）: 仮フォルダのパスからリモートの場所が分かる場合は、browseKind の値によらずその場所へ戻る形にした。接続先名は最上位へ、途中のフォルダはそこへ戻る。スワイプ判定の印は押下を止めた時に消し、次の押下が効く形にした。取得中でも押下を受け付け、新しい取得として始める。リモート表示のたびに、パスの押下を受け付ける仕組み（LinkMovementMethod）と少しのスワイプ判定を取り付け直す形にした。
+- 原因（貼り付けバー）: 形の適用がタグの有無で一度きりになっていたため、タグだけ付いた状態では古い形（名前の表示と「貼り付け」「クリア」）のまま残る形だった。あわせて、テーマ適用（applyBrowseTheme、applyMaterialOverrides）が貼り付けバーの背景を単色で上書きし、上の細い青い線が消える形だった。
+- 変更内容（貼り付けバー）: タグによる一度きりの判定をやめ、同期のたびに形を確かめる形にした。子が3つの古い形なら名前の表示を外して2つのボタンに組み替え、子が2つなら左に✕と「キャンセル」、右に貼り付けの絵と「貼り付け」、濃い青緑の面と上の細い青い線を毎回そろえる。幅は画面いっぱいにし、前面へ出す。テーマ適用の後にも同期し直す。ホームでも常に出し、ホームでは「貼り付け」を薄くして押せない形、「キャンセル」は押せる形のまま。フォルダの中では「貼り付け」を明るく押せる形にした。
+- 原因（0Bのファイル）: smbReadChunk が読み取り応答の状態を、状態の置き場（8バイト目）ではなく4バイト目から読んでいた。そのため読み取りの終わり（0xC0000011）を終わりとして扱えず、失敗として投げていた。0Bのファイルは最初の読み取りで終わりになるため、貼り付け（取得とリモート内コピー）と圧縮のどちらも失敗していた。
+- 変更内容（0Bのファイル）: smbReadChunk が状態を8バイト目から読む形にした。読み取りの終わりは空の結果として返し、0Bのファイルも貼り付けと圧縮ができる。ダウンロード側（smbDownloadLoop）は従来通り8バイト目を読んでいることを確かめた。
+- 原因（ZIPの選択肢）: 「展開しますか」の文言は完成品の中に無かったが、openFile を通る入口（履歴、選択「その他」のアプリで開く、長押しメニュー、取得後の表示）ではZIPでも通常のファイルとして開く形が残っていた。
+- 変更内容（ZIPの選択肢）: openFile の冒頭でZIPを判定し、3つの選択肢（「ここに解凍する」「（ZIPの名前）/へ解凍する」「次の場所に解凍する…」）を出す形にした。一覧を押す入口、選択「その他」の「ZIPを展開」、長押しメニュー、リモートのZIPを押す入口、検索結果のZIPは従来通り同じ選択肢を出す。ローカルとリモートの両方で古い面は出ない。
+- 差分の詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、applyBrowseTheme と applyMaterialOverrides の貼り付けバー色付けの後、openFile の冒頭、remotePanelShow のパス表示の後、smbReadChunk の状態読み取り位置、bcSpanOpen の冒頭、pasteBarSync の親への移動後と形の確定部分。再展開した v143.2 と v143.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、再展開した v143.2 の同じ2ファイルに実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 348,136 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143.1 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。完成品の中に「v143.2」と解凍の選択肢の文言があり、「展開しますか」と「他のアプリで開く」の文言が無いことを確かめた。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v143.2.apk（246,040 bytes、SHA-256 8eb34d32197ac743b5b754d1260388cdb00296674fa5a1b632b720cbd02f7ca7）。上限 5MB 内。上書き元は v143.1。不具合時は v143.1 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。リモートで深いフォルダを開き、パスの接続先名を押すと最上位へ戻るか。途中のフォルダを押すとそこへ戻るか。コピーや切り取りをした後ホームへ戻っても貼り付けバーが出るか。貼り付けバーの見た目が濃い青緑の面、上の細い青い線、左に✕と「キャンセル」、右に貼り付けの絵と「貼り付け」になっているか。ホームでは「貼り付け」が薄く押せず、「キャンセル」は押せるか。フォルダの中では「貼り付け」が明るく押せて貼り付けできるか。0Bのファイルを貼り付けできるか。0Bのファイルを圧縮できるか。ローカルのZIPを押すと3つの選択肢が出るか。リモートのZIPを押すと3つの選択肢が出るか。履歴や「その他」からZIPを開いても3つの選択肢が出るか。設定画面のバージョン行が「v143.2」になっているか。
+- 実行回数カウンタ: 323 / 512。容量は約246KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行323分）: 送信前にリモート head が同期記録の最新 6b111317277b163b953376bac02a743080f5441f と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 7e8cfd17ad1570c01c9f52c0beaf9b90dabb908a。同期記録は287件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v143.3（run 324、2026-12-13）
+
+- 版の扱い: 修正のみのため小数を付けて v143.3。設定画面のバージョン行（POLISH_VERSION）を「v143.3」に更新した。実機確認済は v143.2 へ前進した。
+- 原因（「その他」の文字）: 選択時の「その他」メニュー（showSelectionMore）は面と文字の色を darkMode だけで決めていた。音楽モードでは面が暗くなっても文字が明るい表示用の黒い色のままになる形だった。
+- 変更内容（「その他」の文字）: 面と文字の色の判定を darkMode だけから isDarkUi()（暗い表示または音楽モード）に変えた。暗い表示と音楽モードでは面は #1F1F1F、文字は #EEEEEE で、通常の一覧メニューと同じ色になる。明るい表示は従来通り面が白、文字が #212121。
+- 原因（リモートのZIP展開）: remoteMoreAction に「ZIPを展開」（動作11）の分岐が無く、該当しない動作として「リモートではできません」になっていた。
+- 変更内容（リモートのZIP展開）: remoteMoreAction に動作11の分岐を追加した。選択した項目の仮フォルダから正確なリモートパスを取り、zipRemotePathTap でZIPを押した時と同じ3つの選択肢（「ここに解凍する」「（ZIPの名前）/へ解凍する」「次の場所に解凍する…」）を出す。検索結果のZIPでも正確なパスで動く。ローカルの「ZIPを展開」は従来通り extractZip から同じ3つの選択肢を出す。
+- 原因（貼り付けバーのホーム表示）: 貼り付けバーの表示・非表示は updatePasteBar だけが切り替えており、pasteBarSync は形と押せる・押せないだけをそろえていた。表示状態がずれた経路では、ホームへ戻っても出ないままになる形だった。
+- 変更内容（貼り付けバーのホーム表示）: pasteBarSync のたびに、コピー・切り取り中（clipboardFiles が空でない）なら表示し、空なら隠す形にした。あわせて不透明度と縦位置を元の値に戻し、配置のやり直しをかける。ホームでは「貼り付け」を薄くして押せない形、「キャンセル」は押せる形のまま。フォルダの中では「貼り付け」が明るく押せる。
+- 変更内容（貼り付けバーの大きさ）: 選択時の下のバー（equalizeSelectionBar）に合わせ、ボタンの最小の高さを60dpから54dp、文字の大きさを14spから13spにした。ボタンの余白は上下2dp、バーの余白は左右12dp・上下2dpで、選択時の下のバーと同じ形にした。
+- 差分の詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、showSelectionMore の面と文字の色判定、remoteMoreAction の動作11の分岐、pasteBarSync の大きさと表示状態。再展開した v143.3 と v143.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、再展開した v143.3 の同じ2ファイルに実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 348,352 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143.2 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v143.3.apk（246,040 bytes、SHA-256 3cf25cc5f73682cbef0284e5dee954f63dfbf22cca43f2b85328e471347237b4）。上限 5MB 内。上書き元は v143.2。不具合時は v143.2 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。暗い表示と音楽モードで選択時の「その他」の文字が読めるか。明るい表示でも読めるか。リモートでZIPを選んで「その他」→「ZIPを展開」で3つの選択肢が出て解凍できるか。ローカルでも同じか。コピーや切り取りの後にホームへ戻っても貼り付けバーが出るか。ホームでは「貼り付け」が薄く押せず、「キャンセル」は押せるか。フォルダの中では「貼り付け」が明るく押せて貼り付けできるか。貼り付けバーの高さと文字の大きさが選択時の下のバーとそろっているか。設定画面のバージョン行が「v143.3」になっているか。
+- 実行回数カウンタ: 324 / 512。容量は約246KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行324分）: 送信前にリモート head が同期記録の最新 7e8cfd17ad1570c01c9f52c0beaf9b90dabb908a と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 09d8ea4f520c8a0fe6dabab7f1e36097299e3700。同期記録は288件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v143.4（run 325、2026-12-13）
+
+- 版の扱い: 修正のみのため小数を付けて v143.4。設定画面のバージョン行（POLISH_VERSION）を「v143.4」に更新した。実機確認済は v143.3 へ前進した。
+- 原因（リモート接続一覧で貼り付けバーが出ない）: 接続先一覧の面（remotePanel）は画面全体を覆う形で rootFrame へ後から追加され、通常の列の中にある貼り付けバーを覆っていた。あわせて接続先一覧を表示する経路では pasteBarSync が呼ばれていなかった。
+- 変更内容（リモート接続一覧の貼り付けバー）: 接続先一覧（browseKind 4）の間は、貼り付けバーを rootFrame の下端へ移して前面に出す形にした。その場所では「貼り付け」を薄くして押せない形、「キャンセル」は押せる形にする。接続先一覧の表示完了時と、接続先一覧の面を閉じた時に pasteBarSync を呼び、接続先を開いた後やホームへ戻った後は通常の列へ戻って従来通り押せる。
+- 変更内容（入る時のアニメーション）: 貼り付けバーが隠れた状態から出る時と、親が変わって新たに出る時に、選択時の下のバー（animateSelectionEntry）と同じ動きを付けた。下へ8dpずらして不透明度0.5から始め、200msの減速で元の位置と不透明度1へ入る。すでに出ている間の同期では動きをやり直さず、コピーをやめた時は動きを止めて隠す。出た後に重なって残らない。
+- 差分の詳細: 変更ファイルは MainActivity.smali のみ。新規クラスは作っていない。構築コードには触れていない。差し込み先は POLISH_VERSION、pasteBarSync の親の決定と配置の形（接続先一覧では FrameLayout の下端、それ以外は従来の列）、表示状態と入る時のアニメーション、押せる・押せないの判定（接続先一覧でも押せない形）、remoteConnShow の末尾と remotePanelHide の末尾の pasteBarSync 呼び出し。再展開した v143.4 と v143.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、再展開した v143.4 の同じ2ファイルに実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 348,600 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143.3 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v143.4.apk（246,040 bytes、SHA-256 be4d9e666b638ee129132a44cd5019421591f0d47b4a5590c99d2f586fbdf565）。上限 5MB 内。上書き元は v143.3。不具合時は v143.3 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。コピーや切り取りをした後リモート接続一覧へ行っても貼り付けバーが出るか。接続先一覧では「貼り付け」が薄く押せず、「キャンセル」は押せるか。接続先を開いた後は「貼り付け」が明るく押せて貼り付けできるか。コピーや切り取りをした時に貼り付けバーが下から入る動きをするか。ホームやフォルダへ戻った時に貼り付けバーが重なって残らないか。設定画面のバージョン行が「v143.4」になっているか。
+- 実行回数カウンタ: 325 / 512。容量は約246KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行325分）: 送信前にリモート head が同期記録の最新 09d8ea4f520c8a0fe6dabab7f1e36097299e3700 と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 74aecd3cfc2db7882e6ad2cedbf2a4634b03c00d。同期記録は289件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v144（run 326、2026-12-13）
+
+- 版の扱い: 新機能のため整数を上げて v144。設定画面のバージョン行（POLISH_VERSION）を「v144」に更新した。実機確認済は v143.4 へ前進した。
+- 変更内容（Materialデザインの洗練）: Materialデザインの時だけ、角丸に加えて形・余白・状態表現をそろえる形にした。色は現在のデザインと同じ決まりのまま変えていない。現在のデザインへ戻すと、押した時の反応、影、文字の大きさと余白は元の形へ戻る。
+- 面の階層: 上のバーに浅い影を付け、サイドパネルとダイアログと下のバーと貼り付けバーに深さに応じた影を付けた。選択時の下のバーは上の角を丸くし、貼り付けバーは従来の濃い青緑の面と上の細い青い線のまま影と押した時の反応を付けた。メニューは影を浅くし、内側の余白をそろえた。
+- 状態表現: ホームの項目、サイドパネルの行（丸い形の反応）、リモート接続先の行、再生バーの項目、検索行、上のバーのボタン、下のバーと貼り付けバーのボタン、メニューの項目、ダイアログの中の押せる行とボタンに、押した時の波紋の反応を付けた。一覧とグリッドとアプリ一覧は押した行に波紋が出る形にし、選択された行とグリッドの項目は内側に寄せた丸い面で示す形にした。暗い表示と音楽モードでは明るい波紋、明るい表示では暗い波紋で、どちらでも見える濃さにした。
+- 余白と文字の階層: ダイアログの題を24spの中太、本文を14spで行間を広げ、題と本文の左右の余白を24dpにそろえた。ダイアログのボタンは高さ48dp以上、文字14spの中太にした。メニューの項目は高さ48dp以上、左右16dp・上下12dpの余白、文字14spの中太にした。上の題は20sp、検索欄は文字16spで左右16dp・上下10dpの余白にした。上のバーのボタンと検索の切り替え項目は48dp以上の押せる大きさにした。パスの区切り線は薄くし、パスと補助の文字に字間を付けた。
+- 差分の詳細: 変更ファイルは MainActivity.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali の3件。新規クラスは作っていない。構築コードには触れていない。MainActivity に materialStateColor、materialRipple、materialRefineTree、materialRowBg、materialBar、materialListSelector、materialMenu、materialDialogButton、materialDialog、materialRefine の10メソッドを追加した。差し込み先は POLISH_VERSION、applyMaterialOverrides の入口と末尾（暗い表示と音楽モードでも洗練を適用し、現在のデザインでは元の形へ戻す）、applyDesignLive の末尾、applyDialogShape の末尾、showOverflowPopup と showSelectionMore の表示直前、pasteBarSync の末尾、refreshDrawer の末尾、FileAdapter と ImageGridAdapter の行と項目の背景設定の直後。再展開した v144 と v143.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記3ファイルのみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の3ファイルと再展開した v144 の同じ3ファイルに実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 351,684 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v143.4 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開形に「v144」の版の行があることを確かめた。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v144.apk（246,040 bytes、SHA-256 2245557aa13c90fcb49cc1e27521a566718c00b4b095d039e8359e87f93f5dca）。上限 5MB 内。上書き元は v143.4。不具合時は v143.4 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。設定の「デザイン」を Material にすると、ホームの項目とサイドパネルの行を押した時に波紋の反応が出るか。一覧の行を押した時と選択した時に、丸い面と波紋で状態が分かるか。グリッドでも同じか。右上のメニューと選択時の「その他」の項目の余白と文字がそろい、押した時に反応が出るか。設定などのダイアログで題と本文とボタンの大きさと余白がそろっているか。選択時の下のバーと貼り付けバーの上の角、影、ボタンの反応がそろっているか。明るい表示、暗い表示、音楽モードの全部で文字が読めるか。「デザイン」を現在の形へ戻すと、波紋と影と文字の大きさが元の形へ戻るか。設定画面のバージョン行が「v144」になっているか。
+- 実行回数カウンタ: 326 / 512。容量は約246KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行326分）: 送信前にリモート head が同期記録の最新 74aecd3cfc2db7882e6ad2cedbf2a4634b03c00d と一致することを確認した。記録ファイルは上書きせず、変更したソース3件（MainActivity.smali、MainActivity$FileAdapter.smali、MainActivity$ImageGridAdapter.smali）だけを送信した。新 head は adb291bf7c530a5fc9ba1db9b61cc4bc3ade4257。同期記録は290件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v144.1（run 327、2026-12-13）
+
+- 版の扱い: 修正のみのため小数点で v144.1。設定画面のバージョン行（POLISH_VERSION）を「v144.1」に更新した。実機確認済は v144 へ前進した。
+- 原因: Materialデザインの洗練で題の上の余白とボタンの上下余白が増え、設定行の上下余白も大きいままだったため、内容の高さが画面を超えた。設定の中身は ScrollView に入っていたが、ダイアログの窓の高さに上限がなく、ScrollView が縮まずに最終行とボタンが画面の外へ押し出される形になっていた。同じ形のダイアログ（中身が ScrollView のもの）でも同じ伸び方をする。
+- 変更内容: Materialデザインの時だけ、ダイアログ表示後に行の余白を左右20dp・上下8dp、最小の高さ48dpにそろえ、題の上の余白を16dp、ボタンの上下余白を4dpにした。窓の高さが画面の86%を超える場合は窓の高さを画面の86%に収め、中身の ScrollView の高さを窓から題とボタンの分を引いた高さに制限してスクロールできる形にした。波紋、影、角丸、文字の階層は残した。現在のデザインでは何も変えていない。
+- 差分の詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。MainActivity に materialDialogRows と materialDialogFit の2メソッドを追加し、materialDialog の末尾から呼ぶ形にした。あわせて materialDialog の題の上の余白と materialDialogButton のボタンの上下余白を小さくした。再展開した v144.1 と v144 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と再展開した v144.1 の同じファイルに実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 352,456 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開形に「v144.1」の版の行があることを確かめた。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v144.1.apk（250,136 bytes、SHA-256 2b08170d76ff505ddb478ff35ad60d1dd951f72bb9c5699d2f29557d1e6c5474）。上限 5MB 内。上書き元は v144。不具合時は v144 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。Materialデザインで設定を開くと、面が画面に収まり、「閉じる」ボタンが見えるか。設定の中身をスクロールして最後のバージョン行まで読めるか。設定の行の高さと余白が通常の形にそろっているか。拡張機能や DAP機能など他のダイアログでも面が画面に収まるか。現在のデザインへ戻すと元の形のままか。設定画面のバージョン行が「v144.1」になっているか。
+- 実行回数カウンタ: 327 / 512。容量は約250KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行327分）: 送信前にリモート head が同期記録の最新 adb291bf7c530a5fc9ba1db9b61cc4bc3ade4257 と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 51d3662cbd04ac4af8f7b9823ee93cf75e4cefff。同期記録は291件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v144.2（run 328、2026-12-13）
+
+- 版の扱い: 修正のみのため小数点で v144.2。設定画面のバージョン行（POLISH_VERSION）を「v144.2」に更新した。実機確認済は v144.1 へ前進した。
+- 原因: 窓の高さを画面の86%に固定する形だったため、中身がそれより短くても面が大きく残り、下に空いた場所ができた。あわせて ScrollView の fillViewport が中身を引き伸ばし、最終行と「閉じる」ボタンが見える位置に収まらなかった。行の最小の高さ48dpと上下余白8dp、題24sp、ボタンの最小の高さ48dpの合計も大きく、設定の全行がスクロールなしでは収まらなかった。
+- 変更内容: Materialデザインの時だけ、ダイアログの中身（ScrollView の子）の高さを測り、ScrollView の高さを中身の高さと、画面の86%から題とボタンの分（110dp）を引いた上限の小さい方にそろえた。fillViewport は切った。窓の高さは中身に合わせる形（WRAP_CONTENT）に戻し、上下に余白が残る通常のダイアログの大きさにした。収まらない時は上限で止めてスクロールできる。設定の行は最小の高さ40dp、上下余白4dpに詰め、題は22spで上の余白12dp・下4dp、ボタンは最小の高さ44dpで上下余白2dpにした。波紋、影、角丸、文字の階層は残した。同じ処理は中身が ScrollView の全ダイアログに効く。現在のデザインでは何も変えていない。
+- 差分の詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit を中身の高さに合わせる形に書き換え、materialDialogRows の行の余白と最小の高さ、materialDialog の題の大きさと余白、materialDialogButton のボタンの最小の高さと余白を小さくした。再展開した v144.2 と v144.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と再展開した v144.2 の同じファイルに実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 352,500 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.1 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開形に「v144.2」の版の行があることを確かめた。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v144.2.apk（250,136 bytes、SHA-256 b8e5c3361a7a98908ea1fc7cbca7c9c32919f4e2fb1d797c8a5f3576fb997930）。上限 5MB 内。上書き元は v144.1。不具合時は v144.1 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。Materialデザインで設定を開くと、面が通常のダイアログの大きさで上下に余白が残るか。下の空いた場所が無く、「閉じる」ボタンが見えるか。設定の行が詰まり、できるだけスクロールなしで最後のバージョン行まで見えるか。拡張機能や DAP機能など他のダイアログでも同じ大きさになるか。現在のデザインへ戻すと元の形のままか。設定画面のバージョン行が「v144.2」になっているか。
+- 実行回数カウンタ: 328 / 512。容量は約250KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行328分）: 送信前にリモート head が同期記録の最新 51d3662cbd04ac4af8f7b9823ee93cf75e4cefff と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 34855d66c23ff8044cc266f55b16e4e9d92d1a5f。同期記録は292件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v144.3（run 329、2026-12-13）
+
+- 版の扱い: 修正のみのため小数点で v144.3。設定画面のバージョン行（POLISH_VERSION）を「v144.3」に更新した。実機確認済は v144.2 へ前進した。
+- 変更内容: Materialデザインの時だけ、ダイアログの窓を下に寄せる形にした。窓の重力（gravity）を下端・左右中央（0x51）にし、縦位置（y）と縦の余白（verticalMargin）を0にしたため、下の余白は完全になくなる。あわせて中身（ScrollView）の高さの上限を、画面の高さの86%から題とボタンの分（110dp）を引いた形から、画面の高さから題とボタンの分と上の小さな余白の分（合わせて142dp）を引いた形に変えたため、中身が多い設定の面では上の余白も小さくなる。中身は最後のバージョン行までスクロールで読める形を残した。同じ処理は applyDialogShape を通る全ダイアログに効くため、拡張機能や DAP機能など同じ形の面も置き方がそろう。波紋、影、角丸、文字の階層は残した。現在のデザインでは何も変えていない。
+- 差分の詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの上限の計算と、窓の重力・縦位置・縦の余白の設定だけを変えた。再展開した v144.3 と v144.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と再展開した v144.3 の同じファイルに実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 352,620 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.2 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開形に「v144.3」の版の行があることを確かめた。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v144.3.apk（250,136 bytes、SHA-256 4f02313830eab83e54bcdceace9199e1235ec521e23ee6db6c83236fe0ff347f）。上限 5MB 内。上書き元は v144.2。不具合時は v144.2 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。Materialデザインで設定を開くと、面が下に寄り、下の余白が完全になくなっているか。上の余白が小さいか。設定の中身をスクロールして最後のバージョン行まで読めるか。「閉じる」ボタンが見えるか。拡張機能や DAP機能など他のダイアログでも同じ置き方になるか。現在のデザインへ戻すと元の形のままか。設定画面のバージョン行が「v144.3」になっているか。
+- 実行回数カウンタ: 329 / 512。容量は約250KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行329分）: 送信前にリモート head が同期記録の最新 34855d66c23ff8044cc266f55b16e4e9d92d1a5f と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 01f00930fd25edeced16b6432f69baace8686b0a。同期記録は293件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v144.4（run 330、2026-12-13）
+
+- 版の扱い: 修正のみのため小数点で v144.4。設定画面のバージョン行（POLISH_VERSION）を「v144.4」に更新した。実機確認済は v144.3 へ前進した。
+- 原因: Materialデザインの時だけダイアログの窓を下端へ寄せ、中身（ScrollView）の高さの上限を画面全体の高さから固定の142dpを引いた値にしていた。題の部分とボタンの部分の実際の高さは文字の大きさで変わるため、固定の差し引きでは足りず、窓全体が表示できる高さを超えて「閉じる」ボタンが下へ押し出されていた。あわせて下端寄せのため、面の置き方と上下の余白が現行のデザイン（中央置き）と違っていた。
+- 変更内容: Materialデザインの時だけ、ダイアログの窓の置き方を現行のデザインと同じ中央置き（gravity 0x11）に戻し、縦横の位置と余白（x、y、horizontalMargin、verticalMargin）を0にそろえた。左右の幅は従来の窓の幅のまま変えていない。中身の高さの上限は、画面全体の高さではなく表示できる範囲（getWindowVisibleDisplayFrame）の高さから、題の部分（topPanel）とボタンの部分（buttonPanel）を実際に測った高さ、窓の装飾の上下の余白、上下の余白の分18dpを引いた値にした。これにより「閉じる」ボタンは常に見える位置に収まり、中身は最後のバージョン行までスクロールで読める。同じ処理は中身が ScrollView の全ダイアログに効くため、設定以外のダイアログでも同じ原因の形が直る。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+- 差分の詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の中身の高さの上限の計算と、窓の重力・位置・余白の設定だけを変えた。再展開した v144.4 と v144.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、再展開した v144.4 の MainActivity.smali に実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 353,024 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.3 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開形に「v144.4」の版の行があることを確かめた。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v144.4.apk（250,136 bytes、SHA-256 4db86bb1b19ef0b2d36e05238df7804123c3c4a914fa3b3c55cd80379b29db6c）。上限 5MB 内。上書き元は v144.3。不具合時は v144.3 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。Materialデザインで設定を開くと、上の余白、下の余白、左右の余白と面の置き方が現行のデザインと一緒か。明るい表示と暗い表示の両方で同じか。「閉じる」ボタンが常に見えるか。設定の中身をスクロールして最後のバージョン行まで読めるか。拡張機能や DAP機能など他のダイアログでも「閉じる」ボタンが見え、余白が現行のデザインと一緒か。現行のデザインへ戻すと元の形のままか。設定画面のバージョン行が「v144.4」になっているか。
+- 実行回数カウンタ: 330 / 512。容量は約250KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行330分）: 送信前にリモート head が同期記録の最新 01f00930fd25edeced16b6432f69baace8686b0a と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 083cfc51cfe368b92acb3104b63ce3e9b18aed8c。同期記録は294件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v144.5（run 331、2026-12-13）
+
+- 版の扱い: 修正のみのため小数点で v144.5。設定画面のバージョン行（POLISH_VERSION）を「v144.5」に更新した。実機確認済は v144.4 へ前進した。
+- 原因: Materialデザインのダイアログボタンには、波紋の前景と輪郭による切り抜き（setClipToOutline）が付いていた。ダイアログボタンの背景は輪郭を持たない形のため、ボタン全体が切り抜かれて文字が見えなくなっていた。ボタンの場所自体は残るため、下に空いた場所のように見えていた。高さの計算を直しても直らなかったのはこのため。
+- 変更内容: Materialデザインの時だけ、ダイアログボタン（materialDialogButton）で切り抜きを外し、波紋の前景を外してテーマ側の反応に戻した。文字のあるボタンは表示状態を明示し、文字色も明示した（明るい表示は従来の青緑 -0xff7685、暗い表示と音楽モードは -0x111112）。文字の無いボタンは表示しない形を守った。同じ処理は全ダイアログのボタンに効くため、設定以外のダイアログでも同じ原因の形が直る。あわせて materialDialogFit の上下の余白の分を18dpから6dpにし、上の余白を少し小さくした。余白の置き方は現行のデザインと同じ中央置きのまま。中身は最後のバージョン行までスクロールで読める。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+- 差分の詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogButton のボタンの見え方の設定と、materialDialogFit の余白の分の値だけを変えた。再展開した v144.5 と v144.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、再展開した v144.5 の MainActivity.smali に実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 353,124 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.4 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開形に「v144.5」の版の行があることを確かめた。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v144.5.apk（250,136 bytes、SHA-256 a0fa0c0729a38fcba993923f2d786ae3003d8572eecd72d300442baf90dcd86a）。上限 5MB 内。上書き元は v144.4。不具合時は v144.4 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。Materialデザインで設定を開くと「閉じる」ボタンが見えるか。下の空いた場所が無くなっているか。上の余白が少し小さくなっているか。明るい表示と暗い表示の両方で「閉じる」が読めるか。設定の中身をスクロールして最後のバージョン行まで読めるか。拡張機能や DAP機能など他のダイアログでもボタンが見えるか。現行のデザインへ戻すと元の形のままか。設定画面のバージョン行が「v144.5」になっているか。
+- 実行回数カウンタ: 331 / 512。容量は約250KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行331分）: 送信前にリモート head が同期記録の最新 083cfc51cfe368b92acb3104b63ce3e9b18aed8c と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 2a3f82a5fb9ac28190040596fcf3e561652df927。同期記録は295件目として追記した。記録ファイルの突き合わせは次回以降に行う。
+
+### v144.6（run 332、2026-12-13）
+
+- 版の扱い: 修正のみのため小数点で v144.6。設定画面のバージョン行（POLISH_VERSION）を「v144.6」に更新した。実機確認済は v144.5 へ前進した。
+- 原因: Materialデザインのダイアログの窓は中央置き（gravity 0x11）のため、表示できる範囲と窓の高さの差が上下に半分ずつ分かれ、上の余白が残っていた。中身の高さの上限を測った値で決める形（v144.4）とボタンの切り抜きの修正（v144.5）が入った後も、置き方自体は中央置きのままだった。
+- 変更内容: Materialデザインの時だけ、ダイアログの窓の重力を下端・左右中央（0x51）にし、縦位置と縦の余白は0のままにした。これにより下の余白は増えず、上の余白は中身の高さの上限で確保した分（6dp）だけになる。中身の高さの上限は表示できる範囲から題とボタンの部分を実際に測った高さと装飾の余白を引いた値のままのため、「閉じる」ボタンは常に見える位置に収まり、中身は最後のバージョン行までスクロールで読める。同じ処理は materialDialogFit を通る全ダイアログに効くため、設定以外のダイアログでも置き方がそろう。波紋、影、角丸、文字の階層は残した。現行のデザインでは何も変えていない。
+- 差分の詳細: 変更ファイルは MainActivity.smali の1件。新規クラスは作っていない。構築コードには触れていない。materialDialogFit の窓の重力の値だけを変えた。再展開した v144.6 と v144.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。パスワード自体は画面と記録に出していない。
+- 渡す前の確認: tools/check_smali.py を編集後の MainActivity.smali と MainActivity$ExtDeleteListener.smali、再展開した v144.6 の MainActivity.smali に実行し、いずれも指摘0件だった。クラス検証用の実行環境は本実行では使えなかったため、実機での起動確認が最終確認になる。
+- 静的検証: apktool ビルド成功（classes.dex 353,124 bytes）。apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v144.5 の上に上書きインストールできる。badging は package jp.melodyfiles.app / versionName 3.2 / minSdk 26 / targetSdk 34。zipalign 検証 OK、zip整合 OK。再展開形に「v144.6」の版の行があることを確かめた。実機での起動と表示、操作は未確認。
+- ビルド: MelodyFiles_3.2_polish-v144.6.apk（250,136 bytes、SHA-256 aad83f5a5431884da8747bef261bc31477601651ac5d20bdca93e3b35712d89b）。上限 5MB 内。上書き元は v144.5。不具合時は v144.5 が正常版（実機確認済）。
+- 実機確認ポイント: アプリが起動するか。Materialデザインで設定を開くと上の余白が小さくなっているか。下の余白が増えていないか。「閉じる」ボタンが常に見えるか。設定の中身をスクロールして最後のバージョン行まで読めるか。拡張機能や DAP機能など他のダイアログでも同じ置き方になるか。現行のデザインへ戻すと元の形のままか。設定画面のバージョン行が「v144.6」になっているか。
+- 実行回数カウンタ: 332 / 512。容量は約250KB、上限 5MB 内。キューの最新状態は GOAL.md 側で管理する。
+- GitHub スナップショット追記（実行332分）: 送信前にリモート head が同期記録の最新 2a3f82a5fb9ac28190040596fcf3e561652df927 と一致することを確認した。記録ファイルは上書きせず、変更したソース1件（MainActivity.smali）だけを送信した。新 head は 80adee7b462fac7203bbfc3e6f84c72459eee6fe。同期記録は296件目として追記した。記録ファイルの突き合わせは次回以降に行う。
