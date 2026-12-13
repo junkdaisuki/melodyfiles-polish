@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.34"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.35"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -46378,11 +46378,19 @@
     :cond_3
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->adjustHomeLandscape()V
 
-    const/4 v0, 0x0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+    const/4 v1, 0x0
 
-    if-eqz v2, :cond_4
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
+    if-nez v2, :cond_5
+
+    const/4 v1, -0x1
+
+    if-ne v0, v1, :cond_4
+
+    :cond_5
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
 
@@ -73386,6 +73394,10 @@
 
     if-ne v0, v1, :cond_8
 
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
 
     return-void
@@ -73430,6 +73442,10 @@
     return-void
 
     :cond_b
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
 
     return-void
@@ -73469,6 +73485,10 @@
 
     .line 1697
     :cond_e
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
 
     .line 1698
@@ -78225,6 +78245,10 @@
 
     if-ne v0, v1, :cond_0
 
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remotePanelHide()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
@@ -78253,13 +78277,13 @@
     return-void
 
     :cond_1
-    const/4 v0, -0x1
-
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
-
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remotePanelHide()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showHome()V
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingNavAnim:I
 
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->remoteShowDialog()V
 
