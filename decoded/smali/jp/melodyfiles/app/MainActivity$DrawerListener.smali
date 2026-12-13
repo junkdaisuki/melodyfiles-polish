@@ -106,6 +106,169 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
 
+    const/4 v1, -0x4
+
+    if-ne v0, v1, :cond_mf379_normal
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
+
+    move-result v0
+
+    if-nez v0, :cond_mf379_notdown
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->downX:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->downY:F
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf379_notdown
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_mf379_notmove
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    if-eqz v0, :cond_mf379_check
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf379_check
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
+
+    move-result v0
+
+    const/4 v3, 0x4
+
+    div-int/2addr v0, v3
+
+    int-to-float v0, v0
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->downX:F
+
+    sub-float v1, v1, v2
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v1
+
+    cmpg-float v3, v1, v0
+
+    if-gtz v3, :cond_mf379_moved
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v1
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->downY:F
+
+    sub-float v1, v1, v2
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v1
+
+    cmpg-float v3, v1, v0
+
+    if-lez v3, :cond_mf379_consume
+
+    :cond_mf379_moved
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
+
+    :cond_mf379_consume
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf379_notmove
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_mf379_cancel
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    if-eqz v0, :cond_mf379_focus
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf379_focus
+    invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->activity:Ljp/melodyfiles/app/MainActivity;
+
+    const-string v3, "input_method"
+
+    invoke-virtual {v2, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_mf379_done
+
+    check-cast v2, Landroid/view/inputmethod/InputMethodManager;
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v2, p1, v4}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
+
+    :cond_mf379_done
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf379_cancel
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf379_normal
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
     const/4 v1, -0x2
 
     if-ne v0, v1, :cond_2
