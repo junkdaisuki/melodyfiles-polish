@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.54"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.55"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -3093,6 +3093,13 @@
 
     const/16 v1, 0x14
 
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v3, :cond_mf381_margin
+
+    const/16 v1, 0x10
+
+    :cond_mf381_margin
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v1
@@ -23988,23 +23995,15 @@
 
     if-eqz v9, :cond_4
 
-    const/16 v1, 0x11
+    const/16 v1, 0x10
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v1
 
-    const/16 v2, 0x9
+    const/4 v2, 0x0
 
-    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v2
-
-    const/4 v3, 0x7
-
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v3
+    const/4 v3, 0x0
 
     const/16 v4, 0x10
 
@@ -24234,17 +24233,9 @@
 
     move-result v1
 
-    const/4 v3, 0x7
+    const/4 v3, 0x0
 
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v3
-
-    const/16 v4, 0x9
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
+    const/4 v4, 0x0
 
     :cond_3
     invoke-virtual {p1, v1, v3, v1, v4}, Landroid/widget/Button;->setPadding(IIII)V
@@ -24354,6 +24345,7 @@
 
     if-eqz v6, :cond_8
 
+    :goto_mf381_divider_parent
     invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v6
@@ -24363,6 +24355,20 @@
     if-eqz v8, :cond_8
 
     check-cast v6, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getOrientation()I
+
+    move-result v8
+
+    const/4 v10, 0x1
+
+    if-eq v8, v10, :cond_mf381_divider_found
+
+    move-object v2, v6
+
+    goto :goto_mf381_divider_parent
+
+    :cond_mf381_divider_found
 
     const-string v7, "materialButtonDivider"
 
@@ -24411,6 +24417,43 @@
     invoke-virtual {v6, v7, v8, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     :cond_7
+    const/4 v8, 0x0
+
+    invoke-virtual {v7, v8}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_mf381_divider_light
+
+    const v8, -0xb2b2b3
+
+    goto :goto_mf381_divider_color
+
+    :cond_mf381_divider_light
+    const v8, -0x1f1f20
+
+    :goto_mf381_divider_color
+    invoke-virtual {v7, v8}, Landroid/view/View;->setBackgroundColor(I)V
+
+    invoke-virtual {v7}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_mf381_divider_lp_done
+
+    const/4 v8, -0x1
+
+    iput v8, v9, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    const/4 v8, 0x1
+
+    iput v8, v9, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v7, v9}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_mf381_divider_lp_done
     invoke-virtual {v6}, Landroid/view/View;->getPaddingLeft()I
 
     move-result v8
@@ -36195,6 +36238,21 @@
 
     invoke-virtual {v13, v3, v2, v1, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v1, :cond_mf381_form_pad_done
+
+    const/16 v1, 0x10
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v13, v2, v2, v2, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    :cond_mf381_form_pad_done
     .line 198
     const-string v3, "\u540d\u524d"
 
@@ -36973,6 +37031,35 @@
 
     iput v6, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
+    iget-boolean v5, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v5, :cond_mf381_label_done
+
+    const/high16 v5, 0x41800000    # 16.0f
+
+    invoke-virtual {p2, v5}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/16 v5, 0x10
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    iput v5, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    iput v5, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    iput v5, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    const/16 v6, 0x8
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    iput v6, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    :cond_mf381_label_done
     .line 156
     invoke-virtual {p1, p2, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -37110,6 +37197,36 @@
     invoke-direct {v6, p0, v0, v1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
 
     invoke-virtual {p2, v6}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    const/high16 v0, 0x41800000    # 16.0f
+
+    invoke-virtual {p2, v0}, Landroid/widget/EditText;->setTextSize(F)V
+
+    const/16 v0, 0x2c
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    invoke-virtual {p2, v0}, Landroid/widget/EditText;->setHeight(I)V
+
+    invoke-virtual {p2, v0}, Landroid/widget/EditText;->setMinimumHeight(I)V
+
+    const/16 v0, 0x10
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p2, v0, v1, v0, v1}, Landroid/widget/EditText;->setPadding(IIII)V
+
+    const v0, 0x800013
+
+    invoke-virtual {p2, v0}, Landroid/widget/EditText;->setGravity(I)V
+
+    invoke-virtual {p2, v1}, Landroid/widget/EditText;->setIncludeFontPadding(Z)V
 
     :cond_mf379_done
     .line 174
