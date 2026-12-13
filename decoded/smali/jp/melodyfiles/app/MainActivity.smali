@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.30"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.31"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24472,13 +24472,18 @@
 
     move-result-object v1
 
+    const/4 v2, 0x0
+
+    invoke-virtual {p1, v1, v2}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;I)V
+
     goto :goto_1
 
     :cond_4
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
-    :goto_1
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
+
+    :goto_1
 
     const/4 v1, 0x1
 
