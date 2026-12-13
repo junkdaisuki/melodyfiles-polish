@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v136.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -28175,6 +28175,17 @@
 .method private remoteBrowseShow()V
     .locals 12
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_prev_dialog_done
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
+
+    :cond_prev_dialog_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseError:Ljava/lang/String;
 
     if-nez v0, :cond_0
@@ -28533,6 +28544,8 @@
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object v0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
 
     .line 228
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteStyle(Landroid/app/AlertDialog;)V
@@ -29284,6 +29297,22 @@
     const-string v5, "\u53d6\u5f97\u3057\u3066\u3044\u307e\u3059\u2026 0%"
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_dl_text_light
+
+    const/4 v5, -0x1
+
+    goto :cond_dl_text_done
+
+    :cond_dl_text_light
+    const v5, -0x1000000
+
+    :cond_dl_text_done
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 74
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlText:Landroid/widget/TextView;
@@ -31085,13 +31114,13 @@
 
     invoke-virtual {v9, v13}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/16 v13, 0x10
+    const/16 v13, 0xa
 
     invoke-direct {p0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v13
 
-    const/16 v14, 0xc
+    const/4 v14, 0x6
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31181,7 +31210,7 @@
 
     new-instance v14, Landroid/widget/FrameLayout$LayoutParams;
 
-    const/16 v13, 0x1a
+    const/16 v13, 0x12
 
     invoke-direct {p0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31207,7 +31236,7 @@
 
     invoke-direct {v13, v14, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/16 v14, 0x3c
+    const/16 v14, 0x28
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31215,7 +31244,7 @@
 
     iput v14, v13, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    const/16 v14, 0x34
+    const/16 v14, 0x22
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31233,7 +31262,7 @@
 
     invoke-virtual {v10, v13}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const/16 v13, 0xe
+    const/16 v13, 0xc
 
     invoke-direct {p0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31346,13 +31375,13 @@
 
     invoke-virtual {v9, v13}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/16 v13, 0x10
+    const/16 v13, 0xa
 
     invoke-direct {p0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v13
 
-    const/16 v14, 0xe
+    const/4 v14, 0x6
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31386,7 +31415,7 @@
 
     invoke-virtual {v13, v14}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/16 v14, 0x3c
+    const/16 v14, 0x28
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31408,7 +31437,7 @@
 
     move-result-object v13
 
-    const/16 v14, 0xe
+    const/16 v14, 0xc
 
     invoke-direct {p0, v14}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -31425,6 +31454,16 @@
     sget-object v14, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v13, v14}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    const/16 v14, 0xc
+
+    const/16 v10, 0x11
+
+    const/4 v11, 0x1
+
+    const/4 v12, 0x2
+
+    invoke-virtual {v13, v14, v10, v11, v12}, Landroid/widget/TextView;->setAutoSizeTextTypeUniformWithConfiguration(IIII)V
 
     new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -32343,7 +32382,29 @@
 .end method
 
 .method private remoteStyle(Landroid/app/AlertDialog;)V
-    .locals 1
+    .locals 2
+
+    :try_start_anim
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_anim_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :cond_anim_done
+    :try_end_anim
+    .catchall {:try_start_anim .. :try_end_anim} :catchall_anim
+
+    goto :goto_anim_done
+
+    :catchall_anim
+    move-exception v0
+
+    :goto_anim_done
 
     .line 56
     :try_start_0
@@ -42404,6 +42465,13 @@
 
     const-wide/16 v10, 0x21
 
+    iget-object v3, v1, Ljp/melodyfiles/app/MainActivity;->remoteDlOut:Ljava/io/File;
+
+    if-eqz v3, :cond_create_opts_done
+
+    const-wide/16 v10, 0x60
+
+    :cond_create_opts_done
     invoke-static {v2, v5, v10, v11}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
 
     .line 679
@@ -62375,6 +62443,14 @@
 
     .line 95
     :cond_0
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlGen:I
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteCopyQueue:Ljava/lang/String;
+
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlAbort:Z
