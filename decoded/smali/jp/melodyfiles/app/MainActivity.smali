@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.51"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.52"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24149,6 +24149,19 @@
 
     invoke-direct {p0, p1, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
+    if-eqz v0, :cond_mf378_guard_done
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v2, -0x3
+
+    const/4 v3, 0x0
+
+    invoke-direct {v1, p0, v2, v3}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    :cond_mf378_guard_done
     if-eqz v0, :cond_1
 
     const/4 v1, 0x0
@@ -37664,6 +37677,16 @@
     const v8, 0x800015
 
     invoke-virtual {v4, v8}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    const/16 v6, 0x10
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v4, v6, v7, v6, v7}, Landroid/view/View;->setPadding(IIII)V
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 

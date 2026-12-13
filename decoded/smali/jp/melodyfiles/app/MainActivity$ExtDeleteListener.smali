@@ -350,6 +350,26 @@
 
     check-cast v2, Landroid/view/View;
 
+    move-object v4, v2
+
+    invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v2
+
+    instance-of v3, v2, Landroid/app/AlertDialog;
+
+    if-nez v3, :cond_mf378_have_dialog
+
+    invoke-virtual {v4}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    instance-of v3, v2, Landroid/view/View;
+
+    if-eqz v3, :cond_mf372_dismissed
+
+    check-cast v2, Landroid/view/View;
+
     invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
     move-result-object v2
@@ -358,6 +378,7 @@
 
     if-eqz v3, :cond_mf372_dismissed
 
+    :cond_mf378_have_dialog
     check-cast v2, Landroid/app/AlertDialog;
 
     invoke-virtual {v2}, Landroid/app/AlertDialog;->dismiss()V
