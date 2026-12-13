@@ -69,8 +69,13 @@ def notes(ver, entries, rows, ordered):
         out.append(f'- 新規追加ファイル: {newfiles}')
     out.append('')
     out.append('## 検証・導入情報')
-    device = f.get('実機確認', '').strip()
-    out.append(f'- 実機確認: {conf}' + (f'。{device}' if device and '未確認' not in device else ''))
+    # Status label only; no device narrative.
+    label = conf.strip()
+    for known in ('報告あり（起動しない）', '報告あり', '確認あり', '未確認'):
+        if label.startswith(known):
+            label = known
+            break
+    out.append(f'- 実機確認: {label}。')
     overwrite = f.get('上書きインストール', '').strip()
     if overwrite:
         out.append(f'- アップデート方法: {overwrite}')
