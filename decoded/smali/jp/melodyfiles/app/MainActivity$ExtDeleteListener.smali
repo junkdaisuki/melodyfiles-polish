@@ -356,9 +356,39 @@
     :try_start_0
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
-    const/16 v1, 0x7b
+    const/16 v1, 0x84
 
     if-ne v0, v1, :cond_0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remotePropCompute(I)V
+
+    goto/16 :goto_0
+
+    :cond_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x85
+
+    if-ne v0, v1, :cond_1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remotePropApply(I)V
+
+    goto/16 :goto_0
+
+    :cond_1
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x7b
+
+    if-ne v0, v1, :cond_2
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -368,12 +398,12 @@
 
     goto :goto_0
 
-    :cond_0
+    :cond_2
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x7c
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_3
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -383,12 +413,12 @@
 
     goto :goto_0
 
-    :cond_1
+    :cond_3
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x78
 
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_4
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -398,12 +428,12 @@
 
     goto :goto_0
 
-    :cond_2
+    :cond_4
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x79
 
-    if-ne v0, v1, :cond_3
+    if-ne v0, v1, :cond_5
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -413,12 +443,12 @@
 
     goto :goto_0
 
-    :cond_3
+    :cond_5
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x63
 
-    if-ne v0, v1, :cond_4
+    if-ne v0, v1, :cond_6
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -426,12 +456,12 @@
 
     goto :goto_0
 
-    :cond_4
+    :cond_6
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x64
 
-    if-ne v0, v1, :cond_5
+    if-ne v0, v1, :cond_7
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -441,12 +471,12 @@
 
     goto :goto_0
 
-    :cond_5
+    :cond_7
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x66
 
-    if-ne v0, v1, :cond_6
+    if-ne v0, v1, :cond_8
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -456,12 +486,12 @@
 
     goto :goto_0
 
-    :cond_6
+    :cond_8
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x67
 
-    if-ne v0, v1, :cond_7
+    if-ne v0, v1, :cond_9
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -473,12 +503,12 @@
 
     goto :goto_0
 
-    :cond_7
+    :cond_9
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x65
 
-    if-ne v0, v1, :cond_8
+    if-ne v0, v1, :cond_a
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -490,7 +520,7 @@
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    :cond_8
+    :cond_a
     :goto_0
     return-void
 
