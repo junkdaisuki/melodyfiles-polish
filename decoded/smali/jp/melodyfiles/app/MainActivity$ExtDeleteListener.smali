@@ -60,6 +60,47 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
+    const/16 v1, 0x93
+
+    if-ne v0, v1, :zip_not_choice
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0, p2}, Ljp/melodyfiles/app/MainActivity;->zipChoiceAction(I)V
+
+    return-void
+
+    :zip_not_choice
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x94
+
+    if-ne v0, v1, :zip_not_pick
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0, p2}, Ljp/melodyfiles/app/MainActivity;->zipPickAction(I)V
+
+    return-void
+
+    :zip_not_pick
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x97
+
+    if-ne v0, v1, :zip_not_cancel
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->zipCancel(I)V
+
+    return-void
+
+    :zip_not_cancel
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
     const/16 v1, 0x8d
 
     if-ne v0, v1, :cond_0
@@ -429,6 +470,66 @@
     .locals 3
 
     :try_start_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x95
+
+    if-ne v0, v1, :zip_not_zipPickCompute
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->zipPickCompute(I)V
+
+    return-void
+
+    :zip_not_zipPickCompute
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x96
+
+    if-ne v0, v1, :zip_not_zipPickApply
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->zipPickApply(I)V
+
+    return-void
+
+    :zip_not_zipPickApply
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x98
+
+    if-ne v0, v1, :zip_not_zipExtractCompute
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->zipExtractCompute(I)V
+
+    return-void
+
+    :zip_not_zipExtractCompute
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x99
+
+    if-ne v0, v1, :zip_not_zipExtractApply
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->zipExtractApply(I)V
+
+    return-void
+
+    :zip_not_zipExtractApply
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x8f
