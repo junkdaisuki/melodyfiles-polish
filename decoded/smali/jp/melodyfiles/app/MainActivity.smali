@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -6651,11 +6651,7 @@
 
     move-result v4
 
-    mul-int/lit16 v3, v3, 0x56
-
-    div-int/lit8 v3, v3, 0x64
-
-    const/16 v9, 0x6e
+    const/16 v9, 0x8e
 
     invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -6681,9 +6677,23 @@
     invoke-virtual {v8}, Landroid/widget/ScrollView;->requestLayout()V
 
     :cond_fit_wrap
+    const/16 v3, 0x51
+
+    invoke-virtual {v0, v3}, Landroid/view/Window;->setGravity(I)V
+
     invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
 
     move-result-object v5
+
+    const/4 v3, 0x0
+
+    iput v3, v5, Landroid/view/WindowManager$LayoutParams;->y:I
+
+    int-to-float v3, v3
+
+    iput v3, v5, Landroid/view/WindowManager$LayoutParams;->verticalMargin:F
+
+    invoke-virtual {v0, v5}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
     iget v6, v5, Landroid/view/WindowManager$LayoutParams;->width:I
 
