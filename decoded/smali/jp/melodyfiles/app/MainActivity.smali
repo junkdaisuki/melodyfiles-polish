@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.20"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.21"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24741,7 +24741,7 @@
     :try_start_0
     if-eqz p1, :cond_1
 
-    const/16 v4, 0x14
+    const/16 v4, 0x8
 
     if-gt p2, v4, :cond_1
 
@@ -24801,7 +24801,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x20
+    const/16 v4, 0x24
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -43485,6 +43485,14 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
 
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    const/16 v3, 0x10
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
+
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, 0x0
@@ -43514,6 +43522,14 @@
     const/high16 v3, 0x41800000    # 16.0f
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    const/16 v3, 0x10
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
