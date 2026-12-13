@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.44"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v144.45"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24014,7 +24014,7 @@
 
     invoke-virtual {v0, v1, v2, v4, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const/16 v1, 0x28
+    const/16 v1, 0x2c
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24192,7 +24192,7 @@
 
     if-eqz v0, :cond_2
 
-    const/16 v1, 0x28
+    const/16 v1, 0x2c
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24280,7 +24280,7 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
 
-    const/16 v1, 0x28
+    const/16 v1, 0x2c
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24294,7 +24294,7 @@
 
     if-eqz v11, :cond_btn_lp_ok
 
-    const/16 v1, 0x28
+    const/16 v1, 0x2c
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -24973,7 +24973,7 @@
 
     invoke-virtual {p1, v4, v5, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    const/16 v4, 0x28
+    const/16 v4, 0x2c
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -34255,6 +34255,12 @@
 
     invoke-virtual {v9, v13}, Landroid/view/View;->setClickable(Z)V
 
+    const/4 v13, 0x0
+
+    invoke-direct {p0, v9, v13}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    invoke-virtual {v9, v13}, Landroid/view/View;->setClipToOutline(Z)V
+
     const/16 v14, 0x82
 
     invoke-direct {p0, v4, v14}, Ljp/melodyfiles/app/MainActivity;->remoteConnListener(II)Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
@@ -34516,6 +34522,12 @@
 
     invoke-virtual {v9, v13}, Landroid/view/View;->setClickable(Z)V
 
+    const/4 v13, 0x0
+
+    invoke-direct {p0, v9, v13}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    invoke-virtual {v9, v13}, Landroid/view/View;->setClipToOutline(Z)V
+
     const/4 v11, -0x1
 
     const/16 v12, 0x82
@@ -34711,7 +34723,13 @@
 
     invoke-virtual {v10, v11}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/16 v13, 0x14
+
+    invoke-direct {p0, v10, v13}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
     const/4 v13, 0x0
+
+    invoke-virtual {v10, v13}, Landroid/view/View;->setClipToOutline(Z)V
 
     invoke-virtual {v10, v13}, Landroid/view/View;->setVisibility(I)V
 
@@ -80962,6 +80980,13 @@
 
     move-result v1
 
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v3, :cond_mat_div
+
+    const/4 v1, 0x1
+
+    :cond_mat_div
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDividerHeight(I)V
 
     const/4 v1, 0x4
@@ -80970,6 +80995,13 @@
 
     move-result v1
 
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v3, :cond_mat_pad
+
+    const/4 v1, 0x0
+
+    :cond_mat_pad
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2, v1, v2, v1}, Landroid/widget/ListView;->setPadding(IIII)V

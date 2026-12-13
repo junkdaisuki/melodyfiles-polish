@@ -257,7 +257,7 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v2, 0x42200000    # 40.0f
+    const/high16 v2, 0x42300000    # 44.0f
 
     mul-float/2addr v2, v1
 
@@ -318,6 +318,52 @@
     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
 
     :cond_padding_ok
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v11
+
+    instance-of v10, v11, Landroid/view/View;
+
+    if-eqz v10, :cond_parent_pad_ok
+
+    check-cast v11, Landroid/view/View;
+
+    invoke-virtual {v11}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v10
+
+    if-nez v10, :cond_parent_pad_set
+
+    invoke-virtual {v11}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v10
+
+    if-eqz v10, :cond_parent_pad_ok
+
+    :cond_parent_pad_set
+    invoke-virtual {v11}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v10
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v11}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v11
+
+    move-object v2, v0
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2, v10, v1, v11, v1}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_parent_pad_ok
     invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v11
