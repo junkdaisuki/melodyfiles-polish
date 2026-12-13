@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v137.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v138"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -630,6 +630,28 @@
 .field private remoteFormUser:Landroid/widget/EditText;
 
 .field private remoteListCache:Ljava/util/HashMap;
+
+.field private remoteMoveIndex:I
+
+.field private remoteMoveNames:Ljava/lang/String;
+
+.field private remoteMoveSrc:Ljava/lang/String;
+
+.field private remoteOpDst:Ljava/lang/String;
+
+.field private remoteOpError:Ljava/lang/String;
+
+.field private remoteOpGen:I
+
+.field private remoteOpKind:I
+
+.field private remoteOpMsg:Ljava/lang/String;
+
+.field private remoteOpSrc:Ljava/lang/String;
+
+.field private remoteRenameEdit:Landroid/widget/EditText;
+
+.field private remoteRenameIndex:I
 
 .field private remotePanel:Landroid/widget/LinearLayout;
 
@@ -14921,9 +14943,7 @@
 
     if-eqz p1, :cond_0
 
-    const-string v0, "\u30ea\u30e2\u30fc\u30c8\u3067\u306f\u3067\u304d\u307e\u305b\u3093"
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteMoveStart()V
 
     return-void
 
@@ -15493,9 +15513,7 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "\u30ea\u30e2\u30fc\u30c8\u3067\u306f\u3067\u304d\u307e\u305b\u3093"
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteDeleteDialog()V
 
     return-void
 
@@ -16199,9 +16217,18 @@
 
     add-int/lit8 v0, v0, -0x3
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_op_local
 
-    const-string v0, "\u30ea\u30e2\u30fc\u30c8\u3067\u306f\u3067\u304d\u307e\u305b\u3093"
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remotePasteMove()V
+
+    return-void
+
+    :cond_op_local
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveNames:Ljava/lang/String;
+
+    if-eqz v0, :cond_0
+
+    const-string v0, "\u30ea\u30e2\u30fc\u30c8\u306e\u30d5\u30a9\u30eb\u30c0\u3092\u958b\u3044\u3066\u304b\u3089\u8cbc\u308a\u4ed8\u3051\u3066\u304f\u3060\u3055\u3044"
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
 
@@ -28205,6 +28232,1682 @@
     return-void
 .end method
 
+
+.method private remoteDeleteDialog()V
+    .locals 9
+
+    :try_start_0
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteSelectedPacked(Z)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    return-void
+
+    :cond_0
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpSrc:Ljava/lang/String;
+
+    const-string v1, "\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
+    array-length v0, v0
+
+    new-instance v2, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v1, "\u524a\u9664\u306e\u78ba\u8a8d"
+
+    invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, "\u4ef6\u3092\u524a\u9664\u3057\u307e\u3059\u304b\uff1f\n\u30d5\u30a9\u30eb\u30c0\u306e\u5834\u5408\u306f\u4e2d\u8eab\u3082\u524a\u9664\u3055\u308c\u307e\u3059\u3002"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v4, p0
+
+    const/4 v5, 0x0
+
+    const/16 v6, 0x87
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    invoke-direct/range {v3 .. v8}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    const-string v1, "\u524a\u9664"
+
+    invoke-virtual {v2, v1, v3}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    const-string v1, "\u30ad\u30e3\u30f3\u30bb\u30eb"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v1, v3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v2
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private remoteJoinPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    :cond_0
+    return-object p2
+
+    :cond_1
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\\"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private remoteMoveStart()V
+    .locals 5
+
+    :try_start_0
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteSelectedPacked(Z)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const-string v0, "\u79fb\u52d5\u3059\u308b\u30d5\u30a1\u30a4\u30eb\u3092\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->selectionSnapshot()Ljava/util/List;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->setClipboard(Ljava/util/List;Z)V
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveNames:Ljava/lang/String;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowsePath:Ljava/lang/String;
+
+    if-nez v1, :cond_1
+
+    const-string v1, ""
+
+    :cond_1
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveSrc:Ljava/lang/String;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseIndex:I
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveIndex:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public remoteOpApply(I)V
+    .locals 4
+
+    :try_start_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpGen:I
+
+    if-eq p1, v0, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_1
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpError:Ljava/lang/String;
+
+    if-eqz v0, :cond_2
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_2
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpMsg:Ljava/lang/String;
+
+    if-nez v0, :cond_3
+
+    const-string v0, "\u64cd\u4f5c\u3057\u307e\u3057\u305f"
+
+    :cond_3
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    :goto_0
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteListCache:Ljava/util/HashMap;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteBrowseStart()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method public remoteOpCompute(I)V
+    .locals 14
+
+    const/4 v13, 0x0
+
+    iget v6, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+
+    :try_start_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteLoad()Lorg/json/JSONArray;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_bad
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseIndex:I
+
+    if-ltz v1, :cond_bad
+
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-lt v1, v2, :cond_ok
+
+    :cond_bad
+    new-instance v0, Ljava/lang/Exception;
+
+    const-string v1, "\u63a5\u7d9a\u5148\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+
+    invoke-direct {v0, v1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_ok
+    invoke-virtual {v0, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_bad
+
+    const-string v1, ""
+
+    const-string v2, "host"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    const-string v2, "share"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    const-string v2, "user"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v2, "pass"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    move-object v7, p0
+
+    const/4 v0, 0x2
+
+    if-ne v6, v0, :cond_call
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpSrc:Ljava/lang/String;
+
+    const-string v1, "\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v4, Ljava/util/ArrayList;
+
+    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v5, Ljava/util/ArrayList;
+
+    invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
+
+    const/4 v1, 0x0
+
+    array-length v2, v0
+
+    :goto_push
+    if-ge v1, v2, :cond_pushed
+
+    aget-object v3, v0, v1
+
+    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_push
+
+    :cond_pushed
+
+    :goto_walk
+    invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_walked
+
+    invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0x1
+
+    invoke-virtual {v4, v0}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    const/16 v1, 0x9
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v2
+
+    add-int/lit8 v1, v1, 0x1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v5, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    const-string v0, "D"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :goto_walk
+
+    invoke-virtual {v5}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/16 v1, 0x4e20
+
+    if-le v0, v1, :cond_count_ok
+
+    new-instance v0, Ljava/lang/Exception;
+
+    const-string v1, "\u9805\u76ee\u304c\u591a\u3059\u304e\u308b\u305f\u3081\u524a\u9664\u3092\u6b62\u3081\u307e\u3057\u305f"
+
+    invoke-direct {v0, v1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_count_ok
+    move-object v12, v3
+
+    invoke-direct/range {v7 .. v12}, Ljp/melodyfiles/app/MainActivity;->smbListSync(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[[Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    aget-object v1, v0, v1
+
+    const/4 v2, 0x0
+
+    aget-object v0, v0, v2
+
+    array-length v3, v0
+
+    :goto_child
+    if-ge v2, v3, :goto_walk
+
+    aget-object v13, v1, v2
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v13, v6}, Ljava/lang/String;->charAt(I)C
+
+    move-result v13
+
+    const/16 v6, 0x31
+
+    if-ne v13, v6, :cond_child_file
+
+    const-string v13, "D\t"
+
+    goto :goto_child_prefix
+
+    :cond_child_file
+    const-string v13, "F\t"
+
+    :goto_child_prefix
+    aget-object v6, v0, v2
+
+    invoke-direct {p0, v12, v6}, Ljp/melodyfiles/app/MainActivity;->remoteJoinPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v13, v6}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v4, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_child
+
+    :cond_walked
+    const/4 v6, 0x2
+
+    const/4 v13, 0x0
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0x1
+
+    :goto_rev
+    if-ltz v0, :cond_rev_done
+
+    invoke-virtual {v5, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    if-lez v0, :cond_rev_next
+
+    const-string v1, "\n"
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_rev_next
+    add-int/lit8 v0, v0, -0x1
+
+    goto :goto_rev
+
+    :cond_rev_done
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    iput-object v4, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpSrc:Ljava/lang/String;
+
+    :cond_call
+    iput v6, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+
+    iget-object v12, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowsePath:Ljava/lang/String;
+
+    if-nez v12, :cond_path_ok
+
+    const-string v12, ""
+
+    :cond_path_ok
+    invoke-direct/range {v7 .. v12}, Ljp/melodyfiles/app/MainActivity;->smbListSync(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[[Ljava/lang/String;
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_post
+
+    :catchall_0
+    move-exception v0
+
+    const/4 v1, 0x0
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v13
+
+    if-eqz v13, :cond_err_default
+
+    invoke-virtual {v13}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-nez v0, :goto_post
+
+    :cond_err_default
+    const-string v13, "\u64cd\u4f5c\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f"
+
+    :goto_post
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpGen:I
+
+    if-eq p1, v0, :cond_post
+
+    return-void
+
+    :cond_post
+    iput-object v13, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpError:Ljava/lang/String;
+
+    :try_start_1
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v1, p0
+
+    move v2, p1
+
+    const/16 v3, 0x89
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-direct/range {v0 .. v5}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    return-void
+
+    :catchall_1
+    move-exception v0
+
+    return-void
+.end method
+
+.method public remoteOpDialog(I)V
+    .locals 10
+
+    :try_start_0
+    if-nez p1, :cond_delete
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteRenameEdit:Landroid/widget/EditText;
+
+    if-eqz v0, :cond_ret
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-eqz v0, :cond_bad_name
+
+    const-string v0, "."
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_bad_name
+
+    const-string v0, ".."
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_bad_name
+
+    const-string v2, "\\/:*?\"<>|"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    :goto_forbid
+    if-ge v3, v4, :cond_forbid_done
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->charAt(I)C
+
+    move-result v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v5
+
+    if-gez v5, :cond_bad_name
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_forbid
+
+    :cond_forbid_done
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteRenameIndex:I
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseNames:[Ljava/lang/String;
+
+    if-eqz v3, :cond_ret
+
+    if-ltz v2, :cond_ret
+
+    array-length v4, v3
+
+    if-ge v2, v4, :cond_ret
+
+    aget-object v4, v3, v2
+
+    invoke-virtual {v4, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_ret
+
+    const/4 v5, 0x0
+
+    array-length v6, v3
+
+    :goto_collision
+    if-ge v5, v6, :cond_collision_done
+
+    if-eq v5, v2, :cond_collision_next
+
+    aget-object v7, v3, v5
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_same_name
+
+    :cond_collision_next
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_collision
+
+    :cond_collision_done
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowsePath:Ljava/lang/String;
+
+    if-nez v5, :cond_src_path
+
+    const-string v5, ""
+
+    :cond_src_path
+    invoke-direct {p0, v5, v4}, Ljp/melodyfiles/app/MainActivity;->remoteJoinPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-direct {p0, v5, v1}, Ljp/melodyfiles/app/MainActivity;->remoteJoinPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
+
+    const/4 v5, 0x1
+
+    const-string v8, "\u540d\u524d\u3092\u5909\u66f4\u3057\u307e\u3057\u305f"
+
+    invoke-direct {p0, v5, v6, v7, v8}, Ljp/melodyfiles/app/MainActivity;->remoteOpStart(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_bad_name
+    const-string v0, "\u305d\u306e\u540d\u524d\u306f\u4f7f\u3048\u307e\u305b\u3093"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_same_name
+    const-string v0, "\u540c\u3058\u540d\u524d\u304c\u3042\u308a\u307e\u3059"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_delete
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpSrc:Ljava/lang/String;
+
+    if-eqz v0, :cond_ret
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-eqz v1, :cond_ret
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
+
+    const/4 v1, 0x2
+
+    const-string v2, ""
+
+    const-string v3, "\u524a\u9664\u3057\u307e\u3057\u305f"
+
+    invoke-direct {p0, v1, v0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->remoteOpStart(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :cond_ret
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private remoteOpStart(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 8
+
+    :try_start_0
+    iput p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+
+    iput-object p2, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpSrc:Ljava/lang/String;
+
+    iput-object p3, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpDst:Ljava/lang/String;
+
+    iput-object p4, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpMsg:Ljava/lang/String;
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpError:Ljava/lang/String;
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpGen:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpGen:I
+
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v2, "\u30ea\u30e2\u30fc\u30c8"
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    const-string v2, "\u64cd\u4f5c\u3057\u3066\u3044\u307e\u3059\u2026"
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v1
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteStyle(Landroid/app/AlertDialog;)V
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v3, p0
+
+    move v4, v0
+
+    const/16 v5, 0x88
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-direct/range {v2 .. v7}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    new-instance v1, Ljava/lang/Thread;
+
+    invoke-direct {v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private remotePasteMove()V
+    .locals 14
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveNames:Ljava/lang/String;
+
+    if-nez v0, :cond_0
+
+    const-string v0, "\u79fb\u52d5\u3059\u308b\u30d5\u30a1\u30a4\u30eb\u3092\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_0
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveIndex:I
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseIndex:I
+
+    if-eq v1, v2, :cond_1
+
+    const-string v0, "\u5225\u306e\u63a5\u7d9a\u5148\u3078\u306f\u79fb\u52d5\u3067\u304d\u307e\u305b\u3093"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_1
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveSrc:Ljava/lang/String;
+
+    if-nez v1, :cond_2
+
+    const-string v1, ""
+
+    :cond_2
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowsePath:Ljava/lang/String;
+
+    if-nez v2, :cond_3
+
+    const-string v2, ""
+
+    :cond_3
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_4
+
+    const-string v0, "\u540c\u3058\u30d5\u30a9\u30eb\u30c0\u3078\u306f\u79fb\u52d5\u3067\u304d\u307e\u305b\u3093"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_4
+    const-string v3, "\n"
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v6, 0x0
+
+    array-length v7, v3
+
+    :goto_0
+    if-ge v6, v7, :cond_done
+
+    aget-object v8, v3, v6
+
+    iget-object v9, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseNames:[Ljava/lang/String;
+
+    if-eqz v9, :cond_no_collision
+
+    const/4 v10, 0x0
+
+    array-length v11, v9
+
+    :goto_collision
+    if-ge v10, v11, :cond_no_collision
+
+    aget-object v12, v9, v10
+
+    invoke-virtual {v12, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-nez v12, :cond_same_name
+
+    add-int/lit8 v10, v10, 0x1
+
+    goto :goto_collision
+
+    :cond_same_name
+    const-string v0, "\u540c\u3058\u540d\u524d\u304c\u3042\u308a\u307e\u3059"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_no_collision
+    invoke-direct {p0, v1, v8}, Ljp/melodyfiles/app/MainActivity;->remoteJoinPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v2, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-nez v10, :cond_inside
+
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v10, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v11, "\\"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v2, v10}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_not_inside
+
+    :cond_inside
+    const-string v0, "\u30d5\u30a9\u30eb\u30c0\u306e\u4e2d\u3078\u306f\u79fb\u52d5\u3067\u304d\u307e\u305b\u3093"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_not_inside
+    invoke-direct {p0, v2, v8}, Ljp/melodyfiles/app/MainActivity;->remoteJoinPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    if-lez v6, :cond_first
+
+    const-string v11, "\n"
+
+    invoke-virtual {v4, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_first
+    invoke-virtual {v4, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_0
+
+    :cond_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->clipboardFiles:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->clipboardCut:Z
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveNames:Ljava/lang/String;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveSrc:Ljava/lang/String;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    const/4 v0, 0x1
+
+    const-string v6, "\u79fb\u52d5\u3057\u307e\u3057\u305f"
+
+    invoke-direct {p0, v0, v4, v5, v6}, Ljp/melodyfiles/app/MainActivity;->remoteOpStart(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private remoteRenameDialog()V
+    .locals 7
+
+    :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    invoke-interface {v0}, Ljava/util/Set;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :cond_0
+
+    const-string v0, "\u540d\u524d\u306e\u5909\u66f4\u306f1\u4ef6\u9078\u629e\u6642\u306e\u307f\u4f7f\u3048\u307e\u3059"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/io/File;
+
+    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteIndexForName(Ljava/lang/String;)I
+
+    move-result v2
+
+    if-gez v2, :cond_1
+
+    return-void
+
+    :cond_1
+    iput v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteRenameIndex:I
+
+    new-instance v3, Landroid/widget/EditText;
+
+    invoke-direct {v3, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v3, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    const v2, -0xdededf
+
+    invoke-virtual {v3, v2}, Landroid/widget/EditText;->setTextColor(I)V
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    invoke-virtual {v3, v1}, Landroid/widget/EditText;->setSelection(I)V
+
+    iput-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteRenameEdit:Landroid/widget/EditText;
+
+    new-instance v4, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v4, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v1, "\u540d\u524d\u3092\u5909\u66f4"
+
+    invoke-virtual {v4, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v3}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
+
+    move-object v2, p0
+
+    const/4 v3, 0x0
+
+    const/16 v4, 0x86
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    invoke-direct/range {v1 .. v6}, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;-><init>(Ljp/melodyfiles/app/MainActivity;IILjava/lang/String;Ljava/lang/String;)V
+
+    const-string v2, "\u5909\u66f4"
+
+    invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    const-string v1, "\u30ad\u30e3\u30f3\u30bb\u30eb"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private remoteSelectedPacked(Z)Ljava/lang/String;
+    .locals 10
+
+    :try_start_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteSyncSelection()V
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v1, 0x1
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseNames:[Ljava/lang/String;
+
+    if-eqz v2, :cond_done
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->remoteBrowseDirs:[Z
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->remoteSel:Ljava/lang/String;
+
+    if-eqz v4, :cond_done
+
+    const/4 v5, 0x0
+
+    array-length v6, v2
+
+    :goto_0
+    if-ge v5, v6, :cond_done
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, ","
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v4, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_next
+
+    if-nez v1, :cond_first
+
+    const-string v7, "\n"
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_first
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_name
+
+    if-eqz v3, :cond_file
+
+    aget-boolean v7, v3, v5
+
+    if-eqz v7, :cond_file
+
+    const-string v7, "D\t"
+
+    goto :goto_prefix
+
+    :cond_file
+    const-string v7, "F\t"
+
+    :goto_prefix
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_name
+    aget-object v7, v2, v5
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_next
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    :cond_done
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    move-exception v0
+
+    const-string v0, ""
+
+    return-object v0
+.end method
+
+.method private smbCloseHandle([B)V
+    .locals 6
+
+    :try_start_0
+    const/4 v0, 0x6
+
+    const/16 v1, 0x18
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->smbHeader(II)[B
+
+    move-result-object v0
+
+    const/16 v1, 0x40
+
+    const/16 v2, 0x18
+
+    invoke-static {v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->put16([BII)V
+
+    const/4 v1, 0x0
+
+    const/16 v2, 0x48
+
+    const/16 v3, 0x10
+
+    invoke-static {p1, v1, v0, v2, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->smbExchange([B)[B
+
+    move-result-object v0
+
+    const-string v1, "\u9589\u3058\u308b\u64cd\u4f5c"
+
+    invoke-static {v0, v1}, Ljp/melodyfiles/app/MainActivity;->smbCheck([BLjava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private smbCreateHandle(Ljava/lang/String;)[B
+    .locals 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    invoke-static {}, Ljp/melodyfiles/app/MainActivity;->utf16()Ljava/nio/charset/Charset;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object v0
+
+    array-length v5, v0
+
+    const/4 v6, 0x1
+
+    invoke-static {v5, v6}, Ljava/lang/Math;->max(II)I
+
+    move-result v5
+
+    add-int/lit8 v5, v5, 0x38
+
+    const/4 v6, 0x5
+
+    invoke-direct {p0, v6, v5}, Ljp/melodyfiles/app/MainActivity;->smbHeader(II)[B
+
+    move-result-object v1
+
+    const/16 v2, 0x40
+
+    const/16 v5, 0x39
+
+    invoke-static {v1, v2, v5}, Ljp/melodyfiles/app/MainActivity;->put16([BII)V
+
+    const/16 v2, 0x43
+
+    const/4 v5, 0x0
+
+    aput-byte v5, v1, v2
+
+    const-wide/16 v3, 0x2
+
+    const/16 v2, 0x44
+
+    invoke-static {v1, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const-wide/32 v3, 0x110180
+
+    const/16 v2, 0x58
+
+    invoke-static {v1, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const-wide/16 v3, 0x7
+
+    const/16 v2, 0x60
+
+    invoke-static {v1, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const-wide/16 v3, 0x1
+
+    const/16 v2, 0x64
+
+    invoke-static {v1, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const-wide/16 v3, 0x20
+
+    const/16 v2, 0x68
+
+    invoke-static {v1, v2, v3, v4}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const/16 v2, 0x6c
+
+    const/16 v5, 0x78
+
+    invoke-static {v1, v2, v5}, Ljp/melodyfiles/app/MainActivity;->put16([BII)V
+
+    const/16 v2, 0x6e
+
+    array-length v5, v0
+
+    invoke-static {v1, v2, v5}, Ljp/melodyfiles/app/MainActivity;->put16([BII)V
+
+    const/4 v5, 0x0
+
+    const/16 v6, 0x78
+
+    array-length v7, v0
+
+    invoke-static {v0, v5, v1, v6, v7}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->smbExchange([B)[B
+
+    move-result-object v1
+
+    const-string v2, "\u30d5\u30a1\u30a4\u30eb\u3092\u958b\u304f\u64cd\u4f5c"
+
+    invoke-static {v1, v2}, Ljp/melodyfiles/app/MainActivity;->smbCheck([BLjava/lang/String;)V
+
+    const/16 v2, 0x80
+
+    const/16 v5, 0x10
+
+    invoke-static {v1, v2, v5}, Ljp/melodyfiles/app/MainActivity;->slice([BII)[B
+
+    move-result-object v1
+
+    return-object v1
+.end method
+
+.method private smbOpRun()V
+    .locals 12
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpSrc:Ljava/lang/String;
+
+    const-string v2, "\n"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x1
+
+    if-ne v0, v3, :cond_dst_done
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpDst:Ljava/lang/String;
+
+    const-string v3, "\n"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v2
+
+    :cond_dst_done
+    const/4 v3, 0x0
+
+    array-length v4, v1
+
+    :goto_0
+    if-ge v3, v4, :cond_done
+
+    aget-object v5, v1, v3
+
+    invoke-virtual {v5}, Ljava/lang/String;->length()I
+
+    move-result v6
+
+    if-eqz v6, :cond_next
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->smbCreateHandle(Ljava/lang/String;)[B
+
+    move-result-object v6
+
+    :try_start_0
+    const/4 v7, 0x1
+
+    if-ne v0, v7, :cond_delete
+
+    aget-object v7, v2, v3
+
+    invoke-static {}, Ljp/melodyfiles/app/MainActivity;->utf16()Ljava/nio/charset/Charset;
+
+    move-result-object v8
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object v8
+
+    array-length v7, v8
+
+    add-int/lit8 v9, v7, 0x14
+
+    new-array v9, v9, [B
+
+    int-to-long v10, v7
+
+    const/16 v7, 0x10
+
+    invoke-static {v9, v7, v10, v11}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const/4 v7, 0x0
+
+    const/16 v10, 0x14
+
+    array-length v11, v8
+
+    invoke-static {v8, v7, v9, v10, v11}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    const/16 v7, 0xa
+
+    invoke-direct {p0, v6, v7, v9}, Ljp/melodyfiles/app/MainActivity;->smbSetInfo([BI[B)V
+
+    goto :goto_close
+
+    :cond_delete
+    const/4 v9, 0x1
+
+    new-array v9, v9, [B
+
+    const/4 v7, 0x1
+
+    const/4 v8, 0x0
+
+    aput-byte v7, v9, v8
+
+    const/16 v7, 0xd
+
+    invoke-direct {p0, v6, v7, v9}, Ljp/melodyfiles/app/MainActivity;->smbSetInfo([BI[B)V
+
+    :goto_close
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->smbCloseHandle([B)V
+
+    goto :cond_next
+
+    :catchall_0
+    move-exception v7
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->smbCloseHandle([B)V
+
+    throw v7
+
+    :cond_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_done
+    return-void
+.end method
+
+.method private smbSetInfo([BI[B)V
+    .locals 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    array-length v4, p3
+
+    add-int/lit8 v4, v4, 0x20
+
+    const/16 v5, 0x11
+
+    invoke-direct {p0, v5, v4}, Ljp/melodyfiles/app/MainActivity;->smbHeader(II)[B
+
+    move-result-object v0
+
+    const/16 v1, 0x40
+
+    const/16 v4, 0x21
+
+    invoke-static {v0, v1, v4}, Ljp/melodyfiles/app/MainActivity;->put16([BII)V
+
+    const/16 v1, 0x42
+
+    const/4 v4, 0x1
+
+    aput-byte v4, v0, v1
+
+    const/16 v1, 0x43
+
+    int-to-byte p2, p2
+
+    aput-byte p2, v0, v1
+
+    array-length v4, p3
+
+    int-to-long v2, v4
+
+    const/16 v1, 0x44
+
+    invoke-static {v0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->put32([BIJ)V
+
+    const/16 v1, 0x48
+
+    const/16 v4, 0x60
+
+    invoke-static {v0, v1, v4}, Ljp/melodyfiles/app/MainActivity;->put16([BII)V
+
+    const/4 v1, 0x0
+
+    const/16 v2, 0x50
+
+    const/16 v3, 0x10
+
+    invoke-static {p1, v1, v0, v2, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    const/4 v1, 0x0
+
+    const/16 v2, 0x60
+
+    array-length v3, p3
+
+    invoke-static {p3, v1, v0, v2, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->smbExchange([B)[B
+
+    move-result-object v0
+
+    const-string v1, "\u5909\u66f4\u3059\u308b\u64cd\u4f5c"
+
+    invoke-static {v0, v1}, Ljp/melodyfiles/app/MainActivity;->smbCheck([BLjava/lang/String;)V
+
+    return-void
+.end method
+
 .method private remoteBrowseShow()V
     .locals 12
 
@@ -32548,9 +34251,7 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "\u30ea\u30e2\u30fc\u30c8\u3067\u306f\u3067\u304d\u307e\u305b\u3093"
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->remoteToast(Ljava/lang/String;)V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteRenameDialog()V
 
     return-void
 
@@ -34640,6 +36341,12 @@
             ">;Z)V"
         }
     .end annotation
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveNames:Ljava/lang/String;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveSrc:Ljava/lang/String;
 
     .line 1788
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->clipboardFiles:Ljava/util/List;
@@ -42385,6 +44092,42 @@
 
     iput-wide v5, v1, Ljp/melodyfiles/app/MainActivity;->remoteSmbTreeId:J
 
+    iget v0, v1, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+
+    if-eqz v0, :cond_op_skip
+
+    invoke-direct {v1}, Ljp/melodyfiles/app/MainActivity;->smbOpRun()V
+
+    iget-object v0, v1, Ljp/melodyfiles/app/MainActivity;->remoteSmbSocket:Ljava/net/Socket;
+
+    if-eqz v0, :cond_op_close
+
+    invoke-virtual {v0}, Ljava/net/Socket;->close()V
+
+    :cond_op_close
+    const/4 v0, 0x3
+
+    new-array v0, v0, [[Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    new-array v2, v2, [Ljava/lang/String;
+
+    const/4 v3, 0x0
+
+    aput-object v2, v0, v3
+
+    const/4 v3, 0x1
+
+    aput-object v2, v0, v3
+
+    const/4 v3, 0x2
+
+    aput-object v2, v0, v3
+
+    return-object v0
+
+    :cond_op_skip
     .line 670
     invoke-static {}, Ljp/melodyfiles/app/MainActivity;->utf16()Ljava/nio/charset/Charset;
 
@@ -43341,6 +45084,10 @@
 
     if-nez v2, :cond_1
 
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
+
+    if-nez v2, :cond_1
+
     iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->remoteListCache:Ljava/util/HashMap;
 
     if-nez v5, :cond_0
@@ -43409,6 +45156,10 @@
     move-exception v1
 
     iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteDlAbort:Z
+
+    if-nez v2, :cond_5
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->remoteOpKind:I
 
     if-nez v2, :cond_5
 
@@ -53677,6 +55428,12 @@
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->clipboardFiles:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->clear()V
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveNames:Ljava/lang/String;
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->remoteMoveSrc:Ljava/lang/String;
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
 

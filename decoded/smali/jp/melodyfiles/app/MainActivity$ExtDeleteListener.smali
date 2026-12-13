@@ -60,6 +60,36 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
+    const/16 v1, 0x86
+
+    if-ne v0, v1, :cond_op0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteOpDialog(I)V
+
+    return-void
+
+    :cond_op0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x87
+
+    if-ne v0, v1, :cond_op1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteOpDialog(I)V
+
+    return-void
+
+    :cond_op1
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
     const/16 v1, 0x7f
 
     if-ne v0, v1, :cond_0
@@ -354,6 +384,36 @@
     .locals 3
 
     :try_start_0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x88
+
+    if-ne v0, v1, :cond_op0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteOpCompute(I)V
+
+    goto/16 :goto_0
+
+    :cond_op0
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
+
+    const/16 v1, 0x89
+
+    if-ne v0, v1, :cond_op1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->index:I
+
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->remoteOpApply(I)V
+
+    goto/16 :goto_0
+
+    :cond_op1
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;->action:I
 
     const/16 v1, 0x84
