@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18319,8 +18319,82 @@
 
     move-result-object v3
 
-    if-ne v3, v0, :cond_2
+    if-eq v3, v0, :sf_row_ok
 
+    if-eqz v3, :sf_row_readd
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :sf_row_readd
+    invoke-virtual {v1}, Landroid/widget/EditText;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v4
+
+    if-ne v4, v0, :sf_row_insert
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->indexOfChild(Landroid/view/View;)I
+
+    move-result v3
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
+
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, 0x0
+
+    const/4 v6, -0x2
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    invoke-direct {v4, v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v2, v1, v5, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;I)V
+
+    goto :sf_row_ok
+
+    :sf_row_insert
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v3
+
+    const/4 v4, 0x3
+
+    if-lt v3, v4, :sf_row_add_at
+
+    move v3, v4
+
+    :sf_row_add_at
+    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;I)V
+
+    :sf_row_ok
+    const/4 v3, 0x0
+
+    invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v4
+
+    :sf_row_loop
+    if-ge v3, v4, :sf_row_done
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v6}, Landroid/view/View;->setVisibility(I)V
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :sf_row_loop
+
+    :sf_row_done
     return-void
 
     :cond_2
@@ -18433,7 +18507,19 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/4 v6, 0x0
+
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setVisibility(I)V
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v7, -0x2
+
+    const/4 v8, -0x2
+
+    invoke-direct {v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -18457,7 +18543,7 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const/high16 v7, 0x41600000    # 14.0f
+    const/high16 v7, 0x41700000    # 15.0f
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
@@ -18469,13 +18555,39 @@
 
     const/4 v7, -0x1
 
+    const v8, -0xcccccd
+
     goto :sf_btn_color
 
     :sf_btn_light
     const v7, -0xdededf
 
+    const v8, -0x1f1f20
+
     :sf_btn_color
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    invoke-virtual {v6, v8}, Landroid/widget/TextView;->setBackgroundColor(I)V
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setVisibility(I)V
+
+    const/4 v7, 0x1
+
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    sget-object v7, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    const/16 v7, 0x48
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setMinimumWidth(I)V
 
     const/16 v7, 0xa
 
@@ -18505,7 +18617,15 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v8, -0x2
+
+    const/4 v9, -0x2
+
+    invoke-direct {v7, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
