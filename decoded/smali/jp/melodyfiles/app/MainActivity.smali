@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -12085,8 +12085,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020033
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12113,8 +12117,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020034
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12141,8 +12149,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f02000d
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12169,8 +12181,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020035
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12197,8 +12213,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f02002b
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12244,8 +12264,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020033
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12272,8 +12296,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f02000c
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12300,8 +12328,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f02000f
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12328,8 +12360,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f02000d
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -12356,8 +12392,12 @@
     const/16 v7, 0x11
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020007
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0x4
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -70912,43 +70952,43 @@
     move-result-object v12
     :cond_exif_6
     const-string v8, "FocalLength"
-    const-wide/16 v9, 0x0
-    invoke-virtual {v6, v8, v9, v10}, Landroid/media/ExifInterface;->getAttributeDouble(Ljava/lang/String;D)D
-    move-result-wide v8
     const-wide/16 v10, 0x0
-    cmpg-double v7, v8, v10
+    invoke-virtual {v6, v8, v10, v11}, Landroid/media/ExifInterface;->getAttributeDouble(Ljava/lang/String;D)D
+    move-result-wide v10
+    const-wide/16 v8, 0x0
+    cmpg-double v7, v10, v8
     if-lez v7, :cond_exif_7
-    const-string v9, "  "
-    invoke-virtual {v12, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v13, "  "
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     move-result-object v12
-    invoke-virtual {v12, v8, v9}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+    invoke-virtual {v12, v10, v11}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
     move-result-object v12
-    const-string v9, " mm"
-    invoke-virtual {v12, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v13, " mm"
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     move-result-object v12
     :cond_exif_7
     const-string v8, "ExposureTime"
-    const-wide/16 v9, 0x0
-    invoke-virtual {v6, v8, v9, v10}, Landroid/media/ExifInterface;->getAttributeDouble(Ljava/lang/String;D)D
-    move-result-wide v8
     const-wide/16 v10, 0x0
-    cmpg-double v7, v8, v10
+    invoke-virtual {v6, v8, v10, v11}, Landroid/media/ExifInterface;->getAttributeDouble(Ljava/lang/String;D)D
+    move-result-wide v10
+    const-wide/16 v8, 0x0
+    cmpg-double v7, v10, v8
     if-lez v7, :cond_exif_8
-    const-string v9, "\n"
-    invoke-virtual {v12, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v13, "\n"
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     move-result-object v12
-    invoke-virtual {v12, v8, v9}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+    invoke-virtual {v12, v10, v11}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
     move-result-object v12
-    const-string v9, " s"
-    invoke-virtual {v12, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v13, " s"
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     move-result-object v12
     :cond_exif_8
     const-string v8, "ISOSpeedRatings"
     invoke-virtual {v6, v8}, Landroid/media/ExifInterface;->getAttribute(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v8
     if-eqz v8, :cond_exif_9
-    const-string v9, "  ISO "
-    invoke-virtual {v12, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v13, "  ISO "
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     move-result-object v12
     invoke-virtual {v12, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     move-result-object v12
@@ -71067,8 +71107,12 @@
     const/16 v7, 0x10
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020036
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v6
+    invoke-virtual {v6, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v6, 0x0
-    invoke-virtual {v8, v7, v6, v6, v6}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v8, v7, v6, v6, v6}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0xc
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -71092,8 +71136,12 @@
     const/16 v7, 0x10
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020037
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v6
+    invoke-virtual {v6, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v6, 0x0
-    invoke-virtual {v8, v7, v6, v6, v6}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v8, v7, v6, v6, v6}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0xc
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -71117,8 +71165,12 @@
     const/16 v7, 0x10
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020038
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v6
+    invoke-virtual {v6, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
     const/4 v6, 0x0
-    invoke-virtual {v8, v7, v6, v6, v6}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(IIII)V
+    invoke-virtual {v8, v7, v6, v6, v6}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     const/16 v7, 0xc
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
@@ -78561,7 +78613,7 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
 
-    if-ne p1, v0, :cond_viewer_swipe_done
+    if-ne p1, v0, :cond_viewer_swipe_reset
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -78623,7 +78675,7 @@
     :cond_viewer_swipe_prev
     cmpg-float v3, v0, v1
 
-    if-lez v3, :cond_viewer_swipe_done
+    if-lez v3, :cond_viewer_swipe_reset
 
     const/4 v0, -0x1
 
@@ -78632,6 +78684,15 @@
     const/4 v0, 0x1
 
     return v0
+
+    :cond_viewer_swipe_reset
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
 
     :cond_viewer_swipe_done
 
