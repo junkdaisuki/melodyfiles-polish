@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.14"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -19691,6 +19691,37 @@
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :sd_ab_hidden
+    invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
+
+    move-result-object v2
+
+    if-eqz v2, :sd_bar_hidden
+
+    invoke-virtual {v2}, Landroid/app/ActionBar;->hide()V
+
+    :sd_bar_hidden
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v2, :sd_bc_hidden
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    if-eqz v2, :sd_bc_hidden
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :sd_bc_hidden
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v2, :sd_bcl_hidden
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :sd_bcl_hidden
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
 
     if-eqz v0, :cond_1
@@ -20164,6 +20195,37 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :sd_ab_restored
+    invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
+
+    move-result-object v0
+
+    if-eqz v0, :sd_bar_restored
+
+    invoke-virtual {v0}, Landroid/app/ActionBar;->show()V
+
+    :sd_bar_restored
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :sd_bc_restored
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    if-eqz v0, :sd_bc_restored
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :sd_bc_restored
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v0, :sd_bcl_restored
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :sd_bcl_restored
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
@@ -44954,6 +45016,37 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :sd_fb_ab_restored
+    invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
+
+    move-result-object v0
+
+    if-eqz v0, :sd_fb_bar_restored
+
+    invoke-virtual {v0}, Landroid/app/ActionBar;->show()V
+
+    :sd_fb_bar_restored
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :sd_fb_bc_restored
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    if-eqz v0, :sd_fb_bc_restored
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :sd_fb_bc_restored
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v0, :sd_fb_bcl_restored
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :sd_fb_bcl_restored
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
@@ -82893,7 +82986,7 @@
 
     if-eqz v5, :sf_row_light_type
 
-    const/4 v5, -0x1
+    const v5, -0x111112
 
     goto :sf_row_color_type
 
@@ -83005,7 +83098,7 @@
 
     if-eqz v5, :sf_row_light_size
 
-    const/4 v5, -0x1
+    const v5, -0x111112
 
     goto :sf_row_color_size
 
@@ -83117,7 +83210,7 @@
 
     if-eqz v5, :sf_row_light_date
 
-    const/4 v5, -0x1
+    const v5, -0x111112
 
     goto :sf_row_color_date
 
@@ -83217,7 +83310,7 @@
 
     if-eqz v5, :sf_row_light_sort
 
-    const/4 v5, -0x1
+    const v5, -0x111112
 
     goto :sf_row_color_sort
 
@@ -83269,7 +83362,7 @@
 
     if-eqz v5, :sf_row_light_reset
 
-    const/4 v5, -0x1
+    const v5, -0x111112
 
     goto :sf_row_color_reset
 
