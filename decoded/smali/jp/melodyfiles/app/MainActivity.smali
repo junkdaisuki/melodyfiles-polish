@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -80040,6 +80040,40 @@
 
     :cond_viewer_up
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    const/16 v1, 0x2c
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    cmpg-float v2, v0, v1
+
+    if-ltz v2, :cond_viewer_edge
+
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    sub-float v2, v2, v1
+
+    cmpg-float v2, v0, v2
+
+    if-gtz v2, :cond_viewer_edge
+
+    goto :cond_viewer_inner
+
+    :cond_viewer_edge
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_inner
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
