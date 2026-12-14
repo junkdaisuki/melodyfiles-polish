@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30653,17 +30653,6 @@
 
     .line 3002
     :cond_3
-    invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_ab_hide
-
-    invoke-virtual {v1, v0}, Landroid/app/ActionBar;->setShowHideAnimationEnabled(Z)V
-
-    invoke-virtual {v1}, Landroid/app/ActionBar;->hide()V
-
-    :cond_ab_hide
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
 
     if-eqz p1, :cond_panel_show
@@ -52222,13 +52211,47 @@
 
 .method private showViewerImage()V
     .locals 12
-    invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
-    move-result-object v0
-    if-eqz v0, :cond_ab_hide2
+    const/4 v1, 0x0
+    const/4 v2, 0x0
+    const/4 v3, 0x0
     const/4 v4, 0x0
-    invoke-virtual {v0, v4}, Landroid/app/ActionBar;->setShowHideAnimationEnabled(Z)V
-    invoke-virtual {v0}, Landroid/app/ActionBar;->hide()V
-    :cond_ab_hide2
+    const/4 v5, 0x0
+    const/4 v6, 0x0
+    const/4 v7, 0x0
+    const/4 v8, 0x0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+    if-eqz v0, :cond_overlay_done
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getParent()Landroid/view/ViewParent;
+    move-result-object v1
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v2
+    if-eqz v2, :cond_overlay_done
+    invoke-virtual {v2}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v2
+    if-eqz v2, :cond_overlay_done
+    if-eq v1, v2, :cond_overlay_done
+    if-eqz v1, :cond_overlay_add
+    check-cast v1, Landroid/view/ViewGroup;
+    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+    :cond_overlay_add
+    const/4 v4, -0x1
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+    invoke-direct {v3, v4, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    move-result-object v5
+    const-string v6, "status_bar_height"
+    const-string v7, "dimen"
+    const-string v8, "android"
+    invoke-virtual {v5, v6, v7, v8}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v4
+    if-eqz v4, :cond_overlay_margin
+    invoke-virtual {v5, v4}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+    move-result v4
+    iput v4, v3, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+    :cond_overlay_margin
+    check-cast v2, Landroid/view/ViewGroup;
+    invoke-virtual {v2, v0, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :cond_overlay_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFiles:Ljava/util/List;
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
     move-result v0
