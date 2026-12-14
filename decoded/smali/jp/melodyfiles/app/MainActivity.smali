@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.30"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.31"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18557,7 +18557,7 @@
 
     invoke-virtual {v4, v10}, Landroid/widget/TextView;->setVisibility(I)V
 
-    const/4 v10, 0x2
+    const/16 v10, 0x8
 
     invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
