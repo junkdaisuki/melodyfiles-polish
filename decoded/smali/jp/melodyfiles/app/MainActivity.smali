@@ -25582,6 +25582,17 @@
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialDialogTitleTop(Landroid/widget/TextView;)V
 
     :cond_4
+    if-nez v9, :cond_mf413_title_done
+
+    instance-of v1, v0, Landroid/widget/TextView;
+
+    if-eqz v1, :cond_mf413_title_done
+
+    check-cast v0, Landroid/widget/TextView;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialDialogTitleTop(Landroid/widget/TextView;)V
+
+    :cond_mf413_title_done
     const v0, 0x102000b
 
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
@@ -25828,7 +25839,7 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    if-eqz v0, :cond_8
+    if-eqz v0, :cond_mf413_btn_parent
 
     const v1, 0x800015
 
@@ -25863,6 +25874,7 @@
     invoke-virtual {p1, v11}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_btn_lp_ok
+    :cond_mf413_btn_parent
     invoke-virtual {p1}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
 
     move-result-object v2
@@ -25872,6 +25884,8 @@
     if-eqz v1, :cond_8
 
     check-cast v2, Landroid/view/View;
+
+    if-eqz v0, :cond_mf413_btn_text
 
     invoke-virtual {v2}, Landroid/view/View;->getPaddingLeft()I
 
@@ -25887,6 +25901,7 @@
 
     invoke-virtual {v2, v5}, Landroid/view/View;->setMinimumHeight(I)V
 
+    :cond_mf413_btn_text
     invoke-virtual {p1}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
 
     move-result-object v6
@@ -26008,6 +26023,8 @@
     invoke-virtual {v7, v9}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_mf381_divider_lp_done
+    if-eqz v0, :cond_8
+
     invoke-virtual {v6}, Landroid/view/View;->getPaddingLeft()I
 
     move-result v8
@@ -26652,11 +26669,13 @@
 
     iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_mf413_title_divider
 
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    :cond_mf413_title_divider
 
     invoke-virtual {p1}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
@@ -26723,6 +26742,8 @@
     invoke-virtual {v5, v6, v1, v7}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     :cond_1
+    if-eqz v4, :cond_2
+
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -33423,7 +33444,9 @@
 
     if-eqz v5, :cond_5
 
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    const/4 v6, -0x1
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
     :cond_5
     iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
@@ -46037,13 +46060,37 @@
 .end method
 
 .method private setSearchAlpha(F)V
-    .locals 1
+    .locals 3
 
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    cmpg-float v1, p1, v1
+
+    if-ltz v1, :cond_mf413_dim
+
+    const/4 v1, 0x1
+
+    goto :cond_mf413_enabled
+
+    :cond_mf413_dim
+    const/4 v1, 0x0
+
+    :cond_mf413_enabled
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
     if-eqz v0, :cond_0
 
     invoke-virtual {v0, p1}, Landroid/widget/ListView;->setAlpha(F)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setEnabled(Z)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setClickable(Z)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setFocusable(Z)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/widget/ListView;->setPressed(Z)V
 
     :cond_0
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
@@ -46051,6 +46098,16 @@
     if-eqz v0, :cond_1
 
     invoke-virtual {v0, p1}, Landroid/widget/GridView;->setAlpha(F)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/GridView;->setEnabled(Z)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/GridView;->setClickable(Z)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/GridView;->setFocusable(Z)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/widget/GridView;->setPressed(Z)V
 
     :cond_1
     return-void
@@ -46260,6 +46317,14 @@
     invoke-virtual {v1, v2, v3, v2, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     :goto_0
+    const/16 v4, 0x30
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -46281,6 +46346,22 @@
     const/16 v3, 0x10
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    sget-object v3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    const/16 v3, 0x18
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -46319,6 +46400,18 @@
     const/16 v3, 0x10
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    const/16 v3, 0x18
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
