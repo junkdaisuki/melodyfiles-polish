@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v148"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -926,6 +926,10 @@
 .field private viewerIndex:I
 
 .field private viewerName:Landroid/widget/TextView;
+
+.field private viewerPinchDist:F
+
+.field private viewerPinchScale:F
 
 .field private zipAbort:Z
 
@@ -30810,7 +30814,7 @@
     int-to-float v2, v2
     invoke-virtual {p1, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
     move-result-object p1
-    const-wide/16 v2, 0xf0
+    const-wide/16 v2, 0x78
     invoke-virtual {p1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
     move-result-object p1
     new-instance v2, Landroid/view/animation/DecelerateInterpolator;
@@ -52678,7 +52682,7 @@
     :cond_img
     invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
     move-result-object v10
-    const/16 v1, 0x500
+    const/16 v1, 0x280
     invoke-direct {p0, v10, v1}, Ljp/melodyfiles/app/MainActivity;->decodeSampledFile(Ljava/lang/String;I)Landroid/graphics/Bitmap;
     move-result-object v10
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
@@ -52686,6 +52690,15 @@
     const/4 v2, 0x0
     int-to-float v2, v2
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setRotation(F)V
+    const/high16 v2, 0x3f800000
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setScaleX(F)V
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setScaleY(F)V
+    const/4 v2, 0x0
+    int-to-float v2, v2
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setTranslationX(F)V
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setTranslationY(F)V
+    const/4 v2, 0x0
+    iput v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
     invoke-virtual {v1, v10}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
     :cond_ret
     return-void
@@ -71866,7 +71879,7 @@
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
     move-result-object v8
-    const-wide/16 v10, 0xb4
+    const-wide/16 v10, 0x78
     invoke-virtual {v8, v10, v11}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
     move-result-object v8
     new-instance v7, Landroid/view/animation/AccelerateInterpolator;
@@ -71879,7 +71892,7 @@
     move-result-object v8
     invoke-virtual {v8}, Landroid/view/ViewPropertyAnimator;->start()V
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
-    const-wide/16 v10, 0x104
+    const-wide/16 v10, 0xb4
     invoke-virtual {v6, p0, v10, v11}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
     goto :goto_done
     :cond_back_now
@@ -78244,7 +78257,7 @@
     move-result-object v3
     invoke-virtual {v3, v2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
     move-result-object v3
-    const-wide/16 v4, 0xb4
+    const-wide/16 v4, 0x78
 
     invoke-virtual {v3, v4, v5}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
@@ -78270,7 +78283,7 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
 
-    const-wide/16 v4, 0x104
+    const-wide/16 v4, 0xb4
 
     invoke-virtual {v0, p0, v4, v5}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
@@ -80110,14 +80123,394 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
 
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
     const/4 v0, 0x1
 
     return v0
 
     :cond_viewer_not_down
+    const/4 v1, 0x5
+
+    if-eq v0, v1, :cond_viewer_pdown
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_viewer_move
+
+    const/4 v1, 0x6
+
+    if-eq v0, v1, :cond_viewer_pup
+
     const/4 v1, 0x1
 
-    if-eq v0, v1, :cond_viewer_up
+    if-eq v0, v1, :cond_viewer_up_check
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_pdown
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getPointerCount()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-ge v0, v1, :cond_viewer_pdown_go
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_pdown_go
+    const/4 v2, 0x0
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v1
+
+    sub-float v0, v0, v1
+
+    mul-float v0, v0, v0
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v2
+
+    sub-float v1, v1, v2
+
+    mul-float v1, v1, v1
+
+    add-float v0, v0, v1
+
+    float-to-double v3, v0
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->sqrt(D)D
+
+    move-result-wide v3
+
+    double-to-float v3, v3
+
+    iput v3, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchScale:F
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_move
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getPointerCount()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-ge v0, v1, :cond_viewer_pinch_move
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
+
+    move-result v0
+
+    const v1, 0x3f8147ae
+
+    cmpg-float v2, v0, v1
+
+    if-gtz v2, :cond_viewer_pan
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_pan
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v0
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    sub-float v2, v0, v1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v0
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    sub-float v3, v0, v1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getTranslationX()F
+
+    move-result v1
+
+    add-float v1, v1, v2
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getWidth()I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    cmpg-float v5, v1, v4
+
+    if-lez v5, :cond_viewer_pan_x_lo
+
+    move v1, v4
+
+    :cond_viewer_pan_x_lo
+    neg-float v4, v4
+
+    cmpg-float v5, v1, v4
+
+    if-gez v5, :cond_viewer_pan_x_ok
+
+    move v1, v4
+
+    :cond_viewer_pan_x_ok
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationX(F)V
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getTranslationY()F
+
+    move-result v1
+
+    add-float v1, v1, v3
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getHeight()I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    cmpg-float v5, v1, v4
+
+    if-lez v5, :cond_viewer_pan_y_lo
+
+    move v1, v4
+
+    :cond_viewer_pan_y_lo
+    neg-float v4, v4
+
+    cmpg-float v5, v1, v4
+
+    if-gez v5, :cond_viewer_pan_y_ok
+
+    move v1, v4
+
+    :cond_viewer_pan_y_ok
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationY(F)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_pinch_move
+    const/4 v2, 0x0
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v1
+
+    sub-float v0, v0, v1
+
+    mul-float v0, v0, v0
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v2
+
+    sub-float v1, v1, v2
+
+    mul-float v1, v1, v1
+
+    add-float v0, v0, v1
+
+    float-to-double v3, v0
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->sqrt(D)D
+
+    move-result-wide v3
+
+    double-to-float v3, v3
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    cmpg-float v2, v0, v1
+
+    if-gtz v2, :cond_viewer_pinch_go
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_pinch_go
+    div-float v3, v3, v0
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchScale:F
+
+    mul-float v3, v3, v0
+
+    const/high16 v0, 0x3f800000
+
+    cmpg-float v2, v3, v0
+
+    if-gez v2, :cond_viewer_zoom_max
+
+    move v3, v0
+
+    :cond_viewer_zoom_max
+    const/high16 v0, 0x40800000
+
+    cmpg-float v2, v3, v0
+
+    if-lez v2, :cond_viewer_zoom_apply
+
+    move v3, v0
+
+    :cond_viewer_zoom_apply
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setScaleX(F)V
+
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setScaleY(F)V
+
+    const/high16 v1, 0x3f800000
+
+    cmpg-float v2, v3, v1
+
+    if-gtz v2, :cond_viewer_zoom_done
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationX(F)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationY(F)V
+
+    :cond_viewer_zoom_done
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_pup
+    const/high16 v0, -0x40800000
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionIndex()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    sub-int v0, v1, v0
+
+    invoke-virtual {p2, v0}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    invoke-virtual {p2, v0}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_up_check
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    cmpg-float v2, v0, v1
+
+    if-gez v2, :cond_viewer_up_zoom
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_up_zoom
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
+
+    move-result v0
+
+    const v1, 0x3f8147ae
+
+    cmpg-float v2, v0, v1
+
+    if-lez v2, :cond_viewer_up
 
     const/4 v0, 0x1
 
