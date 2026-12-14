@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -930,6 +930,10 @@
 .field private viewerPinchDist:F
 
 .field private viewerPinchScale:F
+
+.field private viewerPinchFocusX:F
+
+.field private viewerPinchFocusY:F
 
 .field private viewerBarsHidden:Z
 
@@ -52510,6 +52514,18 @@
     if-lt v10, v11, :cond_decor_fits_viewer
     const/4 v10, 0x0
     invoke-virtual {v9, v10}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    const/16 v10, 0x300
+    invoke-virtual {v9, v10}, Landroid/view/Window;->addFlags(I)V
+    invoke-virtual {v9}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v10
+    iget v11, v10, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    if-nez v11, :cond_cutout_viewer_skip
+    const/4 v11, 0x1
+    iput v11, v10, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    invoke-virtual {v9, v10}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :cond_cutout_viewer_skip
+    const/4 v10, 0x0
+    const/4 v11, 0x0
     :cond_decor_fits_viewer
     invoke-virtual {v9}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v9
@@ -72163,6 +72179,18 @@
     if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_3
     const/4 v7, 0x1
     invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    const/16 v7, 0x300
+    invoke-virtual {v6, v7}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v6}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v7
+    iget v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    if-eqz v8, :cond_cutout_skip_cond_nav_show_hp_3
+    const/4 v8, 0x0
+    iput v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :cond_cutout_skip_cond_nav_show_hp_3
+    const/4 v7, 0x0
+    const/4 v8, 0x0
     :cond_decor_fits_cond_nav_show_hp_3
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
@@ -72859,6 +72887,18 @@
     if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_15
     const/4 v7, 0x1
     invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    const/16 v7, 0x300
+    invoke-virtual {v6, v7}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v6}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v7
+    iget v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    if-eqz v8, :cond_cutout_skip_cond_nav_show_hp_15
+    const/4 v8, 0x0
+    iput v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :cond_cutout_skip_cond_nav_show_hp_15
+    const/4 v7, 0x0
+    const/4 v8, 0x0
     :cond_decor_fits_cond_nav_show_hp_15
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
@@ -72914,6 +72954,18 @@
     if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_17
     const/4 v7, 0x1
     invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    const/16 v7, 0x300
+    invoke-virtual {v6, v7}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v6}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v7
+    iget v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    if-eqz v8, :cond_cutout_skip_cond_nav_show_hp_17
+    const/4 v8, 0x0
+    iput v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :cond_cutout_skip_cond_nav_show_hp_17
+    const/4 v7, 0x0
+    const/4 v8, 0x0
     :cond_decor_fits_cond_nav_show_hp_17
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
@@ -72967,6 +73019,18 @@
     if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_19
     const/4 v7, 0x1
     invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    const/16 v7, 0x300
+    invoke-virtual {v6, v7}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v6}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v7
+    iget v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    if-eqz v8, :cond_cutout_skip_cond_nav_show_hp_19
+    const/4 v8, 0x0
+    iput v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :cond_cutout_skip_cond_nav_show_hp_19
+    const/4 v7, 0x0
+    const/4 v8, 0x0
     :cond_decor_fits_cond_nav_show_hp_19
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
@@ -73022,6 +73086,18 @@
     if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_21
     const/4 v7, 0x1
     invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    const/16 v7, 0x300
+    invoke-virtual {v6, v7}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v6}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v7
+    iget v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    if-eqz v8, :cond_cutout_skip_cond_nav_show_hp_21
+    const/4 v8, 0x0
+    iput v8, v7, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :cond_cutout_skip_cond_nav_show_hp_21
+    const/4 v7, 0x0
+    const/4 v8, 0x0
     :cond_decor_fits_cond_nav_show_hp_21
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
@@ -78716,6 +78792,18 @@
     if-lt v1, v2, :cond_decor_fits_back
     const/4 v1, 0x1
     invoke-virtual {v0, v1}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    const/16 v1, 0x300
+    invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v1
+    iget v2, v1, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    if-eqz v2, :cond_cutout_skip_back
+    const/4 v2, 0x0
+    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :cond_cutout_skip_back
+    const/4 v1, 0x0
+    const/4 v2, 0x0
     :cond_decor_fits_back
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v0
@@ -80505,7 +80593,7 @@
 .end method
 
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 6
+    .locals 12
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
 
@@ -80627,6 +80715,46 @@
     move-result v0
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchScale:F
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v1
+
+    add-float v0, v0, v1
+
+    const v1, 0x3f000000
+
+    mul-float v0, v0, v1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchFocusX:F
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v1
+
+    add-float v0, v0, v1
+
+    const v1, 0x3f000000
+
+    mul-float v0, v0, v1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchFocusY:F
 
     const/4 v0, 0x1
 
@@ -80845,43 +80973,53 @@
 
     move-result v1
 
-    sub-float v0, v0, v1
-
-    mul-float v0, v0, v0
-
     const/4 v2, 0x0
 
     invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getY(I)F
 
-    move-result v1
+    move-result v3
 
     const/4 v2, 0x1
 
     invoke-virtual {p2, v2}, Landroid/view/MotionEvent;->getY(I)F
 
-    move-result v2
+    move-result v4
 
-    sub-float v1, v1, v2
+    add-float v5, v0, v1
 
-    mul-float v1, v1, v1
+    const v2, 0x3f000000
 
-    add-float v0, v0, v1
+    mul-float v5, v5, v2
 
-    float-to-double v3, v0
+    add-float v6, v3, v4
 
-    invoke-static {v3, v4}, Ljava/lang/Math;->sqrt(D)D
+    mul-float v6, v6, v2
 
-    move-result-wide v3
+    sub-float v0, v0, v1
 
-    double-to-float v3, v3
+    mul-float v0, v0, v0
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+    sub-float v3, v3, v4
 
-    const/4 v1, 0x0
+    mul-float v3, v3, v3
 
-    int-to-float v1, v1
+    add-float v0, v0, v3
 
-    cmpg-float v2, v0, v1
+    float-to-double v7, v0
+
+    invoke-static {v7, v8}, Ljava/lang/Math;->sqrt(D)D
+
+    move-result-wide v7
+
+    double-to-float v7, v7
+
+    iget v8, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
+
+    cmpg-float v2, v8, v2
 
     if-gtz v2, :cond_viewer_pinch_go
 
@@ -80890,51 +81028,192 @@
     return v0
 
     :cond_viewer_pinch_go
-    div-float v3, v3, v0
+    sub-float v10, v7, v8
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchScale:F
+    const v2, 0x3ee66666
 
-    mul-float v3, v3, v0
+    mul-float v10, v10, v2
 
-    const/high16 v0, 0x3f800000
+    add-float v9, v8, v10
 
-    cmpg-float v2, v3, v0
+    iput v9, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
 
-    if-gez v2, :cond_viewer_zoom_max
+    div-float v10, v9, v8
 
-    move v3, v0
+    const v2, 0x3f7f7cee
 
-    :cond_viewer_zoom_max
-    const/high16 v0, 0x40800000
+    cmpg-float v2, v10, v2
 
-    cmpg-float v2, v3, v0
+    if-lez v2, :cond_viewer_pinch_ratio
 
-    if-lez v2, :cond_viewer_zoom_apply
+    const v2, 0x3f804189
 
-    move v3, v0
+    cmpg-float v2, v10, v2
 
-    :cond_viewer_zoom_apply
+    if-gez v2, :cond_viewer_pinch_ratio
+
+    const/high16 v10, 0x3f800000
+
+    :cond_viewer_pinch_ratio
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
 
-    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setScaleX(F)V
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
 
-    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setScaleY(F)V
+    move-result v1
 
-    const/high16 v1, 0x3f800000
+    mul-float v2, v1, v10
 
-    cmpg-float v2, v3, v1
+    const/high16 v10, 0x3f800000
 
-    if-gtz v2, :cond_viewer_zoom_done
+    cmpg-float v3, v2, v10
+
+    if-gez v3, :cond_viewer_zoom_max
+
+    move v2, v10
+
+    :cond_viewer_zoom_max
+    const/high16 v10, 0x40800000
+
+    cmpg-float v3, v2, v10
+
+    if-lez v3, :cond_viewer_zoom_apply
+
+    move v2, v10
+
+    :cond_viewer_zoom_apply
+    div-float v10, v2, v1
+
+    iput v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchScale:F
+
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchFocusX:F
+
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchFocusY:F
+
+    sub-float v7, v5, v3
+
+    sub-float v8, v6, v4
+
+    iput v5, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchFocusX:F
+
+    iput v6, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchFocusY:F
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getTranslationX()F
+
+    move-result v9
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getTranslationY()F
+
+    move-result v1
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getWidth()I
+
+    move-result v11
+
+    int-to-float v11, v11
+
+    const v5, 0x3f000000
+
+    mul-float v11, v11, v5
+
+    sub-float v3, v3, v11
+
+    sub-float v3, v3, v9
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getHeight()I
+
+    move-result v11
+
+    int-to-float v11, v11
+
+    mul-float v11, v11, v5
+
+    sub-float v4, v4, v11
+
+    sub-float v4, v4, v1
+
+    const/high16 v5, 0x3f800000
+
+    sub-float v10, v5, v10
+
+    mul-float v3, v3, v10
+
+    add-float v9, v9, v7
+
+    add-float v9, v9, v3
+
+    mul-float v4, v4, v10
+
+    add-float v1, v1, v8
+
+    add-float v1, v1, v4
+
+    const/high16 v5, 0x3f800000
+
+    cmpg-float v3, v2, v5
+
+    if-gtz v3, :cond_viewer_zoom_clamp
+
+    const/4 v9, 0x0
+
+    int-to-float v9, v9
 
     const/4 v1, 0x0
 
     int-to-float v1, v1
 
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationX(F)V
+    :cond_viewer_zoom_clamp
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getWidth()I
+
+    move-result v11
+
+    int-to-float v11, v11
+
+    cmpg-float v3, v9, v11
+
+    if-lez v3, :cond_viewer_zoom_x_lo
+
+    move v9, v11
+
+    :cond_viewer_zoom_x_lo
+    neg-float v11, v11
+
+    cmpg-float v3, v9, v11
+
+    if-gez v3, :cond_viewer_zoom_x_ok
+
+    move v9, v11
+
+    :cond_viewer_zoom_x_ok
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getHeight()I
+
+    move-result v11
+
+    int-to-float v11, v11
+
+    cmpg-float v3, v1, v11
+
+    if-lez v3, :cond_viewer_zoom_y_lo
+
+    move v1, v11
+
+    :cond_viewer_zoom_y_lo
+    neg-float v11, v11
+
+    cmpg-float v3, v1, v11
+
+    if-gez v3, :cond_viewer_zoom_y_ok
+
+    move v1, v11
+
+    :cond_viewer_zoom_y_ok
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setScaleX(F)V
+
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setScaleY(F)V
+
+    invoke-virtual {v0, v9}, Landroid/widget/ImageView;->setTranslationX(F)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationY(F)V
 
-    :cond_viewer_zoom_done
     const/4 v0, 0x1
 
     return v0
@@ -81065,15 +81344,19 @@
 
     if-eqz v3, :cond_bars_status_hide_done
 
-    const v4, 0x1706
-
-    invoke-virtual {v3, v4}, Landroid/view/View;->setSystemUiVisibility(I)V
-
     sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v0, 0x1e
 
-    if-lt v4, v0, :cond_bars_status_hide_done
+    if-ge v4, v0, :cond_bars_status_hide_ctrl
+
+    const v4, 0x1706
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setSystemUiVisibility(I)V
+
+    goto :cond_bars_status_hide_done
+
+    :cond_bars_status_hide_ctrl
 
     invoke-virtual {v3}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
 
@@ -81085,7 +81368,7 @@
 
     invoke-interface {v3, v4}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
 
-    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
+    invoke-static {}, Landroid/view/WindowInsets$Type;->statusBars()I
 
     move-result v4
 
@@ -81140,7 +81423,7 @@
 
     move-result-object v4
 
-    const/16 v3, 60
+    const/16 v3, 96
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -81194,7 +81477,7 @@
 
     move-result-object v4
 
-    const/16 v3, 60
+    const/16 v3, 96
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -81246,7 +81529,7 @@
 
     move-result-object v4
 
-    const/16 v3, 60
+    const/16 v3, 96
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -81291,15 +81574,19 @@
 
     if-eqz v3, :cond_bars_status_show_done
 
-    const v4, 0x1702
-
-    invoke-virtual {v3, v4}, Landroid/view/View;->setSystemUiVisibility(I)V
-
     sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v0, 0x1e
 
-    if-lt v4, v0, :cond_bars_status_show_done
+    if-ge v4, v0, :cond_bars_status_show_ctrl
+
+    const v4, 0x1702
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setSystemUiVisibility(I)V
+
+    goto :cond_bars_status_show_done
+
+    :cond_bars_status_show_ctrl
 
     invoke-virtual {v3}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
 
@@ -81316,12 +81603,6 @@
     move-result v4
 
     invoke-interface {v3, v4}, Landroid/view/WindowInsetsController;->show(I)V
-
-    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
-
-    move-result v4
-
-    invoke-interface {v3, v4}, Landroid/view/WindowInsetsController;->hide(I)V
 
     :cond_bars_status_show_done
     const/4 v0, 0x0
@@ -81362,7 +81643,7 @@
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setAlpha(F)V
 
-    const/16 v3, 60
+    const/16 v3, 96
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -81430,7 +81711,7 @@
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setAlpha(F)V
 
-    const/16 v3, 60
+    const/16 v3, 96
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -81507,7 +81788,7 @@
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setAlpha(F)V
 
-    const/16 v3, 60
+    const/16 v3, 96
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -87269,6 +87550,18 @@
     if-lt v3, v4, :cond_decor_fits_run
     const/4 v3, 0x1
     invoke-virtual {v0, v3}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    const/16 v3, 0x300
+    invoke-virtual {v0, v3}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v3
+    iget v4, v3, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    if-eqz v4, :cond_cutout_skip_run
+    const/4 v4, 0x0
+    iput v4, v3, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+    invoke-virtual {v0, v3}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :cond_cutout_skip_run
+    const/4 v3, 0x0
+    const/4 v4, 0x0
     :cond_decor_fits_run
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v0
