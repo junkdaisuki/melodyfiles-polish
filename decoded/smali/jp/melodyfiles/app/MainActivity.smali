@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.24"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.25"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -8117,7 +8117,7 @@
 
     invoke-virtual {v11, v12}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setHorizontallyScrolling(Z)V
+    invoke-virtual {v11, v4}, Landroid/widget/TextView;->setHorizontallyScrolling(Z)V
 
     .line 768
     iget-object v11, v0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
@@ -8150,6 +8150,16 @@
     invoke-direct {v13, v0}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
 
     invoke-virtual {v13, v4}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
+
+    invoke-virtual {v13, v2}, Landroid/widget/HorizontalScrollView;->setFillViewport(Z)V
+
+    invoke-virtual {v13, v2}, Landroid/widget/HorizontalScrollView;->setSmoothScrollingEnabled(Z)V
+
+    const/4 v9, 0x2
+
+    invoke-virtual {v13, v9}, Landroid/widget/HorizontalScrollView;->setOverScrollMode(I)V
+
+    invoke-virtual {v13, v4}, Landroid/widget/HorizontalScrollView;->setFocusable(Z)V
 
     invoke-virtual {v13, v11}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
 
@@ -18531,7 +18541,7 @@
 
     invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/16 v10, 0x13
+    const/16 v10, 0x11
 
     invoke-virtual {v4, v10}, Landroid/widget/TextView;->setGravity(I)V
 
@@ -18565,7 +18575,11 @@
 
     new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v10, -0x2
+    const/16 v10, 0x30
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
 
     const/4 v12, -0x2
 
@@ -18710,9 +18724,19 @@
 
     invoke-virtual {v6, v10, v10, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const/16 v10, 0x15
+    const/16 v10, 0x11
 
     invoke-virtual {v6, v10}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/16 v10, 0x30
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setMinimumWidth(I)V
+
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
     new-instance v7, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
 
@@ -18726,7 +18750,11 @@
 
     new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v10, -0x2
+    const/16 v10, 0x30
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
 
     const/4 v12, -0x2
 
