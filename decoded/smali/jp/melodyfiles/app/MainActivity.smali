@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30468,6 +30468,14 @@
 
     :cond_panel_show
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v1, :cond_panel_anim
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->animatePopupIn(Landroid/view/View;)V
+
+    :cond_panel_anim
     .line 3004
     return-void
 .end method
@@ -71266,6 +71274,17 @@
     goto :goto_done
     :act_info
     if-eqz v1, :goto_done
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+    if-eqz v6, :cond_dis_info
+    invoke-virtual {v6}, Landroid/widget/FrameLayout;->getTag()Ljava/lang/Object;
+    move-result-object v8
+    instance-of v7, v8, Landroid/app/AlertDialog;
+    if-eqz v7, :cond_dis_info
+    check-cast v8, Landroid/app/AlertDialog;
+    invoke-virtual {v8}, Landroid/app/AlertDialog;->dismiss()V
+    const/4 v7, 0x0
+    invoke-virtual {v6, v7}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
+    :cond_dis_info
     new-instance v12, Ljava/lang/StringBuilder;
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
     new-instance v6, Ljava/text/SimpleDateFormat;
@@ -71478,7 +71497,13 @@
     const/4 v12, 0x0
     invoke-direct {v9, v7, v12, v12}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v8, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
-    invoke-virtual {v13, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v7, -0x2
+    const/4 v12, -0x2
+    invoke-direct {v9, v7, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/16 v7, 0x5
+    iput v7, v9, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
+    invoke-virtual {v13, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     new-instance v6, Landroid/app/AlertDialog$Builder;
     invoke-direct {v6, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
     invoke-virtual {v6, v13}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
@@ -71504,9 +71529,27 @@
     const/4 v7, -0x1
     const/4 v9, -0x2
     invoke-virtual {v8, v7, v9}, Landroid/view/Window;->setLayout(II)V
+    invoke-virtual {v8}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v6
+    const/16 v7, 62
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v7
+    iput v7, v6, Landroid/view/WindowManager$LayoutParams;->y:I
+    invoke-virtual {v8, v6}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
     :cond_info_win
     goto :goto_done
     :act_other
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+    if-eqz v6, :cond_dis_other
+    invoke-virtual {v6}, Landroid/widget/FrameLayout;->getTag()Ljava/lang/Object;
+    move-result-object v8
+    instance-of v7, v8, Landroid/app/AlertDialog;
+    if-eqz v7, :cond_dis_other
+    check-cast v8, Landroid/app/AlertDialog;
+    invoke-virtual {v8}, Landroid/app/AlertDialog;->dismiss()V
+    const/4 v7, 0x0
+    invoke-virtual {v6, v7}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
+    :cond_dis_other
     new-instance v12, Landroid/widget/LinearLayout;
     invoke-direct {v12, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/4 v7, 0x1
