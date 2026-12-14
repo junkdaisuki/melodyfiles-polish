@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -80082,7 +80082,7 @@
 
     sub-float v0, v0, v1
 
-    const/16 v1, 0x28
+    const/16 v1, 0x50
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
