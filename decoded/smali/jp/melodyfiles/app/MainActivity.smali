@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.29"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.30"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18547,19 +18547,25 @@
 
     invoke-virtual {v3, v10, v12, v10, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    new-instance v4, Landroid/widget/TextView;
+    const-string v11, "ic_ab_back"
 
-    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p0, v11}, Ljp/melodyfiles/app/MainActivity;->abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
 
-    const-string v11, "\u2190"
+    move-result-object v4
 
-    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/4 v10, 0x0
 
-    const/high16 v13, 0x41c00000    # 24.0f
+    invoke-virtual {v4, v10}, Landroid/widget/TextView;->setVisibility(I)V
 
-    invoke-virtual {v4, v13}, Landroid/widget/TextView;->setTextSize(F)V
+    const/4 v10, 0x2
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v4, v10, v12, v12, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
     const/16 v10, 0x11
 
