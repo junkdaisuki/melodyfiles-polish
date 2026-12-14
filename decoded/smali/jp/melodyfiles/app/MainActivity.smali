@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
