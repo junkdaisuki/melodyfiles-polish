@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -832,6 +832,8 @@
 .field private settingsDialog:Landroid/app/AlertDialog;
 
 .field private sheetRoot:Landroid/widget/LinearLayout;
+
+.field private sheetDialog:Landroid/app/AlertDialog;
 
 .field private showHidden:Z
 
@@ -52185,11 +52187,58 @@
 
     move-result-object v2
 
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    const/16 v4, 0x6
+
+    if-le v3, v4, :cond_sort_btn_label_done
+
+    invoke-virtual {v2, v4}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v2
+
+    :cond_sort_btn_label_done
     invoke-virtual {v1, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    const v2, -0xdededf
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setTextColor(I)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setBackgroundColor(I)V
+
+    const/16 v2, 0x10
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v1, v2, v3, v2, v3}, Landroid/widget/Button;->setPadding(IIII)V
+
+    const/16 v2, 0x2c
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setMinimumHeight(I)V
+
+    const/4 v2, 0x0
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     const/high16 v2, 0x41700000    # 15.0f
 
@@ -52223,7 +52272,7 @@
 
     invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/16 v3, 0x10
+    const/4 v3, 0x0
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -52233,7 +52282,7 @@
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    const/4 v3, 0x4
+    const/4 v3, 0x0
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -52341,6 +52390,8 @@
     invoke-virtual {v6}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object v5
+
+    iput-object v5, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
 
     invoke-virtual {v5}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
@@ -77386,6 +77437,19 @@
 
     check-cast v0, Landroid/widget/Button;
 
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    const/16 v3, 0x6
+
+    if-le v2, v3, :cond_sheet_btn_label_done
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    :cond_sheet_btn_label_done
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     :cond_sheet_btn_done
@@ -77497,6 +77561,19 @@
 
     if-ne p1, v0, :cond_sort_btn_skip
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_sort_sheet_dismissed
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
+    :cond_sort_sheet_dismissed
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSortDialog()V
 
     return-void

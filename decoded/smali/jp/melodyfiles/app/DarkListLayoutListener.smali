@@ -530,6 +530,32 @@
     goto :goto_1
 
     :cond_5
+    invoke-virtual {v0}, Landroid/widget/AdapterView;->getCount()I
+
+    move-result v1
+
+    if-ne v1, v6, :goto_3
+
+    mul-int v1, v6, v3
+
+    add-int/lit8 v7, v6, -0x1
+
+    add-int/2addr v1, v7
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    if-eqz v7, :goto_3
+
+    iget v10, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq v10, v1, :goto_3
+
+    iput v1, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v0, v7}, Landroid/widget/ListView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
     goto :goto_3
 
     :cond_6
