@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.15"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.16"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -19650,7 +19650,7 @@
 .end method
 
 .method private enterSearchModeUi(Z)V
-    .locals 4
+    .locals 9
 
     :try_start_0
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->ensureSearchUi()V
@@ -19665,6 +19665,52 @@
     const/4 v1, 0x1
 
     iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v4, :sd_anim_in_skip
+
+    new-instance v5, Landroid/animation/LayoutTransition;
+
+    invoke-direct {v5}, Landroid/animation/LayoutTransition;-><init>()V
+
+    const-wide/16 v7, 0xdc
+
+    invoke-virtual {v5, v7, v8}, Landroid/animation/LayoutTransition;->setDuration(J)V
+
+    const-wide/16 v7, 0x0
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v6, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+
+    const/4 v6, 0x2
+
+    invoke-virtual {v5, v6, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+
+    const/4 v6, 0x3
+
+    invoke-virtual {v5, v6, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
+
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/16 v6, 0xd
+
+    const/4 v7, 0x0
+
+    invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    const-wide/16 v7, 0x190
+
+    invoke-virtual {v4, v5, v7, v8}, Landroid/widget/LinearLayout;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :sd_anim_in_skip
 
     const/4 v1, 0x0
 
@@ -20153,7 +20199,7 @@
 .end method
 
 .method private exitSearchMode()V
-    .locals 2
+    .locals 9
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
 
@@ -20167,6 +20213,52 @@
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v4, :sd_anim_out_skip
+
+    new-instance v5, Landroid/animation/LayoutTransition;
+
+    invoke-direct {v5}, Landroid/animation/LayoutTransition;-><init>()V
+
+    const-wide/16 v7, 0xdc
+
+    invoke-virtual {v5, v7, v8}, Landroid/animation/LayoutTransition;->setDuration(J)V
+
+    const-wide/16 v7, 0x0
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v6, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+
+    const/4 v6, 0x2
+
+    invoke-virtual {v5, v6, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+
+    const/4 v6, 0x3
+
+    invoke-virtual {v5, v6, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
+
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/16 v6, 0xd
+
+    const/4 v7, 0x0
+
+    invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    const-wide/16 v7, 0x190
+
+    invoke-virtual {v4, v5, v7, v8}, Landroid/widget/LinearLayout;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :sd_anim_out_skip
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
 
@@ -82703,6 +82795,22 @@
     return-void
 
     :sf_not_enter
+    const/16 v0, 0xd
+
+    if-ne p1, v0, :sf_not_anim_clear
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :sf_anim_clear_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
+
+    :sf_anim_clear_done
+    return-void
+
+    :sf_not_anim_clear
     const/4 v0, 0x5
 
     if-ne p1, v0, :sf_not_show
@@ -82798,6 +82906,21 @@
     goto :sf_choices
 
     :sf_not_reset
+    const/16 v0, 0xa
+
+    if-ne p1, v0, :sf_not_reset2
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterType:I
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterSize:I
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
+
+    goto :sf_cycle
+
+    :sf_not_reset2
     const/4 v0, 0x0
 
     if-ne p1, v0, :cond_0
@@ -83019,6 +83142,20 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v4, -0x3
+
+    const/4 v5, 0x0
+
+    invoke-direct {v3, p0, v4, v5}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     const/4 v7, 0x5
@@ -83130,6 +83267,20 @@
     invoke-direct {v3, p0, v4, v5}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v4, -0x3
+
+    const/4 v5, 0x0
+
+    invoke-direct {v3, p0, v4, v5}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -83243,6 +83394,20 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v4, -0x3
+
+    const/4 v5, 0x0
+
+    invoke-direct {v3, p0, v4, v5}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     const/4 v9, 0x3
@@ -83343,6 +83508,20 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v4, -0x3
+
+    const/4 v5, 0x0
+
+    invoke-direct {v3, p0, v4, v5}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     new-instance v11, Landroid/view/View;
@@ -83433,6 +83612,20 @@
 
     invoke-virtual {v8, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/16 v10, 0x8
+
+    invoke-direct {p0, v8, v10}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v10, -0x3
+
+    const/4 v11, 0x0
+
+    invoke-direct {v9, p0, v10, v11}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v8, v9}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
     invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     new-instance v9, Landroid/view/View;
@@ -83504,6 +83697,20 @@
     invoke-direct {v9, p0, v10, v11}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
 
     invoke-virtual {v8, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/16 v10, 0x8
+
+    invoke-direct {p0, v8, v10}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v10, -0x3
+
+    const/4 v11, 0x0
+
+    invoke-direct {v9, p0, v10, v11}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v8, v9}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -83826,6 +84033,20 @@
 
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/16 v7, 0x8
+
+    invoke-direct {p0, v2, v7}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v7, -0x3
+
+    const/4 v8, 0x0
+
+    invoke-direct {v9, p0, v7, v8}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v2, v9}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     add-int/lit8 v10, v10, 0x1
@@ -83941,6 +84162,20 @@
     invoke-direct {v9, p0, v10, v11}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
 
     invoke-virtual {v8, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/16 v10, 0x8
+
+    invoke-direct {p0, v8, v10}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v10, -0x3
+
+    const/4 v11, 0x0
+
+    invoke-direct {v9, p0, v10, v11}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v8, v9}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
