@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v149.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v151"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -11974,10 +11974,10 @@
     invoke-direct {v0, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
     const/high16 v7, -0x1000000
     invoke-virtual {v0, v7}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
-    new-instance v1, Landroid/widget/LinearLayout;
-    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-    const/4 v7, 0x1
-    invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    new-instance v1, Landroid/widget/FrameLayout;
+    invoke-direct {v1, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+    const/high16 v7, -0x1000000
+    invoke-virtual {v1, v7}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
     new-instance v6, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda6;
     invoke-direct {v6, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda6;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
@@ -11987,7 +11987,7 @@
     invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/16 v7, 0x10
     invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
-    const v7, -0x1000000
+    const v7, -1728053248
     invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     const/16 v7, 56
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -12116,7 +12116,12 @@
     invoke-direct {v9, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
     invoke-virtual {v2, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v9, Landroid/widget/FrameLayout$LayoutParams;
+    const/4 v7, -0x1
+    const/4 v8, -0x2
+    const/16 v10, 0x30
+    invoke-direct {v9, v7, v8, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-virtual {v1, v2, v9}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v5, Landroid/widget/ImageView;
     invoke-direct {v5, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
@@ -12126,12 +12131,11 @@
     const/high16 v7, -0x1000000
     invoke-virtual {v5, v7}, Landroid/widget/ImageView;->setBackgroundColor(I)V
     invoke-virtual {v5, p0}, Landroid/widget/ImageView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v9, Landroid/widget/FrameLayout$LayoutParams;
     const/4 v7, -0x1
-    const/4 v8, 0x0
-    const/high16 v11, 0x3f800000
-    invoke-direct {v9, v7, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-    invoke-virtual {v1, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/4 v8, -0x1
+    invoke-direct {v9, v7, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v1, v5, v9}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v3, Landroid/widget/LinearLayout;
     invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -12139,7 +12143,7 @@
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/16 v7, 0x10
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
-    const v7, -0x1000000
+    const v7, -1728053248
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     const/16 v7, 54
     iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
@@ -12532,7 +12536,12 @@
     invoke-direct {v9, v7, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v3, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v9, Landroid/widget/FrameLayout$LayoutParams;
+    const/4 v7, -0x1
+    const/4 v8, -0x2
+    const/16 v10, 0x50
+    invoke-direct {v9, v7, v8, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-virtual {v1, v3, v9}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v4, Landroid/widget/LinearLayout;
     invoke-direct {v4, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -12540,7 +12549,7 @@
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/16 v7, 0x10
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
-    const v7, -16106937
+    const v7, -1727382969
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     const/16 v7, 54
     iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
@@ -12935,7 +12944,23 @@
 
     const/16 v7, 0x8
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
-    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v9, Landroid/widget/FrameLayout$LayoutParams;
+    const/4 v7, -0x1
+    const/4 v8, -0x2
+    const/16 v10, 0x50
+    invoke-direct {v9, v7, v8, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-virtual {v1, v4, v9}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/16 v7, 0x8
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v7
+    int-to-float v7, v7
+    invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->setElevation(F)V
+    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setElevation(F)V
+    invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setElevation(F)V
+    const/4 v7, 0x1
+    invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->setClickable(Z)V
+    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setClickable(Z)V
+    invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setClickable(Z)V
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
     return-object v0
 .end method
@@ -52584,7 +52609,7 @@
     invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_off2
     if-eqz v7, :cond_off3
-    const/high16 v4, -0x1000000
+    const v4, -1728053248
     invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_off3
     iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->selectionMode:Z
@@ -52607,7 +52632,7 @@
     invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_on2
     if-eqz v7, :cond_on3
-    const v4, -16106937
+    const v4, -1727382969
     invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_on3
     iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->selectionMode:Z
@@ -52640,12 +52665,70 @@
 
     if-nez v4, :cond_bars_hide
 
-    if-eqz v7, :cond_bars_keep
+    if-eqz v7, :cond_bars_keep_r1
 
     const/4 v4, 0x0
 
     invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
+    :cond_bars_keep_r1
+    if-eqz v7, :cond_bars_keep_r2
+
+    invoke-virtual {v7}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/high16 v4, 0x3f800000
+
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
+    const/4 v4, 0x0
+
+    int-to-float v4, v4
+
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setTranslationY(F)V
+
+    :cond_bars_keep_r2
+    if-eqz v8, :cond_bars_keep_r3
+
+    invoke-virtual {v8}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/high16 v4, 0x3f800000
+
+    invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
+    const/4 v4, 0x0
+
+    int-to-float v4, v4
+
+    invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->setTranslationY(F)V
+
+    :cond_bars_keep_r3
+    if-eqz v9, :cond_bars_keep_r4
+
+    invoke-virtual {v9}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/high16 v4, 0x3f800000
+
+    invoke-virtual {v9, v4}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
+    const/4 v4, 0x0
+
+    int-to-float v4, v4
+
+    invoke-virtual {v9, v4}, Landroid/widget/LinearLayout;->setTranslationY(F)V
+
+    :cond_bars_keep_r4
     goto :cond_bars_keep
 
     :cond_bars_hide
@@ -72070,7 +72153,7 @@
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_nb2_4
     if-eqz v3, :cond_nb3_4
-    const/high16 v7, -0x1000000
+    const v7, -1728053248
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_nb3_4
     goto :cond_sel_show
@@ -72095,7 +72178,7 @@
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_sel_b2
     if-eqz v3, :cond_sel_show
-    const v7, -16106937
+    const v7, -1727382969
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_sel_show
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
@@ -72684,7 +72767,7 @@
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_nb2_13
     if-eqz v3, :cond_nb3_13
-    const/high16 v7, -0x1000000
+    const v7, -1728053248
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_nb3_13
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
@@ -72701,7 +72784,7 @@
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_nb2_14
     if-eqz v3, :cond_nb3_14
-    const/high16 v7, -0x1000000
+    const v7, -1728053248
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_nb3_14
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
@@ -72748,7 +72831,7 @@
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_nb2_16
     if-eqz v3, :cond_nb3_16
-    const/high16 v7, -0x1000000
+    const v7, -1728053248
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_nb3_16
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
@@ -72793,7 +72876,7 @@
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_nb2_18
     if-eqz v3, :cond_nb3_18
-    const/high16 v7, -0x1000000
+    const v7, -1728053248
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_nb3_18
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
@@ -72840,7 +72923,7 @@
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :cond_nb2_20
     if-eqz v3, :cond_nb3_20
-    const/high16 v7, -0x1000000
+    const v7, -1728053248
     invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     :cond_nb3_20
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
@@ -80816,39 +80899,163 @@
 
     check-cast v1, Landroid/view/ViewGroup;
 
-    const/4 v3, 0x4
-
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    if-eqz v4, :cond_bars_tog2
+    if-eqz v4, :cond_bars_anim_h2
 
-    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v4}, Landroid/view/View;->getVisibility()I
 
-    :cond_bars_tog2
+    move-result v3
+
+    if-nez v3, :cond_bars_anim_h2
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/16 v3, 60
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    neg-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const-wide/16 v2, 220
+
+    invoke-virtual {v4, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    :cond_bars_anim_h2
+
     const/4 v2, 0x2
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    if-eqz v4, :cond_bars_tog3
+    if-eqz v4, :cond_bars_anim_h3
 
-    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v4}, Landroid/view/View;->getVisibility()I
 
-    :cond_bars_tog3
+    move-result v3
+
+    if-nez v3, :cond_bars_anim_h3
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/16 v3, 60
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const-wide/16 v2, 220
+
+    invoke-virtual {v4, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    :cond_bars_anim_h3
+
     const/4 v2, 0x3
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    if-eqz v4, :cond_bars_toggle_done
+    if-eqz v4, :cond_bars_anim_h4
 
-    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v4}, Landroid/view/View;->getVisibility()I
+
+    move-result v3
+
+    if-nez v3, :cond_bars_anim_h4
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/16 v3, 60
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const-wide/16 v2, 220
+
+    invoke-virtual {v4, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    :cond_bars_anim_h4
 
     goto :cond_bars_toggle_done
 
@@ -80879,13 +81086,60 @@
 
     move-result-object v4
 
-    if-eqz v4, :cond_bars_show2
+    if-eqz v4, :cond_bars_anim_s2
 
     const/4 v3, 0x0
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
 
-    :cond_bars_show2
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setAlpha(F)V
+
+    const/16 v3, 60
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    neg-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setTranslationY(F)V
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/high16 v3, 0x3f800000
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const-wide/16 v2, 220
+
+    invoke-virtual {v4, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    :cond_bars_anim_s2
+
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
 
     invoke-interface {v3}, Ljava/util/Set;->size()I
@@ -80900,24 +81154,73 @@
 
     move-result-object v4
 
-    if-eqz v4, :cond_bars_show3
+    if-eqz v4, :cond_bars_anim_s3
 
     const/4 v3, 0x0
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
 
-    :cond_bars_show3
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setAlpha(F)V
+
+    const/16 v3, 60
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setTranslationY(F)V
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/high16 v3, 0x3f800000
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const-wide/16 v2, 220
+
+    invoke-virtual {v4, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    :cond_bars_anim_s3
+
     const/4 v2, 0x3
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    if-eqz v4, :cond_bars_toggle_done
+    if-eqz v4, :cond_bars_anim_s4
 
     const/16 v3, 0x8
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v3, 0x0
+
+    :cond_bars_anim_s4
 
     goto :cond_bars_toggle_done
 
@@ -80928,24 +81231,75 @@
 
     move-result-object v4
 
-    if-eqz v4, :cond_bars_show4
+    if-eqz v4, :cond_bars_anim_s5
 
     const/4 v3, 0x0
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
 
-    :cond_bars_show4
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setAlpha(F)V
+
+    const/16 v3, 60
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setTranslationY(F)V
+
+    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/high16 v3, 0x3f800000
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    const-wide/16 v2, 220
+
+    invoke-virtual {v4, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    :cond_bars_anim_s5
+
     const/4 v2, 0x2
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    if-eqz v4, :cond_bars_toggle_done
+    if-eqz v4, :cond_bars_anim_s6
 
     const/16 v3, 0x8
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v3, 0x0
+
+    :cond_bars_anim_s6
+
+    goto :cond_bars_toggle_done
 
     :cond_bars_toggle_done
     const/4 v0, 0x1
