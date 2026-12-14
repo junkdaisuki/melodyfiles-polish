@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.31"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.32"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18730,15 +18730,21 @@
 
     iput v10, v14, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    const/16 v10, 0x8
+    const/16 v10, 0x7
 
     invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v10
 
+    const/16 v11, 0x9
+
+    invoke-direct {p0, v11}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v11
+
     const/4 v12, 0x0
 
-    invoke-virtual {v14, v10, v12, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+    invoke-virtual {v14, v10, v12, v11, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
     const/16 v10, 0x10
 
