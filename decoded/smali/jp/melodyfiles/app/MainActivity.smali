@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.19"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.20"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18473,7 +18473,7 @@
 
     invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    const/16 v10, 0x8
+    const/4 v10, 0x4
 
     invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -18501,7 +18501,7 @@
 
     invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/16 v10, 0x11
+    const/16 v10, 0x13
 
     invoke-virtual {v4, v10}, Landroid/widget/TextView;->setGravity(I)V
 
@@ -18623,6 +18623,14 @@
     const-string v11, "\u7d5e\u308a\u8fbc\u307f"
 
     invoke-virtual {v6, v11}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    const/4 v10, 0x0
+
+    invoke-virtual {v6, v10, v10, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    const/16 v10, 0x15
+
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setGravity(I)V
 
     new-instance v7, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
 
