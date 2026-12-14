@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.16"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.17"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -19674,9 +19674,21 @@
 
     invoke-direct {v5}, Landroid/animation/LayoutTransition;-><init>()V
 
-    const-wide/16 v7, 0xdc
+    const-wide/16 v7, 0xb4
 
     invoke-virtual {v5, v7, v8}, Landroid/animation/LayoutTransition;->setDuration(J)V
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v6, 0x4
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
 
     const-wide/16 v7, 0x0
 
@@ -19706,7 +19718,7 @@
 
     invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
 
-    const-wide/16 v7, 0x190
+    const-wide/16 v7, 0x280
 
     invoke-virtual {v4, v5, v7, v8}, Landroid/widget/LinearLayout;->postDelayed(Ljava/lang/Runnable;J)Z
 
@@ -19746,6 +19758,23 @@
     invoke-virtual {v2}, Landroid/app/ActionBar;->hide()V
 
     :sd_bar_hidden
+    if-eqz v4, :sd_bc_hide_now
+
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/16 v6, 0xe
+
+    const/4 v7, 0x0
+
+    invoke-direct {v5, p0, v6, v7}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    const-wide/16 v7, 0x104
+
+    invoke-virtual {v4, v5, v7, v8}, Landroid/widget/LinearLayout;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    goto :sd_bcl_hidden
+
+    :sd_bc_hide_now
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
     if-eqz v2, :sd_bc_hidden
@@ -20222,9 +20251,21 @@
 
     invoke-direct {v5}, Landroid/animation/LayoutTransition;-><init>()V
 
-    const-wide/16 v7, 0xdc
+    const-wide/16 v7, 0xb4
 
     invoke-virtual {v5, v7, v8}, Landroid/animation/LayoutTransition;->setDuration(J)V
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v6, 0x4
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
 
     const-wide/16 v7, 0x0
 
@@ -82795,6 +82836,41 @@
     return-void
 
     :sf_not_enter
+    const/16 v0, 0xe
+
+    if-ne p1, v0, :sf_not_bc_hide
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    if-eqz v0, :sf_bc_hide_done
+
+    const/16 v1, 0x8
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :sf_bc_hide_line
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    if-eqz v0, :sf_bc_hide_line
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :sf_bc_hide_line
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v0, :sf_bc_hide_done
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :sf_bc_hide_done
+    return-void
+
+    :sf_not_bc_hide
     const/16 v0, 0xd
 
     if-ne p1, v0, :sf_not_anim_clear
@@ -82917,6 +82993,24 @@
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterSize:I
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    if-eqz v3, :sf_cycle
+
+    invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    const-string v4, "sort_mode"
+
+    invoke-interface {v3, v4, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     goto :sf_cycle
 
