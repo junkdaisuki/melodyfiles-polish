@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18322,7 +18322,7 @@
     const/4 v9, -0x1
 
     :sd_colors
-    iget-object v11, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+    iget-object v11, p0, Ljp/melodyfiles/app/MainActivity;->browseRoot:Landroid/widget/LinearLayout;
 
     if-nez v11, :sd_root_ok
 
@@ -18350,20 +18350,19 @@
     invoke-virtual {v11, v0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
     :sd_existing_add
-    new-instance v14, Landroid/widget/FrameLayout$LayoutParams;
+    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v10, -0x1
 
     const/4 v12, -0x2
 
-    const/16 v7, 0x30
+    invoke-direct {v14, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-direct {v14, v10, v12, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    const/4 v7, 0x0
 
-    invoke-virtual {v2, v0, v14}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v2, v0, v7, v14}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     :sd_existing_front
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->bringToFront()V
 
     const/high16 v10, 0x42c80000    # 100.0f
 
@@ -18685,19 +18684,17 @@
 
     invoke-virtual {v0, v5, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v14, Landroid/widget/FrameLayout$LayoutParams;
+    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v10, -0x1
 
     const/4 v12, -0x2
 
-    const/16 v7, 0x30
+    invoke-direct {v14, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-direct {v14, v10, v12, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    const/4 v7, 0x0
 
-    invoke-virtual {v2, v0, v14}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->bringToFront()V
+    invoke-virtual {v2, v0, v7, v14}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     const/high16 v10, 0x42c80000    # 100.0f
 
@@ -19673,8 +19670,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->bringToFront()V
-
     const/high16 v2, 0x42c80000    # 100.0f
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setElevation(F)V
@@ -19734,6 +19729,18 @@
 
     :catch_0
     move-exception v0
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->searchModeFallback()V
 
@@ -58271,6 +58278,18 @@
 
     :catch_0
     move-exception v0
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->searchModeFallback()V
 
