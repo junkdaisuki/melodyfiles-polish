@@ -60,7 +60,7 @@
 .end method
 
 .method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
-    .locals 2
+    .locals 3
 
     const/4 v0, 0x3
 
@@ -87,9 +87,9 @@
 
     const/4 v1, 0x3
 
-    const/4 p1, 0x0
+    const/4 v2, 0x0
 
-    invoke-virtual {v0, v1, p1}, Ljp/melodyfiles/app/MainActivity;->searchUiAction(ILjava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->searchUiAction(ILjava/lang/String;)V
 
     const/4 v0, 0x1
 
@@ -102,15 +102,15 @@
 .end method
 
 .method public run()V
-    .locals 2
+    .locals 3
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$SearchUiListener;->this$0:Ljp/melodyfiles/app/MainActivity;
 
     iget v1, p0, Ljp/melodyfiles/app/MainActivity$SearchUiListener;->action:I
 
-    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity$SearchUiListener;->query:Ljava/lang/String;
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity$SearchUiListener;->query:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1}, Ljp/melodyfiles/app/MainActivity;->searchUiAction(ILjava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->searchUiAction(ILjava/lang/String;)V
 
     return-void
 .end method
