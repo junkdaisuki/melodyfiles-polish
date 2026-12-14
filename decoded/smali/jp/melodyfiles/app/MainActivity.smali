@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -80905,7 +80905,17 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
 
-    const v4, 0x3fcccccd
+    const/high16 v4, 0x40000000
+
+    mul-float/2addr v2, v4
+
+    mul-float/2addr v3, v4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
+
+    move-result v4
 
     mul-float/2addr v2, v4
 
@@ -80928,6 +80938,20 @@
     move-result v4
 
     int-to-float v4, v4
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
+
+    move-result v5
+
+    const/high16 v2, 0x3f800000
+
+    sub-float v5, v5, v2
+
+    mul-float v4, v4, v5
+
+    const v2, 0x3f000000
+
+    mul-float v4, v4, v2
 
     cmpg-float v5, v1, v4
 
@@ -80958,6 +80982,20 @@
     move-result v4
 
     int-to-float v4, v4
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
+
+    move-result v5
+
+    const/high16 v2, 0x3f800000
+
+    sub-float v5, v5, v2
+
+    mul-float v4, v4, v5
+
+    const v2, 0x3f000000
+
+    mul-float v4, v4, v2
 
     cmpg-float v5, v1, v4
 
@@ -81189,6 +81227,16 @@
 
     int-to-float v11, v11
 
+    const/high16 v3, 0x3f800000
+
+    sub-float v3, v2, v3
+
+    mul-float v11, v11, v3
+
+    const v3, 0x3f000000
+
+    mul-float v11, v11, v3
+
     cmpg-float v3, v9, v11
 
     if-lez v3, :cond_viewer_zoom_x_lo
@@ -81210,6 +81258,16 @@
     move-result v11
 
     int-to-float v11, v11
+
+    const/high16 v3, 0x3f800000
+
+    sub-float v3, v2, v3
+
+    mul-float v11, v11, v3
+
+    const v3, 0x3f000000
+
+    mul-float v11, v11, v3
 
     cmpg-float v3, v1, v11
 
