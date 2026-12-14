@@ -14139,6 +14139,31 @@
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v0, :cond_same_track_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-eqz v0, :cond_same_track_done
+
+    iget-object v0, v0, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
+
+    if-eqz v0, :cond_same_track_done
+
+    invoke-virtual {v0, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_same_track_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->openDap()V
+
+    return-void
+
+    :cond_same_track_done
+    const/4 v0, 0x0
+
     .line 2232
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
 
