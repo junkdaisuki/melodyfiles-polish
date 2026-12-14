@@ -666,6 +666,10 @@
 
     invoke-virtual {v8, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    const/16 v15, 0x10
+
+    invoke-virtual {v8, v15}, Landroid/widget/LinearLayout;->setGravity(I)V
+
     invoke-virtual {v8, v5, v5, v5, v5}, Landroid/view/View;->setPadding(IIII)V
 
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
@@ -1561,7 +1565,7 @@
 
     move-result v12
 
-    neg-int v12, v12
+    const/4 v12, 0x0
 
     iput v12, v15, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
