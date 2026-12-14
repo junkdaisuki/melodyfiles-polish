@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.14"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.15"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -82683,7 +82683,7 @@
 .end method
 
 .method public searchUiAction(ILjava/lang/String;)V
-    .locals 12
+    .locals 13
 
     :try_start_0
     const/16 v0, 0xb
@@ -82710,106 +82710,92 @@
     goto :sf_show
 
     :sf_not_show
-    const/4 v0, 0x6
+    const/16 v0, 0xc
 
-    if-ne p1, v0, :sf_not_type
+    if-ne p1, v0, :sf_not_close
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterType:I
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDialog:Landroid/app/AlertDialog;
 
-    add-int/lit8 v0, v0, 0x1
+    if-eqz v0, :sf_close_done
 
-    const/4 v1, 0x7
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
 
-    rem-int/2addr v0, v1
+    :sf_close_done
+    return-void
 
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterType:I
+    :sf_not_close
+    const/16 v0, 0x14
 
-    goto :sf_cycle
+    if-lt p1, v0, :sf_not_choice_sel
 
-    :sf_not_type
-    const/4 v0, 0x7
+    const/16 v0, 0x17
 
-    if-ne p1, v0, :sf_not_size
+    if-gt p1, v0, :sf_not_choice_sel
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterSize:I
+    invoke-static {p2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
-    add-int/lit8 v0, v0, 0x1
+    move-result v1
 
-    const/4 v1, 0x5
+    const/16 v0, 0x14
 
-    rem-int/2addr v0, v1
+    if-ne p1, v0, :sf_sel_not_type
 
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterSize:I
-
-    goto :sf_cycle
-
-    :sf_not_size
-    const/16 v0, 0x8
-
-    if-ne p1, v0, :sf_not_date
-
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
-
-    add-int/lit8 v0, v0, 0x1
-
-    const/4 v1, 0x5
-
-    rem-int/2addr v0, v1
-
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterType:I
 
     goto :sf_cycle
 
-    :sf_not_date
-    const/16 v0, 0x9
+    :sf_sel_not_type
+    const/16 v0, 0x15
 
-    if-ne p1, v0, :sf_not_sort
+    if-ne p1, v0, :sf_sel_not_size
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterSize:I
 
-    add-int/lit8 v0, v0, 0x1
+    goto :sf_cycle
 
-    const/4 v1, 0x3
+    :sf_sel_not_size
+    const/16 v0, 0x16
 
-    rem-int/2addr v0, v1
+    if-ne p1, v0, :sf_sel_sort
 
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
+
+    goto :sf_cycle
+
+    :sf_sel_sort
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
-    if-eqz v0, :sf_sort_done
+    if-eqz v0, :sf_sel_sort_done
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
-    const-string v1, "sort_mode"
+    const-string v2, "sort_mode"
 
-    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    :sf_sort_done
+    :sf_sel_sort_done
     goto :sf_cycle
 
-    :sf_not_sort
-    const/16 v0, 0xa
+    :sf_not_choice_sel
+    const/4 v0, 0x6
 
-    if-ne p1, v0, :sf_not_reset
+    if-lt p1, v0, :sf_not_reset
 
-    const/4 v0, 0x0
+    const/16 v0, 0x9
 
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterType:I
+    if-gt p1, v0, :sf_not_reset
 
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterSize:I
-
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
-
-    goto :sf_cycle
+    goto :sf_choices
 
     :sf_not_reset
     const/4 v0, 0x0
@@ -82896,6 +82882,13 @@
     return-void
 
     :sf_show
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :sf_show_dismiss_done
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    :sf_show_dismiss_done
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -83352,57 +83345,177 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const-string v3, "\u30ea\u30bb\u30c3\u30c8"
+    new-instance v11, Landroid/view/View;
 
-    const/high16 v4, 0x41700000    # 15.0f
+    invoke-direct {v11, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
-    move-result v5
+    move-result v10
 
-    if-eqz v5, :sf_row_light_reset
+    if-eqz v10, :sf_div_light_main
 
-    const v5, -0x111112
+    const v10, -0xb2b2b3
 
-    goto :sf_row_color_reset
+    goto :sf_div_color_main
 
-    :sf_row_light_reset
-    const v5, -0xdededf
+    :sf_div_light_main
+    const v10, -0x1f1f20
 
-    :sf_row_color_reset
-    invoke-direct {p0, v3, v4, v5}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+    :sf_div_color_main
+    invoke-virtual {v11, v10}, Landroid/view/View;->setBackgroundColor(I)V
 
-    move-result-object v2
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/16 v3, 0x10
+    const/4 v10, -0x1
 
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    const/4 v12, 0x1
 
-    move-result v3
+    invoke-direct {v9, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/16 v4, 0xc
+    invoke-virtual {v1, v11, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    new-instance v7, Landroid/widget/LinearLayout;
 
-    move-result v4
+    invoke-direct {v7, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v2, v3, v4, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/4 v10, 0x0
 
-    const/4 v3, 0x1
+    invoke-virtual {v7, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setClickable(Z)V
+    const-string v9, "\u30ea\u30bb\u30c3\u30c8"
 
-    new-instance v3, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+    const/high16 v10, 0x41700000    # 15.0f
 
-    const/16 v4, 0xa
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
-    const/4 v5, 0x0
+    move-result v11
 
-    invoke-direct {v3, p0, v4, v5}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+    if-eqz v11, :sf_bar_light_main_l
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const v11, -0x111112
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    goto :sf_bar_color_main_l
+
+    :sf_bar_light_main_l
+    const v11, -0xdededf
+
+    :sf_bar_color_main_l
+    invoke-direct {p0, v9, v10, v11}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v8
+
+    const/16 v10, 0x10
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/16 v11, 0xc
+
+    invoke-direct {p0, v11}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v11
+
+    invoke-virtual {v8, v10, v11, v10, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setClickable(Z)V
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/16 v10, 0xa
+
+    const/4 v11, 0x0
+
+    invoke-direct {v9, p0, v10, v11}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v9, Landroid/view/View;
+
+    invoke-direct {v9, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x1
+
+    const/high16 v12, 0x3f800000    # 1.0f
+
+    invoke-direct {v8, v10, v11, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v7, v9, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string v9, "\u9589\u3058\u308b"
+
+    const/high16 v10, 0x41700000    # 15.0f
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v11
+
+    if-eqz v11, :sf_bar_light_main_r
+
+    const v11, -0x111112
+
+    goto :sf_bar_color_main_r
+
+    :sf_bar_light_main_r
+    const v11, -0xdededf
+
+    :sf_bar_color_main_r
+    invoke-direct {p0, v9, v10, v11}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v8
+
+    const/16 v10, 0x10
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/16 v11, 0xc
+
+    invoke-direct {p0, v11}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v11
+
+    invoke-virtual {v8, v10, v11, v10, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    const v10, 0x800015
+
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setClickable(Z)V
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/16 v10, 0xc
+
+    const/4 v11, 0x0
+
+    invoke-direct {v9, p0, v10, v11}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v10, -0x1
+
+    const/4 v11, -0x2
+
+    invoke-direct {v9, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v7, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v2, Landroid/widget/ScrollView;
 
@@ -83424,11 +83537,438 @@
 
     move-result-object v1
 
-    const-string v3, "\u9589\u3058\u308b"
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    const/4 v4, 0x0
+    move-result-object v1
 
-    invoke-virtual {v1, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
+
+    return-void
+
+    :sf_choices
+    const/4 v0, 0x6
+
+    if-ne p1, v0, :sf_ch_not_type
+
+    const/4 v6, 0x7
+
+    new-array v6, v6, [Ljava/lang/String;
+
+    const/4 v10, 0x0
+
+    const-string v11, "\u3059\u3079\u3066"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x1
+
+    const-string v11, "\u30d5\u30a9\u30eb\u30c0"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x2
+
+    const-string v11, "\u753b\u50cf"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x3
+
+    const-string v11, "\u97f3\u58f0"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x4
+
+    const-string v11, "\u52d5\u753b"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x5
+
+    const-string v11, "\u6587\u66f8"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x6
+
+    const-string v11, "\u305d\u306e\u4ed6"
+
+    aput-object v11, v6, v10
+
+    const-string v3, "\u7a2e\u985e"
+
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterType:I
+
+    goto :sf_choice_build
+
+    :sf_ch_not_type
+    const/4 v0, 0x7
+
+    if-ne p1, v0, :sf_ch_not_size
+
+    const/4 v6, 0x5
+
+    new-array v6, v6, [Ljava/lang/String;
+
+    const/4 v10, 0x0
+
+    const-string v11, "\u3059\u3079\u3066"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x1
+
+    const-string v11, "1MB\u672a\u6e80"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x2
+
+    const-string v11, "1MB\u4ee5\u4e0a10MB\u672a\u6e80"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x3
+
+    const-string v11, "10MB\u4ee5\u4e0a100MB\u672a\u6e80"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x4
+
+    const-string v11, "100MB\u4ee5\u4e0a"
+
+    aput-object v11, v6, v10
+
+    const-string v3, "\u5927\u304d\u3055"
+
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterSize:I
+
+    goto :sf_choice_build
+
+    :sf_ch_not_size
+    const/16 v0, 0x8
+
+    if-ne p1, v0, :sf_ch_not_date
+
+    const/4 v6, 0x5
+
+    new-array v6, v6, [Ljava/lang/String;
+
+    const/4 v10, 0x0
+
+    const-string v11, "\u3059\u3079\u3066"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x1
+
+    const-string v11, "24\u6642\u9593\u4ee5\u5185"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x2
+
+    const-string v11, "7\u65e5\u4ee5\u5185"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x3
+
+    const-string v11, "30\u65e5\u4ee5\u5185"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x4
+
+    const-string v11, "30\u65e5\u3088\u308a\u524d"
+
+    aput-object v11, v6, v10
+
+    const-string v3, "\u65e5\u4ed8"
+
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
+
+    goto :sf_choice_build
+
+    :sf_ch_not_date
+    const/4 v6, 0x3
+
+    new-array v6, v6, [Ljava/lang/String;
+
+    const/4 v10, 0x0
+
+    const-string v11, "\u540d\u524d"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x1
+
+    const-string v11, "\u65e5\u4ed8"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x2
+
+    const-string v11, "\u30b5\u30a4\u30ba"
+
+    aput-object v11, v6, v10
+
+    const-string v3, "\u4e26\u3073\u9806"
+
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+
+    goto :sf_choice_build
+
+    :sf_choice_build
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :sf_choice_dismiss_done
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
+
+    :sf_choice_dismiss_done
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/4 v10, 0x0
+
+    :sf_choice_loop
+    array-length v11, v6
+
+    if-ge v10, v11, :sf_choice_done
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    if-ne v10, v4, :sf_choice_nochk
+
+    const-string v5, "\u2713 "
+
+    goto :sf_choice_prefix
+
+    :sf_choice_nochk
+    const-string v5, "\u3000 "
+
+    :sf_choice_prefix
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    aget-object v5, v6, v10
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const/high16 v7, 0x41700000    # 15.0f
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v8
+
+    if-eqz v8, :sf_choice_light
+
+    const v8, -0x111112
+
+    goto :sf_choice_color
+
+    :sf_choice_light
+    const v8, -0xdededf
+
+    :sf_choice_color
+    invoke-direct {p0, v2, v7, v8}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    const/16 v7, 0x10
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    const/16 v8, 0xc
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    invoke-virtual {v2, v7, v8, v7, v8}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    const/4 v7, 0x1
+
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setClickable(Z)V
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    add-int/lit8 v7, p1, 0xe
+
+    invoke-static {v10}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-direct {v9, p0, v7, v8}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    add-int/lit8 v10, v10, 0x1
+
+    goto :sf_choice_loop
+
+    :sf_choice_done
+
+    new-instance v11, Landroid/view/View;
+
+    invoke-direct {v11, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v10
+
+    if-eqz v10, :sf_div_light_choice
+
+    const v10, -0xb2b2b3
+
+    goto :sf_div_color_choice
+
+    :sf_div_light_choice
+    const v10, -0x1f1f20
+
+    :sf_div_color_choice
+    invoke-virtual {v11, v10}, Landroid/view/View;->setBackgroundColor(I)V
+
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v10, -0x1
+
+    const/4 v12, 0x1
+
+    invoke-direct {v9, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v11, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v7, Landroid/widget/LinearLayout;
+
+    invoke-direct {v7, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v10, 0x0
+
+    invoke-virtual {v7, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v9, Landroid/view/View;
+
+    invoke-direct {v9, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x1
+
+    const/high16 v12, 0x3f800000    # 1.0f
+
+    invoke-direct {v8, v10, v11, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v7, v9, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string v9, "\u623b\u308b"
+
+    const/high16 v10, 0x41700000    # 15.0f
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v11
+
+    if-eqz v11, :sf_bar_light_choice_r
+
+    const v11, -0x111112
+
+    goto :sf_bar_color_choice_r
+
+    :sf_bar_light_choice_r
+    const v11, -0xdededf
+
+    :sf_bar_color_choice_r
+    invoke-direct {p0, v9, v10, v11}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v8
+
+    const/16 v10, 0x10
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/16 v11, 0xc
+
+    invoke-direct {p0, v11}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v11
+
+    invoke-virtual {v8, v10, v11, v10, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    const v10, 0x800015
+
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setClickable(Z)V
+
+    new-instance v9, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/16 v10, 0x5
+
+    const/4 v11, 0x0
+
+    invoke-direct {v9, p0, v10, v11}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v10, -0x1
+
+    const/4 v11, -0x2
+
+    invoke-direct {v9, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v7, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v2, Landroid/widget/ScrollView;
+
+    invoke-direct {v2, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v2, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
