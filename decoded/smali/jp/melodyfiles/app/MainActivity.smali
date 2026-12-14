@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30707,6 +30707,8 @@
     const v3, 0x3f7ae148
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setScaleX(F)V
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setScaleY(F)V
+    const v3, 0x42100000
+    invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setTranslationY(F)V
     invoke-virtual {v2}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object p1
     const/high16 v3, 0x3f800000    # 1.0f
@@ -30716,11 +30718,15 @@
     move-result-object p1
     invoke-virtual {p1, v3}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
     move-result-object p1
-    const-wide/16 v2, 0x140
+    const/4 v2, 0x0
+    int-to-float v2, v2
+    invoke-virtual {p1, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+    move-result-object p1
+    const-wide/16 v2, 0xc8
     invoke-virtual {p1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
     move-result-object p1
-    new-instance v2, Landroid/view/animation/AccelerateDecelerateInterpolator;
-    invoke-direct {v2}, Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
+    new-instance v2, Landroid/view/animation/DecelerateInterpolator;
+    invoke-direct {v2}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
     invoke-virtual {p1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
     move-result-object p1
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->withLayer()Landroid/view/ViewPropertyAnimator;
@@ -71443,6 +71449,9 @@
     invoke-virtual {v6, v8}, Landroid/widget/ImageView;->setAlpha(F)V
     invoke-virtual {v6, v8}, Landroid/widget/ImageView;->setScaleX(F)V
     invoke-virtual {v6, v8}, Landroid/widget/ImageView;->setScaleY(F)V
+    const/4 v7, 0x0
+    int-to-float v7, v7
+    invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setTranslationY(F)V
     invoke-virtual {v6}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object v8
     const/4 v7, 0x0
@@ -71454,11 +71463,11 @@
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
     move-result-object v8
-    const-wide/16 v10, 0x118
+    const-wide/16 v10, 0xb4
     invoke-virtual {v8, v10, v11}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
     move-result-object v8
-    new-instance v7, Landroid/view/animation/AccelerateDecelerateInterpolator;
-    invoke-direct {v7}, Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
+    new-instance v7, Landroid/view/animation/AccelerateInterpolator;
+    invoke-direct {v7}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
     invoke-virtual {v8, v7}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
     move-result-object v8
     invoke-virtual {v8}, Landroid/view/ViewPropertyAnimator;->withLayer()Landroid/view/ViewPropertyAnimator;
@@ -71467,7 +71476,7 @@
     move-result-object v8
     invoke-virtual {v8}, Landroid/view/ViewPropertyAnimator;->start()V
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
-    const-wide/16 v10, 0x190
+    const-wide/16 v10, 0x104
     invoke-virtual {v6, p0, v10, v11}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
     goto :goto_done
     :cond_back_now
@@ -77692,6 +77701,9 @@
     invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setAlpha(F)V
     invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setScaleX(F)V
     invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setScaleY(F)V
+    const/4 v2, 0x0
+    int-to-float v2, v2
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setTranslationY(F)V
     invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object v3
     const/4 v2, 0x0
@@ -77703,15 +77715,15 @@
     move-result-object v3
     invoke-virtual {v3, v2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
     move-result-object v3
-    const-wide/16 v4, 0x118
+    const-wide/16 v4, 0xb4
 
     invoke-virtual {v3, v4, v5}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v3
 
-    new-instance v2, Landroid/view/animation/AccelerateDecelerateInterpolator;
+    new-instance v2, Landroid/view/animation/AccelerateInterpolator;
 
-    invoke-direct {v2}, Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
+    invoke-direct {v2}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
 
     invoke-virtual {v3, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
@@ -77729,7 +77741,7 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
 
-    const-wide/16 v4, 0x190
+    const-wide/16 v4, 0x104
 
     invoke-virtual {v0, p0, v4, v5}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
