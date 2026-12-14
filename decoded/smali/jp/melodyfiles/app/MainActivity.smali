@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18365,6 +18365,14 @@
     :sd_existing_front
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->bringToFront()V
 
+    const/high16 v10, 0x42c80000    # 100.0f
+
+    invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setElevation(F)V
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
     const/4 v10, 0x0
 
     invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
@@ -18398,6 +18406,14 @@
     invoke-virtual {v14, v10}, Landroid/view/View;->setVisibility(I)V
 
     :sd_existing_filter
+    invoke-virtual {v11}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v10
+
+    const/4 v14, 0x2
+
+    if-le v10, v14, :sd_existing_done
+
     const/4 v10, 0x2
 
     invoke-virtual {v11, v10}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -18682,6 +18698,10 @@
     invoke-virtual {v2, v0, v14}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->bringToFront()V
+
+    const/high16 v10, 0x42c80000    # 100.0f
+
+    invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setElevation(F)V
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchRow:Landroid/widget/LinearLayout;
 
@@ -19655,6 +19675,27 @@
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->bringToFront()V
 
+    const/high16 v2, 0x42c80000    # 100.0f
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setElevation(F)V
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->requestLayout()V
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->invalidate()V
+
+    const/16 v3, 0x8
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    if-eqz v2, :sd_ab_hidden
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :sd_ab_hidden
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
 
     if-eqz v0, :cond_1
@@ -20107,6 +20148,15 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :cond_2
+    const/4 v1, 0x0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :sd_ab_restored
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :sd_ab_restored
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
@@ -44888,6 +44938,15 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :cond_0
+    const/4 v1, 0x0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :sd_fb_ab_restored
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :sd_fb_ab_restored
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
@@ -47034,8 +47093,23 @@
 .end method
 
 .method private showBrowse()V
-    .locals 3
+    .locals 6
 
+    const/4 v3, 0x0
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/16 v5, 0xb
+
+    invoke-direct {v4, p0, v5, v3}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v3, :sd_browse_search_skip
+
+    invoke-virtual {v3, v4}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    :sd_browse_search_skip
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remotePanelHide()V
 
     .line 1322
