@@ -670,7 +670,7 @@
 
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
-    const/16 v10, 0x38
+    const/16 v10, 0x34
 
     invoke-virtual {v9}, Ljp/melodyfiles/app/MainActivity;->materialModeOn()Z
 
@@ -678,7 +678,7 @@
 
     if-eqz v11, :cond_material_minheight
 
-    const/16 v10, 0x34
+    const/16 v10, 0x30
 
     :cond_material_minheight
     invoke-static {v9, v10}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
@@ -972,7 +972,7 @@
 
     iget-object v10, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
-    const/16 v13, 0x6
+    const/4 v13, 0x4
 
     invoke-virtual {v10}, Ljp/melodyfiles/app/MainActivity;->materialModeOn()Z
 
@@ -980,7 +980,7 @@
 
     if-eqz v11, :cond_material_rowpad
 
-    const/4 v13, 0x4
+    const/4 v13, 0x3
 
     :cond_material_rowpad
     invoke-static {v10, v13}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
@@ -1429,6 +1429,8 @@
     .line 3146
     invoke-virtual {v7, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    invoke-virtual {v7, v5}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
     .line 3147
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
@@ -1507,6 +1509,8 @@
 
     invoke-virtual {v14, v11}, Landroid/widget/LinearLayout;->setGravity(I)V
 
+    invoke-virtual {v14, v5}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
     const/high16 v15, 0x3f800000    # 1.0f
 
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
@@ -1543,7 +1547,25 @@
 
     invoke-virtual {v11, v13, v5, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {v14, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v13, -0x2
+
+    invoke-direct {v15, v13, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    iget-object v13, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/4 v12, 0x3
+
+    invoke-static {v13, v12}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v12
+
+    neg-int v12, v12
+
+    iput v12, v15, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {v14, v11, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v7, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
