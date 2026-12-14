@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v149.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v149.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -932,6 +932,12 @@
 .field private viewerPinchScale:F
 
 .field private viewerBarsHidden:Z
+
+.field private viewerFastPath:Ljava/lang/String;
+
+.field private viewerFastBitmap:Landroid/graphics/Bitmap;
+
+.field private viewerFastReady:Z
 
 .field private zipAbort:Z
 
@@ -52643,7 +52649,7 @@
     goto :cond_bars_keep
 
     :cond_bars_hide
-    const/16 v4, 0x8
+    const/4 v4, 0x4
 
     if-eqz v7, :cond_bars_hide2
 
@@ -52716,9 +52722,20 @@
     :cond_img
     invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
     move-result-object v10
-    const/16 v1, 0x280
-    invoke-direct {p0, v10, v1}, Ljp/melodyfiles/app/MainActivity;->decodeSampledFile(Ljava/lang/String;I)Landroid/graphics/Bitmap;
-    move-result-object v10
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->thumbCache:Ljava/util/Map;
+    invoke-interface {v3, v10}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v3
+    check-cast v3, Landroid/graphics/Bitmap;
+    iput-object v10, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    const/4 v4, 0x0
+    iput-object v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastBitmap:Landroid/graphics/Bitmap;
+    iput-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastReady:Z
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda68;
+    invoke-direct {v5, p0, v10}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda68;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;)V
+    new-instance v4, Ljava/lang/Thread;
+    invoke-direct {v4, v5}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+    invoke-virtual {v4}, Ljava/lang/Thread;->start()V
+    move-object v10, v3
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
     if-eqz v1, :cond_ret
     const/4 v2, 0x0
@@ -77680,6 +77697,49 @@
 .method synthetic lambda$thumbFor$102$jp-melodyfiles-app-MainActivity(Ljava/lang/String;)V
     .locals 3
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    if-eqz v0, :cond_fast_skip
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :cond_fast_skip
+    const/4 v0, 0x0
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    const/16 v0, 0x280
+    invoke-direct {p0, p1, v0}, Ljp/melodyfiles/app/MainActivity;->decodeSampledFile(Ljava/lang/String;I)Landroid/graphics/Bitmap;
+    move-result-object v0
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
+    monitor-enter v1
+    :try_start_fast
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
+    invoke-interface {v2, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+    monitor-exit v1
+    :try_end_fast
+    .catchall {:try_start_fast .. :try_end_fast} :catchall_fast
+    goto :cond_fast_check
+    :catchall_fast
+    move-exception v2
+    :try_start_fast2
+    monitor-exit v1
+    :try_end_fast2
+    .catchall {:try_start_fast2 .. :try_end_fast2} :catchall_fast
+    throw v2
+    :cond_fast_check
+    if-eqz v0, :cond_fast_done
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    if-eqz v1, :cond_fast_store
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_fast_done
+    :cond_fast_store
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastBitmap:Landroid/graphics/Bitmap;
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    const/4 v1, 0x1
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastReady:Z
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+    invoke-virtual {v1, p0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    :cond_fast_done
+    return-void
+    :cond_fast_skip
     .line 2946
     const/16 v0, 0x100
 
@@ -80756,7 +80816,7 @@
 
     check-cast v1, Landroid/view/ViewGroup;
 
-    const/16 v3, 0x8
+    const/4 v3, 0x4
 
     const/4 v2, 0x0
 
@@ -80797,7 +80857,95 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v1, :cond_bars_toggle_done
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/view/ViewGroup;
+
+    if-eqz v2, :cond_bars_toggle_done
+
+    check-cast v1, Landroid/view/ViewGroup;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_bars_show2
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_bars_show2
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
+
+    invoke-interface {v3}, Ljava/util/Set;->size()I
+
+    move-result v3
+
+    if-nez v3, :cond_bars_show_sel
+
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_bars_show3
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_bars_show3
+    const/4 v2, 0x3
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_bars_toggle_done
+
+    const/16 v3, 0x8
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    goto :cond_bars_toggle_done
+
+    :cond_bars_show_sel
+    const/4 v2, 0x3
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_bars_show4
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_bars_show4
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_bars_toggle_done
+
+    const/16 v3, 0x8
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
 
     :cond_bars_toggle_done
     const/4 v0, 0x1
@@ -86510,6 +86658,9 @@
     invoke-interface {v0, v3}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_run
     const/4 v0, 0x0
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastBitmap:Landroid/graphics/Bitmap;
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastReady:Z
     const/4 v3, 0x0
     const/4 v4, 0x0
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
@@ -86517,6 +86668,42 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
     return-void
     :cond_run_orig
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastReady:Z
+    if-eqz v0, :cond_run_fast_skip
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastReady:Z
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+    if-eqz v0, :cond_run_fast_clear
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+    move-result v0
+    if-nez v0, :cond_run_fast_clear
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFiles:Ljava/util/List;
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+    move-result v0
+    if-nez v0, :cond_run_fast_clear
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFiles:Ljava/util/List;
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerIndex:I
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, Ljava/io/File;
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+    move-result-object v0
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    if-eqz v1, :cond_run_fast_clear
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :cond_run_fast_clear
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+    if-eqz v0, :cond_run_fast_clear
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastBitmap:Landroid/graphics/Bitmap;
+    if-eqz v1, :cond_run_fast_clear
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+    :cond_run_fast_clear
+    const/4 v0, 0x0
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastBitmap:Landroid/graphics/Bitmap;
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    goto :cond_run_paste
+    :cond_run_fast_skip
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
     if-eqz v0, :cond_run_paste
     invoke-virtual {v0}, Landroid/widget/ImageView;->getTag()Ljava/lang/Object;
