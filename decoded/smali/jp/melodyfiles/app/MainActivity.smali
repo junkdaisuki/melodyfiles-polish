@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -52505,6 +52505,12 @@
     if-eqz v9, :cond_nav_hide
     const/4 v10, 0x0
     invoke-virtual {v9, v10}, Landroid/view/Window;->setStatusBarColor(I)V
+    sget v10, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v11, 0x1e
+    if-lt v10, v11, :cond_decor_fits_viewer
+    const/4 v10, 0x0
+    invoke-virtual {v9, v10}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    :cond_decor_fits_viewer
     invoke-virtual {v9}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v9
     if-eqz v9, :cond_nav_hide
@@ -72152,6 +72158,12 @@
     if-eqz v6, :cond_nav_show_hp_3
     const v7, -0xcccccd
     invoke-virtual {v6, v7}, Landroid/view/Window;->setStatusBarColor(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_3
+    const/4 v7, 0x1
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    :cond_decor_fits_cond_nav_show_hp_3
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_3
@@ -72842,6 +72854,12 @@
     if-eqz v6, :cond_nav_show_hp_15
     const v7, -0xcccccd
     invoke-virtual {v6, v7}, Landroid/view/Window;->setStatusBarColor(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_15
+    const/4 v7, 0x1
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    :cond_decor_fits_cond_nav_show_hp_15
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_15
@@ -72891,6 +72909,12 @@
     if-eqz v6, :cond_nav_show_hp_17
     const v7, -0xcccccd
     invoke-virtual {v6, v7}, Landroid/view/Window;->setStatusBarColor(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_17
+    const/4 v7, 0x1
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    :cond_decor_fits_cond_nav_show_hp_17
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_17
@@ -72938,6 +72962,12 @@
     if-eqz v6, :cond_nav_show_hp_19
     const v7, -0xcccccd
     invoke-virtual {v6, v7}, Landroid/view/Window;->setStatusBarColor(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_19
+    const/4 v7, 0x1
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    :cond_decor_fits_cond_nav_show_hp_19
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_19
@@ -72987,6 +73017,12 @@
     if-eqz v6, :cond_nav_show_hp_21
     const v7, -0xcccccd
     invoke-virtual {v6, v7}, Landroid/view/Window;->setStatusBarColor(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_decor_fits_cond_nav_show_hp_21
+    const/4 v7, 0x1
+    invoke-virtual {v6, v7}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    :cond_decor_fits_cond_nav_show_hp_21
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_21
@@ -78675,6 +78711,12 @@
     if-eqz v0, :cond_nav_show_back
     const v1, -0xcccccd
     invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v2, 0x1e
+    if-lt v1, v2, :cond_decor_fits_back
+    const/4 v1, 0x1
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    :cond_decor_fits_back
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v0
     if-eqz v0, :cond_nav_show_back
@@ -87222,6 +87264,12 @@
     if-eqz v0, :cond_nav_show_run
     const v3, -0xcccccd
     invoke-virtual {v0, v3}, Landroid/view/Window;->setStatusBarColor(I)V
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v4, 0x1e
+    if-lt v3, v4, :cond_decor_fits_run
+    const/4 v3, 0x1
+    invoke-virtual {v0, v3}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+    :cond_decor_fits_run
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v0
     if-eqz v0, :cond_nav_show_run
