@@ -34753,7 +34753,7 @@
     const/4 v1, 0x0
 
     :goto_0
-    const/16 v5, 0xa
+    const/16 v5, 0x10
 
     if-ge v1, v5, :cond_7
 
@@ -34781,7 +34781,7 @@
 
     if-eqz v3, :cond_6
 
-    const/16 v5, 0x9
+    const/16 v5, 0xf
 
     if-ne v1, v5, :cond_3
 
@@ -47803,7 +47803,7 @@
 
     invoke-virtual {v0, v4, v5, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    const/16 v4, 0x9
+    const/16 v4, 0xf
 
     if-ne p2, v4, :cond_0
 
@@ -52177,95 +52177,73 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const-string v1, "\u4e26\u3073\u66ff\u3048\u3089\u308c\u3066\u3044\u307e\u305b\u3093"
+    new-instance v1, Landroid/widget/Button;
 
-    const/4 v2, 0x2
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sortLabel()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    const-string v1, "\u540d\u524d \u25b2"
+    const/4 v2, 0x0
 
-    const/4 v2, 0x3
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+    const/high16 v2, 0x41700000    # 15.0f
 
-    move-result-object v1
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setTextSize(F)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/16 v2, 0x13
 
-    const-string v1, "\u540d\u524d \u25bc"
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setGravity(I)V
 
-    const/4 v2, 0x4
+    const/16 v2, 0x74
 
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
-    const-string v1, "\u30b5\u30a4\u30ba \u25b2"
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda230;
 
-    const/4 v2, 0x5
+    const/16 v3, 0x10
 
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+    invoke-direct {v2, p0, v3}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda230;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
 
-    move-result-object v1
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const-string v1, "\u30b5\u30a4\u30ba \u25bc"
+    const/4 v3, -0x1
 
-    const/4 v2, 0x6
+    const/4 v4, -0x2
 
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    move-result-object v1
+    const/16 v3, 0x10
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
-    const-string v1, "\u65e5\u4ed8 \u25b2"
+    move-result v3
 
-    const/4 v2, 0x7
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    move-result-object v1
+    const/4 v3, 0x4
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
-    const-string v1, "\u65e5\u4ed8 \u25bc"
+    move-result v3
 
-    const/16 v2, 0x8
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const-string v1, "\u5f62\u5f0f \u25b2"
-
-    const/16 v2, 0x9
-
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const-string v1, "\u5f62\u5f0f \u25bc"
-
-    const/16 v2, 0xa
-
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     const-string v1, "\u30b0\u30eb\u30fc\u30d7\u8868\u793a"
 
@@ -77390,6 +77368,27 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_sheet_btn_done
+
+    const/16 v2, 0x74
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_sheet_btn_done
+
+    check-cast v0, Landroid/widget/Button;
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_sheet_btn_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
@@ -77494,6 +77493,15 @@
 .method synthetic lambda$viewOptionsSheet$230$jp-melodyfiles-app-MainActivity(I)V
     .locals 4
 
+    const/16 v0, 0x10
+
+    if-ne p1, v0, :cond_sort_btn_skip
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSortDialog()V
+
+    return-void
+
+    :cond_sort_btn_skip
     if-nez p1, :cond_0
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->gridMode:Z
