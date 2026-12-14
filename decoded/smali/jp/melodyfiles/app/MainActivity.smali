@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -11998,6 +11998,17 @@
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
+    new-instance v9, Landroid/graphics/drawable/RippleDrawable;
+    const v7, 0x26ffffff
+    invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+    move-result-object v7
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/16 v7, 56
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -12050,6 +12061,17 @@
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
+    new-instance v9, Landroid/graphics/drawable/RippleDrawable;
+    const v7, 0x26ffffff
+    invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+    move-result-object v7
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/16 v7, 56
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -12148,11 +12170,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12210,11 +12236,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12272,11 +12302,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12334,11 +12368,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12396,11 +12434,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12484,11 +12526,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12546,11 +12592,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12608,11 +12658,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12670,11 +12724,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -12732,11 +12790,15 @@
     const/4 v7, 0x1
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
-    const/4 v8, 0x0
-    invoke-direct {v9, v7, v8, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v12, 0x0
+    invoke-direct {v9, v7, v12, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -28179,7 +28241,7 @@
 
     if-eqz v0, :cond_0
 
-    const v0, 0x29ffffff
+    const v0, 0x1affffff
 
     return v0
 
@@ -30500,7 +30562,7 @@
 
     int-to-float v2, v2
 
-    const/high16 v3, 0x3e800000    # 0.25f
+    const/high16 v3, 0x3f800000    # 1.0f
 
     mul-float/2addr v2, v3
 
@@ -30510,7 +30572,7 @@
 
     int-to-float v2, v2
 
-    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->setAlpha(F)V
+    invoke-virtual {v1, v3}, Landroid/widget/FrameLayout;->setAlpha(F)V
 
     invoke-virtual {v1}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -71231,27 +71293,9 @@
     if-eq v0, v7, :act_parent
     goto :goto_done
     :act_back
-    if-eqz v5, :cond_back_close
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getVisibility()I
-    move-result v7
-    if-nez v7, :cond_back_close
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
-    if-eqz v5, :cond_nb1_1
-    const/16 v7, 0x8
-    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
-    :cond_nb1_1
-    if-eqz v4, :cond_nb2_1
-    const/4 v7, 0x0
-    invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
-    :cond_nb2_1
-    if-eqz v3, :cond_nb3_1
-    const/high16 v7, -0x1000000
-    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
-    :cond_nb3_1
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
-    goto :goto_done
+    goto :cond_back_close
+
     :cond_back_close
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
     if-eqz v6, :cond_back_now
     const-string v7, "close"
@@ -71274,17 +71318,17 @@
     move-result-object v7
     iget v7, v7, Landroid/util/DisplayMetrics;->heightPixels:I
     int-to-float v7, v7
-    const/high16 v8, 0x3e800000    # 0.25f
+    const/high16 v8, 0x3f800000    # 1.0f
     mul-float/2addr v7, v8
     invoke-virtual {v6}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
     move-result-object v8
-    const/4 v7, 0x0
-    int-to-float v7, v7
+    const/high16 v7, 0x3f800000    # 1.0f
+    nop
     invoke-virtual {v8, v7}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
     move-result-object v8
-    const-wide/16 v10, 0xf0
+    const-wide/16 v10, 0x104
     invoke-virtual {v8, v10, v11}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
     move-result-object v8
     new-instance v7, Landroid/view/animation/DecelerateInterpolator;
@@ -71600,11 +71644,15 @@
     const/4 v7, 0x1
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setClickable(Z)V
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
-    const v7, 0x33ffffff
+    const v7, 0x26ffffff
     invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
+    new-instance v6, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, -0x1
+    invoke-virtual {v6, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
     const/4 v12, 0x0
-    invoke-direct {v9, v7, v12, v12}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v9, v7, v12, v6}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
     invoke-virtual {v8, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, -0x2
@@ -77488,8 +77536,6 @@
 
     if-nez v0, :cond_4
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSelection()V
-
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
 
     if-eqz v0, :cond_back_now
@@ -77534,7 +77580,7 @@
 
     int-to-float v2, v2
 
-    const/high16 v3, 0x3e800000    # 0.25f
+    const/high16 v3, 0x3f800000    # 1.0f
 
     mul-float/2addr v2, v3
 
@@ -77546,15 +77592,15 @@
 
     move-result-object v3
 
-    const/4 v2, 0x0
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    int-to-float v2, v2
+    nop
 
     invoke-virtual {v3, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v3
 
-    const-wide/16 v4, 0xf0
+    const-wide/16 v4, 0x104
 
     invoke-virtual {v3, v4, v5}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
@@ -84949,11 +84995,14 @@
     :cond_run_ab
     invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
     move-result-object v0
-    if-eqz v0, :cond_run_done
+    if-eqz v0, :cond_run_sync
     const/4 v3, 0x0
     invoke-virtual {v0, v3}, Landroid/app/ActionBar;->setShowHideAnimationEnabled(Z)V
     invoke-virtual {v0}, Landroid/app/ActionBar;->show()V
-    :cond_run_done
+    :cond_run_sync
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
     return-void
     :cond_run_orig
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
