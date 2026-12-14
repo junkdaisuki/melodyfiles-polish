@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.21"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.22"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -8113,9 +8113,11 @@
     .line 767
     iget-object v11, v0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
-    sget-object v12, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    const/4 v12, 0x0
 
     invoke-virtual {v11, v12}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setHorizontallyScrolling(Z)V
 
     .line 768
     iget-object v11, v0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
@@ -8143,15 +8145,23 @@
     .line 769
     iget-object v11, v0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
-    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v13, Landroid/widget/HorizontalScrollView;
 
-    const/4 v14, -0x2
+    invoke-direct {v13, v0}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
 
-    const/high16 v15, 0x3f800000    # 1.0f
+    invoke-virtual {v13, v4}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
 
-    invoke-direct {v13, v4, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v13, v11}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
 
-    invoke-virtual {v1, v11, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v15, -0x2
+
+    const/high16 v12, 0x3f800000    # 1.0f
+
+    invoke-direct {v14, v4, v15, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v1, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     const/16 v13, 0x0
 
@@ -18432,9 +18442,29 @@
     invoke-virtual {v14, v10}, Landroid/view/View;->setVisibility(I)V
 
     :sd_existing_done
-    const/4 v10, 0x0
+    new-instance v10, Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setBackgroundColor(I)V
+    invoke-direct {v10}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const v11, 0x33ffffff
+
+    invoke-virtual {v10, v11}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/16 v11, 0x14
+
+    invoke-direct {p0, v11}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v11
+
+    int-to-float v11, v11
+
+    invoke-virtual {v10, v11}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v10, 0x13
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setGravity(I)V
 
     invoke-virtual {v1, v8}, Landroid/widget/EditText;->setTextColor(I)V
 
@@ -18568,9 +18598,29 @@
 
     invoke-virtual {v1, v10}, Landroid/widget/EditText;->setHintTextColor(I)V
 
-    const/4 v10, 0x0
+    new-instance v10, Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setBackgroundColor(I)V
+    invoke-direct {v10}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const v11, 0x33ffffff
+
+    invoke-virtual {v10, v11}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/16 v11, 0x14
+
+    invoke-direct {p0, v11}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v11
+
+    int-to-float v11, v11
+
+    invoke-virtual {v10, v11}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v10, 0x13
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setGravity(I)V
 
     const/4 v10, 0x1
 
