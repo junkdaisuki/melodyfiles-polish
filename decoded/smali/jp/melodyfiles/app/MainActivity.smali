@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v151"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -80566,6 +80566,84 @@
     return v0
 
     :cond_viewer_pan
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    cmpg-float v2, v0, v1
+
+    if-ltz v2, :cond_viewer_pan_go
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v0
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    sub-float v0, v0, v1
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v2
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    sub-float v2, v2, v1
+
+    const/16 v4, 0xc
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    neg-float v5, v4
+
+    cmpg-float v3, v0, v5
+
+    if-lez v3, :cond_viewer_pan_start
+
+    cmpg-float v3, v0, v4
+
+    if-gez v3, :cond_viewer_pan_start
+
+    cmpg-float v3, v2, v5
+
+    if-lez v3, :cond_viewer_pan_start
+
+    cmpg-float v3, v2, v4
+
+    if-gez v3, :cond_viewer_pan_start
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_pan_start
+    const/high16 v0, -0x40800000
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_pan_go
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
