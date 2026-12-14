@@ -57143,6 +57143,10 @@
 
     move-result-object v0
 
+    invoke-interface {v0}, Ljava/util/Comparator;->reversed()Ljava/util/Comparator;
+
+    move-result-object v0
+
     goto :goto_0
 
     .line 1639
@@ -79012,11 +79016,54 @@
 
     const-string v1, "sort_mode"
 
+    const/4 v0, 0x1
+
     invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result p1
 
     iput p1, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "sort_newest_default_v1"
+
+    const/4 v0, 0x0
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    if-nez p1, :cond_sort_default_done
+
+    const/4 v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    const-string v1, "sort_mode"
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    const-string v1, "sort_newest_default_v1"
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    const/4 p1, 0x0
+
+    :cond_sort_default_done
+    const/4 v0, 0x0
 
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
@@ -85589,6 +85636,8 @@
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterSize:I
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
+
+    const/4 v0, 0x1
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
