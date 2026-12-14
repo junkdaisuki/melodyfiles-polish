@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v147.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -52428,10 +52428,10 @@
     move-result-object v9
     if-eqz v9, :cond_nav_hide
     const/4 v10, 0x2
-    invoke-virtual {v9, v10}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
+    invoke-interface {v9, v10}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v10
-    invoke-virtual {v9, v10}, Landroid/view/WindowInsetsController;->hide(I)V
+    invoke-interface {v9, v10}, Landroid/view/WindowInsetsController;->hide(I)V
     :try_end_nav_hide
     .catch Ljava/lang/Exception; {:try_start_nav_hide .. :try_end_nav_hide} :catch_nav_hide
     goto :cond_nav_hide
@@ -71882,7 +71882,7 @@
     if-eqz v6, :cond_nav_show_hp_3
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v7
-    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_3
     const/4 v6, 0x0
     const/4 v7, 0x0
@@ -72506,7 +72506,7 @@
     if-eqz v6, :cond_nav_show_hp_15
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v7
-    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_15
     const/4 v6, 0x0
     const/4 v7, 0x0
@@ -72553,7 +72553,7 @@
     if-eqz v6, :cond_nav_show_hp_17
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v7
-    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_17
     const/4 v6, 0x0
     const/4 v7, 0x0
@@ -72598,7 +72598,7 @@
     if-eqz v6, :cond_nav_show_hp_19
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v7
-    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_19
     const/4 v6, 0x0
     const/4 v7, 0x0
@@ -72645,7 +72645,7 @@
     if-eqz v6, :cond_nav_show_hp_21
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v7
-    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_21
     const/4 v6, 0x0
     const/4 v7, 0x0
@@ -78232,7 +78232,7 @@
     if-eqz v0, :cond_nav_show_back
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v1
-    invoke-virtual {v0, v1}, Landroid/view/WindowInsetsController;->show(I)V
+    invoke-interface {v0, v1}, Landroid/view/WindowInsetsController;->show(I)V
     :try_end_nav_show_back
     .catch Ljava/lang/Exception; {:try_start_nav_show_back .. :try_end_nav_show_back} :catch_nav_show_back
     goto :cond_nav_show_back
@@ -85691,7 +85691,7 @@
     if-eqz v0, :cond_nav_show_run
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v3
-    invoke-virtual {v0, v3}, Landroid/view/WindowInsetsController;->show(I)V
+    invoke-interface {v0, v3}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_run
     const/4 v0, 0x0
     const/4 v3, 0x0
