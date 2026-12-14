@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.25"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.26"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18384,7 +18384,9 @@
 
     :sd_existing_front
 
-    const/high16 v10, 0x42c80000    # 100.0f
+    const/4 v10, 0x0
+
+    int-to-float v10, v10
 
     invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setElevation(F)V
 
@@ -18476,6 +18478,10 @@
 
     invoke-virtual {v1, v10}, Landroid/widget/EditText;->setGravity(I)V
 
+    const/4 v10, 0x0
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setHorizontallyScrolling(Z)V
+
     invoke-virtual {v1, v8}, Landroid/widget/EditText;->setTextColor(I)V
 
     return-void
@@ -18513,7 +18519,7 @@
 
     invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    const/4 v10, 0x4
+    const/4 v10, 0x0
 
     invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -18545,7 +18551,7 @@
 
     invoke-virtual {v4, v10}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/16 v10, 0x30
+    const/16 v10, 0x28
 
     invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -18575,7 +18581,7 @@
 
     new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/16 v10, 0x30
+    const/16 v10, 0x28
 
     invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -18641,6 +18647,8 @@
     invoke-virtual {v1, v10}, Landroid/widget/EditText;->setSingleLine(Z)V
 
     const/4 v10, 0x0
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setHorizontallyScrolling(Z)V
 
     invoke-virtual {v1, v10}, Landroid/widget/EditText;->setVisibility(I)V
 
@@ -18728,7 +18736,7 @@
 
     invoke-virtual {v6, v10}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/16 v10, 0x30
+    const/16 v10, 0x28
 
     invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -18750,7 +18758,7 @@
 
     new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/16 v10, 0x30
+    const/16 v10, 0x28
 
     invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -25519,7 +25527,7 @@
 
     if-eqz v9, :cond_2
 
-    const/high16 v1, 0x41800000    # 16.0f
+    const/high16 v1, 0x41900000    # 18.0f
 
     goto :goto_0
 
@@ -25546,8 +25554,6 @@
 
     :goto_1
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    if-eqz v9, :cond_4
 
     const/16 v1, 0x10
 
@@ -25765,17 +25771,12 @@
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setTextColor(I)V
 
     :cond_1
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_2
-
     const/16 v1, 0x2c
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v1
 
-    :cond_2
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setMinimumHeight(I)V
 
     const/16 v1, 0x8
@@ -25839,8 +25840,6 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    if-eqz v0, :cond_mf413_btn_parent
-
     const v1, 0x800015
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setGravity(I)V
@@ -25884,8 +25883,6 @@
     if-eqz v1, :cond_8
 
     check-cast v2, Landroid/view/View;
-
-    if-eqz v0, :cond_mf413_btn_text
 
     invoke-virtual {v2}, Landroid/view/View;->getPaddingLeft()I
 
