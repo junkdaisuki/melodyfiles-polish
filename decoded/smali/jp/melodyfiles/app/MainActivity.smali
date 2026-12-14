@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v149"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v149.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -58149,6 +58149,8 @@
     neg-float v1, v1
 
     :cond_step_apply
+    const/high16 v4, 0x40000000
+    div-float/2addr v1, v4
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationX(F)V
 
     invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
@@ -58171,7 +58173,7 @@
 
     move-result-object v2
 
-    const-wide/16 v4, 0xb4
+    const-wide/16 v4, 0x6e
 
     invoke-virtual {v2, v4, v5}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
@@ -72350,8 +72352,40 @@
     const/4 v7, 0x1
     invoke-virtual {v6, v7}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
     move-result-object v6
-    invoke-virtual {v6}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v6}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
     move-result-object v6
+    invoke-virtual {v6}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+    move-result-object v8
+    if-eqz v8, :cond_info_nav_show
+    const/16 v7, 0x8
+    invoke-virtual {v8, v7, v7}, Landroid/view/Window;->setFlags(II)V
+    :cond_info_nav_show
+    invoke-virtual {v6}, Landroid/app/AlertDialog;->show()V
+    invoke-virtual {v6}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+    move-result-object v8
+    if-eqz v8, :cond_info_nav_nav
+    const/16 v7, 0x8
+    invoke-virtual {v8, v7}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v8}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v8
+    if-eqz v8, :cond_info_nav_nav
+    const v7, 0x1202
+    invoke-virtual {v8, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v9, 0x1e
+    if-lt v7, v9, :cond_info_nav_nav
+    invoke-virtual {v8}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v8
+    if-eqz v8, :cond_info_nav_nav
+    const/4 v7, 0x2
+    invoke-interface {v8, v7}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v7
+    invoke-interface {v8, v7}, Landroid/view/WindowInsetsController;->hide(I)V
+    :cond_info_nav_nav
+    const/4 v7, 0x0
+    const/4 v8, 0x0
+    const/4 v9, 0x0
     const/4 v7, 0x1
     invoke-virtual {v6, v7}, Landroid/app/AlertDialog;->setCanceledOnTouchOutside(Z)V
     iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
@@ -72488,8 +72522,40 @@
     invoke-direct {v6, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
     invoke-virtual {v6, v12}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
     move-result-object v6
-    invoke-virtual {v6}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v6}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
     move-result-object v6
+    invoke-virtual {v6}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+    move-result-object v8
+    if-eqz v8, :cond_other_nav_show
+    const/16 v7, 0x8
+    invoke-virtual {v8, v7, v7}, Landroid/view/Window;->setFlags(II)V
+    :cond_other_nav_show
+    invoke-virtual {v6}, Landroid/app/AlertDialog;->show()V
+    invoke-virtual {v6}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+    move-result-object v8
+    if-eqz v8, :cond_other_nav_nav
+    const/16 v7, 0x8
+    invoke-virtual {v8, v7}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v8}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v8
+    if-eqz v8, :cond_other_nav_nav
+    const v7, 0x1202
+    invoke-virtual {v8, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v9, 0x1e
+    if-lt v7, v9, :cond_other_nav_nav
+    invoke-virtual {v8}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v8
+    if-eqz v8, :cond_other_nav_nav
+    const/4 v7, 0x2
+    invoke-interface {v8, v7}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v7
+    invoke-interface {v8, v7}, Landroid/view/WindowInsetsController;->hide(I)V
+    :cond_other_nav_nav
+    const/4 v7, 0x0
+    const/4 v8, 0x0
+    const/4 v9, 0x0
     iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
     if-eqz v8, :cond_other_done
     invoke-virtual {v8, v6}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
@@ -80798,7 +80864,7 @@
 
     sub-float v0, v0, v1
 
-    const/16 v1, 0x50
+    const/16 v1, 0x38
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
