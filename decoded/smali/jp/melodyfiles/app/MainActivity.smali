@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.23"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.24"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -8153,15 +8153,15 @@
 
     invoke-virtual {v13, v11}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
 
-    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v15, -0x2
+    const/4 v14, -0x2
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    const/high16 v15, 0x3f800000    # 1.0f
 
-    invoke-direct {v14, v4, v15, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v9, v4, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v1, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v13, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     const/16 v13, 0x0
 
