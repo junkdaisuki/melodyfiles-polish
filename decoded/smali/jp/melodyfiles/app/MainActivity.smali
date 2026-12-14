@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.13"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30680,38 +30680,39 @@
     invoke-virtual {v1}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object p1
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->cancel()V
-    const/4 v3, 0x0
-    int-to-float v3, v3
-    invoke-virtual {v1, v3}, Landroid/widget/FrameLayout;->setTranslationY(F)V
     const/high16 v3, 0x3f800000    # 1.0f
     invoke-virtual {v1, v3}, Landroid/widget/FrameLayout;->setAlpha(F)V
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
-    if-eqz v2, :cond_panel_anim
+    if-eqz v2, :cond_panel_slide
     invoke-virtual {v2}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object p1
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->cancel()V
-    const/4 v3, 0x0
-    int-to-float v3, v3
+    const/high16 v3, 0x3f800000    # 1.0f
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setAlpha(F)V
-    const v3, 0x3f7ae148
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setScaleX(F)V
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setScaleY(F)V
-    const v3, 0x42100000
+    const/4 v3, 0x0
+    int-to-float v3, v3
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setTranslationY(F)V
-    invoke-virtual {v2}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
-    move-result-object p1
-    const/high16 v3, 0x3f800000    # 1.0f
-    invoke-virtual {p1, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
-    move-result-object p1
-    invoke-virtual {p1, v3}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-    move-result-object p1
-    invoke-virtual {p1, v3}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
+    :cond_panel_slide
+    invoke-virtual {v1}, Landroid/widget/FrameLayout;->getHeight()I
+    move-result v2
+    if-gtz v2, :cond_panel_height
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v2
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    move-result-object v2
+    iget v2, v2, Landroid/util/DisplayMetrics;->heightPixels:I
+    :cond_panel_height
+    int-to-float v3, v2
+    invoke-virtual {v1, v3}, Landroid/widget/FrameLayout;->setTranslationY(F)V
+    invoke-virtual {v1}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object p1
     const/4 v2, 0x0
     int-to-float v2, v2
     invoke-virtual {p1, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
     move-result-object p1
-    const-wide/16 v2, 0xc8
+    const-wide/16 v2, 0xf0
     invoke-virtual {p1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
     move-result-object p1
     new-instance v2, Landroid/view/animation/DecelerateInterpolator;
