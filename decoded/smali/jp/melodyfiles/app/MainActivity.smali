@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v151.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -942,6 +942,8 @@
 .field private viewerFastBitmap:Landroid/graphics/Bitmap;
 
 .field private viewerFastReady:Z
+
+.field private viewerShownPath:Ljava/lang/String;
 
 .field private zipAbort:Z
 
@@ -30822,6 +30824,8 @@
     invoke-virtual {p1}, Landroid/widget/FrameLayout;->bringToFront()V
 
     :cond_panel_show
+    const/4 v0, 0x0
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerShownPath:Ljava/lang/String;
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
@@ -52865,11 +52869,25 @@
     :cond_img
     invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
     move-result-object v10
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->viewerShownPath:Ljava/lang/String;
+    if-eqz v3, :cond_img_load
+    invoke-virtual {v10, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v4
+    if-eqz v4, :cond_img_load
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+    if-eqz v3, :cond_img_load
+    invoke-virtual {v3}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+    move-result-object v3
+    if-eqz v3, :cond_img_load
+    return-void
+    :cond_img_load
+    const/4 v4, 0x0
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->thumbCache:Ljava/util/Map;
     invoke-interface {v3, v10}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
     move-result-object v3
     check-cast v3, Landroid/graphics/Bitmap;
     iput-object v10, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
+    iput-object v10, p0, Ljp/melodyfiles/app/MainActivity;->viewerShownPath:Ljava/lang/String;
     const/4 v4, 0x0
     iput-object v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastBitmap:Landroid/graphics/Bitmap;
     iput-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastReady:Z
@@ -58288,6 +58306,9 @@
     rem-int/2addr v0, p1
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerIndex:I
+
+    const/4 v2, 0x0
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerShownPath:Ljava/lang/String;
 
     .line 3015
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
