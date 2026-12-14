@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.18"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.19"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18317,7 +18317,7 @@
     goto :sd_colors
 
     :sd_light
-    const v8, -0xdededf
+    const/4 v8, -0x1
 
     const/4 v9, -0x1
 
@@ -18390,7 +18390,7 @@
 
     invoke-virtual {v11, v10}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v11, v9}, Landroid/view/View;->setBackgroundColor(I)V
+    invoke-virtual {v11, v10}, Landroid/view/View;->setBackgroundColor(I)V
 
     instance-of v10, v11, Landroid/view/ViewGroup;
 
@@ -18432,6 +18432,10 @@
     invoke-virtual {v14, v10}, Landroid/view/View;->setVisibility(I)V
 
     :sd_existing_done
+    const/4 v10, 0x0
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setBackgroundColor(I)V
+
     invoke-virtual {v1, v8}, Landroid/widget/EditText;->setTextColor(I)V
 
     return-void
@@ -18465,7 +18469,9 @@
 
     invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    invoke-virtual {v3, v9}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+    const/4 v10, 0x0
+
+    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
     const/16 v10, 0x8
 
@@ -19779,6 +19785,18 @@
     const/4 v1, -0x1
 
     invoke-direct {v6, v1, v1}, Landroid/app/ActionBar$LayoutParams;-><init>(II)V
+
+    const/16 v1, 0x10
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    neg-int v1, v1
+
+    iput v1, v6, Landroid/app/ActionBar$LayoutParams;->leftMargin:I
+
+    iput v1, v6, Landroid/app/ActionBar$LayoutParams;->rightMargin:I
 
     invoke-virtual {v2, v5, v6}, Landroid/app/ActionBar;->setCustomView(Landroid/view/View;Landroid/app/ActionBar$LayoutParams;)V
 
