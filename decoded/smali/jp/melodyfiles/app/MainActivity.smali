@@ -58090,7 +58090,9 @@
 .end method
 
 .method private stepViewer(I)V
-    .locals 1
+    .locals 6
+
+    move v3, p1
 
     .line 3013
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFiles:Ljava/util/List;
@@ -58130,6 +58132,66 @@
     .line 3015
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    if-eqz v0, :cond_step_done
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getWidth()I
+
+    move-result v1
+
+    if-lez v1, :cond_step_done
+
+    int-to-float v1, v1
+
+    if-gtz v3, :cond_step_apply
+
+    neg-float v1, v1
+
+    :cond_step_apply
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationX(F)V
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTranslationX(F)V
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    const-wide/16 v4, 0xb4
+
+    invoke-virtual {v2, v4, v5}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    new-instance v1, Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-direct {v1}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
+
+    invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->withLayer()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :cond_step_done
     .line 3016
     return-void
 .end method
