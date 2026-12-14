@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.20"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.21"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18603,6 +18603,38 @@
     const/high16 v13, 0x3f800000    # 1.0f
 
     invoke-direct {v14, v10, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    const/16 v10, 0x28
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    iput v10, v14, Landroid/widget/LinearLayout$LayoutParams;->height:I
+
+    const/16 v10, 0x10
+
+    iput v10, v14, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
+
+    const/16 v10, 0x8
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v14, v10, v12, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+
+    const/16 v10, 0x10
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v1, v10, v12, v10, v12}, Landroid/widget/EditText;->setPadding(IIII)V
 
     invoke-virtual {v3, v1, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
