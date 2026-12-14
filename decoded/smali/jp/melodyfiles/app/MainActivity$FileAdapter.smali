@@ -1495,8 +1495,70 @@
     invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 3152
-    invoke-virtual {v7, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    iget-object v11, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
+    new-instance v14, Landroid/widget/LinearLayout;
+
+    invoke-direct {v14, v11}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v14, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v11, 0x50
+
+    invoke-virtual {v14, v11}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    const/high16 v15, 0x3f800000    # 1.0f
+
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v13, -0x2
+
+    invoke-direct {v11, v5, v13, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v14, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    iget-object v11, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const-string v13, ""
+
+    const/high16 v15, 0x41400000    # 12.0f
+
+    invoke-static {v11, v13, v15, v12}, Ljp/melodyfiles/app/MainActivity;->access$2900(Ljp/melodyfiles/app/MainActivity;Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v11
+
+    const v13, 0x800055
+
+    invoke-virtual {v11, v13}, Landroid/widget/TextView;->setGravity(I)V
+
+    invoke-virtual {v11, v6}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    iget-object v15, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/16 v13, 0x8
+
+    invoke-static {v15, v13}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v13
+
+    invoke-virtual {v11, v13, v5, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {v14, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-virtual {v7, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v13, ""
+
+    if-eqz v3, :mf416_name_light
+
+    const v11, -0xd0d0e
+
+    goto :mf416_name_done
+
+    :mf416_name_light
+    const v11, -0xdededf
+
+    :mf416_name_done
     invoke-virtual {v10, v9}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     .line 3153
@@ -1544,7 +1606,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "\u30d5\u30a9\u30eb\u30c0  "
+    const-string v5, "\u30d5\u30a9\u30eb\u30c0"
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1561,6 +1623,8 @@
     invoke-virtual {v7, v5}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
 
     move-result-object v2
+
+    const-string v2, ""
 
     invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1740,6 +1804,8 @@
     invoke-virtual {v7, v11}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
 
     move-result-object v2
+
+    const-string v2, ""
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1940,6 +2006,8 @@
 
     move-result-object v2
 
+    const-string v2, ""
+
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
@@ -1953,6 +2021,54 @@
     .line 3180
     :goto_14
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$2000(Ljp/melodyfiles/app/MainActivity;)Ljava/util/List;
+
+    move-result-object v11
+
+    move/from16 v12, p1
+
+    invoke-interface {v11, v12}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v11
+
+    check-cast v11, Ljava/io/File;
+
+    new-instance v12, Ljava/text/SimpleDateFormat;
+
+    const-string v13, "yyyy/MM/dd HH:mm"
+
+    sget-object v14, Ljava/util/Locale;->JAPAN:Ljava/util/Locale;
+
+    invoke-direct {v12, v13, v14}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+
+    new-instance v13, Ljava/util/Date;
+
+    invoke-virtual {v11}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v14
+
+    invoke-direct {v13, v14, v15}, Ljava/util/Date;-><init>(J)V
+
+    invoke-virtual {v12, v13}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v10}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v12
+
+    check-cast v12, Landroid/view/ViewGroup;
+
+    const/4 v13, 0x1
+
+    invoke-virtual {v12, v13}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v12
+
+    check-cast v12, Landroid/widget/TextView;
+
+    invoke-virtual {v12, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     move/from16 v11, p1
 

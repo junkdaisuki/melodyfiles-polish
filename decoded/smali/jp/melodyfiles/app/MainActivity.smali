@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.26"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.28"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18482,6 +18482,20 @@
 
     invoke-virtual {v1, v10}, Landroid/widget/EditText;->setHorizontallyScrolling(Z)V
 
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setSingleLine(Z)V
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setMaxLines(I)V
+
+    const/4 v10, 0x0
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setMinWidth(I)V
+
+    const/4 v10, 0x2
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setOverScrollMode(I)V
+
     invoke-virtual {v1, v8}, Landroid/widget/EditText;->setTextColor(I)V
 
     return-void
@@ -18591,6 +18605,16 @@
 
     invoke-direct {v14, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
+    const/16 v10, 0xc
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    neg-int v10, v10
+
+    iput v10, v14, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
     invoke-virtual {v3, v4, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v1}, Landroid/widget/EditText;->getParent()Landroid/view/ViewParent;
@@ -18642,13 +18666,25 @@
 
     invoke-virtual {v1, v10}, Landroid/widget/EditText;->setGravity(I)V
 
-    const/4 v10, 0x1
+    const/4 v10, 0x0
 
     invoke-virtual {v1, v10}, Landroid/widget/EditText;->setSingleLine(Z)V
 
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setHorizontallyScrolling(Z)V
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setMaxLines(I)V
+
     const/4 v10, 0x0
 
-    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setHorizontallyScrolling(Z)V
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setMinWidth(I)V
+
+    const/4 v10, 0x2
+
+    invoke-virtual {v1, v10}, Landroid/widget/EditText;->setOverScrollMode(I)V
+
+    const/4 v10, 0x0
 
     invoke-virtual {v1, v10}, Landroid/widget/EditText;->setVisibility(I)V
 
@@ -18768,6 +18804,16 @@
 
     invoke-direct {v14, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
+    const/16 v10, 0xc
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    neg-int v10, v10
+
+    iput v10, v14, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
     invoke-virtual {v3, v6, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
@@ -18834,7 +18880,9 @@
 
     invoke-virtual {v2, v0, v7, v14}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    const/high16 v10, 0x42c80000    # 100.0f
+    const/4 v10, 0x0
+
+    int-to-float v10, v10
 
     invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setElevation(F)V
 
@@ -19866,7 +19914,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    const/high16 v2, 0x42c80000    # 100.0f
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setElevation(F)V
 
@@ -19912,13 +19962,7 @@
 
     invoke-direct {v6, v1, v1}, Landroid/app/ActionBar$LayoutParams;-><init>(II)V
 
-    const/16 v1, 0x10
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v1
-
-    neg-int v1, v1
+    const/4 v1, 0x0
 
     iput v1, v6, Landroid/app/ActionBar$LayoutParams;->leftMargin:I
 
@@ -25974,6 +26018,10 @@
 
     const/4 v10, 0x1
 
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
     invoke-direct {v9, v8, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v6, v2}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
@@ -26015,12 +26063,15 @@
 
     const/4 v8, 0x1
 
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
     iput v8, v9, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v7, v9}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_mf381_divider_lp_done
-    if-eqz v0, :cond_8
 
     invoke-virtual {v6}, Landroid/view/View;->getPaddingLeft()I
 
@@ -26666,8 +26717,6 @@
 
     iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-eqz v4, :cond_mf413_title_divider
-
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
@@ -26732,6 +26781,10 @@
 
     const/4 v2, 0x1
 
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
     invoke-direct {v7, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     const/4 v1, 0x1
@@ -26739,7 +26792,6 @@
     invoke-virtual {v5, v6, v1, v7}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     :cond_1
-    if-eqz v4, :cond_2
 
     const/4 v5, 0x0
 
@@ -46284,7 +46336,7 @@
 
     move-result v2
 
-    const/16 v3, 0xc
+    const/16 v3, 0x9
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -46294,13 +46346,13 @@
 
     if-eqz v4, :cond_0
 
-    const/16 v4, 0x11
+    const/16 v4, 0xe
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v4
 
-    const/4 v5, 0x7
+    const/4 v5, 0x4
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -46314,7 +46366,7 @@
     invoke-virtual {v1, v2, v3, v2, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     :goto_0
-    const/16 v4, 0x30
+    const/16 v4, 0x2c
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
