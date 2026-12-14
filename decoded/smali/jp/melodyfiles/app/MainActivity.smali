@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.28"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.29"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18764,9 +18764,15 @@
 
     invoke-virtual {v6, v11}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    const/4 v10, 0x0
+    const/16 v10, 0x8
 
-    invoke-virtual {v6, v10, v10, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v6, v10, v12, v12, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
     const/16 v10, 0x11
 

@@ -1656,8 +1656,6 @@
 
     move-result-object v2
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
     goto/16 :goto_14
 
     .line 3159
