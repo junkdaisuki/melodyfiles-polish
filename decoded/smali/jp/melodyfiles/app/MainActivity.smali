@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -47074,10 +47074,6 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
-
-    if-eqz v0, :sd_browse_done
-
     new-instance v1, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
 
     const/16 v2, 0xb
@@ -47085,6 +47081,10 @@
     const/4 v3, 0x0
 
     invoke-direct {v1, p0, v2, v3}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :sd_browse_done
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
