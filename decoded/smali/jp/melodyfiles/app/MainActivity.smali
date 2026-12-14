@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.9"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -47093,23 +47093,8 @@
 .end method
 
 .method private showBrowse()V
-    .locals 6
+    .locals 3
 
-    const/4 v3, 0x0
-
-    new-instance v4, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
-
-    const/16 v5, 0xb
-
-    invoke-direct {v4, p0, v5, v3}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
-
-    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
-
-    if-eqz v3, :sd_browse_search_skip
-
-    invoke-virtual {v3, v4}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    :sd_browse_search_skip
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remotePanelHide()V
 
     .line 1322
