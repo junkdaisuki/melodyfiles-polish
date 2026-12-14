@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.17"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.18"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18372,6 +18372,12 @@
 
     invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v10
+
+    if-lez v10, :sd_existing_done
+
     const/4 v10, 0x0
 
     invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
@@ -19742,20 +19748,127 @@
 
     const/16 v3, 0x8
 
-    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
-
-    if-eqz v2, :sd_ab_hidden
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
-
-    :sd_ab_hidden
     invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
 
     move-result-object v2
 
+    if-eqz v2, :sd_no_actionbar
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v1
+
+    if-lez v1, :sd_bar_swapped
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    if-eqz v5, :sd_bar_swapped
+
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eq v5, v6, :sd_bar_swapped
+
+    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
+
+    new-instance v6, Landroid/app/ActionBar$LayoutParams;
+
+    const/4 v1, -0x1
+
+    invoke-direct {v6, v1, v1}, Landroid/app/ActionBar$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v5, v6}, Landroid/app/ActionBar;->setCustomView(Landroid/view/View;Landroid/app/ActionBar$LayoutParams;)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v2, v1}, Landroid/app/ActionBar;->setDisplayShowCustomEnabled(Z)V
+
+    invoke-virtual {v2}, Landroid/app/ActionBar;->show()V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v5, v1}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v1, 0x0
+
+
+    invoke-virtual {v5, v1}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {v5}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v6
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v6, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v6
+
+    const-wide/16 v7, 0xb4
+
+    invoke-virtual {v6, v7, v8}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :sd_bar_swapped
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v5, :sd_hist_done
+
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
+    if-eqz v7, :sd_hist_done
+
+    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v6
+
+    if-eq v6, v7, :sd_hist_front
+
+    if-eqz v6, :sd_hist_add
+
+    check-cast v6, Landroid/view/ViewGroup;
+
+    invoke-virtual {v6, v5}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :sd_hist_add
+    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v1, -0x1
+
+    const/4 v8, -0x2
+
+    invoke-direct {v6, v1, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v1, 0x30
+
+    iput v1, v6, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    invoke-virtual {v7, v5, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :sd_hist_front
+    invoke-virtual {v5}, Landroid/widget/LinearLayout;->bringToFront()V
+
+    const/high16 v1, 0x42c80000    # 100.0f
+
+    invoke-virtual {v5, v1}, Landroid/widget/LinearLayout;->setElevation(F)V
+
+    :sd_hist_done
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    goto :sd_bar_hidden
+
+    :sd_no_actionbar
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
     if-eqz v2, :sd_bar_hidden
 
-    invoke-virtual {v2}, Landroid/app/ActionBar;->hide()V
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :sd_bar_hidden
     if-eqz v4, :sd_bc_hide_now
@@ -19775,6 +19888,8 @@
     goto :sd_bcl_hidden
 
     :sd_bc_hide_now
+    const/4 v3, 0x4
+
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
     if-eqz v2, :sd_bc_hidden
@@ -20300,7 +20415,104 @@
     invoke-virtual {v4, v5, v7, v8}, Landroid/widget/LinearLayout;->postDelayed(Ljava/lang/Runnable;J)Z
 
     :sd_anim_out_skip
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchRow:Landroid/widget/LinearLayout;
 
+    if-eqz v0, :sd_restore_done
+
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v5, :sd_hist_back_done
+
+    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v6
+
+    if-eq v6, v0, :sd_hist_back_done
+
+    if-eqz v6, :sd_hist_back_add
+
+    check-cast v6, Landroid/view/ViewGroup;
+
+    invoke-virtual {v6, v5}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :sd_hist_back_add
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v2, -0x1
+
+    const/4 v3, -0x2
+
+    invoke-direct {v6, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :sd_hist_back_done
+    invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
+
+    move-result-object v5
+
+    if-eqz v5, :sd_restore_done
+
+    invoke-virtual {v5}, Landroid/app/ActionBar;->getCustomView()Landroid/view/View;
+
+    move-result-object v6
+
+    if-eqz v6, :sd_restore_done
+
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    if-eqz v7, :sd_restore_done
+
+    if-eq v6, v7, :sd_restore_done
+
+    new-instance v2, Landroid/app/ActionBar$LayoutParams;
+
+    const/4 v3, -0x1
+
+    invoke-direct {v2, v3, v3}, Landroid/app/ActionBar$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v7, v2}, Landroid/app/ActionBar;->setCustomView(Landroid/view/View;Landroid/app/ActionBar$LayoutParams;)V
+
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, -0x1
+
+    const/16 v8, 0x38
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    invoke-direct {v2, v3, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/4 v8, 0x0
+
+    invoke-virtual {v0, v6, v8, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v2, 0x0
+
+
+    invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
+    invoke-virtual {v7}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-virtual {v2, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    const-wide/16 v7, 0xb4
+
+    invoke-virtual {v2, v7, v8}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :sd_restore_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_1
@@ -82844,7 +83056,7 @@
 
     if-eqz v0, :sf_bc_hide_done
 
-    const/16 v1, 0x8
+    const/4 v1, 0x4
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
