@@ -2,15 +2,21 @@
 .super Ljava/lang/Object;
 .source "D8$$SyntheticClass"
 
+
+# instance fields
+.field public final synthetic f$0:I
+
 # interfaces
 .implements Ljava/util/Comparator;
 
 
 # direct methods
-.method public synthetic constructor <init>()V
+.method public synthetic constructor <init>(I)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput p1, p0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda40;->f$0:I
 
     return-void
 .end method
@@ -18,13 +24,15 @@
 
 # virtual methods
 .method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .locals 0
+    .locals 1
 
     check-cast p1, Ljava/io/File;
 
     check-cast p2, Ljava/io/File;
 
-    invoke-static {p1, p2}, Ljp/melodyfiles/app/MainActivity;->lambda$sortItems$66(Ljava/io/File;Ljava/io/File;)I
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda40;->f$0:I
+
+    invoke-static {p1, p2, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$sortItems$66(Ljava/io/File;Ljava/io/File;I)I
 
     move-result p1
 

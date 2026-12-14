@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v146.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v147"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -12032,6 +12032,10 @@
     invoke-direct {p0, v10, v11, v12}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
     move-result-object v5
     iput-object v5, p0, Ljp/melodyfiles/app/MainActivity;->viewerName:Landroid/widget/TextView;
+    const/4 v7, 0x2
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setMaxLines(I)V
+    sget-object v7, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
     const/16 v7, 0x10
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
     const/4 v7, 0x2
@@ -25564,10 +25568,77 @@
     return p0
 .end method
 
-.method static synthetic lambda$sortItems$66(Ljava/io/File;Ljava/io/File;)I
-    .locals 0
+.method static synthetic lambda$sortItems$66(Ljava/io/File;Ljava/io/File;I)I
+    .locals 6
 
-    .line 1640
+    if-nez p2, :cond_mode
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_mode
+    const/4 v0, 0x7
+
+    if-ne p2, v0, :cond_name
+
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/16 v2, 0x2e
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v2
+
+    const/16 v3, 0x2e
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v3
+
+    if-gez v2, :cond_e0
+
+    const-string v4, ""
+
+    goto :goto_e0
+
+    :cond_e0
+    add-int/lit8 v2, v2, 0x1
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    :goto_e0
+    if-gez v3, :cond_e1
+
+    const-string v5, ""
+
+    goto :goto_e1
+
+    :cond_e1
+    add-int/lit8 v3, v3, 0x1
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    :goto_e1
+    invoke-virtual {v4, v5}, Ljava/lang/String;->compareToIgnoreCase(Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :cond_name
+
+    return v2
+
+    :cond_name
     invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object p0
@@ -47867,7 +47938,7 @@
     return v0
 
     :cond_1
-    const/4 v0, 0x4
+    const/16 v0, 0xa
 
     if-gt p1, v0, :cond_2
 
@@ -47882,13 +47953,13 @@
     return v0
 
     :cond_2
-    const/16 v0, 0x8
+    const/16 v0, 0xe
 
     if-gt p1, v0, :cond_3
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->groupMode:I
 
-    add-int/lit8 v0, v0, 0x5
+    add-int/lit8 v0, v0, 0xb
 
     if-ne p1, v0, :cond_4
 
@@ -51875,25 +51946,61 @@
 .method private showSortDialog()V
     .locals 5
 
-    const/4 v0, 0x3
+    const/16 v0, 0x9
 
     new-array v0, v0, [Ljava/lang/String;
 
     const/4 v1, 0x0
 
-    const-string v2, "\u540d\u524d"
+    const-string v2, "\u4e26\u3073\u66ff\u3048\u3089\u308c\u3066\u3044\u307e\u305b\u3093"
 
     aput-object v2, v0, v1
 
     const/4 v1, 0x1
 
-    const-string v2, "\u65e5\u4ed8"
+    const-string v2, "\u540d\u524d \u25b2"
 
     aput-object v2, v0, v1
 
     const/4 v1, 0x2
 
-    const-string v2, "\u30b5\u30a4\u30ba"
+    const-string v2, "\u540d\u524d \u25bc"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x3
+
+    const-string v2, "\u30b5\u30a4\u30ba \u25b2"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x4
+
+    const-string v2, "\u30b5\u30a4\u30ba \u25bc"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x5
+
+    const-string v2, "\u65e5\u4ed8 \u25b2"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x6
+
+    const-string v2, "\u65e5\u4ed8 \u25bc"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x7
+
+    const-string v2, "\u5f62\u5f0f \u25b2"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x8
+
+    const-string v2, "\u5f62\u5f0f \u25bc"
 
     aput-object v2, v0, v1
 
@@ -51901,7 +52008,7 @@
 
     invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "\u4e26\u3073\u66ff\u3048"
+    const-string v2, "\u6b21\u306e\u6761\u4ef6\u3067\u4e26\u3073\u66ff\u3048\u308b"
 
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -51914,6 +52021,14 @@
     invoke-direct {v3, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda205;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v1, v0, v2, v3}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    const-string v2, "\u30ad\u30e3\u30f3\u30bb\u30eb"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v2, v3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
@@ -52037,7 +52152,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const-string v1, "\u540d\u524d"
+    const-string v1, "\u4e26\u3073\u66ff\u3048\u3089\u308c\u3066\u3044\u307e\u305b\u3093"
 
     const/4 v2, 0x2
 
@@ -52047,7 +52162,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const-string v1, "\u65e5\u4ed8"
+    const-string v1, "\u540d\u524d \u25b2"
 
     const/4 v2, 0x3
 
@@ -52057,9 +52172,69 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const-string v1, "\u30b5\u30a4\u30ba"
+    const-string v1, "\u540d\u524d \u25bc"
 
     const/4 v2, 0x4
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u30b5\u30a4\u30ba \u25b2"
+
+    const/4 v2, 0x5
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u30b5\u30a4\u30ba \u25bc"
+
+    const/4 v2, 0x6
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u65e5\u4ed8 \u25b2"
+
+    const/4 v2, 0x7
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u65e5\u4ed8 \u25bc"
+
+    const/16 v2, 0x8
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u5f62\u5f0f \u25b2"
+
+    const/16 v2, 0x9
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "\u5f62\u5f0f \u25bc"
+
+    const/16 v2, 0xa
 
     invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
 
@@ -52077,7 +52252,7 @@
 
     const-string v1, "\u306a\u3057"
 
-    const/4 v2, 0x5
+    const/16 v2, 0xb
 
     invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
 
@@ -52087,7 +52262,7 @@
 
     const-string v1, "\u30a2\u30eb\u30d0\u30e0"
 
-    const/4 v2, 0x6
+    const/16 v2, 0xc
 
     invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
 
@@ -52097,7 +52272,7 @@
 
     const-string v1, "\u30a2\u30fc\u30c6\u30a3\u30b9\u30c8"
 
-    const/4 v2, 0x7
+    const/16 v2, 0xd
 
     invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
 
@@ -52107,7 +52282,7 @@
 
     const-string v1, "\u30d5\u30a9\u30eb\u30c0"
 
-    const/16 v2, 0x8
+    const/16 v2, 0xe
 
     invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
 
@@ -52125,7 +52300,7 @@
 
     const-string v1, "\u975e\u8868\u793a\u306e\u30d5\u30a1\u30a4\u30eb\u3092\u8868\u793a\u3059\u308b"
 
-    const/16 v2, 0x9
+    const/16 v2, 0xf
 
     invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetRow(Ljava/lang/String;I)Landroid/view/View;
 
@@ -52212,6 +52387,26 @@
 
 .method private showViewerImage()V
     .locals 12
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v9
+    if-eqz v9, :cond_nav_hide
+    invoke-virtual {v9}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v9
+    if-eqz v9, :cond_nav_hide
+    const v10, 0x1202
+    invoke-virtual {v9, v10}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v10, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v11, 0x1e
+    if-lt v10, v11, :cond_nav_hide
+    invoke-virtual {v9}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v9
+    if-eqz v9, :cond_nav_hide
+    const/4 v10, 0x2
+    invoke-virtual {v9, v10}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v10
+    invoke-virtual {v9, v10}, Landroid/view/WindowInsetsController;->hide(I)V
+    :cond_nav_hide
     const/4 v1, 0x0
     const/4 v2, 0x0
     const/4 v3, 0x0
@@ -57128,13 +57323,101 @@
         }
     .end annotation
 
-    .line 1638
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
-    const/4 v1, 0x1
+    const/4 v1, 0x3
 
-    if-ne v0, v1, :cond_0
+    if-ne v2, v1, :cond_s4
 
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda39;
+
+    invoke-direct {v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda39;-><init>()V
+
+    invoke-static {v0}, Ljava/util/Comparator;->comparingLong(Ljava/util/function/ToLongFunction;)Ljava/util/Comparator;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_s4
+    const/4 v1, 0x4
+
+    if-ne v2, v1, :cond_s5
+
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda39;
+
+    invoke-direct {v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda39;-><init>()V
+
+    invoke-static {v0}, Ljava/util/Comparator;->comparingLong(Ljava/util/function/ToLongFunction;)Ljava/util/Comparator;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Comparator;->reversed()Ljava/util/Comparator;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_s5
+    const/4 v1, 0x5
+
+    if-ne v2, v1, :cond_s6
+
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda38;
+
+    invoke-direct {v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda38;-><init>()V
+
+    invoke-static {v0}, Ljava/util/Comparator;->comparingLong(Ljava/util/function/ToLongFunction;)Ljava/util/Comparator;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_s6
+    const/4 v1, 0x6
+
+    if-eq v2, v1, :cond_sdate
+
+    if-lt v2, v1, :cond_sname
+
+    const/16 v1, 0x8
+
+    if-gt v2, v1, :cond_sdate
+
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda40;
+
+    const/4 v1, 0x7
+
+    invoke-direct {v0, v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda40;-><init>(I)V
+
+    const/16 v1, 0x8
+
+    if-ne v2, v1, :goto_0
+
+    invoke-interface {v0}, Ljava/util/Comparator;->reversed()Ljava/util/Comparator;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_sname
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda40;
+
+    move v1, v2
+
+    invoke-direct {v0, v1}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda40;-><init>(I)V
+
+    const/4 v1, 0x2
+
+    if-ne v2, v1, :goto_0
+
+    invoke-interface {v0}, Ljava/util/Comparator;->reversed()Ljava/util/Comparator;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_sdate
     new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda38;
 
     invoke-direct {v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda38;-><init>()V
@@ -57147,31 +57430,6 @@
 
     move-result-object v0
 
-    goto :goto_0
-
-    .line 1639
-    :cond_0
-    const/4 v1, 0x2
-
-    if-ne v0, v1, :cond_1
-
-    new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda39;
-
-    invoke-direct {v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda39;-><init>()V
-
-    invoke-static {v0}, Ljava/util/Comparator;->comparingLong(Ljava/util/function/ToLongFunction;)Ljava/util/Comparator;
-
-    move-result-object v0
-
-    goto :goto_0
-
-    .line 1640
-    :cond_1
-    new-instance v0, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda40;
-
-    invoke-direct {v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda40;-><init>()V
-
-    .line 1641
     :goto_0
     new-instance v3, Ljava/util/HashSet;
 
@@ -57221,23 +57479,77 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_l1
 
-    const-string v1, "\u540d\u524d"
+    const-string v1, "\u4e26\u3073\u66ff\u3048\u3089\u308c\u3066\u3044\u307e\u305b\u3093"
 
     goto :goto_0
 
-    :cond_0
+    :cond_l1
     const/4 v2, 0x1
 
-    if-ne v0, v2, :cond_1
+    if-ne v0, v2, :cond_l2
 
-    const-string v1, "\u65e5\u4ed8"
+    const-string v1, "\u540d\u524d \u25b2"
 
     goto :goto_0
 
-    :cond_1
-    const-string v1, "\u30b5\u30a4\u30ba"
+    :cond_l2
+    const/4 v2, 0x2
+
+    if-ne v0, v2, :cond_l3
+
+    const-string v1, "\u540d\u524d \u25bc"
+
+    goto :goto_0
+
+    :cond_l3
+    const/4 v2, 0x3
+
+    if-ne v0, v2, :cond_l4
+
+    const-string v1, "\u30b5\u30a4\u30ba \u25b2"
+
+    goto :goto_0
+
+    :cond_l4
+    const/4 v2, 0x4
+
+    if-ne v0, v2, :cond_l5
+
+    const-string v1, "\u30b5\u30a4\u30ba \u25bc"
+
+    goto :goto_0
+
+    :cond_l5
+    const/4 v2, 0x5
+
+    if-ne v0, v2, :cond_l6
+
+    const-string v1, "\u65e5\u4ed8 \u25b2"
+
+    goto :goto_0
+
+    :cond_l6
+    const/4 v2, 0x6
+
+    if-ne v0, v2, :cond_l7
+
+    const-string v1, "\u65e5\u4ed8 \u25bc"
+
+    goto :goto_0
+
+    :cond_l7
+    const/4 v2, 0x7
+
+    if-ne v0, v2, :cond_l8
+
+    const-string v1, "\u5f62\u5f0f \u25b2"
+
+    goto :goto_0
+
+    :cond_l8
+    const-string v1, "\u5f62\u5f0f \u25bc"
 
     :goto_0
     new-instance v0, Ljava/lang/StringBuilder;
@@ -71520,6 +71832,24 @@
     if-eqz v6, :cond_ab_show_cond_hp_3
     invoke-virtual {v6}, Landroid/app/ActionBar;->show()V
     :cond_ab_show_cond_hp_3
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_3
+    invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_3
+    const/4 v7, 0x0
+    invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_nav_show_hp_3
+    invoke-virtual {v6}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_3
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v7
+    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    :cond_nav_show_hp_3
     goto :goto_done
     :act_select
     if-eqz v1, :goto_done
@@ -72123,6 +72453,24 @@
     if-eqz v6, :cond_ab_show_cond_hp_15
     invoke-virtual {v6}, Landroid/app/ActionBar;->show()V
     :cond_ab_show_cond_hp_15
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_15
+    invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_15
+    const/4 v7, 0x0
+    invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_nav_show_hp_15
+    invoke-virtual {v6}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_15
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v7
+    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    :cond_nav_show_hp_15
     goto :goto_done
     :act_move
     const/4 v7, 0x1
@@ -72149,6 +72497,24 @@
     if-eqz v6, :cond_ab_show_cond_hp_17
     invoke-virtual {v6}, Landroid/app/ActionBar;->show()V
     :cond_ab_show_cond_hp_17
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_17
+    invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_17
+    const/4 v7, 0x0
+    invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_nav_show_hp_17
+    invoke-virtual {v6}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_17
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v7
+    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    :cond_nav_show_hp_17
     goto :goto_done
     :act_seldelete
     if-eqz v5, :cond_nb1_18
@@ -72173,6 +72539,24 @@
     if-eqz v6, :cond_ab_show_cond_hp_19
     invoke-virtual {v6}, Landroid/app/ActionBar;->show()V
     :cond_ab_show_cond_hp_19
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_19
+    invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_19
+    const/4 v7, 0x0
+    invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_nav_show_hp_19
+    invoke-virtual {v6}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_19
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v7
+    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    :cond_nav_show_hp_19
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->deleteSelection()V
     goto :goto_done
     :act_parent
@@ -72199,6 +72583,24 @@
     if-eqz v6, :cond_ab_show_cond_hp_21
     invoke-virtual {v6}, Landroid/app/ActionBar;->show()V
     :cond_ab_show_cond_hp_21
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_21
+    invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_21
+    const/4 v7, 0x0
+    invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v8, 0x1e
+    if-lt v7, v8, :cond_nav_show_hp_21
+    invoke-virtual {v6}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v6
+    if-eqz v6, :cond_nav_show_hp_21
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v7
+    invoke-virtual {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
+    :cond_nav_show_hp_21
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->openParentFolderOf(Ljava/io/File;)V
     goto :goto_done
     :goto_done
@@ -76933,42 +77335,7 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sortButton:Landroid/widget/Button;
 
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "\u4e26\u3073\u66ff\u3048: "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
-
-    if-nez v2, :cond_0
-
-    const-string v2, "\u540d\u524d"
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v3, 0x1
-
-    if-ne v2, v3, :cond_1
-
-    const-string v2, "\u65e5\u4ed8"
-
-    goto :goto_0
-
-    :cond_1
-    const-string v2, "\u30b5\u30a4\u30ba"
-
-    :goto_0
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->sortLabel()Ljava/lang/String;
 
     move-result-object v1
 
@@ -77106,7 +77473,7 @@
     goto :goto_0
 
     :cond_1
-    const/4 v0, 0x4
+    const/16 v0, 0xa
 
     if-gt p1, v0, :cond_3
 
@@ -77146,11 +77513,11 @@
     goto :goto_0
 
     :cond_3
-    const/16 v0, 0x8
+    const/16 v0, 0xe
 
     if-gt p1, v0, :cond_6
 
-    add-int/lit8 v0, p1, -0x5
+    add-int/lit8 v0, p1, -0xb
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->groupMode:I
 
@@ -77799,6 +78166,24 @@
     invoke-virtual {v0}, Landroid/app/ActionBar;->show()V
 
     :cond_ab_show_back
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v0
+    if-eqz v0, :cond_nav_show_back
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+    if-eqz v0, :cond_nav_show_back
+    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v2, 0x1e
+    if-lt v1, v2, :cond_nav_show_back
+    invoke-virtual {v0}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v0
+    if-eqz v0, :cond_nav_show_back
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v1
+    invoke-virtual {v0, v1}, Landroid/view/WindowInsetsController;->show(I)V
+    :cond_nav_show_back
     return-void
 
     .line 1686
@@ -79014,6 +79399,33 @@
 
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
+    const-string v1, "sort_v147_v1"
+
+    const/4 v0, 0x0
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_sort_migrate
+
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "sort_mode"
+
+    const/16 v0, 0x6
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result p1
+
+    iput p1, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
+
+    goto :cond_sort_default_done
+
+    :cond_sort_migrate
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
     const-string v1, "sort_mode"
 
     const/4 v0, 0x1
@@ -79022,22 +79434,25 @@
 
     move-result p1
 
-    iput p1, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
-
-    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
-
-    const-string v1, "sort_newest_default_v1"
-
-    const/4 v0, 0x0
-
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result p1
-
-    if-nez p1, :cond_sort_default_done
+    if-nez p1, :cond_sort_old_not_name
 
     const/4 v0, 0x1
 
+    goto :cond_sort_mapped
+
+    :cond_sort_old_not_name
+    const/4 v0, 0x2
+
+    if-ne p1, v0, :cond_sort_old_date
+
+    const/4 v0, 0x3
+
+    goto :cond_sort_mapped
+
+    :cond_sort_old_date
+    const/16 v0, 0x6
+
+    :cond_sort_mapped
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
@@ -79049,6 +79464,14 @@
     const-string v1, "sort_mode"
 
     invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    const-string v1, "sort_v147_v1"
+
+    const/4 v0, 0x1
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
 
@@ -85194,6 +85617,24 @@
     invoke-virtual {v0, v3}, Landroid/app/ActionBar;->setShowHideAnimationEnabled(Z)V
     invoke-virtual {v0}, Landroid/app/ActionBar;->show()V
     :cond_run_sync
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v0
+    if-eqz v0, :cond_nav_show_run
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+    if-eqz v0, :cond_nav_show_run
+    const/4 v3, 0x0
+    invoke-virtual {v0, v3}, Landroid/view/View;->setSystemUiVisibility(I)V
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v4, 0x1e
+    if-lt v3, v4, :cond_nav_show_run
+    invoke-virtual {v0}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+    move-result-object v0
+    if-eqz v0, :cond_nav_show_run
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+    move-result v3
+    invoke-virtual {v0, v3}, Landroid/view/WindowInsetsController;->show(I)V
+    :cond_nav_show_run
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->notifyListsChanged()V
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->rebindVisibleRows()V
@@ -85637,7 +86078,7 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDate:I
 
-    const/4 v0, 0x1
+    const/16 v0, 0x6
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->sortMode:I
 
@@ -86149,25 +86590,61 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const/4 v9, 0x3
+    const/16 v9, 0x9
 
     new-array v9, v9, [Ljava/lang/String;
 
     const/4 v10, 0x0
 
-    const-string v11, "\u540d\u524d"
+    const-string v11, "\u4e26\u3073\u66ff\u3048\u3089\u308c\u3066\u3044\u307e\u305b\u3093"
 
     aput-object v11, v9, v10
 
     const/4 v10, 0x1
 
-    const-string v11, "\u65e5\u4ed8"
+    const-string v11, "\u540d\u524d \u25b2"
 
     aput-object v11, v9, v10
 
     const/4 v10, 0x2
 
-    const-string v11, "\u30b5\u30a4\u30ba"
+    const-string v11, "\u540d\u524d \u25bc"
+
+    aput-object v11, v9, v10
+
+    const/4 v10, 0x3
+
+    const-string v11, "\u30b5\u30a4\u30ba \u25b2"
+
+    aput-object v11, v9, v10
+
+    const/4 v10, 0x4
+
+    const-string v11, "\u30b5\u30a4\u30ba \u25bc"
+
+    aput-object v11, v9, v10
+
+    const/4 v10, 0x5
+
+    const-string v11, "\u65e5\u4ed8 \u25b2"
+
+    aput-object v11, v9, v10
+
+    const/4 v10, 0x6
+
+    const-string v11, "\u65e5\u4ed8 \u25bc"
+
+    aput-object v11, v9, v10
+
+    const/4 v10, 0x7
+
+    const-string v11, "\u5f62\u5f0f \u25b2"
+
+    aput-object v11, v9, v10
+
+    const/16 v10, 0x8
+
+    const-string v11, "\u5f62\u5f0f \u25bc"
 
     aput-object v11, v9, v10
 
@@ -86643,25 +87120,61 @@
     goto :sf_choice_build
 
     :sf_ch_not_date
-    const/4 v6, 0x3
+    const/16 v6, 0x9
 
     new-array v6, v6, [Ljava/lang/String;
 
     const/4 v10, 0x0
 
-    const-string v11, "\u540d\u524d"
+    const-string v11, "\u4e26\u3073\u66ff\u3048\u3089\u308c\u3066\u3044\u307e\u305b\u3093"
 
     aput-object v11, v6, v10
 
     const/4 v10, 0x1
 
-    const-string v11, "\u65e5\u4ed8"
+    const-string v11, "\u540d\u524d \u25b2"
 
     aput-object v11, v6, v10
 
     const/4 v10, 0x2
 
-    const-string v11, "\u30b5\u30a4\u30ba"
+    const-string v11, "\u540d\u524d \u25bc"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x3
+
+    const-string v11, "\u30b5\u30a4\u30ba \u25b2"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x4
+
+    const-string v11, "\u30b5\u30a4\u30ba \u25bc"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x5
+
+    const-string v11, "\u65e5\u4ed8 \u25b2"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x6
+
+    const-string v11, "\u65e5\u4ed8 \u25bc"
+
+    aput-object v11, v6, v10
+
+    const/4 v10, 0x7
+
+    const-string v11, "\u5f62\u5f0f \u25b2"
+
+    aput-object v11, v6, v10
+
+    const/16 v10, 0x8
+
+    const-string v11, "\u5f62\u5f0f \u25bc"
 
     aput-object v11, v6, v10
 
