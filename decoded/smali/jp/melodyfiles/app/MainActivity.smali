@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v145.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -8398,16 +8398,6 @@
     iget-object v10, v0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
 
     invoke-virtual {v2, v10, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    new-instance v1, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
-
-    const/16 v11, 0xb
-
-    const/4 v13, 0x0
-
-    invoke-direct {v1, v0, v11, v13}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
-
-    invoke-virtual {v10, v1}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 798
     new-instance v1, Landroid/widget/LinearLayout;
@@ -47044,7 +47034,7 @@
 .end method
 
 .method private showBrowse()V
-    .locals 3
+    .locals 4
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remotePanelHide()V
 
@@ -47084,6 +47074,21 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :sd_browse_done
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/16 v2, 0xb
+
+    const/4 v3, 0x0
+
+    invoke-direct {v1, p0, v2, v3}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    :sd_browse_done
     .line 1328
     return-void
 .end method
