@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v148"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v149"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -930,6 +930,8 @@
 .field private viewerPinchDist:F
 
 .field private viewerPinchScale:F
+
+.field private viewerBarsHidden:Z
 
 .field private zipAbort:Z
 
@@ -30755,6 +30757,8 @@
 
     .line 3002
     :cond_3
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
+
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
 
     if-eqz p1, :cond_panel_show
@@ -52626,6 +52630,36 @@
     :cond_count_sync
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelectionBar()V
     :cond_name
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
+
+    if-nez v4, :cond_bars_hide
+
+    if-eqz v7, :cond_bars_keep
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    goto :cond_bars_keep
+
+    :cond_bars_hide
+    const/16 v4, 0x8
+
+    if-eqz v7, :cond_bars_hide2
+
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :cond_bars_hide2
+    if-eqz v8, :cond_bars_hide3
+
+    invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :cond_bars_hide3
+    if-eqz v9, :cond_bars_keep
+
+    invoke-virtual {v9, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    :cond_bars_keep
     new-instance v5, Ljava/lang/StringBuilder;
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
     if-eqz v2, :cond_count
@@ -52699,6 +52733,9 @@
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setTranslationY(F)V
     const/4 v2, 0x0
     iput v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+    const/4 v2, 0x2
+    const/4 v3, 0x0
+    invoke-virtual {v1, v2, v3}, Landroid/widget/ImageView;->setLayerType(ILandroid/graphics/Paint;)V
     invoke-virtual {v1, v10}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
     :cond_ret
     return-void
@@ -80278,6 +80315,16 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
 
+    const v4, 0x3fcccccd
+
+    mul-float/2addr v2, v4
+
+    mul-float/2addr v3, v4
+
+    const/high16 v4, -0x40800000
+
+    iput v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
 
     invoke-virtual {v0}, Landroid/widget/ImageView;->getTranslationX()F
@@ -80512,12 +80559,141 @@
 
     if-lez v2, :cond_viewer_up
 
+    goto :cond_viewer_up
+
+    :cond_viewer_up
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v0
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+
+    sub-float v0, v0, v1
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v2
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    sub-float v2, v2, v1
+
+    const/16 v4, 0xc
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    neg-float v5, v4
+
+    cmpg-float v3, v0, v5
+
+    if-lez v3, :cond_viewer_not_tap
+
+    cmpg-float v3, v0, v4
+
+    if-gez v3, :cond_viewer_not_tap
+
+    cmpg-float v3, v2, v5
+
+    if-lez v3, :cond_viewer_not_tap
+
+    cmpg-float v3, v2, v4
+
+    if-gez v3, :cond_viewer_not_tap
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
+
+    if-nez v0, :cond_bars_show
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v1, :cond_bars_toggle_done
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/view/ViewGroup;
+
+    if-eqz v2, :cond_bars_toggle_done
+
+    check-cast v1, Landroid/view/ViewGroup;
+
+    const/16 v3, 0x8
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_bars_tog2
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_bars_tog2
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_bars_tog3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_bars_tog3
+    const/4 v2, 0x3
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_bars_toggle_done
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    goto :cond_bars_toggle_done
+
+    :cond_bars_show
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewerImage()V
+
+    :cond_bars_toggle_done
     const/4 v0, 0x1
 
     return v0
 
-    :cond_viewer_up
+    :cond_viewer_not_tap
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
 
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
+
+    move-result v0
+
+    const v1, 0x3f8147ae
+
+    cmpg-float v2, v0, v1
+
+    if-lez v2, :cond_viewer_swipe_go
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_viewer_swipe_go
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
 
     const/16 v1, 0x2c
