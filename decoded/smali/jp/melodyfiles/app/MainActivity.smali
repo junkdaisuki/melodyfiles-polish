@@ -21371,6 +21371,16 @@
 
     invoke-virtual {v5, v1}, Landroid/widget/LinearLayout;->setElevation(F)V
 
+    new-instance v6, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    invoke-direct {v6, p0, v1, v2}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+
+    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
     :sd_hist_done
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
@@ -90774,6 +90784,10 @@
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDialog:Landroid/app/AlertDialog;
 
+    const/4 v3, 0x1
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->setCanceledOnTouchOutside(Z)V
+
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
@@ -91325,6 +91339,10 @@
     move-result-object v1
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDialog:Landroid/app/AlertDialog;
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->setCanceledOnTouchOutside(Z)V
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
