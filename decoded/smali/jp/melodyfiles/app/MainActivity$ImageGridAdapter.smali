@@ -872,7 +872,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/16 v3, 0x84
+    const/16 v3, 0x94
 
     invoke-static {v0, v3}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
@@ -887,6 +887,18 @@
     move-result v3
 
     invoke-virtual {v2, v3, v3, v3, v3}, Landroid/view/View;->setPadding(IIII)V
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setAlpha(F)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {v2, v3}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
+    invoke-virtual {v2, v3}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
     .line 2965
     :try_start_icon
@@ -1321,10 +1333,34 @@
     goto :goto_name_color
 
     :cond_name_light
-    const/high16 v7, -0x1000000
+    const v7, -0xdededf
 
     :goto_name_color
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setAlpha(F)V
+
+    const/16 v5, 0x13
+
+    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v5
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v10, -0x1
+
+    invoke-direct {v8, v10, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -1349,6 +1385,30 @@
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setAlpha(F)V
+
+    const/16 v5, 0x13
+
+    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v5
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v10, -0x1
+
+    invoke-direct {v8, v10, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
