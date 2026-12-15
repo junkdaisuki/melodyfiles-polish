@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v155"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v155.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -28879,7 +28879,7 @@
 .end method
 
 .method private materialListSelector(Landroid/widget/AbsListView;)V
-    .locals 5
+    .locals 9
 
     :try_start_0
     if-eqz p1, :cond_1
@@ -28961,12 +28961,6 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setScrollbarFadingEnabled(Z)V
 
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x1d
-
-    if-lt v0, v1, :cond_mf482_scroll_done
-
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -29011,8 +29005,60 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
+    sget v5, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v6, 0x1d
+
+    if-lt v5, v6, :cond_mf510_list_reflect
+
     invoke-virtual {p1, v0}, Landroid/view/View;->setVerticalScrollbarThumbDrawable(Landroid/graphics/drawable/Drawable;)V
 
+    goto :cond_mf510_list_size
+
+    :cond_mf510_list_reflect
+    const-class v5, Landroid/view/View;
+
+    const-string v6, "mScrollCache"
+
+    invoke-virtual {v5, v6}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v5
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v5, p1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_mf510_list_size
+
+    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v6
+
+    const-string v7, "mScrollBar"
+
+    invoke-virtual {v6, v7}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v6
+
+    const/4 v7, 0x1
+
+    invoke-virtual {v6, v7}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v6, v5}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_mf510_list_size
+
+    check-cast v5, Landroid/graphics/drawable/ScrollBarDrawable;
+
+    invoke-virtual {v5, v0}, Landroid/graphics/drawable/ScrollBarDrawable;->setVerticalThumbDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    :cond_mf510_list_size
     const/4 v1, 0x4
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -53275,7 +53321,7 @@
 .end method
 
 .method private showSortDialog()V
-    .locals 8
+    .locals 12
 
     const/16 v0, 0x9
 
@@ -53381,12 +53427,6 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setScrollbarFadingEnabled(Z)V
 
-    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v3, 0x1d
-
-    if-lt v2, v3, :cond_mf481_sort_scroll_done
-
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -53431,8 +53471,60 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
+    sget v8, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v9, 0x1d
+
+    if-lt v8, v9, :cond_mf510_sort_reflect
+
     invoke-virtual {v0, v2}, Landroid/view/View;->setVerticalScrollbarThumbDrawable(Landroid/graphics/drawable/Drawable;)V
 
+    goto :cond_mf510_sort_size
+
+    :cond_mf510_sort_reflect
+    const-class v8, Landroid/view/View;
+
+    const-string v9, "mScrollCache"
+
+    invoke-virtual {v8, v9}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v8
+
+    const/4 v9, 0x1
+
+    invoke-virtual {v8, v9}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v8, v0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_mf510_sort_size
+
+    invoke-virtual {v8}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v9
+
+    const-string v10, "mScrollBar"
+
+    invoke-virtual {v9, v10}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v9
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v9, v10}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v9, v8}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_mf510_sort_size
+
+    check-cast v8, Landroid/graphics/drawable/ScrollBarDrawable;
+
+    invoke-virtual {v8, v2}, Landroid/graphics/drawable/ScrollBarDrawable;->setVerticalThumbDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    :cond_mf510_sort_size
     const/4 v3, 0x4
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -61393,7 +61485,7 @@
 .end method
 
 .method private textScrollFix()V
-    .locals 8
+    .locals 13
 
     :try_start_0
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->textEditorEdit:Landroid/widget/EditText;
@@ -61435,6 +61527,110 @@
     const/4 v4, 0x1
 
     invoke-virtual {v3, v4}, Landroid/widget/ScrollView;->setScrollbarFadingEnabled(Z)V
+
+    sget v8, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v9, 0x1d
+
+    if-ge v8, v9, :cond_mf510_text_done
+
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v9
+
+    if-eqz v9, :cond_mf510_text_light
+
+    const v9, -0x616162
+
+    goto :goto_mf510_text_color
+
+    :cond_mf510_text_light
+    const v9, -0x8a8a8b
+
+    :goto_mf510_text_color
+    invoke-virtual {v8, v9}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/4 v9, 0x4
+
+    invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v9
+
+    const/16 v10, 0x18
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    invoke-virtual {v8, v9, v10}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
+
+    const/4 v9, 0x2
+
+    invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v9
+
+    int-to-float v9, v9
+
+    invoke-virtual {v8, v9}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    const-class v9, Landroid/view/View;
+
+    const-string v10, "mScrollCache"
+
+    invoke-virtual {v9, v10}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v9
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v9, v10}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v9, v3}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_mf510_text_size
+
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v10
+
+    const-string v11, "mScrollBar"
+
+    invoke-virtual {v10, v11}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v10
+
+    const/4 v11, 0x1
+
+    invoke-virtual {v10, v11}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v10, v9}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_mf510_text_size
+
+    check-cast v9, Landroid/graphics/drawable/ScrollBarDrawable;
+
+    invoke-virtual {v9, v8}, Landroid/graphics/drawable/ScrollBarDrawable;->setVerticalThumbDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    :cond_mf510_text_size
+    const/4 v9, 0x4
+
+    invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v9
+
+    invoke-virtual {v3, v9}, Landroid/view/View;->setScrollBarSize(I)V
+
+    :cond_mf510_text_done
+    const/4 v4, 0x1
 
     invoke-virtual {v0, v4}, Landroid/widget/EditText;->setHorizontallyScrolling(Z)V
 
