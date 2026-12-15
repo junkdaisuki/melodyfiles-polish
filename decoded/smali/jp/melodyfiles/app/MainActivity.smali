@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.26"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.27"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4416,6 +4416,8 @@
 
     :cond_sb_top_done
     if-nez v10, :cond_sb_bottom_done
+
+    if-nez v3, :cond_sb_bottom_done
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
@@ -53751,6 +53753,8 @@
     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
     move-result v3
     :cond_pad_status_done
+    const/4 v4, 0x0
+    const/4 v11, 0x0
     invoke-virtual {v9}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_pad_insets_done
@@ -53762,10 +53766,13 @@
     invoke-virtual {v6, v7}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
     move-result-object v6
     if-eqz v6, :cond_pad_insets_done
+    const/4 v11, 0x1
+    iget v4, v6, Landroid/graphics/Insets;->bottom:I
     iget v6, v6, Landroid/graphics/Insets;->top:I
     if-le v6, v3, :cond_pad_insets_done
     move v3, v6
     :cond_pad_insets_done
+    if-nez v11, :cond_pad_nav_done
     const-string v2, "navigation_bar_height"
     const-string v5, "dimen"
     const-string v4, "android"
