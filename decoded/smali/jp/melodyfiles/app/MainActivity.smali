@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30866,10 +30866,6 @@
     invoke-virtual {p1, v3}, Landroid/widget/FrameLayout;->setTranslationX(F)V
 
     :cond_panel_pre_x
-    invoke-virtual {p1, v0}, Landroid/widget/FrameLayout;->setVisibility(I)V
-
-    invoke-virtual {p1}, Landroid/widget/FrameLayout;->bringToFront()V
-
     :cond_panel_show
     const/4 v0, 0x0
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerShownPath:Ljava/lang/String;
@@ -30878,6 +30874,10 @@
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
 
     if-eqz v1, :cond_panel_anim
+
+    const/4 v3, 0x0
+    invoke-virtual {v1, v3}, Landroid/widget/FrameLayout;->setVisibility(I)V
+    invoke-virtual {v1}, Landroid/widget/FrameLayout;->bringToFront()V
 
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
 
@@ -88042,6 +88042,32 @@
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
     move-result v1
     if-nez v1, :cond_run_open_done
+    sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v5, 0x1e
+    if-lt v4, v5, :cond_run_open_ready
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getHeight()I
+    move-result v4
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindowManager()Landroid/view/WindowManager;
+    move-result-object v5
+    if-eqz v5, :cond_run_open_ready
+    invoke-interface {v5}, Landroid/view/WindowManager;->getCurrentWindowMetrics()Landroid/view/WindowMetrics;
+    move-result-object v5
+    if-eqz v5, :cond_run_open_ready
+    invoke-virtual {v5}, Landroid/view/WindowMetrics;->getBounds()Landroid/graphics/Rect;
+    move-result-object v5
+    if-eqz v5, :cond_run_open_ready
+    invoke-virtual {v5}, Landroid/graphics/Rect;->height()I
+    move-result v5
+    if-ge v4, v5, :cond_run_open_ready
+    const/4 v4, 0x1
+    iput-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerOpenPending:Z
+    invoke-virtual {v0, p0}, Landroid/widget/FrameLayout;->postOnAnimation(Ljava/lang/Runnable;)V
+    const/4 v4, 0x0
+    const/4 v5, 0x0
+    return-void
+    :cond_run_open_ready
+    const/4 v4, 0x0
+    const/4 v5, 0x0
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object v1
     const/4 v2, 0x0
