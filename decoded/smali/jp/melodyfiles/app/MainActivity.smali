@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4241,6 +4241,26 @@
     move-result-object v0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x1e
+
+    if-lt v1, v2, :cond_0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+
+    const/16 v1, 0x300
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
 
     :cond_0
     return-void
@@ -72499,6 +72519,7 @@
     move-result v7
     invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_3
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
     const/4 v6, 0x0
     const/4 v7, 0x0
     const/4 v8, 0x0
@@ -73222,6 +73243,7 @@
     move-result v7
     invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_15
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
     const/4 v6, 0x0
     const/4 v7, 0x0
     const/4 v8, 0x0
@@ -73304,6 +73326,7 @@
     move-result v7
     invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_17
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
     const/4 v6, 0x0
     const/4 v7, 0x0
     const/4 v8, 0x0
@@ -73384,6 +73407,7 @@
     move-result v7
     invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_19
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
     const/4 v6, 0x0
     const/4 v7, 0x0
     const/4 v8, 0x0
@@ -73466,6 +73490,7 @@
     move-result v7
     invoke-interface {v6, v7}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_hp_21
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
     const/4 v6, 0x0
     const/4 v7, 0x0
     const/4 v8, 0x0
@@ -79179,6 +79204,7 @@
     :catch_nav_show_back
     move-exception v0
     :cond_nav_show_back
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
     const/4 v0, 0x0
     const/4 v1, 0x0
     const/4 v2, 0x0
@@ -88578,6 +88604,7 @@
     move-result v3
     invoke-interface {v0, v3}, Landroid/view/WindowInsetsController;->show(I)V
     :cond_nav_show_run
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
     const/4 v0, 0x0
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastBitmap:Landroid/graphics/Bitmap;
