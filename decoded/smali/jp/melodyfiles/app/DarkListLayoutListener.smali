@@ -384,6 +384,8 @@
     :cond_fg_ok
     const/4 v1, 0x0
 
+    const/4 v2, 0x0
+
     const/4 v7, 0x0
 
     invoke-virtual {v0}, Landroid/widget/AbsListView;->getSelector()Landroid/graphics/drawable/Drawable;
@@ -460,6 +462,8 @@
     move-result v1
 
     if-eq v1, v3, :cond_4
+
+    const/4 v2, 0x1
 
     invoke-virtual {v8, v3}, Landroid/view/View;->setMinimumHeight(I)V
 
@@ -552,7 +556,7 @@
 
     move-result v1
 
-    if-ne v1, v6, :goto_3
+    if-ne v1, v6, :cond_mf483_alpha_restore
 
     mul-int v1, v6, v3
 
@@ -564,15 +568,25 @@
 
     move-result-object v7
 
-    if-eqz v7, :goto_3
+    if-eqz v7, :cond_mf483_alpha_restore
 
     iget v10, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    if-eq v10, v1, :goto_3
+    if-eq v10, v1, :cond_mf483_alpha_check
 
     iput v1, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v0, v7}, Landroid/widget/ListView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_3
+
+    :cond_mf483_alpha_check
+    if-nez v2, :goto_3
+
+    :cond_mf483_alpha_restore
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
     goto :goto_3
 

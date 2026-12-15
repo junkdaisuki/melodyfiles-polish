@@ -28039,11 +28039,28 @@
     :goto_0
     invoke-virtual {p1, v4}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
-    new-instance v4, Ljp/melodyfiles/app/DarkListLayoutListener;
-
     move-object v5, p1
 
     check-cast v5, Landroid/widget/ListView;
+
+    invoke-virtual {v5}, Landroid/widget/AdapterView;->getCount()I
+
+    move-result v3
+
+    if-lez v3, :cond_mf483_alpha_done
+
+    const/16 v4, 0x9
+
+    if-gt v3, v4, :cond_mf483_alpha_done
+
+    const/4 v3, 0x0
+
+    int-to-float v3, v3
+
+    invoke-virtual {v5, v3}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_mf483_alpha_done
+    new-instance v4, Ljp/melodyfiles/app/DarkListLayoutListener;
 
     invoke-direct {v4, v5}, Ljp/melodyfiles/app/DarkListLayoutListener;-><init>(Landroid/widget/ListView;)V
 
@@ -78931,12 +78948,17 @@
     :cond_sheet_btn_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
+    if-nez v0, :cond_mf483_sel_dismiss
+
     const/4 v0, 0x0
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
 
+    :cond_mf483_sel_dismiss
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
     return-void
