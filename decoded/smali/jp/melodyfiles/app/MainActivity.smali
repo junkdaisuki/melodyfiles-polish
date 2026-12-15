@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.24"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.25"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -53152,7 +53152,7 @@
 
     if-eqz v2, :cond_mf484_sort_anim_done
 
-    const v3, 0x7f050002
+    const v3, 0x1030002
 
     invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -53608,7 +53608,7 @@
 
     if-eqz v6, :cond_mf492_sheet_show
 
-    const v1, 0x7f050002
+    const v1, 0x1030002
 
     invoke-virtual {v6, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
