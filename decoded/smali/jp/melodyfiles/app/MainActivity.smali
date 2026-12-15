@@ -28981,6 +28981,10 @@
     :goto_mf482_scroll_color
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
+    const/16 v1, 0xff
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setAlpha(I)V
+
     const/4 v1, 0x4
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -29016,6 +29020,38 @@
     goto :cond_mf510_list_size
 
     :cond_mf510_list_reflect
+    const-class v5, Landroid/view/View;
+
+    const-string v6, "initializeScrollbars"
+
+    const/4 v7, 0x1
+
+    new-array v7, v7, [Ljava/lang/Class;
+
+    const-class v8, Landroid/content/res/TypedArray;
+
+    const/4 v5, 0x0
+
+    aput-object v8, v7, v5
+
+    const-class v5, Landroid/view/View;
+
+    invoke-virtual {v5, v6, v7}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v5
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Ljava/lang/reflect/Method;->setAccessible(Z)V
+
+    const/4 v6, 0x1
+
+    new-array v6, v6, [Ljava/lang/Object;
+
+    invoke-virtual {v5, p1, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
     const-class v5, Landroid/view/View;
 
     const-string v6, "mScrollCache"
@@ -53467,6 +53503,10 @@
     :goto_mf482_sort_scroll_color
     invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
+    const/16 v3, 0xff
+
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setAlpha(I)V
+
     const/4 v3, 0x4
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -53502,6 +53542,38 @@
     goto :cond_mf510_sort_size
 
     :cond_mf510_sort_reflect
+    const-class v8, Landroid/view/View;
+
+    const-string v9, "initializeScrollbars"
+
+    const/4 v10, 0x1
+
+    new-array v10, v10, [Ljava/lang/Class;
+
+    const-class v3, Landroid/content/res/TypedArray;
+
+    const/4 v8, 0x0
+
+    aput-object v3, v10, v8
+
+    const-class v8, Landroid/view/View;
+
+    invoke-virtual {v8, v9, v10}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v8
+
+    const/4 v9, 0x1
+
+    invoke-virtual {v8, v9}, Ljava/lang/reflect/Method;->setAccessible(Z)V
+
+    const/4 v9, 0x1
+
+    new-array v9, v9, [Ljava/lang/Object;
+
+    invoke-virtual {v8, v0, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v9
+
     const-class v8, Landroid/view/View;
 
     const-string v9, "mScrollCache"
@@ -61574,6 +61646,10 @@
     :goto_mf510_text_color
     invoke-virtual {v8, v9}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
+    const/16 v9, 0xff
+
+    invoke-virtual {v8, v9}, Landroid/graphics/drawable/GradientDrawable;->setAlpha(I)V
+
     const/4 v9, 0x4
 
     invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -61597,6 +61673,38 @@
     int-to-float v9, v9
 
     invoke-virtual {v8, v9}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    const-class v9, Landroid/view/View;
+
+    const-string v10, "initializeScrollbars"
+
+    const/4 v11, 0x1
+
+    new-array v11, v11, [Ljava/lang/Class;
+
+    const-class v4, Landroid/content/res/TypedArray;
+
+    const/4 v9, 0x0
+
+    aput-object v4, v11, v9
+
+    const-class v9, Landroid/view/View;
+
+    invoke-virtual {v9, v10, v11}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v9
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v9, v10}, Ljava/lang/reflect/Method;->setAccessible(Z)V
+
+    const/4 v10, 0x1
+
+    new-array v10, v10, [Ljava/lang/Object;
+
+    invoke-virtual {v9, v3, v10}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v10
 
     const-class v9, Landroid/view/View;
 
