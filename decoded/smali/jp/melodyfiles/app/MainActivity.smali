@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.14"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -52941,7 +52941,7 @@
 
     if-eqz v2, :cond_mf484_sort_anim_done
 
-    const v3, 0x1030002
+    const v3, 0x1030056
 
     invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -52950,10 +52950,31 @@
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
-    move-result v2
+    move-result-object v3
 
+    const-string v4, "alertTitle"
+
+    const-string v0, "id"
+
+    const-string v2, "android"
+
+    invoke-virtual {v3, v4, v0, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :cond_mf486_title_fallback
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/widget/TextView;
+
+    if-nez v4, :cond_mf486_title_found
+
+    :cond_mf486_title_fallback
     const v3, 0x1020016
 
     invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
@@ -52964,7 +52985,12 @@
 
     if-eqz v4, :cond_mf485_title_done
 
+    :cond_mf486_title_found
     check-cast v3, Landroid/widget/TextView;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v2
 
     if-eqz v2, :cond_mf485_title_light
 
@@ -52979,6 +53005,9 @@
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     :cond_mf485_title_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v2
     const/4 v3, -0x2
 
     invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
