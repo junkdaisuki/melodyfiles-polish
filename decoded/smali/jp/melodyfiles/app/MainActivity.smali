@@ -22104,13 +22104,13 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/16 v2, 0x10
+    const/16 v2, 0xe
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v2
 
-    const/16 v3, 0xc
+    const/16 v3, 0x8
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
