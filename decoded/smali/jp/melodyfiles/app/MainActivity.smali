@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.28"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.29"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4250,12 +4250,12 @@
 
     if-eqz v1, :cond_mf494_nav_light
 
-    const/high16 v1, -0x1000000
+    const v1, -0xededee
 
     goto :cond_mf494_nav_set
 
     :cond_mf494_nav_light
-    const/4 v1, -0x1
+    const v1, -0x80807
 
     :cond_mf494_nav_set
     invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
@@ -4278,12 +4278,12 @@
 
     if-eqz v1, :cond_mf500_decor_light
 
-    const/high16 v1, -0x1000000
+    const v1, -0xededee
 
     goto :cond_mf500_decor_set
 
     :cond_mf500_decor_light
-    const/4 v1, -0x1
+    const v1, -0x80807
 
     :cond_mf500_decor_set
     invoke-virtual {v6, v1}, Landroid/view/View;->setBackgroundColor(I)V
@@ -4525,17 +4525,17 @@
 
     if-eqz v3, :cond_mf490_root_dark
 
-    const/high16 v3, -0x1000000
+    const v3, -0xededee
 
     goto :cond_mf490_root_set
 
     :cond_mf490_root_dark
-    const/high16 v3, -0x1000000
+    const v3, -0xededee
 
     goto :cond_mf490_root_set
 
     :cond_mf490_root_light
-    const/4 v3, -0x1
+    const v3, -0x80807
 
     :cond_mf490_root_set
     invoke-virtual {v0, v3}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
@@ -4723,17 +4723,17 @@
 
     if-eqz v1, :cond_mf488_nav_dark
 
-    const/high16 v1, -0x1000000
+    const v1, -0xededee
 
     goto :cond_mf488_nav_set
 
     :cond_mf488_nav_dark
-    const/high16 v1, -0x1000000
+    const v1, -0xededee
 
     goto :cond_mf488_nav_set
 
     :cond_mf488_nav_light
-    const/4 v1, -0x1
+    const v1, -0x80807
 
     :cond_mf488_nav_set
     invoke-virtual {v11, v1}, Landroid/view/View;->setBackgroundColor(I)V
@@ -4788,12 +4788,12 @@
 
     if-eqz v0, :cond_1
 
-    move v4, v2
+    const v4, -0xededee
 
     goto :goto_0
 
     :cond_1
-    move v4, v3
+    const v4, -0x80807
 
     :goto_0
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
