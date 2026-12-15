@@ -90268,7 +90268,7 @@
 
     invoke-virtual {v7, v9, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string v9, "\u623b\u308b"
+    const-string v9, "\u9589\u3058\u308b"
 
     const/high16 v10, 0x41700000    # 15.0f
 
