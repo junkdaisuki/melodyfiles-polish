@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v154"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v154.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7294,7 +7294,9 @@
 
     if-eqz v5, :bc_cat_check_audio
 
-    const-string v5, "ic_tile_image"
+    const-string v5, "ic_bc_cat_image"
+
+    const-string p1, " \u753b\u50cf"
 
     goto :bc_cat_icon
 
@@ -7307,7 +7309,9 @@
 
     if-eqz v5, :bc_cat_check_video
 
-    const-string v5, "ic_tile_audio"
+    const-string v5, "ic_bc_cat_audio"
+
+    const-string p1, " \u30aa\u30fc\u30c7\u30a3\u30aa"
 
     goto :bc_cat_icon
 
@@ -7320,7 +7324,9 @@
 
     if-eqz v5, :bc_pin
 
-    const-string v5, "ic_tile_video"
+    const-string v5, "ic_bc_cat_video"
+
+    const-string p1, " \u52d5\u753b"
 
     :bc_cat_icon
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
@@ -7344,6 +7350,14 @@
     const/16 v3, 0x21
 
     invoke-virtual {v0, v2, v6, v4, v3}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    invoke-virtual {v0, p1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v4
 
     new-instance v5, Ljava/io/File;
 
@@ -20837,8 +20851,24 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
 
+    const-string v2, "\u97f3\u6e90"
+
+    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cat_title_plain
+
+    const-string v2, "\u30aa\u30fc\u30c7\u30a3\u30aa"
+
+    invoke-virtual {p0, v2}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
+
+    goto :cat_title_done
+
+    :cat_title_plain
     invoke-virtual {p0, p1}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
 
+    :cat_title_done
     .line 1423
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
 
@@ -49933,6 +49963,17 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->categoryTitle:Ljava/lang/String;
 
+    const-string v1, "\u97f3\u6e90"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cat_top_title_plain
+
+    const-string v0, "\u30aa\u30fc\u30c7\u30a3\u30aa"
+
+    :cat_top_title_plain
     invoke-virtual {p0, v0}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
@@ -75673,8 +75714,24 @@
 
     invoke-interface {v0, p1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
+    const-string v1, "\u97f3\u6e90"
+
+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cat54_title_plain
+
+    const-string v1, "\u30aa\u30fc\u30c7\u30a3\u30aa"
+
+    invoke-virtual {p0, v1}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
+
+    goto :cat54_title_done
+
+    :cat54_title_plain
     invoke-virtual {p0, p2}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
 
+    :cat54_title_done
     .line 1449
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
