@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.22"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.23"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4659,7 +4659,7 @@
 
     iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    neg-int v1, v10
+    const/4 v1, 0x0
 
     iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
@@ -4694,7 +4694,7 @@
 
     iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    neg-int v1, v10
+    const/4 v1, 0x0
 
     iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
@@ -4726,7 +4726,20 @@
     :cond_mf488_nav_set
     invoke-virtual {v11, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    const/16 v1, 0x8
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_mf495_nav_divider_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarDividerColor(I)V
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarContrastEnforced(Z)V
+
+    :cond_mf495_nav_divider_done
+    const/4 v1, 0x0
 
     invoke-virtual {v11, v1}, Landroid/view/View;->setVisibility(I)V
 
@@ -53139,7 +53152,7 @@
 
     if-eqz v2, :cond_mf484_sort_anim_done
 
-    const v3, 0x1030002
+    const v3, 0x7f050002
 
     invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -53595,7 +53608,7 @@
 
     if-eqz v6, :cond_mf492_sheet_show
 
-    const v1, 0x1030002
+    const v1, 0x7f050002
 
     invoke-virtual {v6, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -53661,6 +53674,13 @@
     move-result-object v0
     if-eqz v0, :cond_sb_viewer_done
     invoke-virtual {v0, v2, v2, v2, v2}, Landroid/view/View;->setPadding(IIII)V
+    const-string v1, "mf_nav_bg"
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+    move-result-object v1
+    if-eqz v1, :cond_mf495_nav_hide_done
+    const/16 v3, 0x8
+    invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
+    :cond_mf495_nav_hide_done
     const-string v1, "mf_status_bg"
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
     move-result-object v1

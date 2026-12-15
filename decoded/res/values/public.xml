@@ -66,4 +66,7 @@
     <public type="style" name="MF_SortAnim" id="0x7f050000" />
     <public type="anim" name="mf_sheet_exit" id="0x7f040002" />
     <public type="style" name="MF_SheetAnim" id="0x7f050001" />
+    <public type="anim" name="mf_dialog_enter" id="0x7f040003" />
+    <public type="anim" name="mf_dialog_exit" id="0x7f040004" />
+    <public type="style" name="MF_DialogAnim" id="0x7f050002" />
 </resources>

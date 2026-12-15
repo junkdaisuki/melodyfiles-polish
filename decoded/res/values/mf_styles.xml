@@ -8,4 +8,8 @@
         <item name="android:windowEnterAnimation">@anim/mf_sort_enter</item>
         <item name="android:windowExitAnimation">@anim/mf_sheet_exit</item>
     </style>
+    <style name="MF_DialogAnim">
+        <item name="android:windowEnterAnimation">@anim/mf_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/mf_dialog_exit</item>
+    </style>
 </resources>
