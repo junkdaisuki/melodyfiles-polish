@@ -1097,7 +1097,9 @@
 
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
-    invoke-static {v9, v12}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+    const/16 v10, 0x8
+
+    invoke-static {v9, v10}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
     move-result v9
 
@@ -1265,11 +1267,43 @@
     :cat_dir_folder_icon
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
+    new-instance v10, Landroid/widget/FrameLayout;
+
+    invoke-direct {v10, v9}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
     invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$3000(Ljp/melodyfiles/app/MainActivity;)Landroid/widget/FrameLayout;
 
-    move-result-object v9
+    move-result-object v13
 
-    invoke-virtual {v1, v9, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const v14, 0x3fd9999a    # 1.7f
+
+    invoke-virtual {v13, v14}, Landroid/view/View;->setScaleX(F)V
+
+    invoke-virtual {v13, v14}, Landroid/view/View;->setScaleY(F)V
+
+    const/16 v14, 0x28
+
+    invoke-static {v9, v14}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v14
+
+    const/16 v15, 0x22
+
+    invoke-static {v9, v15}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v15
+
+    new-instance v11, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v11, v14, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v14, 0x11
+
+    iput v14, v11, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    invoke-virtual {v10, v13, v11}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v1, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto/16 :goto_b
 
