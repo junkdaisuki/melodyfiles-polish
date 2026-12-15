@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.16"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.17"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4402,8 +4402,6 @@
     move-result v8
 
     :cond_sb_top_done
-    if-nez v3, :cond_sb_bottom_done
-
     if-nez v10, :cond_sb_bottom_done
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -9973,9 +9971,9 @@
 
     if-gt v11, v10, :cond_0
 
-    const/16 v6, 0x20
+    const/16 v6, 0x14
 
-    const/16 v8, 0xc
+    const/16 v8, 0x10
 
     goto :goto_0
 
@@ -10597,6 +10595,18 @@
 
     invoke-virtual {v5, v6}, Landroid/widget/SeekBar;->setProgressTintList(Landroid/content/res/ColorStateList;)V
 
+    const v6, -0xaaaaab
+
+    invoke-static {v6}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Landroid/widget/SeekBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v6}, Landroid/widget/SeekBar;->setSplitTrack(Z)V
+
     .line 1183
     iget-object v5, v0, Ljp/melodyfiles/app/MainActivity;->dapSeek:Landroid/widget/SeekBar;
 
@@ -10661,7 +10671,21 @@
     .line 1195
     iget-object v5, v0, Ljp/melodyfiles/app/MainActivity;->dapTime:Landroid/widget/TextView;
 
+    const/4 v14, 0x3
+
     invoke-virtual {v5, v14}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/16 v14, 0x11
+
+    const/16 v6, 0x10
+
+    invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    const/4 v15, 0x0
+
+    invoke-virtual {v5, v6, v15, v6, v15}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1196
     iget-object v5, v0, Ljp/melodyfiles/app/MainActivity;->dapTime:Landroid/widget/TextView;
@@ -11117,10 +11141,18 @@
 
     invoke-direct {v5, v6, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
+    const/16 v6, 0x8
+
+    invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
     invoke-virtual {v2, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1245
-    const/high16 v3, 0x41300000    # 11.0f
+    const/high16 v3, 0x41200000    # 10.0f
 
     const/16 v4, -0x4d00
 
@@ -11141,6 +11173,10 @@
     const/16 v4, 0x11
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 1248
     iget-object v3, v0, Ljp/melodyfiles/app/MainActivity;->dapSignal:Landroid/widget/TextView;
@@ -26537,7 +26573,7 @@
     :cond_7
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->usbRootNameFor(Ljava/io/File;)Ljava/lang/String;
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extraRootLabel(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object v1
 
