@@ -806,7 +806,7 @@
 .end method
 
 .method private getViewInner(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
-    .locals 11
+    .locals 12
 
     .line 2962
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
@@ -821,6 +821,39 @@
 
     check-cast v1, Ljava/io/File;
 
+    const/16 v11, 0x70
+
+    invoke-static {v0, v11}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v11
+
+    instance-of v3, p3, Landroid/widget/GridView;
+
+    if-eqz v3, :grid_thumb_size_ready
+
+    move-object v3, p3
+
+    check-cast v3, Landroid/widget/GridView;
+
+    invoke-virtual {v3}, Landroid/widget/GridView;->getColumnWidth()I
+
+    move-result v3
+
+    if-lez v3, :grid_thumb_size_ready
+
+    const/16 v4, 0xc
+
+    invoke-static {v0, v4}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v4
+
+    sub-int v3, v3, v4
+
+    if-lez v3, :grid_thumb_size_ready
+
+    move v11, v3
+
+    :grid_thumb_size_ready
     .line 2963
     instance-of v2, p2, Landroid/widget/LinearLayout;
 
@@ -845,11 +878,13 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/16 v5, 0x94
+    const/16 v5, 0x38
 
     invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
     move-result v5
+
+    add-int v5, v5, v11
 
     new-instance v3, Landroid/widget/AbsListView$LayoutParams;
 
@@ -866,11 +901,13 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/16 v5, 0x94
+    const/16 v5, 0x38
 
     invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
     move-result v5
+
+    add-int v5, v5, v11
 
     new-instance v3, Landroid/widget/AbsListView$LayoutParams;
 
@@ -880,11 +917,13 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/16 v3, 0x94
+    const/16 v3, 0x38
 
     invoke-static {v0, v3}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
     move-result v3
+
+    add-int v3, v3, v11
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setMinimumHeight(I)V
 
@@ -903,6 +942,8 @@
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
@@ -967,26 +1008,17 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setAdjustViewBounds(Z)V
 
+    const/4 v5, 0x1
+
+    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setCropToPadding(Z)V
+
     invoke-virtual {v4, v3}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-
-    const/16 v5, 0x50
-
-    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
-
-    move-result-object v9
-
-    if-eqz v9, :grid_thumb_size_done
-
-    const/16 v5, 0x50
-
-    :grid_thumb_size_done
-    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
-
-    move-result v5
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v5, -0x1
+
+    invoke-direct {v6, v5, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -1046,15 +1078,11 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    const/16 v5, 0x50
-
-    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
-
-    move-result v5
-
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v5, -0x1
+
+    invoke-direct {v6, v5, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -1079,15 +1107,11 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    const/16 v5, 0x50
-
-    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
-
-    move-result v5
-
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v5, -0x1
+
+    invoke-direct {v6, v5, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -1112,26 +1136,18 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, -0x1
+
+    invoke-direct {v6, v5, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     :try_end_icon
     .line 2970
     :goto_name
-    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2300(Ljp/melodyfiles/app/MainActivity;)Z
-
-    move-result v3
-
-    if-eqz v3, :gridbadge_done
-
-    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2400(Ljp/melodyfiles/app/MainActivity;)Ljava/util/Set;
-
-    move-result-object v3
-
-    invoke-interface {v3, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :gridbadge_done
-
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -1146,15 +1162,11 @@
 
     invoke-direct {v5, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    const/16 v3, 0x50
-
-    invoke-static {v0, v3}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
-
-    move-result v3
-
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v3, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v3, -0x1
+
+    invoke-direct {v6, v3, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v5, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -1165,6 +1177,22 @@
     invoke-direct {v6, v7, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v5, v4, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2300(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v3
+
+    if-eqz v3, :gridcat_badge
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2400(Ljp/melodyfiles/app/MainActivity;)Ljava/util/Set;
+
+    move-result-object v3
+
+    invoke-interface {v3, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :gridcat_badge
 
     invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2500(Ljp/melodyfiles/app/MainActivity;)Z
 
@@ -1248,6 +1276,111 @@
 
     invoke-virtual {v5, v4, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    goto :gridwrap_done
+
+    :gridcat_badge
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v9
+
+    if-eqz v9, :gridwrap_done
+
+    const v8, 0x7f02003b
+
+    invoke-virtual {v0}, Landroid/app/Activity;->getTitle()Ljava/lang/CharSequence;
+
+    move-result-object v3
+
+    if-eqz v3, :gridcat_icon_ready
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "\u52d5\u753b"
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :gridcat_not_video
+
+    const v8, 0x7f02003d
+
+    goto :gridcat_icon_ready
+
+    :gridcat_not_video
+    const-string v4, "\u30aa\u30fc\u30c7\u30a3\u30aa"
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :gridcat_audio
+
+    const-string v4, "\u97f3\u6e90"
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :gridcat_icon_ready
+
+    :gridcat_audio
+    const v8, 0x7f02003c
+
+    :gridcat_icon_ready
+    new-instance v4, Landroid/widget/ImageView;
+
+    invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v4, v8}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    sget-object v8, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v4, v8}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$2500(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v3
+
+    if-eqz v3, :gridcat_bg_light
+
+    const v3, -0xefeff0
+
+    goto :gridcat_bg_set
+
+    :gridcat_bg_light
+    const v3, -0x111112
+
+    :gridcat_bg_set
+    invoke-virtual {v4, v3}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/4 v8, 0x2
+
+    invoke-static {v0, v8}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v8
+
+    invoke-virtual {v4, v8, v8, v8, v8}, Landroid/view/View;->setPadding(IIII)V
+
+    const/16 v8, 0x18
+
+    invoke-static {v0, v8}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v8
+
+    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v6, v8, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v8, 0x55
+
+    iput v8, v6, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    invoke-virtual {v5, v4, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :gridwrap_done
     const/4 v3, 0x0
 
     invoke-virtual {v2, v5, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
@@ -1300,7 +1433,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    const/16 v5, 0x11
+    const/16 v5, 0x13
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
@@ -1356,6 +1489,8 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
+    const/4 v5, 0x0
+
     invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
 
     const/high16 v5, 0x3f800000    # 1.0f
@@ -1388,7 +1523,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    const/16 v5, 0x11
+    const/16 v5, 0x13
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
@@ -1405,6 +1540,8 @@
     const/4 v5, 0x1
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    const/4 v5, 0x0
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
 
@@ -1504,15 +1641,11 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    const/16 v5, 0x50
-
-    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
-
-    move-result v5
-
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v5, -0x1
+
+    invoke-direct {v6, v5, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -1536,6 +1669,14 @@
     const/16 v5, 0x11
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, -0x1
+
+    invoke-direct {v6, v5, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
