@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -9868,12 +9868,16 @@
 
     if-gt v11, v10, :cond_0
 
-    const/16 v6, 0x2c
+    const/16 v6, 0x20
+
+    const/16 v8, 0xc
 
     goto :goto_0
 
     :cond_0
-    const/4 v6, 0x6
+    const/4 v6, 0x0
+
+    const/4 v8, 0x6
 
     :goto_0
     invoke-direct {v0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -9884,13 +9888,13 @@
 
     move-result v4
 
-    const/4 v8, 0x0
-
     invoke-direct {v0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v9
 
     invoke-virtual {v2, v5, v7, v4, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    const/4 v8, 0x0
 
     .line 1118
     new-instance v4, Landroid/widget/LinearLayout;
@@ -28043,23 +28047,6 @@
 
     check-cast v5, Landroid/widget/ListView;
 
-    invoke-virtual {v5}, Landroid/widget/AdapterView;->getCount()I
-
-    move-result v3
-
-    if-lez v3, :cond_mf483_alpha_done
-
-    const/16 v4, 0x9
-
-    if-gt v3, v4, :cond_mf483_alpha_done
-
-    const/4 v3, 0x0
-
-    int-to-float v3, v3
-
-    invoke-virtual {v5, v3}, Landroid/view/View;->setAlpha(F)V
-
-    :cond_mf483_alpha_done
     new-instance v4, Ljp/melodyfiles/app/DarkListLayoutListener;
 
     invoke-direct {v4, v5}, Ljp/melodyfiles/app/DarkListLayoutListener;-><init>(Landroid/widget/ListView;)V
@@ -52815,7 +52802,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v1
 
@@ -52898,29 +52885,71 @@
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
 
-    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+    if-eqz v0, :cond_mf484_sort_height_done
 
-    if-eqz v4, :cond_mf482_sort_cancel_done
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+    if-eqz v2, :cond_mf484_sort_height_done
 
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_mf484_sort_height_done
+
+    const/16 v3, 0x194
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v4
+
+    iget v4, v4, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    const/16 v2, 0xa0
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    sub-int/2addr v4, v2
+
+    if-le v3, v4, :cond_mf484_sort_height_set
+
+    move v3, v4
+
+    :cond_mf484_sort_height_set
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    iput v3, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v0, v2}, Landroid/widget/ListView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_mf484_sort_height_done
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_mf484_sort_anim_done
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :cond_mf484_sort_anim_done
     invoke-virtual {v1, p0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    const/4 v3, -0x2
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
-    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_mf482_sort_cancel_done
-
-    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda96;
-
-    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda96;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    invoke-virtual {v3, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    :cond_mf482_sort_cancel_done
     return-void
 .end method
 
@@ -79108,13 +79137,6 @@
 
     if-ne p1, v0, :cond_sort_btn_skip
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
-
-    if-eqz v0, :cond_sort_sheet_dismissed
-
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
-
-    :cond_sort_sheet_dismissed
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSortDialog()V
 
     return-void
@@ -81486,25 +81508,8 @@
 .method public onDismiss(Landroid/content/DialogInterface;)V
     .locals 1
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSheetMarks()V
 
-    if-ne v0, p1, :cond_mf483_dismiss_refresh
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
-
-    if-eqz v0, :cond_mf483_dismiss_refresh
-
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
-
-    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewOptionsSheet()V
-
-    return-void
-
-    :cond_mf483_dismiss_refresh
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
     return-void
@@ -90933,12 +90938,12 @@
 
     if-ne v10, v4, :sf_choice_nochk
 
-    const-string v5, "\u2713 "
+    const-string v5, ""
 
     goto :sf_choice_prefix
 
     :sf_choice_nochk
-    const-string v5, "\u3000 "
+    const-string v5, ""
 
     :sf_choice_prefix
     invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -90988,6 +90993,55 @@
     move-result v8
 
     invoke-virtual {v2, v7, v8, v7, v8}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    new-instance v5, Ljp/melodyfiles/app/RadioMarkDrawable;
+
+    const v7, -0xff6978
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v8
+
+    if-eqz v8, :sf_radio_off_light
+
+    const v8, -0x424243
+
+    goto :sf_radio_off_done
+
+    :sf_radio_off_light
+    const v8, -0x8a8a8b
+
+    :sf_radio_off_done
+    const/16 v9, 0x18
+
+    invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v9
+
+    invoke-direct {v5, v7, v8, v9, v9}, Ljp/melodyfiles/app/RadioMarkDrawable;-><init>(IIII)V
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v5, v7}, Ljp/melodyfiles/app/RadioMarkDrawable;->setStateDriven(Z)V
+
+    if-ne v10, v4, :sf_radio_checked_done
+
+    const/4 v7, 0x1
+
+    invoke-virtual {v5, v7}, Ljp/melodyfiles/app/RadioMarkDrawable;->setChecked(Z)V
+
+    :sf_radio_checked_done
+    const/4 v7, 0x0
+
+    invoke-virtual {v2, v5, v7, v7, v7}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v7, 0xc
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
 
     const/4 v7, 0x1
 
