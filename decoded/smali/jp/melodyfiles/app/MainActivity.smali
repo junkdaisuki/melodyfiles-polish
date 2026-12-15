@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.13"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -52941,7 +52941,7 @@
 
     if-eqz v2, :cond_mf484_sort_anim_done
 
-    const/4 v3, 0x0
+    const v3, 0x1030002
 
     invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -52950,6 +52950,60 @@
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v2
+
+    const v3, 0x1020016
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/widget/TextView;
+
+    if-eqz v4, :cond_mf485_title_done
+
+    check-cast v3, Landroid/widget/TextView;
+
+    if-eqz v2, :cond_mf485_title_light
+
+    const v4, -0x111112
+
+    goto :goto_mf485_title_color
+
+    :cond_mf485_title_light
+    const v4, -0xdededf
+
+    :goto_mf485_title_color
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :cond_mf485_title_done
+    const/4 v3, -0x2
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_mf485_cancel_done
+
+    if-eqz v2, :cond_mf485_cancel_light
+
+    const v4, -0x111112
+
+    goto :goto_mf485_cancel_color
+
+    :cond_mf485_cancel_light
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v4, :cond_mf485_cancel_done
+
+    const v4, -0xff7685
+
+    :goto_mf485_cancel_color
+    invoke-virtual {v3, v4}, Landroid/widget/Button;->setTextColor(I)V
+
+    :cond_mf485_cancel_done
     return-void
 .end method
 
