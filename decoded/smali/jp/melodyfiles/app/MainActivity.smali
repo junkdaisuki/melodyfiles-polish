@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -31326,7 +31326,7 @@
 
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    const-string v3, "\u2715\n\u30ad\u30e3\u30f3\u30bb\u30eb"
+    const-string v3, "\u30ad\u30e3\u30f3\u30bb\u30eb"
 
     invoke-virtual {v6, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -31337,6 +31337,10 @@
     const-string v3, "ic_sel_copy"
 
     invoke-direct {p0, v5, v3}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
+
+    const-string v3, "ic_sel_close"
+
+    invoke-direct {p0, v6, v3}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
 
     const/16 v3, 0x11
 
@@ -31657,7 +31661,7 @@
     :goto_2
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->requestLayout()V
 
-    const-string v3, "\u2715\n\u30ad\u30e3\u30f3\u30bb\u30eb"
+    const-string v3, "\u30ad\u30e3\u30f3\u30bb\u30eb"
 
     invoke-virtual {v5, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -31668,6 +31672,10 @@
     const-string v3, "ic_sel_copy"
 
     invoke-direct {p0, v6, v3}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
+
+    const-string v3, "ic_sel_close"
+
+    invoke-direct {p0, v5, v3}, Ljp/melodyfiles/app/MainActivity;->selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
 
     const/16 v3, 0x11
 
@@ -52570,16 +52578,7 @@
     iput v11, v10, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
     invoke-virtual {v9, v10}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
     :cond_cutout_viewer_skip
-    invoke-virtual {v9}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-    move-result-object v0
-    if-eqz v0, :cond_pad_set_done
-    check-cast v0, Landroid/view/ViewGroup;
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v1
-    if-eqz v1, :cond_pad_set_done
-    const/4 v1, 0x0
-    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
     if-eqz v0, :cond_pad_set_done
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v1
@@ -52605,8 +52604,6 @@
     :cond_pad_nav_done
     const/4 v5, 0x0
     invoke-virtual {v0, v5, v3, v5, v4}, Landroid/view/View;->setPadding(IIII)V
-    const v5, -0xcccccd
-    invoke-virtual {v0, v5}, Landroid/view/View;->setBackgroundColor(I)V
     :cond_pad_set_done
     const/4 v10, 0x0
     const/4 v11, 0x0
@@ -72315,16 +72312,10 @@
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_3
-    check-cast v6, Landroid/view/ViewGroup;
-    invoke-virtual {v6}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v7
-    if-eqz v7, :cond_pad_clear_hp_3
-    const/4 v7, 0x0
-    invoke-virtual {v6, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v8
+    iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
     if-eqz v8, :cond_pad_clear_hp_3
+    const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v8, v7}, Landroid/view/View;->setBackgroundColor(I)V
     :cond_pad_clear_hp_3
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -73034,16 +73025,10 @@
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_15
-    check-cast v6, Landroid/view/ViewGroup;
-    invoke-virtual {v6}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v7
-    if-eqz v7, :cond_pad_clear_hp_15
-    const/4 v7, 0x0
-    invoke-virtual {v6, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v8
+    iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
     if-eqz v8, :cond_pad_clear_hp_15
+    const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v8, v7}, Landroid/view/View;->setBackgroundColor(I)V
     :cond_pad_clear_hp_15
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -73112,16 +73097,10 @@
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_17
-    check-cast v6, Landroid/view/ViewGroup;
-    invoke-virtual {v6}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v7
-    if-eqz v7, :cond_pad_clear_hp_17
-    const/4 v7, 0x0
-    invoke-virtual {v6, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v8
+    iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
     if-eqz v8, :cond_pad_clear_hp_17
+    const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v8, v7}, Landroid/view/View;->setBackgroundColor(I)V
     :cond_pad_clear_hp_17
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -73188,16 +73167,10 @@
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_19
-    check-cast v6, Landroid/view/ViewGroup;
-    invoke-virtual {v6}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v7
-    if-eqz v7, :cond_pad_clear_hp_19
-    const/4 v7, 0x0
-    invoke-virtual {v6, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v8
+    iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
     if-eqz v8, :cond_pad_clear_hp_19
+    const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v8, v7}, Landroid/view/View;->setBackgroundColor(I)V
     :cond_pad_clear_hp_19
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -73266,16 +73239,10 @@
     invoke-virtual {v6}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v6
     if-eqz v6, :cond_nav_show_hp_21
-    check-cast v6, Landroid/view/ViewGroup;
-    invoke-virtual {v6}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v7
-    if-eqz v7, :cond_pad_clear_hp_21
-    const/4 v7, 0x0
-    invoke-virtual {v6, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v8
+    iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
     if-eqz v8, :cond_pad_clear_hp_21
+    const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v8, v7}, Landroid/view/View;->setBackgroundColor(I)V
     :cond_pad_clear_hp_21
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -78970,16 +78937,10 @@
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v0
     if-eqz v0, :cond_nav_show_back
-    check-cast v0, Landroid/view/ViewGroup;
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v1
-    if-eqz v1, :cond_pad_clear_back
-    const/4 v1, 0x0
-    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v2
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
     if-eqz v2, :cond_pad_clear_back
+    const/4 v1, 0x0
     invoke-virtual {v2, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v2, v1}, Landroid/view/View;->setBackgroundColor(I)V
     :cond_pad_clear_back
     const/4 v1, 0x0
     invoke-virtual {v0, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -88311,16 +88272,10 @@
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v0
     if-eqz v0, :cond_nav_show_run
-    check-cast v0, Landroid/view/ViewGroup;
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v3
-    if-eqz v3, :cond_pad_clear_run
-    const/4 v3, 0x0
-    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v4
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
     if-eqz v4, :cond_pad_clear_run
+    const/4 v3, 0x0
     invoke-virtual {v4, v3, v3, v3, v3}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v4, v3}, Landroid/view/View;->setBackgroundColor(I)V
     :cond_pad_clear_run
     const/4 v3, 0x0
     invoke-virtual {v0, v3}, Landroid/view/View;->setSystemUiVisibility(I)V
