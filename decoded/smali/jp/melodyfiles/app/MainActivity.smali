@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.17"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.18"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -3342,7 +3342,9 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
 
-    const/high16 v1, 0x3f000000    # 0.5f
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
@@ -3435,7 +3437,9 @@
 
     invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
 
-    const/high16 v1, 0x3f000000    # 0.5f
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
 
     invoke-virtual {v2, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
@@ -3543,7 +3547,9 @@
 
     move-result-object v3
 
-    const/high16 v2, 0x3f000000    # 0.5f
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
 
     invoke-virtual {v3, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
@@ -4305,6 +4311,19 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
 
+    const-string v2, "mf_status_bg"
+
+    invoke-virtual {v6, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_mf490_sb_hide_done
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v2, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_mf490_sb_hide_done
     goto :cond_sb_done
 
     :cond_sb_edge
@@ -4429,7 +4448,7 @@
 
     const/4 v11, 0x0
 
-    invoke-virtual {v6, v7, v8, v9, v10}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v6, v7, v8, v9, v5}, Landroid/view/View;->setPadding(IIII)V
 
     const/4 v2, 0x0
 
@@ -4488,7 +4507,32 @@
     move v4, v2
 
     :cond_sb_ab_height_done
-    invoke-virtual {v0, v5, v4, v5, v5}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v5, v4, v5, v10}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_mf490_root_light
+
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v3, :cond_mf490_root_dark
+
+    const v3, -0xededee
+
+    goto :cond_mf490_root_set
+
+    :cond_mf490_root_dark
+    const/high16 v3, -0x1000000
+
+    goto :cond_mf490_root_set
+
+    :cond_mf490_root_light
+    const/4 v3, -0x1
+
+    :cond_mf490_root_set
+    invoke-virtual {v0, v3}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
     const/4 v1, 0x0
 
@@ -4688,7 +4732,7 @@
     :cond_mf488_nav_set
     invoke-virtual {v11, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    const/4 v1, 0x0
+    const/16 v1, 0x8
 
     invoke-virtual {v11, v1}, Landroid/view/View;->setVisibility(I)V
 
@@ -52867,7 +52911,7 @@
 .end method
 
 .method private showSortDialog()V
-    .locals 5
+    .locals 8
 
     const/16 v0, 0x9
 
@@ -53101,6 +53145,65 @@
     :cond_mf484_sort_anim_done
     invoke-virtual {v1, p0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    if-eqz v5, :cond_mf490_sheet_hide_done
+
+    invoke-virtual {v5}, Landroid/app/AlertDialog;->isShowing()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_mf490_sheet_hide_done
+
+    invoke-virtual {v5}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_mf490_sheet_hide_done
+
+    invoke-virtual {v5}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_mf490_sheet_hide_done
+
+    invoke-virtual {v5}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/4 v6, 0x0
+
+    int-to-float v6, v6
+
+    invoke-virtual {v5, v6}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {v5}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    invoke-virtual {v5, v6}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    const-wide/16 v6, 0xf0
+
+    invoke-virtual {v5, v6, v7}, Landroid/view/ViewPropertyAnimator;->setStartDelay(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    const-wide/16 v6, 0x1
+
+    invoke-virtual {v5, v6, v7}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :cond_mf490_sheet_hide_done
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -53578,7 +53681,35 @@
     const-string v1, "mf_status_bg"
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
     move-result-object v1
-    if-eqz v1, :cond_sb_viewer_done
+    if-nez v1, :cond_mf490_sb_exists
+    new-instance v1, Landroid/view/View;
+    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    const-string v2, "mf_status_bg"
+    invoke-virtual {v1, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    const-string v5, "status_bar_height"
+    const-string v4, "dimen"
+    const-string v2, "android"
+    invoke-virtual {v8, v5, v4, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v6
+    const/4 v4, 0x0
+    if-eqz v6, :cond_mf490_sb_height_done
+    invoke-virtual {v8, v6}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+    move-result v4
+    :cond_mf490_sb_height_done
+    if-nez v4, :cond_mf490_sb_height_set
+    const/16 v4, 0x18
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v4
+    :cond_mf490_sb_height_set
+    new-instance v8, Landroid/widget/FrameLayout$LayoutParams;
+    const/4 v6, -0x1
+    invoke-direct {v8, v6, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    move-object v5, v0
+    check-cast v5, Landroid/view/ViewGroup;
+    invoke-virtual {v5, v1, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :cond_mf490_sb_exists
     const/4 v2, 0x0
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
     const v2, -0xcccccd
@@ -81291,11 +81422,40 @@
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .locals 4
 
     .line 268
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x22
+
+    if-lt v0, v1, :cond_mf490_launch_done
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_mf490_launch_done
+
+    const-string v1, "android.intent.category.LAUNCHER"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->hasCategory(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mf490_launch_done
+
+    const/4 v0, 0x0
+
+    const v1, 0x10a0000
+
+    const v2, 0x10a0001
+
+    invoke-virtual {p0, v0, v1, v2}, Landroid/app/Activity;->overrideActivityTransition(III)V
+
+    :cond_mf490_launch_done
     invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->registerActivity(Ljp/melodyfiles/app/MainActivity;)V
 
     .line 269
@@ -81742,8 +81902,35 @@
 .end method
 
 .method public onDismiss(Landroid/content/DialogInterface;)V
-    .locals 1
+    .locals 3
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_mf490_sheet_restore_done
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_mf490_sheet_restore_done
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_mf490_sheet_restore_done
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_mf490_sheet_restore_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSheetMarks()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
@@ -81752,7 +81939,7 @@
 .end method
 
 .method protected onNewIntent(Landroid/content/Intent;)V
-    .locals 2
+    .locals 5
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onNewIntent(Landroid/content/Intent;)V
 
@@ -81779,9 +81966,43 @@
 
     if-nez v0, :cond_1
 
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x22
+
+    if-lt v0, v1, :cond_mf490_new_done
+
+    const-string v0, "android.intent.category.LAUNCHER"
+
+    invoke-virtual {p1, v0}, Landroid/content/Intent;->hasCategory(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mf490_new_done
+
+    const/4 v0, 0x0
+
+    const v1, 0x10a0000
+
+    const v2, 0x10a0001
+
+    invoke-virtual {p0, v0, v1, v2}, Landroid/app/Activity;->overrideActivityTransition(III)V
+
+    :cond_mf490_new_done
     return-void
 
     :cond_1
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x22
+
+    if-lt v0, v1, :cond_mf490_live_done
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->clearOverrideActivityTransition(I)V
+
+    :cond_mf490_live_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
 
     if-nez v0, :cond_2
