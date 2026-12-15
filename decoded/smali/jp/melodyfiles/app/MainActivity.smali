@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.27"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.28"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4262,8 +4262,6 @@
 
     new-instance v2, Landroid/graphics/drawable/ColorDrawable;
 
-    const v1, -0xcccccd
-
     invoke-direct {v2, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
@@ -4274,8 +4272,20 @@
 
     if-eqz v6, :cond_sb_done
 
-    const v1, -0xcccccd
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
+    move-result v1
+
+    if-eqz v1, :cond_mf500_decor_light
+
+    const/high16 v1, -0x1000000
+
+    goto :cond_mf500_decor_set
+
+    :cond_mf500_decor_light
+    const/4 v1, -0x1
+
+    :cond_mf500_decor_set
     invoke-virtual {v6, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
@@ -4623,7 +4633,7 @@
     :cond_sb_fake_done
     if-eqz v11, :cond_sb_done
 
-    const/16 v1, 0x8
+    const/4 v1, 0x0
 
     invoke-virtual {v11, v1}, Landroid/view/View;->setVisibility(I)V
 
@@ -53659,6 +53669,8 @@
     if-eqz v9, :cond_nav_hide
     const/4 v10, 0x0
     invoke-virtual {v9, v10}, Landroid/view/Window;->setStatusBarColor(I)V
+    const/high16 v10, -0x1000000
+    invoke-virtual {v9, v10}, Landroid/view/Window;->setNavigationBarColor(I)V
     const/4 v0, 0x0
     const/4 v1, 0x0
     const/4 v2, 0x0
