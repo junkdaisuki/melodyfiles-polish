@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.29"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.30"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -49822,6 +49822,20 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_browse_theme
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v0
+
+    if-eqz v0, :cond_browse_theme_skip
+
+    :cond_browse_theme
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
+
+    :cond_browse_theme_skip
     .line 1328
     return-void
 .end method
@@ -82134,12 +82148,33 @@
 .end method
 
 .method protected onResume()V
-    .locals 0
+    .locals 4
 
     .line 1307
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_resume_theme_post
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v1
+
+    if-eqz v1, :cond_resume_theme_skip
+
+    :cond_resume_theme_post
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_resume_theme_skip
+
+    const-wide/16 v2, 0x12c
+
+    invoke-virtual {v0, p0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :cond_resume_theme_skip
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
 
@@ -89914,6 +89949,20 @@
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
     return-void
     :cond_run_paste
+    iget-object v9, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v9, :cond_run_theme
+
+    invoke-virtual {v9}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v8
+
+    if-eqz v8, :cond_run_theme_skip
+
+    :cond_run_theme
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
+
+    :cond_run_theme_skip
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteDialog()V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
