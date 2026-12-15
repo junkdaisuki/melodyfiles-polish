@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.21"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.22"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -3701,19 +3701,11 @@
 
     move-result-object v1
 
-    iget v1, v1, Landroid/util/DisplayMetrics;->widthPixels:I
+    const/4 v1, 0x0
 
     int-to-float v1, v1
 
-    const/high16 v2, 0x3e800000    # 0.25f
-
-    mul-float/2addr v1, v2
-
-    neg-float v1, v1
-
     invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationX(F)V
-
-    const/high16 v1, 0x3f000000    # 0.5f
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
@@ -3803,21 +3795,11 @@
 
     move-result-object v0
 
-    iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
+    const/4 v0, 0x0
 
     int-to-float v0, v0
 
-    const/high16 v1, 0x3e800000    # 0.25f
-
-    mul-float/2addr v0, v1
-
-    int-to-float v1, p2
-
-    mul-float/2addr v0, v1
-
     invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationX(F)V
-
-    const/high16 v0, 0x3f000000    # 0.5f
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
@@ -4262,8 +4244,20 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_mf494_nav_light
+
     const/high16 v1, -0x1000000
 
+    goto :cond_mf494_nav_set
+
+    :cond_mf494_nav_light
+    const/4 v1, -0x1
+
+    :cond_mf494_nav_set
     invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
 
     new-instance v2, Landroid/graphics/drawable/ColorDrawable;
@@ -4519,7 +4513,7 @@
 
     if-eqz v3, :cond_mf490_root_dark
 
-    const v3, -0xededee
+    const/high16 v3, -0x1000000
 
     goto :cond_mf490_root_set
 
@@ -4717,7 +4711,7 @@
 
     if-eqz v1, :cond_mf488_nav_dark
 
-    const v1, -0xededee
+    const/high16 v1, -0x1000000
 
     goto :cond_mf488_nav_set
 
@@ -25822,6 +25816,13 @@
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
 
     :cond_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_mf494_viewer_guard_done
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
+
+    :cond_mf494_viewer_guard_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
     if-eqz v0, :cond_1
@@ -53138,7 +53139,7 @@
 
     if-eqz v2, :cond_mf484_sort_anim_done
 
-    const v3, 0x7f050000
+    const v3, 0x1030002
 
     invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -53594,7 +53595,7 @@
 
     if-eqz v6, :cond_mf492_sheet_show
 
-    const v1, 0x7f050001
+    const v1, 0x1030002
 
     invoke-virtual {v6, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
