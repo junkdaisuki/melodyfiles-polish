@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -52722,10 +52722,9 @@
     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
     move-result v4
     :cond_pad_nav_done
-    add-int/2addr v4, v3
     const/4 v5, 0x0
-    invoke-virtual {v0, v5, v5, v5, v4}, Landroid/view/View;->setPadding(IIII)V
-    int-to-float v5, v3
+    invoke-virtual {v0, v5, v3, v5, v4}, Landroid/view/View;->setPadding(IIII)V
+    const/4 v5, 0x0
     invoke-virtual {v0, v5}, Landroid/view/View;->setTranslationY(F)V
     const/4 v5, 0x0
     invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
@@ -52757,10 +52756,10 @@
     if-eqz v9, :cond_nav_hide
     iget-boolean v10, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
     if-eqz v10, :cond_nav_flags_show
-    const v10, 0x1706
+    const v10, 0xf06
     goto :cond_nav_flags
     :cond_nav_flags_show
-    const v10, 0x1702
+    const v10, 0xf02
     :cond_nav_flags
     invoke-virtual {v9, v10}, Landroid/view/View;->setSystemUiVisibility(I)V
     sget v10, Landroid/os/Build$VERSION;->SDK_INT:I
@@ -52769,7 +52768,7 @@
     invoke-virtual {v9}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
     move-result-object v9
     if-eqz v9, :cond_nav_hide
-    const/4 v10, 0x2
+    const/4 v10, 0x1
     invoke-interface {v9, v10}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
     iget-boolean v10, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
     if-eqz v10, :cond_nav_bars_show_status
@@ -72825,7 +72824,7 @@
     invoke-virtual {v8}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v8
     if-eqz v8, :cond_info_nav_nav
-    const v7, 0x1702
+    const v7, 0xf02
     invoke-virtual {v8, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
     sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
     const/16 v9, 0x1e
@@ -72833,7 +72832,7 @@
     invoke-virtual {v8}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
     move-result-object v8
     if-eqz v8, :cond_info_nav_nav
-    const/4 v7, 0x2
+    const/4 v7, 0x1
     invoke-interface {v8, v7}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v7
@@ -72995,7 +72994,7 @@
     invoke-virtual {v8}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v8
     if-eqz v8, :cond_other_nav_nav
-    const v7, 0x1702
+    const v7, 0xf02
     invoke-virtual {v8, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
     sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
     const/16 v9, 0x1e
@@ -73003,7 +73002,7 @@
     invoke-virtual {v8}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
     move-result-object v8
     if-eqz v8, :cond_other_nav_nav
-    const/4 v7, 0x2
+    const/4 v7, 0x1
     invoke-interface {v8, v7}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
     move-result v7
@@ -82147,7 +82146,7 @@
 
     if-ge v4, v0, :cond_bars_status_hide_ctrl
 
-    const v4, 0x1706
+    const v4, 0xf06
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setSystemUiVisibility(I)V
 
@@ -82161,7 +82160,7 @@
 
     if-eqz v3, :cond_bars_status_hide_done
 
-    const/4 v4, 0x2
+    const/4 v4, 0x1
 
     invoke-interface {v3, v4}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
 
@@ -82377,7 +82376,7 @@
 
     if-ge v4, v0, :cond_bars_status_show_ctrl
 
-    const v4, 0x1702
+    const v4, 0xf02
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setSystemUiVisibility(I)V
 
@@ -82391,7 +82390,7 @@
 
     if-eqz v3, :cond_bars_status_show_done
 
-    const/4 v4, 0x2
+    const/4 v4, 0x1
 
     invoke-interface {v3, v4}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
 
