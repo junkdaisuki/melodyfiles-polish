@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.25"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.26"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -53152,10 +53152,6 @@
 
     if-eqz v2, :cond_mf484_sort_anim_done
 
-    const v3, 0x1030002
-
-    invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
-
     :cond_mf484_sort_anim_done
     invoke-virtual {v1, p0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
@@ -53607,10 +53603,6 @@
     move-result-object v6
 
     if-eqz v6, :cond_mf492_sheet_show
-
-    const v1, 0x1030002
-
-    invoke-virtual {v6, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
     :cond_mf492_sheet_show
     invoke-virtual {v5}, Landroid/app/AlertDialog;->show()V
