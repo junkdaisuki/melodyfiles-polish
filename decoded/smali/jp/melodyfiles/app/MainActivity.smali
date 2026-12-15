@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4274,7 +4274,7 @@
 
     if-eqz v6, :cond_sb_done
 
-    const/high16 v1, -0x1000000
+    const v1, -0xcccccd
 
     invoke-virtual {v6, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
@@ -4320,7 +4320,7 @@
 
     const/16 v1, 0x300
 
-    invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
+    invoke-virtual {v0, v1}, Landroid/view/Window;->addFlags(I)V
 
     const/4 v3, 0x0
 
@@ -4494,7 +4494,7 @@
     :cond_sb_fake_done
     if-eqz v11, :cond_sb_done
 
-    const/4 v1, 0x0
+    const/16 v1, 0x8
 
     invoke-virtual {v11, v1}, Landroid/view/View;->setVisibility(I)V
 
