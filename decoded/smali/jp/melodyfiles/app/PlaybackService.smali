@@ -1287,7 +1287,7 @@
 
     invoke-virtual {p2, p1}, Landroid/media/session/MediaSession;->setMetadata(Landroid/media/MediaMetadata;)V
 
-    const-wide/32 p1, 0x2c0037
+    const-wide/32 p1, 0x2c0137
 
     new-instance p3, Landroid/media/session/PlaybackState$Builder;
 

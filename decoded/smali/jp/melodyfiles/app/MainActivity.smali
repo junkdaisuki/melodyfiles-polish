@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.18"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.19"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -5271,26 +5271,26 @@
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->dapLandscape:Z
 
-    if-nez v0, :cond_0
+    if-eqz v0, :cond_mf491_portrait
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_mf491_portrait
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_mf491_portrait
 
-    const/4 v0, 0x1
+    const/4 v0, 0x4
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->setRequestedOrientation(I)V
 
     return-void
 
-    :cond_0
-    const/4 v0, -0x1
+    :cond_mf491_portrait
+    const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->setRequestedOrientation(I)V
 
@@ -53179,30 +53179,6 @@
 
     invoke-virtual {v5, v6}, Landroid/view/View;->setAlpha(F)V
 
-    invoke-virtual {v5}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v5
-
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    invoke-virtual {v5, v6}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v5
-
-    const-wide/16 v6, 0xf0
-
-    invoke-virtual {v5, v6, v7}, Landroid/view/ViewPropertyAnimator;->setStartDelay(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v5
-
-    const-wide/16 v6, 0x1
-
-    invoke-virtual {v5, v6, v7}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Landroid/view/ViewPropertyAnimator;->start()V
-
     :cond_mf490_sheet_hide_done
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
@@ -81649,6 +81625,8 @@
     .line 274
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildUi()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDapOrientation()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildActionBarCustomView()V
@@ -81908,7 +81886,7 @@
 .end method
 
 .method public onDismiss(Landroid/content/DialogInterface;)V
-    .locals 3
+    .locals 4
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
 
@@ -81932,9 +81910,23 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    const/high16 v1, 0x3f800000    # 1.0f
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+    move-result-object v1
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const-wide/16 v2, 0xf0
+
+    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
 
     :cond_mf490_sheet_restore_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSheetMarks()V

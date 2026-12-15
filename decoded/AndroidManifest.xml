@@ -22,7 +22,7 @@
         </intent>
     </queries>
     <application android:allowBackup="true" android:icon="@android:drawable/sym_def_app_icon" android:label="Melody Files" android:requestLegacyExternalStorage="true" android:resizeableActivity="true" android:theme="@android:style/Theme.Material.Light">
-        <activity android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|density|fontScale" android:exported="true" android:launchMode="singleTask" android:maxAspectRatio="2.4" android:name=".MainActivity" android:resizeableActivity="true">
+        <activity android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|density|fontScale" android:exported="true" android:launchMode="singleTask" android:maxAspectRatio="2.4" android:name=".MainActivity" android:screenOrientation="portrait" android:resizeableActivity="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
