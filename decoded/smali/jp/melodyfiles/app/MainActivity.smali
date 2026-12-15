@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -952,6 +952,8 @@
 .field private viewerLastTapY:F
 
 .field private viewerBarsPending:Z
+
+.field private viewerOpenPending:Z
 
 .field private viewerTapConfirmed:Z
 
@@ -30920,20 +30922,9 @@
     int-to-float v3, v2
     invoke-virtual {v1, v3}, Landroid/widget/FrameLayout;->setTranslationX(F)V
     :cond_panel_keep_x
-    invoke-virtual {v1}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
-    move-result-object p1
-    const/4 v2, 0x0
-    int-to-float v2, v2
-    invoke-virtual {p1, v2}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
-    move-result-object p1
-    const-wide/16 v2, 0x12c
-    invoke-virtual {p1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-    move-result-object p1
-    new-instance v2, Landroid/view/animation/AccelerateDecelerateInterpolator;
-    invoke-direct {v2}, Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
-    invoke-virtual {p1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-    move-result-object p1
-    invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
+    const/4 v2, 0x1
+    iput-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerOpenPending:Z
+    invoke-virtual {v1, p0}, Landroid/widget/FrameLayout;->postOnAnimation(Ljava/lang/Runnable;)V
     :cond_panel_anim
     .line 3004
     return-void
@@ -72206,6 +72197,8 @@
     if-nez v8, :goto_done
     const-string v7, "close"
     invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
+    const/4 v9, 0x0
+    iput-boolean v9, p0, Ljp/melodyfiles/app/MainActivity;->viewerOpenPending:Z
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
     invoke-virtual {v6, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
@@ -78789,6 +78782,8 @@
     const-string v2, "close"
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
+    const/4 v4, 0x0
+    iput-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerOpenPending:Z
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
     invoke-virtual {v0, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
@@ -88038,6 +88033,36 @@
 .method public run()V
     .locals 10
     :try_start_0
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerOpenPending:Z
+    if-eqz v0, :cond_run_open_skip
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerOpenPending:Z
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+    if-eqz v0, :cond_run_open_done
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+    move-result v1
+    if-nez v1, :cond_run_open_done
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
+    move-result-object v1
+    const/4 v2, 0x0
+    int-to-float v2, v2
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
+    move-result-object v1
+    const-wide/16 v2, 0x12c
+    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+    move-result-object v1
+    new-instance v2, Landroid/view/animation/AccelerateDecelerateInterpolator;
+    invoke-direct {v2}, Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+    move-result-object v1
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
+    :cond_run_open_done
+    const/4 v0, 0x0
+    const/4 v1, 0x0
+    const/4 v2, 0x0
+    const/4 v3, 0x0
+    return-void
+    :cond_run_open_skip
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
     if-eqz v0, :cond_run_orig
     invoke-virtual {v0}, Landroid/widget/ImageView;->getTag()Ljava/lang/Object;
