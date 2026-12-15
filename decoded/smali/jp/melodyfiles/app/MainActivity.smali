@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4431,7 +4431,70 @@
 
     const/4 v11, 0x0
 
-    invoke-virtual {v6, v5, v5, v5, v5}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v6, v7, v8, v9, v10}, Landroid/view/View;->setPadding(IIII)V
+
+    const/4 v2, 0x0
+
+    const/4 v4, 0x0
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_sb_root_pad_done
+
+    const/16 v4, 0x38
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sb_ab_height_done
+
+    invoke-virtual {v1}, Landroid/app/ActionBar;->getCustomView()Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sb_ab_height_done
+
+    invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/view/View;
+
+    if-eqz v2, :cond_sb_ab_height_done
+
+    check-cast v1, Landroid/view/View;
+
+    invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/view/View;
+
+    if-eqz v2, :cond_sb_ab_height_done
+
+    check-cast v1, Landroid/view/View;
+
+    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    if-lez v2, :cond_sb_ab_height_done
+
+    move v4, v2
+
+    :cond_sb_ab_height_done
+    invoke-virtual {v0, v5, v4, v5, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    const/4 v1, 0x0
+
+    :cond_sb_root_pad_done
 
     invoke-virtual {v6}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
 
