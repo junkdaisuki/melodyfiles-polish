@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.30"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v154"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4345,6 +4345,10 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->addFlags(I)V
 
+    const v1, -0xcccccd
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_sb_root_done
@@ -4455,6 +4459,14 @@
     const/4 v11, 0x0
 
     invoke-virtual {v6, v7, v8, v9, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    move-object v0, v6
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
     const/4 v2, 0x0
 
@@ -7002,7 +7014,19 @@
 .end method
 
 .method private audioArtistOf(Ljava/io/File;)Ljava/io/File;
-    .locals 3
+    .locals 5
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->categoryTitle:Ljava/lang/String;
+
+    if-eqz v3, :cond_0
+
+    const-string v4, "\u97f3\u6e90"
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
 
     if-eqz p1, :cond_0
 
@@ -7203,7 +7227,7 @@
 .end method
 
 .method private bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
-    .locals 5
+    .locals 7
 
     new-instance v0, Landroid/text/SpannableStringBuilder;
 
@@ -7262,6 +7286,82 @@
 
     if-eqz v1, :cond_1
 
+    const-string v5, "\ud83d\udccd \u753b\u50cf"
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :bc_cat_check_audio
+
+    const-string v5, "ic_tile_image"
+
+    goto :bc_cat_icon
+
+    :bc_cat_check_audio
+    const-string v5, "\ud83d\udccd \u97f3\u6e90"
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :bc_cat_check_video
+
+    const-string v5, "ic_tile_audio"
+
+    goto :bc_cat_icon
+
+    :bc_cat_check_video
+    const-string v5, "\ud83d\udccd \u52d5\u753b"
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :bc_pin
+
+    const-string v5, "ic_tile_video"
+
+    :bc_cat_icon
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_1
+
+    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v6
+
+    const-string v1, "\ufffc"
+
+    invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v0
+
+    add-int/lit8 v4, v6, 0x1
+
+    const/16 v3, 0x21
+
+    invoke-virtual {v0, v2, v6, v4, v3}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    new-instance v5, Ljava/io/File;
+
+    const-string v1, ""
+
+    invoke-direct {v5, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    invoke-direct {v2, p0, v5}, Ljp/melodyfiles/app/MainActivity$BcSpan;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
+
+    const/16 v3, 0x21
+
+    invoke-virtual {v0, v2, v6, v4, v3}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    return-object v0
+
+    :bc_pin
     const-string v2, "ic_bc_pin"
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
@@ -8434,6 +8534,10 @@
     goto :goto_0
 
     :cond_3
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->sortItems(Ljava/util/List;)V
+
     const/4 v0, 0x1
 
     return v0
@@ -8485,6 +8589,8 @@
 
     check-cast v2, Ljava/io/File;
 
+    move-object v6, v2
+
     invoke-virtual {v2}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object v2
@@ -8533,9 +8639,38 @@
 
     move-result v4
 
+    if-nez v4, :cond_3
+
+    invoke-virtual {v6}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v4, Ljava/util/Locale;->JAPAN:Ljava/util/Locale;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v4
+
     if-eqz v4, :cond_0
 
     :cond_3
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->searchFilterMatch(Ljava/io/File;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_3f
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->searchFilterMatch(Ljava/io/File;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_0
+
+    :cond_3f
     invoke-virtual {v5}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v3
@@ -8553,6 +8688,10 @@
     goto :goto_0
 
     :cond_4
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->sortItems(Ljava/util/List;)V
+
     const/4 v0, 0x1
 
     return v0
@@ -20459,17 +20598,64 @@
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
-    const-string v2, "\u97f3\u6e90"
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->breadcrumbSpannedFor(Ljava/io/File;)Ljava/lang/CharSequence;
+    const-string v4, "\ud83d\udccd "
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    const/4 v0, 0x0
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->categoryTitle:Ljava/lang/String;
 
-    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/text/SpannableStringBuilder;
+
+    const-string v4, " > "
+
+    invoke-virtual {v2, v4}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v2
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v4, :cat_bc_folder
+
+    invoke-virtual {v4}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v2, v4}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v2
+
+    const-string v4, " > "
+
+    invoke-virtual {v2, v4}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v2
+
+    :cat_bc_folder
+    invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v2, v4}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v2
 
     sget-object v3, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
 
@@ -20530,6 +20716,62 @@
     .line 1419
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->categoryTitle:Ljava/lang/String;
 
+    const-string v6, "\u52d5\u753b"
+
+    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cat_grid_check_list
+
+    const/4 v6, 0x1
+
+    iput-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->gridMode:Z
+
+    goto :cat_grid_done
+
+    :cat_grid_check_list
+    const-string v6, "\u753b\u50cf"
+
+    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-nez v6, :cat_grid_set_list
+
+    const-string v6, "\u97f3\u6e90"
+
+    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cat_grid_skip
+
+    :cat_grid_set_list
+    const/4 v6, 0x0
+
+    iput-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->gridMode:Z
+
+    :cat_grid_done
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->gridToggleButton:Landroid/widget/Button;
+
+    if-eqz v7, :cat_grid_skip
+
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->gridMode:Z
+
+    if-eqz v6, :cat_grid_text_list
+
+    const-string v6, "\u8868\u793a: \u30b0\u30ea\u30c3\u30c9"
+
+    goto :cat_grid_text_done
+
+    :cat_grid_text_list
+    const-string v6, "\u8868\u793a: \u30ea\u30b9\u30c8"
+
+    :cat_grid_text_done
+    invoke-virtual {v7, v6}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    :cat_grid_skip
     .line 1420
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showBrowse()V
 
@@ -26036,7 +26278,28 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    const-string v1, "\u753b\u50cf"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    const-string v1, "\u52d5\u753b"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
     move-result v0
+
+    return v0
+
+    :cond_1
+    const/4 v0, 0x1
 
     return v0
 
@@ -49144,21 +49407,45 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->setTitle(Ljava/lang/CharSequence;)V
 
+    move-object v4, v0
+
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
-    const-string v2, "\u97f3\u6e90"
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+    const-string v0, "\ud83d\udccd "
 
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->breadcrumbSpannedFor(Ljava/io/File;)Ljava/lang/CharSequence;
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    const/4 v0, 0x0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->categoryTitle:Ljava/lang/String;
 
-    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->bcFirstLabel:Ljava/lang/String;
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/text/SpannableStringBuilder;
+
+    const-string v0, " > "
+
+    invoke-virtual {v2, v0}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v2
 
     sget-object v3, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
 
@@ -61270,8 +61557,102 @@
 .end method
 
 .method private thumbFor(Ljava/io/File;)Landroid/graphics/Bitmap;
-    .locals 3
+    .locals 9
 
+    invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
+
+    move-result v3
+
+    if-eqz v3, :thumb_normal
+
+    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v3
+
+    if-eqz v3, :thumb_null
+
+    const/4 v7, 0x0
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->allItems:Ljava/util/List;
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :thumb_rep_loop
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :thumb_rep_done
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/io/File;
+
+    invoke-virtual {v4}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v5
+
+    if-eqz v5, :thumb_rep_loop
+
+    invoke-virtual {v5, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-nez v6, :thumb_rep_found
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->audioArtistOf(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v6
+
+    if-eqz v6, :thumb_rep_loop
+
+    invoke-virtual {v6, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :thumb_rep_loop
+
+    :thumb_rep_found
+    move-object v7, v4
+
+    :thumb_rep_done
+    if-eqz v7, :thumb_null
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->categoryTitle:Ljava/lang/String;
+
+    const-string v4, "\u97f3\u6e90"
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :thumb_rep_image
+
+    invoke-virtual {v7}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-direct {p0, v7, v4}, Ljp/melodyfiles/app/MainActivity;->artworkFor(Ljava/io/File;Ljava/lang/String;)Landroid/graphics/Bitmap;
+
+    move-result-object v3
+
+    return-object v3
+
+    :thumb_rep_image
+    move-object p1, v7
+
+    goto :thumb_normal
+
+    :thumb_null
+    const/4 v3, 0x0
+
+    return-object v3
+
+    :thumb_normal
     const-string v0, "thumb"
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
@@ -70208,11 +70589,17 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
+    const-string v2, "("
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
-    const-string v2, "\u30a2\u30eb\u30d0\u30e0"
+    const-string v2, ")"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -70241,11 +70628,17 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
+    const-string v2, "("
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
-    const-string v2, "\u66f2"
+    const-string v2, ")"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -70344,6 +70737,34 @@
 
     if-eqz v0, :cond_6
 
+    invoke-virtual {p1}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :bc_open_group_check
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    if-eqz v0, :bc_open_sentinel_artist
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioGroup()V
+
+    return-void
+
+    :bc_open_sentinel_artist
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    if-eqz v0, :cond_7
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioArtist()V
+
+    return-void
+
+    :bc_open_group_check
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
 
     if-eqz v0, :cond_5
@@ -70352,7 +70773,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_7
+    if-nez v0, :cond_4
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
 
@@ -70383,7 +70804,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_7
+    if-nez v0, :cond_3
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioArtist()V
 
@@ -79434,7 +79855,7 @@
 .end method
 
 .method synthetic lambda$thumbFor$102$jp-melodyfiles-app-MainActivity(Ljava/lang/String;)V
-    .locals 3
+    .locals 7
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
     if-eqz v0, :cond_fast_skip
@@ -79486,6 +79907,67 @@
 
     move-result-object v0
 
+    if-nez v0, :thumb_frame_done
+
+    :try_start_video
+    new-instance v3, Landroid/media/MediaMetadataRetriever;
+
+    invoke-direct {v3}, Landroid/media/MediaMetadataRetriever;-><init>()V
+
+    invoke-virtual {v3, p1}, Landroid/media/MediaMetadataRetriever;->setDataSource(Ljava/lang/String;)V
+
+    invoke-virtual {v3}, Landroid/media/MediaMetadataRetriever;->getFrameAtTime()Landroid/graphics/Bitmap;
+
+    move-result-object v4
+
+    invoke-virtual {v3}, Landroid/media/MediaMetadataRetriever;->release()V
+
+    if-eqz v4, :thumb_frame_done
+
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v5
+
+    const/16 v6, 0x100
+
+    if-le v5, v6, :thumb_frame_ok
+
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v6
+
+    mul-int/lit16 v6, v6, 0x100
+
+    div-int/2addr v6, v5
+
+    if-gtz v6, :thumb_frame_scale
+
+    const/4 v6, 0x1
+
+    :thumb_frame_scale
+    const/16 v5, 0x100
+
+    const/4 v3, 0x1
+
+    invoke-static {v4, v5, v6, v3}, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->recycle()V
+
+    goto :thumb_frame_done
+
+    :thumb_frame_ok
+    move-object v0, v4
+    :try_end_video
+    .catch Ljava/lang/Throwable; {:try_start_video .. :try_end_video} :catch_video
+
+    goto :thumb_frame_done
+
+    :catch_video
+    move-exception v4
+
+    :thumb_frame_done
     .line 2947
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
 

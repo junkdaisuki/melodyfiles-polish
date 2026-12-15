@@ -806,7 +806,7 @@
 .end method
 
 .method private getViewInner(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
-    .locals 9
+    .locals 11
 
     .line 2962
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
@@ -908,12 +908,26 @@
 
     move-result v4
 
-    if-nez v4, :cond_gicon_thumb_done
+    if-eqz v4, :grid_thumb_file
 
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_gicon_thumb_done
+
+    goto :grid_thumb_get
+
+    :grid_thumb_file
     const v4, 0x7f020025
+
+    if-eq v6, v4, :grid_thumb_get
+
+    const v4, 0x7f020027
 
     if-ne v6, v4, :cond_gicon_thumb_done
 
+    :grid_thumb_get
     invoke-static {v0, v1}, Ljp/melodyfiles/app/MainActivity;->access$2200(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/Bitmap;
 
     move-result-object v3
@@ -933,6 +947,15 @@
 
     const/16 v5, 0x50
 
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v9
+
+    if-eqz v9, :grid_thumb_size_done
+
+    const/16 v5, 0x62
+
+    :grid_thumb_size_done
     invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
     move-result v5
@@ -1218,6 +1241,35 @@
 
     move-result-object v5
 
+    invoke-virtual {v0, v1}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v9
+
+    if-eqz v9, :grid_name_set
+
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v10, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v5, " "
+
+    invoke-virtual {v10, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    :grid_name_set
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/high16 v5, 0x41400000    # 12.0f
@@ -1236,6 +1288,13 @@
 
     move-result-object v6
 
+    if-eqz v9, :grid_ext_check
+
+    const-string v6, ""
+
+    goto :gn_single
+
+    :grid_ext_check
     if-eqz v6, :gn_ext_empty
 
     goto :gn_single

@@ -1044,6 +1044,126 @@
 
     if-eqz v9, :cond_a
 
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v9, v2}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v14
+
+    if-eqz v14, :cat_dir_folder
+
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/16 v10, 0x30
+
+    invoke-static {v9, v10}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v9
+
+    iget-object v10, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/16 v13, 0x30
+
+    invoke-static {v10, v13}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v10
+
+    invoke-direct {v7, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v9, v12}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v9
+
+    iput v9, v7, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v9, v2}, Ljp/melodyfiles/app/MainActivity;->access$2200(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)Landroid/graphics/Bitmap;
+
+    move-result-object v11
+
+    if-eqz v11, :cat_dir_no_thumb
+
+    new-instance v10, Landroid/widget/ImageView;
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-direct {v10, v9}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v9, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v10, v9}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    invoke-virtual {v10, v11}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+
+    invoke-virtual {v1, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto/16 :goto_b
+
+    :cat_dir_no_thumb
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$2600(Ljp/melodyfiles/app/MainActivity;)Z
+
+    move-result v9
+
+    if-eqz v9, :cat_dir_folder_icon
+
+    new-instance v10, Landroid/widget/FrameLayout;
+
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-direct {v10, v9}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    const v9, -0xe4e4e5
+
+    const v14, -0x1000000
+
+    if-nez v3, :cat_note_colors
+
+    const v9, -0x27e4a0
+
+    const/4 v14, -0x1
+
+    :cat_note_colors
+    iget-object v12, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const-string v13, "\u266a"
+
+    const/high16 v15, 0x41a00000    # 20.0f
+
+    invoke-static {v12, v13, v9, v14, v15}, Ljp/melodyfiles/app/Ui;->badge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/widget/TextView;
+
+    move-result-object v9
+
+    new-instance v11, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v13, -0x1
+
+    invoke-direct {v11, v13, v13}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v10, v9, v11}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v1, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto/16 :goto_b
+
+    :cat_dir_folder_icon
+    iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$3000(Ljp/melodyfiles/app/MainActivity;)Landroid/widget/FrameLayout;
+
+    move-result-object v9
+
+    invoke-virtual {v1, v9, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto/16 :goto_b
+
+    :cat_dir_folder
     .line 3117
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -1622,6 +1742,8 @@
 
     if-eqz v4, :cond_18
 
+    const-string v4, ""
+
     invoke-virtual {v10, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     goto :goto_e
@@ -2098,6 +2220,65 @@
 
     invoke-virtual {v9, v10, v11}, Ljp/melodyfiles/app/MainActivity;->searchResultDecor(Landroid/widget/TextView;I)V
 
+    iget-object v13, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {v13}, Ljp/melodyfiles/app/MainActivity;->access$2000(Ljp/melodyfiles/app/MainActivity;)Ljava/util/List;
+
+    move-result-object v13
+
+    move/from16 v11, p1
+
+    invoke-interface {v13, v11}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v13
+
+    check-cast v13, Ljava/io/File;
+
+    invoke-virtual {v9, v13}, Ljp/melodyfiles/app/MainActivity;->audioGroupLabel(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v14
+
+    if-eqz v14, :cat_count_done
+
+    invoke-virtual {v12, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/high16 v15, 0x41600000    # 14.0f
+
+    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setTextSize(F)V
+
+    invoke-virtual {v10}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v13
+
+    check-cast v13, Landroid/view/ViewGroup;
+
+    invoke-virtual {v13, v12}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    const/16 v11, 0x8
+
+    invoke-virtual {v13, v11}, Landroid/view/View;->setVisibility(I)V
+
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v11, -0x2
+
+    invoke-direct {v13, v11, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/16 v11, 0x10
+
+    iput v11, v13, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
+
+    const/16 v11, 0x8
+
+    invoke-static {v9, v11}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v11
+
+    iput v11, v13, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    invoke-virtual {v1, v12, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cat_count_done
     invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$2300(Ljp/melodyfiles/app/MainActivity;)Z
 
     move-result v10
