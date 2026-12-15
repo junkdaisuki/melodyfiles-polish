@@ -4,4 +4,8 @@
         <item name="android:windowEnterAnimation">@anim/mf_sort_enter</item>
         <item name="android:windowExitAnimation">@anim/mf_sort_exit</item>
     </style>
+    <style name="MF_SheetAnim">
+        <item name="android:windowEnterAnimation">@anim/mf_sort_enter</item>
+        <item name="android:windowExitAnimation">@anim/mf_sheet_exit</item>
+    </style>
 </resources>

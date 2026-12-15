@@ -64,4 +64,6 @@
     <public type="anim" name="mf_sort_enter" id="0x7f040000" />
     <public type="anim" name="mf_sort_exit" id="0x7f040001" />
     <public type="style" name="MF_SortAnim" id="0x7f050000" />
+    <public type="anim" name="mf_sheet_exit" id="0x7f040002" />
+    <public type="style" name="MF_SheetAnim" id="0x7f050001" />
 </resources>

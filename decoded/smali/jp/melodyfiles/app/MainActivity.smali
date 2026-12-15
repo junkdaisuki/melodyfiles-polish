@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.19"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.20"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -53145,41 +53145,38 @@
     :cond_mf484_sort_anim_done
     invoke-virtual {v1, p0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
 
-    if-eqz v5, :cond_mf490_sheet_hide_done
+    if-eqz v7, :cond_mf492_sheet_clear
 
-    invoke-virtual {v5}, Landroid/app/AlertDialog;->isShowing()Z
+    invoke-virtual {v7}, Landroid/app/AlertDialog;->isShowing()Z
 
     move-result v6
 
-    if-eqz v6, :cond_mf490_sheet_hide_done
+    if-eqz v6, :cond_mf492_sheet_clear
 
-    invoke-virtual {v5}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object v5
-
-    if-eqz v5, :cond_mf490_sheet_hide_done
-
-    invoke-virtual {v5}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    invoke-virtual {v7}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v5
 
-    if-eqz v5, :cond_mf490_sheet_hide_done
-
-    invoke-virtual {v5}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v6
-
-    invoke-virtual {v6}, Landroid/view/ViewPropertyAnimator;->cancel()V
+    if-eqz v5, :cond_mf492_sheet_dismiss
 
     const/4 v6, 0x0
 
-    int-to-float v6, v6
+    invoke-virtual {v5, v6}, Landroid/view/Window;->setWindowAnimations(I)V
 
-    invoke-virtual {v5, v6}, Landroid/view/View;->setAlpha(F)V
+    :cond_mf492_sheet_dismiss
+    invoke-virtual {v7}, Landroid/app/AlertDialog;->dismiss()V
 
-    :cond_mf490_sheet_hide_done
+    goto :cond_mf492_sheet_done
+
+    :cond_mf492_sheet_clear
+    const/4 v7, 0x0
+
+    iput-object v7, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
+    :cond_mf492_sheet_done
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -53585,7 +53582,7 @@
 
     move-result-object v6
 
-    invoke-virtual {v6}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v6}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v5
 
@@ -53594,6 +53591,15 @@
     invoke-virtual {v5}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v6
+
+    if-eqz v6, :cond_mf492_sheet_show
+
+    const v1, 0x7f050001
+
+    invoke-virtual {v6, v1}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :cond_mf492_sheet_show
+    invoke-virtual {v5}, Landroid/app/AlertDialog;->show()V
 
     if-eqz v6, :cond_4
 
@@ -81890,45 +81896,21 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
 
-    if-eqz v0, :cond_mf490_sheet_restore_done
+    if-ne p1, v0, :cond_mf492_dismiss_done
 
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
 
-    move-result-object v0
+    const/4 v1, 0x0
 
-    if-eqz v0, :cond_mf490_sheet_restore_done
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
 
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
 
-    move-result-object v0
+    if-eqz v0, :cond_mf492_dismiss_done
 
-    if-eqz v0, :cond_mf490_sheet_restore_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewOptionsSheet()V
 
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
-
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const-wide/16 v2, 0xf0
-
-    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    :cond_mf490_sheet_restore_done
+    :cond_mf492_dismiss_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSheetMarks()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
