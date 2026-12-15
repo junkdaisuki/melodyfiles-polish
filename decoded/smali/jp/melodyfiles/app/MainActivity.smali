@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -53048,6 +53048,8 @@
     const/4 v0, 0x0
     const/4 v1, 0x0
     const/4 v2, 0x0
+    const/4 v3, 0x0
+    const/4 v4, 0x0
     invoke-virtual {v9}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v0
     if-eqz v0, :cond_sb_viewer_done
@@ -53056,8 +53058,22 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
     move-result-object v1
     if-eqz v1, :cond_sb_viewer_done
-    const/16 v2, 0x8
+    const/4 v2, 0x0
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+    const v2, -0xcccccd
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V
+    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    move-result-object v3
+    if-eqz v3, :cond_sb_viewer_done
+    check-cast v3, Landroid/widget/FrameLayout$LayoutParams;
+    const/4 v4, 0x0
+    iput v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+    iput v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+    iput v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+    invoke-virtual {v1, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    const/4 v4, 0x0
+    int-to-float v4, v4
+    invoke-virtual {v1, v4}, Landroid/view/View;->setTranslationY(F)V
     :cond_sb_viewer_done
     sget v10, Landroid/os/Build$VERSION;->SDK_INT:I
     const/16 v11, 0x1e
