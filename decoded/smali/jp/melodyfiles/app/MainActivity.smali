@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4322,6 +4322,34 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->addFlags(I)V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_sb_root_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
+
+    :cond_sb_root_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
+
+    if-eqz v0, :cond_sb_ab_done
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
+
+    :cond_sb_ab_done
     const/4 v3, 0x0
 
     invoke-virtual {v6}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
@@ -4403,7 +4431,7 @@
 
     const/4 v11, 0x0
 
-    invoke-virtual {v6, v7, v8, v9, v10}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v6, v5, v5, v5, v5}, Landroid/view/View;->setPadding(IIII)V
 
     invoke-virtual {v6}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
 
