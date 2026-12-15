@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -88047,6 +88047,13 @@
     move-result v1
     if-nez v1, :cond_run_open_done
     const/4 v6, 0x0
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerLastTapX:F
+    const/high16 v5, 0x3f800000
+    add-float/2addr v4, v5
+    iput v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerLastTapX:F
+    const/high16 v5, 0x40800000
+    cmpl-float v5, v4, v5
+    if-ltz v5, :cond_run_open_wait
     sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
     const/16 v5, 0x1e
     if-lt v4, v5, :cond_run_open_ready
@@ -88073,9 +88080,6 @@
     if-eqz v4, :cond_run_open_ready
     :cond_run_open_wait
     iget v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerLastTapX:F
-    const/high16 v5, 0x3f800000
-    add-float/2addr v4, v5
-    iput v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerLastTapX:F
     const/high16 v5, 0x42b40000
     cmpl-float v5, v4, v5
     if-gez v5, :cond_run_open_ready
