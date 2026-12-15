@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.10"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -239,6 +239,8 @@
 .field private bcFirstLabel:Ljava/lang/String;
 
 .field private bcFromInternal:Z
+
+.field private viewerAbShift:Landroid/view/View;
 
 .field private bookmarkListBox:Landroid/widget/LinearLayout;
 
@@ -29479,6 +29481,43 @@
     .line 1714
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->categoryType:I
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    if-eqz v0, :cond_bc_tap_clear
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {v0, v1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_bc_tap_set
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->bcFromInternal:Z
+
+    if-eqz v0, :cond_bc_tap_clear
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->downloadRootOf(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_bc_tap_clear
+
+    :cond_bc_tap_set
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->bcFromInternal:Z
+
+    goto :cond_bc_tap_done
+
+    :cond_bc_tap_clear
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->bcFromInternal:Z
+
+    :cond_bc_tap_done
+    const/4 v0, 0x0
+
     .line 1715
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
@@ -52685,29 +52724,23 @@
     :cond_pad_nav_done
     const/4 v5, 0x0
     invoke-virtual {v0, v5, v3, v5, v4}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v9}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
     move-result-object v6
     if-eqz v6, :cond_ab_trans_done
-    instance-of v7, v6, Landroid/view/ViewGroup;
+    invoke-virtual {v6}, Landroid/app/ActionBar;->getCustomView()Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :cond_ab_trans_done
+    invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+    move-result-object v6
+    instance-of v7, v6, Landroid/view/View;
     if-eqz v7, :cond_ab_trans_done
-    check-cast v6, Landroid/view/ViewGroup;
-    invoke-virtual {v6}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v7
-    if-lez v7, :cond_ab_trans_done
-    const/4 v7, 0x0
-    invoke-virtual {v6, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    check-cast v6, Landroid/view/View;
+    invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
     move-result-object v6
-    if-eqz v6, :cond_ab_trans_done
-    instance-of v7, v6, Landroid/view/ViewGroup;
+    instance-of v7, v6, Landroid/view/View;
     if-eqz v7, :cond_ab_trans_done
-    check-cast v6, Landroid/view/ViewGroup;
-    invoke-virtual {v6}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v7
-    if-lez v7, :cond_ab_trans_done
-    const/4 v7, 0x0
-    invoke-virtual {v6, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v6
-    if-eqz v6, :cond_ab_trans_done
+    check-cast v6, Landroid/view/View;
+    iput-object v6, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     int-to-float v7, v3
     invoke-virtual {v6, v7}, Landroid/view/View;->setTranslationY(F)V
     :cond_ab_trans_done
@@ -72424,30 +72457,13 @@
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
     :cond_pad_clear_hp_3
-    instance-of v7, v6, Landroid/view/ViewGroup;
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_3
-    move-object v7, v6
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_3
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_3
-    instance-of v8, v7, Landroid/view/ViewGroup;
-    if-eqz v8, :cond_ab_clear_cond_pad_clear_hp_3
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_3
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_3
     const/4 v8, 0x0
     int-to-float v8, v8
     invoke-virtual {v7, v8}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v8, 0x0
+    iput-object v8, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     :cond_ab_clear_cond_pad_clear_hp_3
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -73162,30 +73178,13 @@
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
     :cond_pad_clear_hp_15
-    instance-of v7, v6, Landroid/view/ViewGroup;
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_15
-    move-object v7, v6
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_15
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_15
-    instance-of v8, v7, Landroid/view/ViewGroup;
-    if-eqz v8, :cond_ab_clear_cond_pad_clear_hp_15
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_15
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_15
     const/4 v8, 0x0
     int-to-float v8, v8
     invoke-virtual {v7, v8}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v8, 0x0
+    iput-object v8, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     :cond_ab_clear_cond_pad_clear_hp_15
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -73259,30 +73258,13 @@
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
     :cond_pad_clear_hp_17
-    instance-of v7, v6, Landroid/view/ViewGroup;
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_17
-    move-object v7, v6
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_17
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_17
-    instance-of v8, v7, Landroid/view/ViewGroup;
-    if-eqz v8, :cond_ab_clear_cond_pad_clear_hp_17
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_17
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_17
     const/4 v8, 0x0
     int-to-float v8, v8
     invoke-virtual {v7, v8}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v8, 0x0
+    iput-object v8, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     :cond_ab_clear_cond_pad_clear_hp_17
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -73354,30 +73336,13 @@
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
     :cond_pad_clear_hp_19
-    instance-of v7, v6, Landroid/view/ViewGroup;
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_19
-    move-object v7, v6
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_19
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_19
-    instance-of v8, v7, Landroid/view/ViewGroup;
-    if-eqz v8, :cond_ab_clear_cond_pad_clear_hp_19
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_19
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_19
     const/4 v8, 0x0
     int-to-float v8, v8
     invoke-virtual {v7, v8}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v8, 0x0
+    iput-object v8, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     :cond_ab_clear_cond_pad_clear_hp_19
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -73451,30 +73416,13 @@
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
     :cond_pad_clear_hp_21
-    instance-of v7, v6, Landroid/view/ViewGroup;
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_21
-    move-object v7, v6
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_21
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
-    if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_21
-    instance-of v8, v7, Landroid/view/ViewGroup;
-    if-eqz v8, :cond_ab_clear_cond_pad_clear_hp_21
-    check-cast v7, Landroid/view/ViewGroup;
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v8
-    if-lez v8, :cond_ab_clear_cond_pad_clear_hp_21
-    const/4 v8, 0x0
-    invoke-virtual {v7, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v7
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_21
     const/4 v8, 0x0
     int-to-float v8, v8
     invoke-virtual {v7, v8}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v8, 0x0
+    iput-object v8, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     :cond_ab_clear_cond_pad_clear_hp_21
     const/4 v7, 0x0
     invoke-virtual {v6, v7}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -79174,30 +79122,13 @@
     const/4 v1, 0x0
     invoke-virtual {v2, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
     :cond_pad_clear_back
-    instance-of v1, v0, Landroid/view/ViewGroup;
-    if-eqz v1, :cond_ab_clear_cond_pad_clear_back
-    move-object v1, v0
-    check-cast v1, Landroid/view/ViewGroup;
-    invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v2
-    if-lez v2, :cond_ab_clear_cond_pad_clear_back
-    const/4 v2, 0x0
-    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v1
-    if-eqz v1, :cond_ab_clear_cond_pad_clear_back
-    instance-of v2, v1, Landroid/view/ViewGroup;
-    if-eqz v2, :cond_ab_clear_cond_pad_clear_back
-    check-cast v1, Landroid/view/ViewGroup;
-    invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v2
-    if-lez v2, :cond_ab_clear_cond_pad_clear_back
-    const/4 v2, 0x0
-    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v1
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v1, :cond_ab_clear_cond_pad_clear_back
     const/4 v2, 0x0
     int-to-float v2, v2
     invoke-virtual {v1, v2}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v2, 0x0
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     :cond_ab_clear_cond_pad_clear_back
     const/4 v1, 0x0
     invoke-virtual {v0, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
@@ -82723,7 +82654,7 @@
     :cond_viewer_swipe_go
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
 
-    const/16 v1, 0x50
+    const/16 v1, 0x38
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -82758,7 +82689,7 @@
 
     sub-float v3, v3, v4
 
-    const/16 v4, 0x38
+    const/16 v4, 0x48
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -82784,6 +82715,28 @@
     if-lez v2, :cond_viewer_edge_done
 
     :cond_viewer_edge_back
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v2
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+
+    sub-float v2, v2, v0
+
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+
+    move-result v2
+
+    invoke-static {v3}, Ljava/lang/Math;->abs(F)F
+
+    move-result v0
+
+    add-float/2addr v2, v2
+
+    cmpg-float v2, v2, v0
+
+    if-gez v2, :cond_viewer_edge_done
+
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->onBackPressed()V
 
     :cond_viewer_edge_done
@@ -88571,30 +88524,13 @@
     const/4 v3, 0x0
     invoke-virtual {v4, v3, v3, v3, v3}, Landroid/view/View;->setPadding(IIII)V
     :cond_pad_clear_run
-    instance-of v3, v0, Landroid/view/ViewGroup;
-    if-eqz v3, :cond_ab_clear_cond_pad_clear_run
-    move-object v3, v0
-    check-cast v3, Landroid/view/ViewGroup;
-    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v4
-    if-lez v4, :cond_ab_clear_cond_pad_clear_run
-    const/4 v4, 0x0
-    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v3
-    if-eqz v3, :cond_ab_clear_cond_pad_clear_run
-    instance-of v4, v3, Landroid/view/ViewGroup;
-    if-eqz v4, :cond_ab_clear_cond_pad_clear_run
-    check-cast v3, Landroid/view/ViewGroup;
-    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v4
-    if-lez v4, :cond_ab_clear_cond_pad_clear_run
-    const/4 v4, 0x0
-    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v3
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v3, :cond_ab_clear_cond_pad_clear_run
     const/4 v4, 0x0
     int-to-float v4, v4
     invoke-virtual {v3, v4}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v4, 0x0
+    iput-object v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     :cond_ab_clear_cond_pad_clear_run
     const/4 v3, 0x0
     invoke-virtual {v0, v3}, Landroid/view/View;->setSystemUiVisibility(I)V
