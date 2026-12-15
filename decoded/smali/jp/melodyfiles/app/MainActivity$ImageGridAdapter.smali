@@ -845,11 +845,15 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
+    const/16 v5, 0x94
+
+    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v5
+
     new-instance v3, Landroid/widget/AbsListView$LayoutParams;
 
     const/4 v4, -0x1
-
-    const/4 v5, -0x2
 
     invoke-direct {v3, v4, v5}, Landroid/widget/AbsListView$LayoutParams;-><init>(II)V
 
@@ -862,11 +866,15 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
+    const/16 v5, 0x94
+
+    invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v5
+
     new-instance v3, Landroid/widget/AbsListView$LayoutParams;
 
     const/4 v4, -0x1
-
-    const/4 v5, -0x2
 
     invoke-direct {v3, v4, v5}, Landroid/widget/AbsListView$LayoutParams;-><init>(II)V
 
@@ -955,6 +963,10 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setAdjustViewBounds(Z)V
+
     invoke-virtual {v4, v3}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     const/16 v5, 0x50
@@ -965,7 +977,7 @@
 
     if-eqz v9, :grid_thumb_size_done
 
-    const/16 v5, 0x62
+    const/16 v5, 0x50
 
     :grid_thumb_size_done
     invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
@@ -1315,7 +1327,9 @@
     const-string v6, ""
 
     :gn_single
-    invoke-virtual {v4}, Landroid/widget/TextView;->setSingleLine()V
+    const/4 v5, 0x1
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
     :gn_ellipsize
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
@@ -1338,7 +1352,7 @@
     :goto_name_color
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/4 v5, 0x0
+    const/4 v5, 0x1
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
@@ -1348,7 +1362,7 @@
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setAlpha(F)V
 
-    const/16 v5, 0x13
+    const/16 v5, 0x16
 
     invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
@@ -1378,7 +1392,9 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
-    invoke-virtual {v4}, Landroid/widget/TextView;->setSingleLine()V
+    const/4 v5, 0x1
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
@@ -1386,7 +1402,7 @@
 
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/4 v5, 0x0
+    const/4 v5, 0x1
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
@@ -1396,7 +1412,7 @@
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setAlpha(F)V
 
-    const/16 v5, 0x13
+    const/16 v5, 0x16
 
     invoke-static {v0, v5}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
