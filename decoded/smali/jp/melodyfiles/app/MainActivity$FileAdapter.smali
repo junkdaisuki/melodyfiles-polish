@@ -1054,12 +1054,6 @@
 
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
-    invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$2600(Ljp/melodyfiles/app/MainActivity;)Z
-
-    move-result v13
-
-    if-nez v13, :cat_dir_size_audio
-
     const/16 v13, 0x48
 
     const/16 v10, 0xc
@@ -1069,11 +1063,6 @@
     move-result v10
 
     invoke-virtual {v1, v5, v5, v10, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    goto :cat_dir_size_done
-
-    :cat_dir_size_audio
-    const/16 v13, 0x30
 
     :cat_dir_size_done
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
@@ -1127,16 +1116,6 @@
 
     iget-object v9, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
 
-    invoke-static {v9}, Ljp/melodyfiles/app/MainActivity;->access$2600(Ljp/melodyfiles/app/MainActivity;)Z
-
-    move-result v11
-
-    if-eqz v11, :cat_dir_badge
-
-    invoke-virtual {v1, v10, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    goto/16 :goto_b
-
     :cat_dir_badge
     new-instance v13, Landroid/widget/FrameLayout;
 
@@ -1164,9 +1143,26 @@
 
     move-result v14
 
-    if-eqz v14, :cat_badge_image
+    if-eqz v14, :cat_badge_audio_check
 
     const v14, 0x7f02000a
+
+    goto :cat_badge_icon_done
+
+    :cat_badge_audio_check
+    invoke-virtual {v9}, Landroid/app/Activity;->getTitle()Ljava/lang/CharSequence;
+
+    move-result-object v14
+
+    const-string v15, "\u30aa\u30fc\u30c7\u30a3\u30aa"
+
+    invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v14
+
+    if-eqz v14, :cat_badge_image
+
+    const v14, 0x7f020004
 
     goto :cat_badge_icon_done
 
@@ -1254,9 +1250,19 @@
 
     new-instance v11, Landroid/widget/FrameLayout$LayoutParams;
 
-    const/4 v13, -0x1
+    iget-object v13, v0, Ljp/melodyfiles/app/MainActivity$FileAdapter;->this$0:Ljp/melodyfiles/app/MainActivity;
+
+    const/16 v14, 0x30
+
+    invoke-static {v13, v14}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v13
 
     invoke-direct {v11, v13, v13}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v13, 0x11
+
+    iput v13, v11, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
     invoke-virtual {v10, v9, v11}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
