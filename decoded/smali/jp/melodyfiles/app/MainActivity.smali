@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4194,43 +4194,75 @@
 .end method
 
 .method private applyActionBarTheme()V
-    .locals 3
+    .locals 12
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
 
     invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_sb_done
 
-    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
+    new-instance v2, Landroid/graphics/drawable/ColorDrawable;
 
-    const v2, -0xcccccd
+    const v1, -0xcccccd
 
-    invoke-static {v2}, Ljp/melodyfiles/app/MainActivity;->matSurfaceCont(I)I
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->matSurfaceCont(I)I
 
-    move-result v2
+    move-result v1
 
-    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-direct {v2, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
-    invoke-virtual {v0, v1}, Landroid/app/ActionBar;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v2}, Landroid/app/ActionBar;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
+    if-eqz v0, :cond_sb_done
+
     const v1, -0x80000000
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->addFlags(I)V
 
-    const v1, 0x4000000
+    const v1, 0xc000000
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
 
-    const v1, -0xcccccd
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
 
+    const/high16 v1, -0x1000000
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
+
     new-instance v2, Landroid/graphics/drawable/ColorDrawable;
+
+    const v1, -0xcccccd
 
     invoke-direct {v2, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
@@ -4238,23 +4270,51 @@
 
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v0
+    move-result-object v6
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+    if-eqz v6, :cond_sb_done
+
+    const/high16 v1, -0x1000000
+
+    invoke-virtual {v6, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_sb_not_viewer
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v3
+
+    if-eqz v3, :cond_sb_done
+
+    :cond_sb_not_viewer
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-ge v3, v1, :cond_sb_edge
 
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_sb_done
 
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+    const v1, -0xcccccd
 
-    const/16 v2, 0x1e
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
 
-    if-lt v1, v2, :cond_0
+    goto :cond_sb_done
 
-    const/4 v1, 0x1
+    :cond_sb_edge
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_sb_done
+
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
 
@@ -4262,7 +4322,185 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
 
-    :cond_0
+    const/4 v3, 0x0
+
+    invoke-virtual {v6}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_sb_insets_done
+
+    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_sb_insets_done
+
+    const/4 v3, 0x1
+
+    iget v7, v0, Landroid/graphics/Insets;->left:I
+
+    iget v8, v0, Landroid/graphics/Insets;->top:I
+
+    iget v9, v0, Landroid/graphics/Insets;->right:I
+
+    iget v10, v0, Landroid/graphics/Insets;->bottom:I
+
+    :cond_sb_insets_done
+    if-nez v8, :cond_sb_top_done
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v2, "status_bar_height"
+
+    const-string v5, "dimen"
+
+    const-string v11, "android"
+
+    invoke-virtual {v0, v2, v5, v11}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :cond_sb_top_done
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v8
+
+    :cond_sb_top_done
+    if-nez v3, :cond_sb_bottom_done
+
+    if-nez v10, :cond_sb_bottom_done
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v2, "navigation_bar_height"
+
+    const-string v5, "dimen"
+
+    const-string v11, "android"
+
+    invoke-virtual {v0, v2, v5, v11}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :cond_sb_bottom_done
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v10
+
+    :cond_sb_bottom_done
+    const/4 v5, 0x0
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v6, v7, v8, v9, v10}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v6}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_sb_appearance_done
+
+    const/4 v1, 0x0
+
+    const/16 v4, 0x18
+
+    invoke-interface {v0, v1, v4}, Landroid/view/WindowInsetsController;->setSystemBarsAppearance(II)V
+
+    :cond_sb_appearance_done
+    const-string v2, "mf_status_bg"
+
+    invoke-virtual {v6, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v11
+
+    if-nez v11, :cond_sb_fake_exists
+
+    new-instance v11, Landroid/view/View;
+
+    invoke-direct {v11, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v11, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    const v1, -0xcccccd
+
+    invoke-virtual {v11, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v1, -0x1
+
+    invoke-direct {v5, v1, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    neg-int v1, v7
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    neg-int v1, v8
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    neg-int v1, v9
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    move-object v0, v6
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0, v11, v5}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :cond_sb_fake_done
+
+    :cond_sb_fake_exists
+    const v1, -0xcccccd
+
+    invoke-virtual {v11, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    invoke-virtual {v11}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_sb_fake_done
+
+    check-cast v5, Landroid/widget/FrameLayout$LayoutParams;
+
+    iput v8, v5, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    neg-int v1, v7
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    neg-int v1, v8
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    neg-int v1, v9
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    invoke-virtual {v11, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_sb_fake_done
+    if-eqz v11, :cond_sb_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v11, v1}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {v11}, Landroid/view/View;->bringToFront()V
+
+    :cond_sb_done
     return-void
 .end method
 
@@ -50166,6 +50404,22 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePasteBar()V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_home_theme
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v0
+
+    if-eqz v0, :cond_home_theme_skip
+
+    :cond_home_theme
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
+
+    :cond_home_theme_skip
+
     return-void
 .end method
 
@@ -52700,6 +52954,20 @@
     if-eqz v9, :cond_nav_hide
     const/4 v10, 0x0
     invoke-virtual {v9, v10}, Landroid/view/Window;->setStatusBarColor(I)V
+    const/4 v0, 0x0
+    const/4 v1, 0x0
+    const/4 v2, 0x0
+    invoke-virtual {v9}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+    if-eqz v0, :cond_sb_viewer_done
+    invoke-virtual {v0, v2, v2, v2, v2}, Landroid/view/View;->setPadding(IIII)V
+    const-string v1, "mf_status_bg"
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+    move-result-object v1
+    if-eqz v1, :cond_sb_viewer_done
+    const/16 v2, 0x8
+    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+    :cond_sb_viewer_done
     sget v10, Landroid/os/Build$VERSION;->SDK_INT:I
     const/16 v11, 0x1e
     if-lt v10, v11, :cond_decor_fits_viewer
@@ -80962,6 +81230,8 @@
 
     .line 1307
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyExtTileVisibility()V
 
