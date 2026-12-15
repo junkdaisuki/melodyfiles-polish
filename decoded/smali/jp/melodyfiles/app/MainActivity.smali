@@ -52887,6 +52887,8 @@
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
 
+    invoke-virtual {v1, p0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
+
     const/4 v3, -0x2
 
     invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
@@ -72281,20 +72283,21 @@
 .end method
 
 .method synthetic lambda$buildBrowsePanel$12$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
-    .locals 0
+    .locals 1
 
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
 
     if-eqz p1, :cond_mf482_sheet_done
 
     invoke-virtual {p1}, Landroid/app/AlertDialog;->dismiss()V
 
     :cond_mf482_sheet_done
-    const/4 p1, 0x0
-
-    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
-
-    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
 
     .line 805
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewOptionsSheet()V
@@ -81459,8 +81462,27 @@
 .end method
 
 .method public onDismiss(Landroid/content/DialogInterface;)V
-    .locals 0
+    .locals 1
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    if-ne v0, p1, :cond_mf483_dismiss_refresh
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_mf483_dismiss_refresh
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewOptionsSheet()V
+
+    return-void
+
+    :cond_mf483_dismiss_refresh
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
     return-void
