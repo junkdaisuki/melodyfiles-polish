@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.13"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -52744,6 +52744,11 @@
     if-eqz v7, :cond_ab_trans_done
     check-cast v6, Landroid/view/View;
     iput-object v6, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
+    invoke-virtual {v6}, Landroid/view/View;->getHeight()I
+    move-result v8
+    add-int v8, v3, v8
+    const/4 v7, 0x0
+    invoke-virtual {v0, v7, v8, v7, v4}, Landroid/view/View;->setPadding(IIII)V
     int-to-float v7, v3
     invoke-virtual {v6, v7}, Landroid/view/View;->setTranslationY(F)V
     :cond_ab_trans_done
