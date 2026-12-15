@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -88046,6 +88046,7 @@
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
     move-result v1
     if-nez v1, :cond_run_open_done
+    const/4 v6, 0x0
     sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
     const/16 v5, 0x1e
     if-lt v4, v5, :cond_run_open_ready
@@ -88054,7 +88055,7 @@
     invoke-virtual {p0}, Landroid/app/Activity;->getWindowManager()Landroid/view/WindowManager;
     move-result-object v5
     if-eqz v5, :cond_run_open_ready
-    invoke-interface {v5}, Landroid/view/WindowManager;->getCurrentWindowMetrics()Landroid/view/WindowMetrics;
+    invoke-interface {v5}, Landroid/view/WindowManager;->getMaximumWindowMetrics()Landroid/view/WindowMetrics;
     move-result-object v5
     if-eqz v5, :cond_run_open_ready
     invoke-virtual {v5}, Landroid/view/WindowMetrics;->getBounds()Landroid/graphics/Rect;
@@ -88063,15 +88064,19 @@
     invoke-virtual {v5}, Landroid/graphics/Rect;->height()I
     move-result v5
     if-lt v4, v5, :cond_run_open_wait
-    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getTop()I
-    move-result v4
+    const/4 v4, 0x2
+    new-array v6, v4, [I
+    invoke-virtual {v0, v6}, Landroid/widget/FrameLayout;->getLocationOnScreen([I)V
+    const/4 v4, 0x1
+    aget v4, v6, v4
+    const/4 v6, 0x0
     if-eqz v4, :cond_run_open_ready
     :cond_run_open_wait
     iget v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerLastTapX:F
     const/high16 v5, 0x3f800000
     add-float/2addr v4, v5
     iput v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerLastTapX:F
-    const/high16 v5, 0x41f00000
+    const/high16 v5, 0x42b40000
     cmpl-float v5, v4, v5
     if-gez v5, :cond_run_open_ready
     const/4 v4, 0x1
@@ -88083,6 +88088,7 @@
     :cond_run_open_ready
     const/4 v4, 0x0
     const/4 v5, 0x0
+    const/4 v6, 0x0
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
     move-result-object v1
     const/4 v2, 0x0
