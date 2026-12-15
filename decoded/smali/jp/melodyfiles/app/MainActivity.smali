@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.10"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -28441,6 +28441,75 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOverScrollMode(I)V
 
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setVerticalScrollBarEnabled(Z)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setScrollbarFadingEnabled(Z)V
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1d
+
+    if-lt v0, v1, :cond_mf482_scroll_done
+
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_mf482_scroll_light
+
+    const v1, -0x616162
+
+    goto :goto_mf482_scroll_color
+
+    :cond_mf482_scroll_light
+    const v1, -0x8a8a8b
+
+    :goto_mf482_scroll_color
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/4 v1, 0x4
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    const/16 v2, 0x18
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
+
+    const/4 v1, 0x2
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setVerticalScrollbarThumbDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x4
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setScrollBarSize(I)V
+
+    :cond_mf482_scroll_done
     :cond_1
     return-void
     :try_end_0
@@ -52747,11 +52816,92 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setScrollbarFadingEnabled(Z)V
 
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1d
+
+    if-lt v2, v3, :cond_mf481_sort_scroll_done
+
+    new-instance v2, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_mf482_sort_scroll_light
+
+    const v3, -0x616162
+
+    goto :goto_mf482_sort_scroll_color
+
+    :cond_mf482_sort_scroll_light
+    const v3, -0x8a8a8b
+
+    :goto_mf482_sort_scroll_color
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/4 v3, 0x4
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    const/16 v4, 0x18
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {v2, v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
+
+    const/4 v3, 0x2
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVerticalScrollbarThumbDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v3, 0x4
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Landroid/view/View;->setScrollBarSize(I)V
+
     :cond_mf481_sort_scroll_done
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
 
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v4, :cond_mf482_sort_cancel_done
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    const/4 v3, -0x2
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_mf482_sort_cancel_done
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda96;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda96;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v3, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    :cond_mf482_sort_cancel_done
     return-void
 .end method
 
@@ -72133,6 +72283,19 @@
 .method synthetic lambda$buildBrowsePanel$12$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
     .locals 0
 
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    if-eqz p1, :cond_mf482_sheet_done
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :cond_mf482_sheet_done
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
     .line 805
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewOptionsSheet()V
 
@@ -75738,6 +75901,26 @@
 
     if-eqz v0, :cond_0
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
+
+    if-eqz v0, :cond_mf482_empty_anim
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mf482_items_anim
+
+    :cond_mf482_empty_anim
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    goto :cond_0
+
+    :cond_mf482_items_anim
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
     const/4 v1, 0x1
@@ -75745,23 +75928,6 @@
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
-
-    const/4 v1, 0x1
-
-    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
-
-    if-eqz v0, :cond_mf481_empty_anim
-
-    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    :cond_mf481_empty_anim
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x1
 
@@ -76287,26 +76453,29 @@
 
     if-nez v0, :cond_0
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
-
-    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
-
-    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
-
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
 
-    if-eqz v0, :cond_mf481_empty_swap_anim
+    if-eqz v0, :cond_mf482_empty_swap_anim
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_mf482_items_swap_anim
 
-    :cond_mf481_empty_swap_anim
+    :cond_mf482_empty_swap_anim
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    goto :cond_0
+
+    :cond_mf482_items_swap_anim
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
 
     invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
 
@@ -77530,6 +77699,12 @@
     invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
 
     :cond_6
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSortDialog()V
 
     return-void
@@ -78791,6 +78966,12 @@
     :cond_sheet_btn_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
     return-void
@@ -78945,12 +79126,6 @@
     if-eqz v0, :cond_sort_sheet_dismissed
 
     invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
-
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetDialog:Landroid/app/AlertDialog;
-
-    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
 
     :cond_sort_sheet_dismissed
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSortDialog()V
