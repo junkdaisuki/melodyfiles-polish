@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -52722,8 +52722,12 @@
     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
     move-result v4
     :cond_pad_nav_done
+    add-int/2addr v4, v3
     const/4 v5, 0x0
-    invoke-virtual {v0, v5, v3, v5, v4}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v5, v5, v5, v4}, Landroid/view/View;->setPadding(IIII)V
+    int-to-float v5, v3
+    invoke-virtual {v0, v5}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v5, 0x0
     invoke-virtual {p0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
     move-result-object v6
     if-eqz v6, :cond_ab_trans_done
@@ -72456,6 +72460,8 @@
     if-eqz v8, :cond_pad_clear_hp_3
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
+    int-to-float v7, v7
+    invoke-virtual {v8, v7}, Landroid/view/View;->setTranslationY(F)V
     :cond_pad_clear_hp_3
     iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_3
@@ -73177,6 +73183,8 @@
     if-eqz v8, :cond_pad_clear_hp_15
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
+    int-to-float v7, v7
+    invoke-virtual {v8, v7}, Landroid/view/View;->setTranslationY(F)V
     :cond_pad_clear_hp_15
     iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_15
@@ -73257,6 +73265,8 @@
     if-eqz v8, :cond_pad_clear_hp_17
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
+    int-to-float v7, v7
+    invoke-virtual {v8, v7}, Landroid/view/View;->setTranslationY(F)V
     :cond_pad_clear_hp_17
     iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_17
@@ -73335,6 +73345,8 @@
     if-eqz v8, :cond_pad_clear_hp_19
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
+    int-to-float v7, v7
+    invoke-virtual {v8, v7}, Landroid/view/View;->setTranslationY(F)V
     :cond_pad_clear_hp_19
     iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_19
@@ -73415,6 +73427,8 @@
     if-eqz v8, :cond_pad_clear_hp_21
     const/4 v7, 0x0
     invoke-virtual {v8, v7, v7, v7, v7}, Landroid/view/View;->setPadding(IIII)V
+    int-to-float v7, v7
+    invoke-virtual {v8, v7}, Landroid/view/View;->setTranslationY(F)V
     :cond_pad_clear_hp_21
     iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v7, :cond_ab_clear_cond_pad_clear_hp_21
@@ -79121,6 +79135,8 @@
     if-eqz v2, :cond_pad_clear_back
     const/4 v1, 0x0
     invoke-virtual {v2, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
+    int-to-float v1, v1
+    invoke-virtual {v2, v1}, Landroid/view/View;->setTranslationY(F)V
     :cond_pad_clear_back
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v1, :cond_ab_clear_cond_pad_clear_back
@@ -82664,7 +82680,7 @@
 
     cmpg-float v2, v0, v1
 
-    if-ltz v2, :cond_viewer_edge
+    if-ltz v2, :cond_viewer_inner
 
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
@@ -82676,7 +82692,7 @@
 
     cmpg-float v2, v0, v2
 
-    if-gtz v2, :cond_viewer_edge
+    if-gtz v2, :cond_viewer_inner
 
     goto :cond_viewer_inner
 
@@ -88523,6 +88539,8 @@
     if-eqz v4, :cond_pad_clear_run
     const/4 v3, 0x0
     invoke-virtual {v4, v3, v3, v3, v3}, Landroid/view/View;->setPadding(IIII)V
+    int-to-float v3, v3
+    invoke-virtual {v4, v3}, Landroid/view/View;->setTranslationY(F)V
     :cond_pad_clear_run
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->viewerAbShift:Landroid/view/View;
     if-eqz v3, :cond_ab_clear_cond_pad_clear_run
