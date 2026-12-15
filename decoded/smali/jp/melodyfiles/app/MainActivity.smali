@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -9549,7 +9549,7 @@
 
     invoke-virtual {v1, v5}, Landroid/widget/ListView;->setVerticalScrollBarEnabled(Z)V
 
-    const/4 v5, 0x0
+    const/4 v5, 0x1
 
     invoke-virtual {v1, v5}, Landroid/widget/ListView;->setScrollbarFadingEnabled(Z)V
 
@@ -9614,7 +9614,7 @@
 
     invoke-virtual {v1, v5}, Landroid/widget/GridView;->setVerticalScrollBarEnabled(Z)V
 
-    const/4 v5, 0x0
+    const/4 v5, 0x1
 
     invoke-virtual {v1, v5}, Landroid/widget/GridView;->setScrollbarFadingEnabled(Z)V
 
@@ -9740,7 +9740,7 @@
 
     invoke-virtual {v1, v5}, Landroid/widget/ListView;->setVerticalScrollBarEnabled(Z)V
 
-    const/4 v5, 0x0
+    const/4 v5, 0x1
 
     invoke-virtual {v1, v5}, Landroid/widget/ListView;->setScrollbarFadingEnabled(Z)V
 
@@ -28445,7 +28445,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVerticalScrollBarEnabled(Z)V
 
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setScrollbarFadingEnabled(Z)V
 
@@ -52812,7 +52812,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setVerticalScrollBarEnabled(Z)V
 
-    const/4 v2, 0x0
+    const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setScrollbarFadingEnabled(Z)V
 
@@ -60665,7 +60665,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
 
-    const/4 v4, 0x0
+    const/4 v4, 0x1
 
     invoke-virtual {v3, v4}, Landroid/widget/ScrollView;->setScrollbarFadingEnabled(Z)V
 
@@ -75901,26 +75901,6 @@
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
-
-    if-eqz v0, :cond_mf482_empty_anim
-
-    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_mf482_items_anim
-
-    :cond_mf482_empty_anim
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
-
-    const/4 v1, 0x1
-
-    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
-
-    goto :cond_0
-
-    :cond_mf482_items_anim
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
     const/4 v1, 0x1
@@ -76453,24 +76433,6 @@
 
     if-nez v0, :cond_0
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->displayItems:Ljava/util/List;
-
-    if-eqz v0, :cond_mf482_empty_swap_anim
-
-    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_mf482_items_swap_anim
-
-    :cond_mf482_empty_swap_anim
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
-
-    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
-
-    goto :cond_0
-
-    :cond_mf482_items_swap_anim
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
     invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V

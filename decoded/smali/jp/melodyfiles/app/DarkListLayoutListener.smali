@@ -31,6 +31,10 @@
 
     aget-object v2, v0, v1
 
+    instance-of v3, v2, Ljp/melodyfiles/app/RadioMarkDrawable;
+
+    if-nez v3, :cond_mf483_radio_already
+
     const/4 v3, 0x0
 
     const/4 v4, 0x0
@@ -132,6 +136,7 @@
 
     invoke-virtual {v5, v6}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
+    :cond_mf483_radio_already
     return-void
 .end method
 
@@ -437,6 +442,19 @@
 
     move-result-object v8
 
+    if-eqz v9, :cond_mf483_radio_done
+
+    instance-of v1, v8, Landroid/widget/CheckedTextView;
+
+    if-eqz v1, :cond_mf483_radio_done
+
+    move-object v11, v8
+
+    check-cast v11, Landroid/widget/CheckedTextView;
+
+    invoke-static {v11}, Ljp/melodyfiles/app/DarkListLayoutListener;->applyRadioMark(Landroid/widget/CheckedTextView;)V
+
+    :cond_mf483_radio_done
     invoke-virtual {v8}, Landroid/view/View;->getHeight()I
 
     move-result v1
