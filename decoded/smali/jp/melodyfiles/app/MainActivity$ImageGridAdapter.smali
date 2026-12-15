@@ -1316,7 +1316,7 @@
 
     if-eqz v5, :cond_name_light
 
-    const/4 v7, -0x1
+    const v7, -0xa0a0b
 
     goto :goto_name_color
 
