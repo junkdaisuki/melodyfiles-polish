@@ -51310,6 +51310,16 @@
 
     if-eqz v0, :cond_1
 
+    add-int/lit8 v0, v0, -0x1
+
+    if-nez v0, :cond_mf510_create_block
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    if-nez v0, :cond_1
+
+    :cond_mf510_create_block
+
     const-string v0, "\u30d5\u30a9\u30eb\u30c0\u3092\u958b\u3044\u3066\u304b\u3089\u4f5c\u6210\u3057\u3066\u304f\u3060\u3055\u3044"
 
     const/4 v1, 0x0
@@ -51398,6 +51408,16 @@
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
     if-eqz v0, :cond_1
+
+    add-int/lit8 v0, v0, -0x1
+
+    if-nez v0, :cond_mf510_create_block
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    if-nez v0, :cond_1
+
+    :cond_mf510_create_block
 
     .line 2125
     const-string v0, "\u30d5\u30a9\u30eb\u30c0\u3092\u958b\u3044\u3066\u304b\u3089\u4f5c\u6210\u3057\u3066\u304f\u3060\u3055\u3044"
@@ -79435,7 +79455,7 @@
 .end method
 
 .method synthetic lambda$showNewFileDialog$214$jp-melodyfiles-app-MainActivity(Landroid/widget/EditText;Landroid/content/DialogInterface;I)V
-    .locals 2
+    .locals 4
 
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
@@ -79458,9 +79478,22 @@
     return-void
 
     :cond_0
-    new-instance v0, Ljava/io/File;
-
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    add-int/lit8 v2, v2, -0x1
+
+    if-nez v2, :cond_mf510_file_parent
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    if-eqz v3, :cond_mf510_file_parent
+
+    move-object v1, v3
+
+    :cond_mf510_file_parent
+    new-instance v0, Ljava/io/File;
 
     invoke-direct {v0, v1, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
@@ -79530,7 +79563,7 @@
 .end method
 
 .method synthetic lambda$showNewFolderDialog$81$jp-melodyfiles-app-MainActivity(Landroid/widget/EditText;Landroid/content/DialogInterface;I)V
-    .locals 0
+    .locals 2
 
     .line 2133
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -79560,6 +79593,19 @@
 
     iget-object p3, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    if-nez v0, :cond_mf510_folder_parent
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    if-eqz v1, :cond_mf510_folder_parent
+
+    move-object p3, v1
+
+    :cond_mf510_folder_parent
     invoke-direct {p2, p3, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
     .line 2136
