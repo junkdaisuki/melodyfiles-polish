@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.15"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.16"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4586,6 +4586,111 @@
     if-eqz v11, :cond_sb_done
 
     const/16 v1, 0x8
+
+    invoke-virtual {v11, v1}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {v11}, Landroid/view/View;->bringToFront()V
+
+    const-string v2, "mf_nav_bg"
+
+    invoke-virtual {v6, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v11
+
+    if-nez v11, :cond_mf488_nav_exists
+
+    new-instance v11, Landroid/view/View;
+
+    invoke-direct {v11, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v11, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v1, -0x1
+
+    invoke-direct {v5, v1, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v1, 0x50
+
+    iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    neg-int v1, v7
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    neg-int v1, v9
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    neg-int v1, v10
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+
+    move-object v0, v6
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0, v11, v5}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :cond_mf488_nav_color
+
+    :cond_mf488_nav_exists
+    invoke-virtual {v11}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_mf488_nav_color
+
+    check-cast v5, Landroid/widget/FrameLayout$LayoutParams;
+
+    iput v10, v5, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    const/16 v1, 0x50
+
+    iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    neg-int v1, v7
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    neg-int v1, v9
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    neg-int v1, v10
+
+    iput v1, v5, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+
+    invoke-virtual {v11, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_mf488_nav_color
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_mf488_nav_light
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v1, :cond_mf488_nav_dark
+
+    const v1, -0xededee
+
+    goto :cond_mf488_nav_set
+
+    :cond_mf488_nav_dark
+    const/high16 v1, -0x1000000
+
+    goto :cond_mf488_nav_set
+
+    :cond_mf488_nav_light
+    const/4 v1, -0x1
+
+    :cond_mf488_nav_set
+    invoke-virtual {v11, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/4 v1, 0x0
 
     invoke-virtual {v11, v1}, Landroid/view/View;->setVisibility(I)V
 
