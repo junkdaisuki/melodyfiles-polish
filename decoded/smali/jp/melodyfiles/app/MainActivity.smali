@@ -238,6 +238,8 @@
 
 .field private bcFirstLabel:Ljava/lang/String;
 
+.field private bcFromInternal:Z
+
 .field private bookmarkListBox:Landroid/widget/LinearLayout;
 
 .field private breadcrumb:Landroid/widget/TextView;
@@ -7054,6 +7056,10 @@
     move-result v7
 
     if-eqz v7, :cond_d
+
+    iget-boolean v7, p0, Ljp/melodyfiles/app/MainActivity;->bcFromInternal:Z
+
+    if-nez v7, :cond_b
 
     const/4 v8, 0x1
 
@@ -30389,7 +30395,7 @@
 .end method
 
 .method private openDir(Ljava/io/File;)V
-    .locals 2
+    .locals 4
 
     .line 1400
     const/4 v0, 0x0
@@ -30406,6 +30412,52 @@
 
     .line 1404
     :cond_0
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
+
+    if-eqz v2, :cond_bc_clear
+
+    invoke-virtual {v2}, Landroid/widget/LinearLayout;->getVisibility()I
+
+    move-result v2
+
+    if-eqz v2, :cond_bc_clear
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    if-eqz v2, :cond_bc_keep
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {v2, v3}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_bc_set
+
+    :cond_bc_keep
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->bcFromInternal:Z
+
+    if-eqz v2, :cond_bc_clear
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->downloadRootOf(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_bc_clear
+
+    :cond_bc_set
+    const/4 v2, 0x1
+
+    iput-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->bcFromInternal:Z
+
+    goto :cond_bc_done
+
+    :cond_bc_clear
+    const/4 v2, 0x0
+
+    iput-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->bcFromInternal:Z
+
+    :cond_bc_done
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->recordHistory(Ljava/io/File;)V
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->syncMusicModeForDir(Ljava/io/File;)V
