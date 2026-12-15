@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v152.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -4229,6 +4229,18 @@
     const v1, -0xcccccd
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
+
+    new-instance v2, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-direct {v2, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
     :cond_0
     return-void

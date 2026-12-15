@@ -1141,23 +1141,27 @@
     const/4 v7, -0x1
 
     :gridbadge_colors
-    new-instance v4, Landroid/widget/TextView;
+    new-instance v4, Landroid/widget/ImageView;
 
-    invoke-direct {v4, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    const-string v8, "\u2713"
+    const v8, 0x7f02003a
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v4, v8}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v4, v7}, Landroid/widget/ImageView;->setColorFilter(I)V
 
-    const/high16 v8, 0x41500000    # 13.0f
+    sget-object v8, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v4, v8}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    const/16 v8, 0x11
+    const/16 v8, 0x5
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-static {v0, v8}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
+
+    move-result v8
+
+    invoke-virtual {v4, v8, v8, v8, v8}, Landroid/view/View;->setPadding(IIII)V
 
     new-instance v8, Landroid/graphics/drawable/GradientDrawable;
 
@@ -1171,7 +1175,7 @@
 
     invoke-virtual {v4, v8}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    const/16 v8, 0x16
+    const/16 v8, 0x18
 
     invoke-static {v0, v8}, Ljp/melodyfiles/app/MainActivity;->access$2100(Ljp/melodyfiles/app/MainActivity;I)I
 
