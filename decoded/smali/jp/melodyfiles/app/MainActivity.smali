@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -28287,18 +28287,6 @@
 
     :try_start_0
     if-eqz p1, :cond_1
-
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
-
-    if-nez v0, :cond_0
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setSelector(Landroid/graphics/drawable/Drawable;)V
-
-    invoke-virtual {p1, v0}, Landroid/widget/AbsListView;->setDrawSelectorOnTop(Z)V
-
-    return-void
 
     :cond_0
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
@@ -73135,7 +73123,16 @@
     const/16 v7, 0x14
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
-    invoke-virtual {v8, v7, v7, v7, v7}, Landroid/widget/TextView;->setPadding(IIII)V
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+    if-eqz v6, :cond_info_vpad1
+    move v6, v7
+    goto :goto_info_vpad1
+    :cond_info_vpad1
+    const/16 v6, 0xc
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v6
+    :goto_info_vpad1
+    invoke-virtual {v8, v7, v6, v7, v6}, Landroid/widget/TextView;->setPadding(IIII)V
     invoke-virtual {v13, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
     new-instance v8, Landroid/view/View;
     invoke-direct {v8, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
@@ -73153,7 +73150,16 @@
     const/16 v7, 0x14
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
-    invoke-virtual {v8, v7, v7, v7, v7}, Landroid/widget/TextView;->setPadding(IIII)V
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+    if-eqz v6, :cond_info_vpad2
+    move v6, v7
+    goto :goto_info_vpad2
+    :cond_info_vpad2
+    const/16 v6, 0xc
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v6
+    :goto_info_vpad2
+    invoke-virtual {v8, v7, v6, v7, v6}, Landroid/widget/TextView;->setPadding(IIII)V
     const v7, 0x3f99999a
     invoke-virtual {v8, v7, v7}, Landroid/widget/TextView;->setLineSpacing(FF)V
     invoke-virtual {v13, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
@@ -73176,7 +73182,16 @@
     const/16 v7, 0x14
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
-    invoke-virtual {v8, v7, v7, v7, v7}, Landroid/widget/TextView;->setPadding(IIII)V
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+    if-eqz v6, :cond_info_vpad3
+    move v6, v7
+    goto :goto_info_vpad3
+    :cond_info_vpad3
+    const/16 v6, 0xc
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v6
+    :goto_info_vpad3
+    invoke-virtual {v8, v7, v6, v7, v6}, Landroid/widget/TextView;->setPadding(IIII)V
     const/16 v7, 13
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
     move-result-object v7
@@ -90155,6 +90170,10 @@
 
     const/4 v12, 0x1
 
+    invoke-direct {p0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v12
+
     invoke-direct {v9, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, v11, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
@@ -90249,7 +90268,7 @@
 
     invoke-virtual {v7, v9, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string v9, "\u9589\u3058\u308b"
+    const-string v9, "\u623b\u308b"
 
     const/high16 v10, 0x41700000    # 15.0f
 
@@ -90721,6 +90740,10 @@
     const/4 v10, -0x1
 
     const/4 v12, 0x1
+
+    invoke-direct {p0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v12
 
     invoke-direct {v9, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
