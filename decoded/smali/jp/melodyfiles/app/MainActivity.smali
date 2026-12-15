@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v154.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v155"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7296,7 +7296,7 @@
 
     const-string v5, "ic_bc_cat_image"
 
-    const-string p1, " \u753b\u50cf"
+    const-string p1, ""
 
     goto :bc_cat_icon
 
@@ -7326,7 +7326,7 @@
 
     const-string v5, "ic_bc_cat_video"
 
-    const-string p1, " \u52d5\u753b"
+    const-string p1, ""
 
     :bc_cat_icon
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
@@ -20738,11 +20738,7 @@
 
     if-eqz v6, :cat_grid_check_list
 
-    const/4 v6, 0x1
-
-    iput-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->gridMode:Z
-
-    goto :cat_grid_done
+    goto :cat_grid_set_list
 
     :cat_grid_check_list
     const-string v6, "\u753b\u50cf"
