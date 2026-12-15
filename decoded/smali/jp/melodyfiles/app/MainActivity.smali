@@ -73798,15 +73798,17 @@
     const v6, -0xa0a0b
     invoke-direct {p0, v8, v7, v6}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
     move-result-object v8
-    const/16 v7, 0x14
+    const/16 v7, 0x10
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
     iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
     if-eqz v6, :cond_info_vpad1
-    move v6, v7
+    const/16 v6, 0xc
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v6
     goto :goto_info_vpad1
     :cond_info_vpad1
-    const/16 v6, 0xc
+    const/16 v6, 0x8
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v6
     :goto_info_vpad1
@@ -73825,15 +73827,17 @@
     const v6, -0xa0a0b
     invoke-direct {p0, v12, v7, v6}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
     move-result-object v8
-    const/16 v7, 0x14
+    const/16 v7, 0x10
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
     iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
     if-eqz v6, :cond_info_vpad2
-    move v6, v7
+    const/16 v6, 0xc
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v6
     goto :goto_info_vpad2
     :cond_info_vpad2
-    const/16 v6, 0xc
+    const/16 v6, 0x8
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v6
     :goto_info_vpad2
@@ -73857,15 +73861,17 @@
     move-result-object v8
     const/16 v7, 0x5
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setGravity(I)V
-    const/16 v7, 0x14
+    const/16 v7, 0x10
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
     iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
     if-eqz v6, :cond_info_vpad3
-    move v6, v7
+    const/16 v6, 0xc
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v6
     goto :goto_info_vpad3
     :cond_info_vpad3
-    const/16 v6, 0xc
+    const/16 v6, 0x8
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v6
     :goto_info_vpad3
