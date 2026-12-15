@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.14"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v153.15"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -21371,15 +21371,13 @@
 
     invoke-virtual {v5, v1}, Landroid/widget/LinearLayout;->setElevation(F)V
 
-    new-instance v6, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
-
-    const/4 v1, 0x0
-
-    const/4 v2, 0x0
-
-    invoke-direct {v6, p0, v1, v2}, Ljp/melodyfiles/app/MainActivity$SearchUiListener;-><init>(Ljp/melodyfiles/app/MainActivity;ILjava/lang/String;)V
+    const/4 v6, 0x0
 
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
     :sd_hist_done
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
@@ -47884,7 +47882,9 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/ListView;->setAlpha(F)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/ListView;->setEnabled(Z)V
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v2}, Landroid/widget/ListView;->setEnabled(Z)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setClickable(Z)V
 
@@ -47901,7 +47901,9 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/GridView;->setAlpha(F)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/GridView;->setEnabled(Z)V
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v2}, Landroid/widget/GridView;->setEnabled(Z)V
 
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setClickable(Z)V
 
@@ -52951,7 +52953,7 @@
 
     if-eqz v2, :cond_mf484_sort_anim_done
 
-    const v3, 0x1030056
+    const v3, 0x7f050000
 
     invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -83660,9 +83662,43 @@
     :cond_viewer_swipe_done
 
     :try_start_0
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v7, 0x0
+
+    iget-boolean v5, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    if-eqz v5, :mf487_dim_done
+
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v7, :mf487_dim_done
+
+    invoke-virtual {v7}, Landroid/widget/LinearLayout;->getVisibility()I
+
+    move-result v5
+
+    if-nez v5, :mf487_dim_done
+
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eq p1, v7, :mf487_dim_yes
+
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-ne p1, v7, :mf487_dim_done
+
+    :mf487_dim_yes
+    const/4 v4, 0x1
+
+    :mf487_dim_done
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
+
+    move v6, v0
 
     if-nez v0, :cond_0
 
@@ -83682,7 +83718,7 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
 
-    goto :goto_0
+    goto :cond_3
 
     :cond_0
     const/4 v1, 0x2
@@ -83746,6 +83782,32 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :cond_3
+    const/4 v0, 0x5
+
+    if-ne v6, v0, :mf487_not_pdown
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    :mf487_not_pdown
+    if-eqz v4, :goto_0
+
+    const/4 v0, 0x1
+
+    if-ne v6, v0, :mf487_consume
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-nez v0, :mf487_consume
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
+
+    :mf487_consume
+    const/4 v0, 0x1
+
+    return v0
+
     :goto_0
     const/4 v0, 0x0
 

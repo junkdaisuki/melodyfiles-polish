@@ -61,4 +61,7 @@
     <public type="drawable" name="ic_sel_close" id="0x7f020039" />
     <public type="drawable" name="ic_sel_check" id="0x7f02003a" />
     <public type="xml" name="usb_device_filter" id="0x7f030000" />
+    <public type="anim" name="mf_sort_enter" id="0x7f040000" />
+    <public type="anim" name="mf_sort_exit" id="0x7f040001" />
+    <public type="style" name="MF_SortAnim" id="0x7f050000" />
 </resources>

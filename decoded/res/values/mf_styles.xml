@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MF_SortAnim">
+        <item name="android:windowEnterAnimation">@anim/mf_sort_enter</item>
+        <item name="android:windowExitAnimation">@anim/mf_sort_exit</item>
+    </style>
+</resources>
