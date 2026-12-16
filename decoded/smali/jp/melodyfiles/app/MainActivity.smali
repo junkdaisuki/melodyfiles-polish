@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7431,6 +7431,32 @@
     :bc_pin
     const-string v2, "ic_bc_pin"
 
+    const-string v5, "\ud83d\udccd \u65b0\u3057\u3044\u30d5\u30a1\u30a4\u30eb"
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :bc_pin_check_large
+
+    const-string v2, "ic_bc_recent"
+
+    goto :bc_pin_icon
+
+    :bc_pin_check_large
+    const-string v5, "\ud83d\udccd \u5927\u304d\u306a\u30d5\u30a1\u30a4\u30eb"
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :bc_pin_check_v2
+
+    const-string v2, "ic_bc_large"
+
+    goto :bc_pin_icon
+
+    :bc_pin_check_v2
     sget-boolean v5, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
 
     if-eqz v5, :bc_pin_icon
@@ -7516,7 +7542,7 @@
 .end method
 
 .method private breadcrumbSpannedFor(Ljava/io/File;)Ljava/lang/CharSequence;
-    .locals 9
+    .locals 10
 
     new-instance v0, Ljava/util/ArrayList;
 
@@ -7908,10 +7934,14 @@
 
     const-string v2, "ic_bc_download"
 
+    const/4 v9, 0x1
+
     goto :bc_seg_icon
 
     :bc_seg_folder
     const-string v2, "ic_bc_folder"
+
+    const/4 v9, 0x0
 
     :bc_seg_icon
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
@@ -7927,12 +7957,15 @@
     invoke-virtual {v5, v2, v6, v4, v7}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     :cond_e
+    if-nez v9, :bc_dl_no_space
+
     const-string v2, " "
 
     invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v5
 
+    :bc_dl_no_space
     invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v2
@@ -7956,6 +7989,11 @@
     move-object v2, v4
 
     :cond_f
+    if-eqz v9, :bc_seg_label
+
+    const-string v2, ""
+
+    :bc_seg_label
     invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v5
