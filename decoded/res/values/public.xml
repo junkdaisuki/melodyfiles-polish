@@ -99,6 +99,8 @@
     <public type="drawable" name="ic_bc_recent_v2" id="0x7f02005f" />
     <public type="drawable" name="ic_bc_large" id="0x7f020060" />
     <public type="drawable" name="ic_bc_large_v2" id="0x7f020061" />
+    <public type="drawable" name="ic_bc_storage" id="0x7f020062" />
+    <public type="drawable" name="ic_bc_storage_v2" id="0x7f020063" />
     <public type="xml" name="usb_device_filter" id="0x7f030000" />
     <public type="anim" name="mf_sort_enter" id="0x7f040000" />
     <public type="anim" name="mf_sort_exit" id="0x7f040001" />

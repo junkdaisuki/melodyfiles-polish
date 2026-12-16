@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7698,8 +7698,22 @@
 
     move-result-object v5
 
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->rootDir:Ljava/io/File;
+
+    invoke-virtual {p1, v2}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :bc_root_folder
+
+    const-string v2, "ic_bc_storage"
+
+    goto :bc_root_icon
+
+    :bc_root_folder
     const-string v2, "ic_bc_folder"
 
+    :bc_root_icon
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
 
     move-result-object v2
@@ -7764,7 +7778,7 @@
     goto :goto_1
 
     :cond_8
-    const-string v2, " \u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+    const-string v2, ""
 
     :goto_1
     const-string v3, " \u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
@@ -7846,7 +7860,7 @@
 
     move-result-object v5
 
-    const-string v7, "ic_bc_folder"
+    const-string v7, "ic_bc_storage"
 
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
 
@@ -7861,13 +7875,13 @@
     invoke-virtual {v5, v7, v6, v4, v3}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     :cond_c
-    const-string v7, " "
+    const-string v7, ""
 
     invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v5
 
-    const-string v7, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+    const-string v7, ""
 
     invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
