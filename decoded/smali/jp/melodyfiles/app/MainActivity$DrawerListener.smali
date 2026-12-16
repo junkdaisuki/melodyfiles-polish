@@ -409,6 +409,31 @@
 
     iget v2, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->downY:F
 
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
+    const/4 v4, -0x5
+
+    if-ne v3, v4, :mf577_hot_done
+
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    const/high16 v3, 0x40000000    # 2.0f
+
+    div-float/2addr v1, v3
+
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    div-float/2addr v2, v3
+
+    :mf577_hot_done
     invoke-virtual {p1, v1, v2}, Landroid/view/View;->drawableHotspotChanged(FF)V
 
     invoke-virtual {p1}, Landroid/view/View;->refreshDrawableState()V
@@ -423,6 +448,15 @@
 
     const/4 v0, 0x0
 
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
+    const/4 v4, -0x5
+
+    if-ne v3, v4, :mf577_down_ret
+
+    const/4 v0, 0x1
+
+    :mf577_down_ret
     return v0
 
     :cond_3
@@ -455,8 +489,13 @@
 
     const/4 v3, -0x3
 
+    if-eq v4, v3, :mf577_half_slop
+
+    const/4 v3, -0x5
+
     if-ne v4, v3, :cond_mf376_slop
 
+    :mf577_half_slop
     const/4 v3, 0x2
 
     div-int/2addr v0, v3
@@ -529,6 +568,15 @@
     :cond_6
     const/4 v0, 0x0
 
+    iget v3, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
+    const/4 v4, -0x5
+
+    if-ne v3, v4, :mf577_move_ret
+
+    const/4 v0, 0x1
+
+    :mf577_move_ret
     return v0
 
     :cond_7
@@ -580,6 +628,10 @@
     :cond_mf549_up
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
 
+    const/4 v1, -0x5
+
+    if-eq v0, v1, :mf577_up_click
+
     const/4 v1, -0x3
 
     if-ne v0, v1, :cond_9
@@ -596,6 +648,62 @@
 
     :cond_9
     const/4 v0, 0x0
+
+    return v0
+
+    :mf577_up_click
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
+
+    cmpg-float v3, v1, v2
+
+    if-ltz v3, :mf577_up_done
+
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    cmpg-float v3, v1, v2
+
+    if-gez v3, :mf577_up_done
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
+
+    cmpg-float v3, v1, v2
+
+    if-ltz v3, :mf577_up_done
+
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    cmpg-float v3, v1, v2
+
+    if-gez v3, :mf577_up_done
+
+    invoke-virtual {p1}, Landroid/view/View;->performClick()Z
+
+    :mf577_up_done
+    const/4 v0, 0x1
 
     return v0
 
@@ -619,6 +727,10 @@
     .locals 6
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
+    const/4 v1, -0x5
+
+    if-eq v0, v1, :cond_mf566_done
 
     const/4 v1, -0x3
 

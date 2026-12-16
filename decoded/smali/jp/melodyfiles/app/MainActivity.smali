@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -26182,9 +26182,85 @@
     if-nez v0, :cond_0
 
     :mf556_guard_yes
-    new-instance v0, Ljp/melodyfiles/app/MainActivity$DrawerListener;
-
     const/4 v1, -0x3
+
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v6, :mf577_code_done
+
+    move-object v5, p1
+
+    :mf577_anc_loop
+    if-eq v5, v6, :mf577_viewer
+
+    invoke-virtual {v5}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v7
+
+    instance-of v8, v7, Landroid/view/View;
+
+    if-eqz v8, :mf577_code_done
+
+    check-cast v7, Landroid/view/View;
+
+    move-object v5, v7
+
+    goto :mf577_anc_loop
+
+    :mf577_viewer
+    const/4 v1, -0x5
+
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v7
+
+    instance-of v8, v7, Landroid/graphics/drawable/RippleDrawable;
+
+    if-eqz v8, :mf577_radius_fg
+
+    check-cast v7, Landroid/graphics/drawable/RippleDrawable;
+
+    const/16 v8, 0x16
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    invoke-virtual {v7}, Landroid/graphics/drawable/RippleDrawable;->getRadius()I
+
+    move-result v5
+
+    if-eq v5, v8, :mf577_radius_fg
+
+    invoke-virtual {v7, v8}, Landroid/graphics/drawable/RippleDrawable;->setRadius(I)V
+
+    :mf577_radius_fg
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v7
+
+    instance-of v8, v7, Landroid/graphics/drawable/RippleDrawable;
+
+    if-eqz v8, :mf577_code_done
+
+    check-cast v7, Landroid/graphics/drawable/RippleDrawable;
+
+    const/16 v8, 0x16
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v8
+
+    invoke-virtual {v7}, Landroid/graphics/drawable/RippleDrawable;->getRadius()I
+
+    move-result v5
+
+    if-eq v5, v8, :mf577_code_done
+
+    invoke-virtual {v7, v8}, Landroid/graphics/drawable/RippleDrawable;->setRadius(I)V
+
+    :mf577_code_done
+    new-instance v0, Ljp/melodyfiles/app/MainActivity$DrawerListener;
 
     const/4 v2, 0x0
 
