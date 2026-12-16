@@ -605,6 +605,12 @@
     return v0
 
     :cond_mf549_up
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
+    const/4 v1, -0x3
+
+    if-ne v0, v1, :cond_9
+
     iput-object p1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowView:Landroid/view/View;
 
     const/4 v1, 0x1

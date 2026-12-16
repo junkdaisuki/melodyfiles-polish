@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -20568,6 +20568,25 @@
 
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->ensureGlow(Landroid/view/View;I)V
 
+    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/graphics/drawable/StateListDrawable;
+
+    if-eqz v2, :mf567_tab_glow_done
+
+    check-cast v1, Landroid/graphics/drawable/StateListDrawable;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v2, 0x12c
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
+    :mf567_tab_glow_done
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, 0x0
@@ -26069,7 +26088,7 @@
 .end method
 
 .method private guardWalk(Landroid/view/View;)V
-    .locals 5
+    .locals 9
 
     if-eqz p1, :cond_1
 
@@ -26077,6 +26096,50 @@
 
     if-eq p1, v0, :cond_0
 
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :mf567_guard_normal
+
+    invoke-virtual {p1}, Landroid/view/View;->hasOnClickListeners()Z
+
+    move-result v0
+
+    if-nez v0, :mf567_guard_normal
+
+    move-object v5, p1
+
+    check-cast v5, Landroid/view/ViewGroup;
+
+    invoke-virtual {v5}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    :mf567_guard_loop
+    if-ge v7, v6, :mf567_guard_normal
+
+    invoke-virtual {v5, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Landroid/view/View;->hasOnClickListeners()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {v8}, Landroid/view/View;->isClickable()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    add-int/lit8 v7, v7, 0x1
+
+    goto :mf567_guard_loop
+
+    :mf567_guard_normal
     invoke-virtual {p1}, Landroid/view/View;->hasOnClickListeners()Z
 
     move-result v0
@@ -30895,7 +30958,43 @@
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    invoke-virtual {v3, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v7, 0x2
+
+    new-array v11, v7, [[I
+
+    const/4 v7, 0x1
+
+    new-array v7, v7, [I
+
+    const v8, 0x10100a7
+
+    const/4 v9, 0x0
+
+    aput v8, v7, v9
+
+    aput-object v7, v11, v9
+
+    const/4 v7, 0x0
+
+    new-array v7, v7, [I
+
+    const/4 v8, 0x1
+
+    aput-object v7, v11, v8
+
+    const/4 v7, 0x2
+
+    new-array v7, v7, [I
+
+    aput v1, v7, v9
+
+    aput v1, v7, v8
+
+    new-instance v8, Landroid/content/res/ColorStateList;
+
+    invoke-direct {v8, v11, v7}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
+
+    invoke-virtual {v3, v8}, Landroid/graphics/drawable/GradientDrawable;->setColor(Landroid/content/res/ColorStateList;)V
 
     const/4 v7, 0x1
 
@@ -30953,9 +31052,47 @@
 
     invoke-direct {v10}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
+    const/4 v7, 0x2
+
+    new-array v11, v7, [[I
+
+    const/4 v7, 0x1
+
+    new-array v7, v7, [I
+
+    const v8, 0x10100a7
+
+    const/4 v9, 0x0
+
+    aput v8, v7, v9
+
+    aput-object v7, v11, v9
+
     const/4 v7, 0x0
 
-    invoke-virtual {v10, v7}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    new-array v7, v7, [I
+
+    const/4 v8, 0x1
+
+    aput-object v7, v11, v8
+
+    const/4 v7, 0x2
+
+    new-array v7, v7, [I
+
+    const/4 v6, 0x0
+
+    aput v6, v7, v9
+
+    aput v6, v7, v8
+
+    new-instance v8, Landroid/content/res/ColorStateList;
+
+    invoke-direct {v8, v11, v7}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
+
+    invoke-virtual {v10, v8}, Landroid/graphics/drawable/GradientDrawable;->setColor(Landroid/content/res/ColorStateList;)V
+
+    const/4 v7, 0x0
 
     new-array v11, v7, [I
 
@@ -30983,7 +31120,7 @@
 .end method
 
 .method private ensureGlow(Landroid/view/View;I)V
-    .locals 3
+    .locals 7
 
     :try_start_0
     if-eqz p1, :cond_1
@@ -31018,6 +31155,91 @@
 
     if-eq p1, v2, :cond_1
 
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->drawerPanel:Landroid/widget/LinearLayout;
+
+    if-eq p1, v2, :mf567_container_skip
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->drawerRoot:Landroid/widget/FrameLayout;
+
+    if-eq p1, v2, :mf567_container_skip
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+
+    if-eq p1, v2, :mf567_container_skip
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
+
+    if-eq p1, v2, :mf567_container_skip
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eq p1, v2, :mf567_container_skip
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->rootFrame:Landroid/widget/FrameLayout;
+
+    if-eq p1, v2, :mf567_container_skip
+
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :mf567_not_container
+
+    invoke-virtual {p1}, Landroid/view/View;->hasOnClickListeners()Z
+
+    move-result v0
+
+    if-nez v0, :mf567_not_container
+
+    move-object v3, p1
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v4
+
+    const/4 v5, 0x0
+
+    :mf567_child_loop
+    if-ge v5, v4, :mf567_not_container
+
+    invoke-virtual {v3, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Landroid/view/View;->hasOnClickListeners()Z
+
+    move-result v0
+
+    if-nez v0, :mf567_container_skip
+
+    invoke-virtual {v6}, Landroid/view/View;->isClickable()Z
+
+    move-result v0
+
+    if-nez v0, :mf567_container_skip
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :mf567_child_loop
+
+    :mf567_container_skip
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    goto :cond_1
+
+    :mf567_not_container
     instance-of v0, p1, Landroid/widget/EditText;
 
     if-nez v0, :cond_1
