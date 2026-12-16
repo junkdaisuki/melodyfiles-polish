@@ -63,6 +63,36 @@
     <public type="drawable" name="ic_bc_cat_image" id="0x7f02003b" />
     <public type="drawable" name="ic_bc_cat_audio" id="0x7f02003c" />
     <public type="drawable" name="ic_bc_cat_video" id="0x7f02003d" />
+    <public type="drawable" name="ic_bc_cat_app_v2" id="0x7f02003e" />
+    <public type="drawable" name="ic_bc_cat_audio_v2" id="0x7f02003f" />
+    <public type="drawable" name="ic_bc_cat_doc_v2" id="0x7f020040" />
+    <public type="drawable" name="ic_bc_cat_image_v2" id="0x7f020041" />
+    <public type="drawable" name="ic_bc_cat_video_v2" id="0x7f020042" />
+    <public type="drawable" name="ic_bc_folder_v2" id="0x7f020043" />
+    <public type="drawable" name="ic_bc_home_v2" id="0x7f020044" />
+    <public type="drawable" name="ic_bc_pin_v2" id="0x7f020045" />
+    <public type="drawable" name="ic_file_apk_v2" id="0x7f020046" />
+    <public type="drawable" name="ic_file_archive_v2" id="0x7f020047" />
+    <public type="drawable" name="ic_file_audio_v2" id="0x7f020048" />
+    <public type="drawable" name="ic_file_doc_v2" id="0x7f020049" />
+    <public type="drawable" name="ic_file_file_v2" id="0x7f02004a" />
+    <public type="drawable" name="ic_file_folder_v2" id="0x7f02004b" />
+    <public type="drawable" name="ic_file_image_v2" id="0x7f02004c" />
+    <public type="drawable" name="ic_file_pdf_v2" id="0x7f02004d" />
+    <public type="drawable" name="ic_file_video_v2" id="0x7f02004e" />
+    <public type="drawable" name="ic_tile_app_v2" id="0x7f02004f" />
+    <public type="drawable" name="ic_tile_audio_v2" id="0x7f020050" />
+    <public type="drawable" name="ic_tile_doc_v2" id="0x7f020051" />
+    <public type="drawable" name="ic_tile_download_v2" id="0x7f020052" />
+    <public type="drawable" name="ic_tile_image_v2" id="0x7f020053" />
+    <public type="drawable" name="ic_tile_large_v2" id="0x7f020054" />
+    <public type="drawable" name="ic_tile_pc_v2" id="0x7f020055" />
+    <public type="drawable" name="ic_tile_recent_v2" id="0x7f020056" />
+    <public type="drawable" name="ic_tile_remote_v2" id="0x7f020057" />
+    <public type="drawable" name="ic_tile_sd_v2" id="0x7f020058" />
+    <public type="drawable" name="ic_tile_storage_v2" id="0x7f020059" />
+    <public type="drawable" name="ic_tile_usb_v2" id="0x7f02005a" />
+    <public type="drawable" name="ic_tile_video_v2" id="0x7f02005b" />
     <public type="xml" name="usb_device_filter" id="0x7f030000" />
     <public type="anim" name="mf_sort_enter" id="0x7f040000" />
     <public type="anim" name="mf_sort_exit" id="0x7f040001" />

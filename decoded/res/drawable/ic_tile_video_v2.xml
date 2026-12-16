@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- フォルダ背面・タブ -->
+    <path
+        android:fillColor="#F4B400"
+        android:pathData="M3.5,4 H9.1 C9.55,4 9.97,4.21 10.25,4.56 L11.4,6 H20.5 C21.33,6 22,6.67 22,7.5 V18.5 C22,19.33 21.33,20 20.5,20 H3.5 C2.67,20 2,19.33 2,18.5 V5.5 C2,4.67 2.67,4 3.5,4 Z" />
+    <!-- フォルダ前面 -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M3.2,7.2 H20.8 C21.46,7.2 22,7.74 22,8.4 V18.5 C22,19.33 21.33,20 20.5,20 H3.5 C2.67,20 2,19.33 2,18.5 V8.4 C2,7.74 2.54,7.2 3.2,7.2 Z" />
+    <!-- 動画シンボル -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M8.2,9.8 H15.8 C16.46,9.8 17,10.34 17,11 V16.6 C17,17.26 16.46,17.8 15.8,17.8 H8.2 C7.54,17.8 7,17.26 7,16.6 V11 C7,10.34 7.54,9.8 8.2,9.8 Z" />
+    <!-- 左右フィルム穴 -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M7.9,10.8 H8.9 V11.8 H7.9 Z M7.9,12.6 H8.9 V13.6 H7.9 Z M7.9,14.4 H8.9 V15.4 H7.9 Z M7.9,16.0 H8.9 V17.0 H7.9 Z M15.1,10.8 H16.1 V11.8 H15.1 Z M15.1,12.6 H16.1 V13.6 H15.1 Z M15.1,14.4 H16.1 V15.4 H15.1 Z M15.1,16.0 H16.1 V17.0 H15.1 Z" />
+    <!-- 再生三角 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.8,11.9 L14.1,13.8 L10.8,15.7 Z" />
+</vector>

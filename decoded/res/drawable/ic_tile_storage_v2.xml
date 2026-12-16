@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- ドーナツチャート: 左上〜左（青） -->
+    <path
+        android:strokeColor="#2196F3"
+        android:strokeWidth="4.2"
+        android:pathData="M6.2,14.6 A6.4,6.4 0 0,1 11.4,5.6" />
+    <!-- 右上〜右（オレンジ） -->
+    <path
+        android:strokeColor="#FF9800"
+        android:strokeWidth="4.2"
+        android:pathData="M12.6,5.6 A6.4,6.4 0 0,1 17.6,15.1" />
+    <!-- 下部（シアン） -->
+    <path
+        android:strokeColor="#00BCD4"
+        android:strokeWidth="4.2"
+        android:pathData="M16.9,16.0 A6.4,6.4 0 0,1 6.7,15.6" />
+</vector>

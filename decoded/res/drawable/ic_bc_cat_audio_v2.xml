@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- フォルダ背面・タブ -->
+    <path
+        android:fillColor="#F4B400"
+        android:pathData="M3.5,4 H9.1 C9.55,4 9.97,4.21 10.25,4.56 L11.4,6 H20.5 C21.33,6 22,6.67 22,7.5 V18.5 C22,19.33 21.33,20 20.5,20 H3.5 C2.67,20 2,19.33 2,18.5 V5.5 C2,4.67 2.67,4 3.5,4 Z" />
+    <!-- フォルダ前面 -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M3.2,7.2 H20.8 C21.46,7.2 22,7.74 22,8.4 V18.5 C22,19.33 21.33,20 20.5,20 H3.5 C2.67,20 2,19.33 2,18.5 V8.4 C2,7.74 2.54,7.2 3.2,7.2 Z" />
+    <!-- 音符シンボル -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M11.2,10.2 L15.6,9.5 V15.3 C15.6,16.18 14.88,16.9 14,16.9 C13.12,16.9 12.4,16.18 12.4,15.3 C12.4,14.42 13.12,13.7 14,13.7 C14.22,13.7 14.42,13.75 14.6,13.83 V11.1 L11.2,11.65 V16.1 C11.2,16.98 10.48,17.7 9.6,17.7 C8.72,17.7 8,16.98 8,16.1 C8,15.22 8.72,14.5 9.6,14.5 C9.82,14.5 10.02,14.55 10.2,14.63 V10.2 Z" />
+</vector>

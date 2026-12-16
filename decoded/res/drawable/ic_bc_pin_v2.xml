@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- フォルダ背面・タブ -->
+    <path
+        android:fillColor="#F4B400"
+        android:pathData="M3.5,4 H9.1 C9.55,4 9.97,4.21 10.25,4.56 L11.4,6 H20.5 C21.33,6 22,6.67 22,7.5 V18.5 C22,19.33 21.33,20 20.5,20 H3.5 C2.67,20 2,19.33 2,18.5 V5.5 C2,4.67 2.67,4 3.5,4 Z" />
+    <!-- フォルダ前面 -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M3.2,7.2 H20.8 C21.46,7.2 22,7.74 22,8.4 V18.5 C22,19.33 21.33,20 20.5,20 H3.5 C2.67,20 2,19.33 2,18.5 V8.4 C2,7.74 2.54,7.2 3.2,7.2 Z" />
+    <!-- 画鋲の針 -->
+    <path
+        android:fillColor="#90A4AE"
+        android:pathData="M11.6,15.2 H12.4 L12,18.2 Z" />
+    <!-- 画鋲本体 -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M10.1,9.5 H13.9 C14.23,9.5 14.5,9.77 14.5,10.1 C14.5,10.43 14.23,10.7 13.9,10.7 H13.4 L13.8,13.8 L14.8,14.6 C15,14.76 15,15.2 14.6,15.2 H9.4 C9,15.2 9,14.76 9.2,14.6 L10.2,13.8 L10.6,10.7 H10.1 C9.77,10.7 9.5,10.43 9.5,10.1 C9.5,9.77 9.77,9.5 10.1,9.5 Z" />
+</vector>

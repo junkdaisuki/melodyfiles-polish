@@ -1170,6 +1170,10 @@
     const v14, 0x7f020008
 
     :cat_badge_icon_done
+    invoke-static {v14}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v14
+
     invoke-virtual {v10, v14}, Landroid/widget/ImageView;->setImageResource(I)V
 
     if-eqz v3, :cat_badge_light

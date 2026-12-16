@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v156"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -125,6 +125,8 @@
 .field private static final VIEW_HOME:I
 
 .field public static matDesign:Z
+
+.field public static iconV2:Z
 
 .field public static trashNames:[Ljava/lang/String;
 
@@ -7190,9 +7192,22 @@
 
     const-string v2, "drawable"
 
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-nez v3, :bc_icon_have
+
     invoke-virtual {v0, p1, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v1
+    move-result v3
+
+    :bc_icon_have
+    move v1, v3
 
     if-eqz v1, :cond_0
 
@@ -7209,6 +7224,10 @@
     move-result v1
 
     move v3, v1
+
+    sget-boolean v2, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    if-nez v2, :bc_width_done
 
     const-string v2, "ic_bc_cat_audio"
 
@@ -7250,7 +7269,7 @@
 
     const/4 v2, 0x2
 
-    invoke-direct {v1, v0, v2}, Landroid/text/style/ImageSpan;-><init>(Landroid/graphics/drawable/Drawable;I)V
+    invoke-direct {v1, v0, p1, v2}, Landroid/text/style/ImageSpan;-><init>(Landroid/graphics/drawable/Drawable;Ljava/lang/String;I)V
 
     return-object v1
 
@@ -7412,6 +7431,34 @@
     :bc_pin
     const-string v2, "ic_bc_pin"
 
+    sget-boolean v5, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    if-eqz v5, :bc_pin_icon
+
+    const-string v5, "\ud83d\udccd \u66f8\u985e"
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :bc_pin_check_app
+
+    const-string v2, "ic_bc_cat_doc"
+
+    goto :bc_pin_icon
+
+    :bc_pin_check_app
+    const-string v5, "\ud83d\udccd \u30a2\u30d7\u30ea"
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :bc_pin_icon
+
+    const-string v2, "ic_bc_cat_app"
+
+    :bc_pin_icon
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
 
     move-result-object v2
@@ -7691,10 +7738,20 @@
     goto :goto_1
 
     :cond_8
-    const-string v2, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+    const-string v2, " \u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
 
     :goto_1
+    const-string v3, " \u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :bc_internal_label
+
     const-string v2, ""
+
+    :bc_internal_label
 
     invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
@@ -7778,13 +7835,13 @@
     invoke-virtual {v5, v7, v6, v4, v3}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     :cond_c
-    const-string v7, ""
+    const-string v7, " "
 
     invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v5
 
-    const-string v7, ""
+    const-string v7, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
 
     invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
@@ -25729,6 +25786,10 @@
     .locals 2
 
     :try_start_0
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result p1
+
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -30262,7 +30323,7 @@
 .end method
 
 .method private namedDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
-    .locals 3
+    .locals 4
 
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
 
@@ -30274,9 +30335,22 @@
 
     const-string v2, "drawable"
 
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-nez v3, :named_have
+
     invoke-virtual {v0, p1, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v1
+    move-result v3
+
+    :named_have
+    move v1, v3
 
     if-eqz v1, :cond_0
 
@@ -40029,7 +40103,7 @@
 .end method
 
 .method private remoteDrawable(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
-    .locals 4
+    .locals 5
 
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -40042,17 +40116,39 @@
 
     move-result-object v2
 
+    sget-boolean v3, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    if-eqz v3, :remote_name
+
+    const-string v3, "ic_tile_pc"
+
+    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :remote_name
+
+    const-string p1, "ic_tile_remote"
+
+    :remote_name
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v4
+
+    if-nez v4, :remote_have
+
     invoke-virtual {v0, p1, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v0
+    move-result v4
 
-    if-eqz v0, :cond_0
+    :remote_have
+    if-eqz v4, :cond_0
 
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    invoke-virtual {v0, v4}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
@@ -53321,6 +53417,28 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    sget-boolean v1, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    if-eqz v1, :cond_icon_v2_off
+
+    const-string v2, "\u65b0\u3057\u3044"
+
+    goto :goto_icon_v2
+
+    :cond_icon_v2_off
+    const-string v2, "\u73fe\u884c"
+
+    :goto_icon_v2
+    const-string v1, "\u30a2\u30a4\u30b3\u30f3"
+
+    const/16 v3, 0x15
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     const-string v1, "\u62e1\u5f35\u6a5f\u80fd"
 
     const-string v2, "\u203a"
@@ -62142,7 +62260,7 @@
 .end method
 
 .method public static tileBadge(Landroid/content/Context;Ljava/lang/String;IIF)Landroid/view/View;
-    .locals 4
+    .locals 5
 
     const/4 v0, 0x0
 
@@ -62313,17 +62431,28 @@
 
     const-string v3, "drawable"
 
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v4
+
+    if-nez v4, :tile_have
+
     invoke-virtual {v1, v0, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v1
+    move-result v4
 
-    if-eqz v1, :cond_c
+    :tile_have
+    if-eqz v4, :cond_c
 
     new-instance v2, Landroid/widget/ImageView;
 
     invoke-direct {v2, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v2, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     return-object v2
 
@@ -62574,6 +62703,495 @@
 
     .line 2789
     :goto_0
+    return-void
+.end method
+
+.method public static iconIdV2(I)I
+    .locals 1
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    if-eqz v0, :icon_id_done
+
+    const v0, 0x7f020000
+
+    if-ne p0, v0, :icon_id_next_0
+
+    const p0, 0x7f020043
+
+    return p0
+
+    :icon_id_next_0
+    const v0, 0x7f020001
+
+    if-ne p0, v0, :icon_id_next_1
+
+    const p0, 0x7f020044
+
+    return p0
+
+    :icon_id_next_1
+    const v0, 0x7f020002
+
+    if-ne p0, v0, :icon_id_next_2
+
+    const p0, 0x7f020046
+
+    return p0
+
+    :icon_id_next_2
+    const v0, 0x7f020003
+
+    if-ne p0, v0, :icon_id_next_3
+
+    const p0, 0x7f020047
+
+    return p0
+
+    :icon_id_next_3
+    const v0, 0x7f020004
+
+    if-ne p0, v0, :icon_id_next_4
+
+    const p0, 0x7f020048
+
+    return p0
+
+    :icon_id_next_4
+    const v0, 0x7f020005
+
+    if-ne p0, v0, :icon_id_next_5
+
+    const p0, 0x7f020049
+
+    return p0
+
+    :icon_id_next_5
+    const v0, 0x7f020006
+
+    if-ne p0, v0, :icon_id_next_6
+
+    const p0, 0x7f02004a
+
+    return p0
+
+    :icon_id_next_6
+    const v0, 0x7f020007
+
+    if-ne p0, v0, :icon_id_next_7
+
+    const p0, 0x7f02004b
+
+    return p0
+
+    :icon_id_next_7
+    const v0, 0x7f020008
+
+    if-ne p0, v0, :icon_id_next_8
+
+    const p0, 0x7f02004c
+
+    return p0
+
+    :icon_id_next_8
+    const v0, 0x7f020009
+
+    if-ne p0, v0, :icon_id_next_9
+
+    const p0, 0x7f02004d
+
+    return p0
+
+    :icon_id_next_9
+    const v0, 0x7f02000a
+
+    if-ne p0, v0, :icon_id_next_10
+
+    const p0, 0x7f02004e
+
+    return p0
+
+    :icon_id_next_10
+    const v0, 0x7f020013
+
+    if-ne p0, v0, :icon_id_next_11
+
+    const p0, 0x7f02004f
+
+    return p0
+
+    :icon_id_next_11
+    const v0, 0x7f020014
+
+    if-ne p0, v0, :icon_id_next_12
+
+    const p0, 0x7f020050
+
+    return p0
+
+    :icon_id_next_12
+    const v0, 0x7f020015
+
+    if-ne p0, v0, :icon_id_next_13
+
+    const p0, 0x7f020051
+
+    return p0
+
+    :icon_id_next_13
+    const v0, 0x7f020016
+
+    if-ne p0, v0, :icon_id_next_14
+
+    const p0, 0x7f020052
+
+    return p0
+
+    :icon_id_next_14
+    const v0, 0x7f020017
+
+    if-ne p0, v0, :icon_id_next_15
+
+    const p0, 0x7f020053
+
+    return p0
+
+    :icon_id_next_15
+    const v0, 0x7f020018
+
+    if-ne p0, v0, :icon_id_next_16
+
+    const p0, 0x7f020054
+
+    return p0
+
+    :icon_id_next_16
+    const v0, 0x7f020019
+
+    if-ne p0, v0, :icon_id_next_17
+
+    const p0, 0x7f020055
+
+    return p0
+
+    :icon_id_next_17
+    const v0, 0x7f02001a
+
+    if-ne p0, v0, :icon_id_next_18
+
+    const p0, 0x7f020056
+
+    return p0
+
+    :icon_id_next_18
+    const v0, 0x7f02001b
+
+    if-ne p0, v0, :icon_id_next_19
+
+    const p0, 0x7f020058
+
+    return p0
+
+    :icon_id_next_19
+    const v0, 0x7f02001c
+
+    if-ne p0, v0, :icon_id_next_20
+
+    const p0, 0x7f020059
+
+    return p0
+
+    :icon_id_next_20
+    const v0, 0x7f02001d
+
+    if-ne p0, v0, :icon_id_next_21
+
+    const p0, 0x7f02005a
+
+    return p0
+
+    :icon_id_next_21
+    const v0, 0x7f02001e
+
+    if-ne p0, v0, :icon_id_next_22
+
+    const p0, 0x7f02005b
+
+    return p0
+
+    :icon_id_next_22
+    const v0, 0x7f02001f
+
+    if-ne p0, v0, :icon_id_next_23
+
+    const p0, 0x7f020046
+
+    return p0
+
+    :icon_id_next_23
+    const v0, 0x7f020020
+
+    if-ne p0, v0, :icon_id_next_24
+
+    const p0, 0x7f020047
+
+    return p0
+
+    :icon_id_next_24
+    const v0, 0x7f020021
+
+    if-ne p0, v0, :icon_id_next_25
+
+    const p0, 0x7f020048
+
+    return p0
+
+    :icon_id_next_25
+    const v0, 0x7f020022
+
+    if-ne p0, v0, :icon_id_next_26
+
+    const p0, 0x7f020049
+
+    return p0
+
+    :icon_id_next_26
+    const v0, 0x7f020023
+
+    if-ne p0, v0, :icon_id_next_27
+
+    const p0, 0x7f02004a
+
+    return p0
+
+    :icon_id_next_27
+    const v0, 0x7f020024
+
+    if-ne p0, v0, :icon_id_next_28
+
+    const p0, 0x7f02004b
+
+    return p0
+
+    :icon_id_next_28
+    const v0, 0x7f020025
+
+    if-ne p0, v0, :icon_id_next_29
+
+    const p0, 0x7f02004c
+
+    return p0
+
+    :icon_id_next_29
+    const v0, 0x7f020026
+
+    if-ne p0, v0, :icon_id_next_30
+
+    const p0, 0x7f02004d
+
+    return p0
+
+    :icon_id_next_30
+    const v0, 0x7f020027
+
+    if-ne p0, v0, :icon_id_next_31
+
+    const p0, 0x7f02004e
+
+    return p0
+
+    :icon_id_next_31
+    const v0, 0x7f02002c
+
+    if-ne p0, v0, :icon_id_next_32
+
+    const p0, 0x7f020045
+
+    return p0
+
+    :icon_id_next_32
+    const v0, 0x7f02003b
+
+    if-ne p0, v0, :icon_id_next_33
+
+    const p0, 0x7f020041
+
+    return p0
+
+    :icon_id_next_33
+    const v0, 0x7f02003c
+
+    if-ne p0, v0, :icon_id_next_34
+
+    const p0, 0x7f02003f
+
+    return p0
+
+    :icon_id_next_34
+    const v0, 0x7f02003d
+
+    if-ne p0, v0, :icon_id_next_35
+
+    const p0, 0x7f020042
+
+    return p0
+
+    :icon_id_next_35
+    :icon_id_done
+    return p0
+.end method
+
+.method private static iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    if-eqz v0, :icon_name_done
+
+    if-eqz p0, :icon_name_done
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "_v2"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    :icon_name_done
+    return-object p0
+.end method
+
+.method private refreshBreadcrumbIcons()V
+    .locals 12
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :bc_refresh_done
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/text/Spannable;
+
+    if-eqz v2, :bc_refresh_done
+
+    new-instance v2, Landroid/text/SpannableStringBuilder;
+
+    invoke-direct {v2, v1}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
+
+    move-object v1, v2
+
+    invoke-virtual {v1}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    const-class v4, Landroid/text/style/ImageSpan;
+
+    invoke-virtual {v1, v3, v2, v4}, Landroid/text/SpannableStringBuilder;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, [Landroid/text/style/ImageSpan;
+
+    array-length v4, v3
+
+    const/4 v5, 0x0
+
+    :bc_refresh_loop
+    if-ge v5, v4, :bc_refresh_set
+
+    aget-object v6, v3, v5
+
+    invoke-virtual {v1, v6}, Landroid/text/SpannableStringBuilder;->getSpanStart(Ljava/lang/Object;)I
+
+    move-result v7
+
+    invoke-virtual {v1, v6}, Landroid/text/SpannableStringBuilder;->getSpanEnd(Ljava/lang/Object;)I
+
+    move-result v8
+
+    invoke-virtual {v1, v6}, Landroid/text/SpannableStringBuilder;->getSpanFlags(Ljava/lang/Object;)I
+
+    move-result v9
+
+    invoke-virtual {v6}, Landroid/text/style/ImageSpan;->getSource()Ljava/lang/String;
+
+    move-result-object v10
+
+    if-eqz v10, :bc_refresh_next
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
+
+    move-result-object v11
+
+    if-eqz v11, :bc_refresh_next
+
+    invoke-virtual {v1, v6}, Landroid/text/SpannableStringBuilder;->removeSpan(Ljava/lang/Object;)V
+
+    invoke-virtual {v1, v11, v7, v8, v9}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    :bc_refresh_next
+    add-int/lit8 v5, v5, 0x1
+
+    goto :bc_refresh_loop
+
+    :bc_refresh_set
+    sget-object v2, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
+
+    :bc_refresh_done
+    return-void
+.end method
+
+.method private toggleIconV2()V
+    .locals 3
+
+    sget-boolean v0, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    xor-int/lit8 v0, v0, 0x1
+
+    sput-boolean v0, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    if-eqz v1, :icon_toggle_apply
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "icon_v2"
+
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    :icon_toggle_apply
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyDesignLive()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshBreadcrumbIcons()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+
     return-void
 .end method
 
@@ -72440,6 +73058,13 @@
 
     const v8, 0x7f020019
 
+    sget-boolean v9, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    if-eqz v9, :remote_tile_keep
+
+    const v8, 0x7f020057
+
+    :remote_tile_keep
     invoke-virtual {v5, v8}, Landroid/widget/ImageView;->setImageResource(I)V
 
     const/16 v7, 0x11
@@ -78909,6 +79534,10 @@
 
     if-eq p1, v0, :cond_2
 
+    const/16 v0, 0x15
+
+    if-eq p1, v0, :cond_icon_v2
+
     return-void
 
     :cond_1
@@ -79133,6 +79762,11 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshCatCaptions()V
+
+    goto/16 :goto_1
+
+    :cond_icon_v2
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleIconV2()V
 
     goto/16 :goto_1
 
@@ -82457,6 +83091,16 @@
     iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
     sput-boolean p1, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "icon_v2"
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    sput-boolean p1, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
 
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 

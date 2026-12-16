@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- フォルダ背面・タブ -->
+    <path
+        android:fillColor="#F4B400"
+        android:pathData="M3.5,4 H9.1 C9.55,4 9.97,4.21 10.25,4.56 L11.4,6 H20.5 C21.33,6 22,6.67 22,7.5 V18.5 C22,19.33 21.33,20 20.5,20 H3.5 C2.67,20 2,19.33 2,18.5 V5.5 C2,4.67 2.67,4 3.5,4 Z" />
+    <!-- フォルダ前面 -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M3.2,7.2 H20.8 C21.46,7.2 22,7.74 22,8.4 V18.5 C22,19.33 21.33,20 20.5,20 H3.5 C2.67,20 2,19.33 2,18.5 V8.4 C2,7.74 2.54,7.2 3.2,7.2 Z" />
+    <!-- Androidロボットシンボル -->
+    <path
+        android:strokeColor="#8BC34A"
+        android:strokeWidth="0.65"
+        android:strokeLineCap="round"
+        android:pathData="M10.4,10.3 L9.7,9.3 M13.6,10.3 L14.3,9.3" />
+    <!-- 頭部 -->
+    <path
+        android:fillColor="#8BC34A"
+        android:pathData="M9.6,12.2 C9.6,10.87 10.67,9.8 12,9.8 C13.33,9.8 14.4,10.87 14.4,12.2 Z" />
+    <!-- 目 -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M10.85,11.1 A0.35,0.35 0 1,1 10.84,11.1 Z M13.15,11.1 A0.35,0.35 0 1,1 13.14,11.1 Z" />
+    <!-- 胴体 -->
+    <path
+        android:fillColor="#8BC34A"
+        android:pathData="M9.6,12.6 H14.4 V16.0 C14.4,16.44 14.04,16.8 13.6,16.8 H10.4 C9.96,16.8 9.6,16.44 9.6,16.0 Z" />
+    <!-- 腕・脚 -->
+    <path
+        android:fillColor="#8BC34A"
+        android:pathData="M8.5,12.7 C8.83,12.7 9.1,12.97 9.1,13.3 V15.3 C9.1,15.63 8.83,15.9 8.5,15.9 C8.17,15.9 7.9,15.63 7.9,15.3 V13.3 C7.9,12.97 8.17,12.7 8.5,12.7 Z M15.5,12.7 C15.83,12.7 16.1,12.97 16.1,13.3 V15.3 C16.1,15.63 15.83,15.9 15.5,15.9 C15.17,15.9 14.9,15.63 14.9,15.3 V13.3 C14.9,12.97 15.17,12.7 15.5,12.7 Z M10.7,16.8 H11.6 V17.9 C11.6,18.23 11.33,18.5 11.15,18.5 C10.82,18.5 10.7,18.23 10.7,17.9 Z M12.4,16.8 H13.3 V17.9 C13.3,18.23 13.18,18.5 12.85,18.5 C12.67,18.5 12.4,18.23 12.4,17.9 Z" />
+</vector>

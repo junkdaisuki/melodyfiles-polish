@@ -1330,6 +1330,10 @@
     const v8, 0x7f02003c
 
     :gridcat_icon_ready
+    invoke-static {v8}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v8
+
     new-instance v4, Landroid/widget/ImageView;
 
     invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
