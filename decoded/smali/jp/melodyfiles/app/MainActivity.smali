@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v155.14"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v155.15"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7210,6 +7210,38 @@
 
     move v3, v1
 
+    const-string v2, "ic_bc_cat_audio"
+
+    invoke-virtual {p1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :bc_width_pin
+
+    const/16 v3, 0x17
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    goto :bc_width_done
+
+    :bc_width_pin
+    const-string v2, "ic_bc_pin"
+
+    invoke-virtual {p1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :bc_width_done
+
+    const/16 v3, 0x15
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    :bc_width_done
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2, v2, v3, v1}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
