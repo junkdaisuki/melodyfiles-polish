@@ -21,6 +21,10 @@
 
 .field private moved:Z
 
+.field private glowView:Landroid/view/View;
+
+.field private glowStage:I
+
 
 # direct methods
 .method public constructor <init>(Ljp/melodyfiles/app/MainActivity;II)V
@@ -407,6 +411,41 @@
     invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
 
     :cond_mf563_fg_done
+    invoke-virtual {p1, p0}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    const/4 v4, 0x0
+
+    iput v4, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowStage:I
+
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_mf566_bounds_done
+
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    invoke-virtual {v3, v4, v4, v1, v2}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+
+    const/4 v1, 0x1
+
+    new-array v1, v1, [I
+
+    const v2, 0x10100a7
+
+    aput v2, v1, v4
+
+    invoke-virtual {v3, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :cond_mf566_bounds_done
     invoke-virtual {p1}, Landroid/view/View;->invalidate()V
 
     const/4 v0, 0x0
@@ -566,6 +605,15 @@
     return v0
 
     :cond_mf549_up
+    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowView:Landroid/view/View;
+
+    const/4 v1, 0x1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowStage:I
+
+    const-wide/16 v0, 0x32
+
+    invoke-virtual {p1, p0, v0, v1}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
     :cond_9
     const/4 v0, 0x0
@@ -589,8 +637,80 @@
 .end method
 
 .method public run()V
-    .locals 2
+    .locals 6
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
+    const/4 v1, -0x3
+
+    if-ne v0, v1, :cond_mf566_hide
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowView:Landroid/view/View;
+
+    if-eqz v0, :cond_mf566_done
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowStage:I
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_mf566_clear
+
+    const/4 v1, 0x2
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowStage:I
+
+    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_mf566_sched
+
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v5, v4, v4, v2, v3}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+
+    const/4 v1, 0x1
+
+    new-array v1, v1, [I
+
+    const v2, 0x10100a7
+
+    aput v2, v1, v4
+
+    invoke-virtual {v5, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v5}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    invoke-virtual {v0}, Landroid/view/View;->invalidate()V
+
+    :cond_mf566_sched
+    const-wide/16 v2, 0x1c2
+
+    invoke-virtual {v0, p0, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :cond_mf566_done
+    return-void
+
+    :cond_mf566_clear
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
+
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowView:Landroid/view/View;
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowStage:I
+
+    return-void
+
+    :cond_mf566_hide
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->activity:Ljp/melodyfiles/app/MainActivity;
 
     iget v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->gen:I
