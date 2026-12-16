@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.9"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -21020,13 +21020,13 @@
 
     move-result v10
 
-    const/4 v12, -0x2
+    const/4 v12, 0x2
 
     invoke-direct {p0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v12
 
-    invoke-virtual {v4, v10, v10, v12, v10}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v4, v12, v10, v12, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
     const/16 v10, 0x14
 
@@ -21267,13 +21267,13 @@
 
     move-result v10
 
-    const/4 v12, -0x2
+    const/4 v12, 0x2
 
     invoke-direct {p0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v12
 
-    invoke-virtual {v6, v10, v10, v12, v10}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v6, v12, v10, v12, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
     const/16 v10, 0x14
 
