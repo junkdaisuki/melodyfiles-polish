@@ -22362,19 +22362,19 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :goto_0
-    const/16 v4, 0xc
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v0, v4, v5, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    const/16 v4, 0x36
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v4
 
-    const/4 v5, 0x2
-
-    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v5
-
-    invoke-virtual {v0, v4, v5, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
 
@@ -33002,13 +33002,19 @@
 
     invoke-virtual {v6, v3, v4, v3, v4}, Landroid/widget/Button;->setPadding(IIII)V
 
-    const/16 v3, 0xc
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v0, v3, v4, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    const/16 v3, 0x36
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v3
 
-    invoke-virtual {v0, v3, v4, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
 
@@ -48352,7 +48358,7 @@
 
     move-result-object v0
 
-    const/16 v1, 0x22
+    const/16 v1, 0x1e
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
