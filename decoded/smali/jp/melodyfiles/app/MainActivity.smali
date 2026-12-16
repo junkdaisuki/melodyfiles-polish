@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -13374,7 +13374,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -13463,7 +13463,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -13622,7 +13622,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -13714,7 +13714,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -13806,7 +13806,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -13898,7 +13898,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -13990,7 +13990,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -14115,7 +14115,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -14207,7 +14207,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -14299,7 +14299,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -14391,7 +14391,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -14483,7 +14483,7 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -78463,7 +78463,7 @@
     invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v12, -0x1
     invoke-virtual {v6, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const v12, 0x66ffffff
+    const v12, 0x99ffffff
     invoke-static {v12}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
     move-result-object v7
     new-instance v9, Landroid/graphics/drawable/RippleDrawable;
@@ -78499,6 +78499,7 @@
     const/16 v7, 0x5
     iput v7, v9, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
     invoke-virtual {v13, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {p0, v13}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
     new-instance v6, Landroid/app/AlertDialog$Builder;
     invoke-direct {v6, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
     invoke-virtual {v6, v13}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
@@ -78684,6 +78685,7 @@
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
     invoke-virtual {v8, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     invoke-virtual {v12, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-direct {p0, v12}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
     new-instance v6, Landroid/app/AlertDialog$Builder;
     invoke-direct {v6, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
     invoke-virtual {v6, v12}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;

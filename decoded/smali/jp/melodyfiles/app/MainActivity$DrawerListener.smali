@@ -638,6 +638,12 @@
 
     iput v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowStage:I
 
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setPressed(Z)V
+
+    invoke-virtual {v0}, Landroid/view/View;->refreshDrawableState()V
+
     invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v5
@@ -694,6 +700,10 @@
     return-void
 
     :cond_mf566_clear
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setPressed(Z)V
+
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
 
     const/4 v1, 0x0
