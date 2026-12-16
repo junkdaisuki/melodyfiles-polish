@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -20140,6 +20140,16 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     invoke-direct {p0, v0, v3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -50963,6 +50973,10 @@
 
     invoke-virtual {v1, v4}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
+    const/4 v4, 0x0
+
+    invoke-virtual {v1, v4}, Landroid/view/View;->setClickable(Z)V
+
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v2, Landroid/widget/TextView;
@@ -51005,6 +51019,10 @@
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
+    const/4 v4, 0x0
+
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setClickable(Z)V
+
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v5, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda230;
@@ -51012,6 +51030,12 @@
     invoke-direct {v5, p0, p2}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda230;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
 
     invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setClickable(Z)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
 
     return-object v0
 .end method
@@ -88218,9 +88242,20 @@
 
     check-cast v9, Landroid/text/Spannable;
 
+    invoke-interface {v9}, Ljava/lang/CharSequence;->length()I
+
+    move-result v0
+
+    add-int/lit8 v1, v3, 0x1
+
+    if-le v1, v0, :mf555_bc_range
+
+    move v1, v3
+
+    :mf555_bc_range
     const-class v10, Ljp/melodyfiles/app/MainActivity$BcSpan;
 
-    invoke-interface {v9, v3, v3, v10}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+    invoke-interface {v9, v3, v1, v10}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
 
     move-result-object v10
 
@@ -88242,11 +88277,21 @@
 
     move-result v2
 
-    new-instance v11, Landroid/text/style/BackgroundColorSpan;
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->materialStateColor()I
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v3
+
+    if-eqz v3, :mf555_bc_light
+
+    const v3, 0x59ffffff
+
+    goto :mf555_bc_color
+
+    :mf555_bc_light
+    const v3, 0x59000000
+
+    :mf555_bc_color
+    new-instance v11, Landroid/text/style/BackgroundColorSpan;
 
     invoke-direct {v11, v3}, Landroid/text/style/BackgroundColorSpan;-><init>(I)V
 
@@ -88255,6 +88300,8 @@
     invoke-interface {v9, v11, v1, v2, v3}, Landroid/text/Spannable;->setSpan(Ljava/lang/Object;III)V
 
     iput-object v11, p0, Ljp/melodyfiles/app/MainActivity;->bcGlowSpan:Ljava/lang/Object;
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->invalidate()V
 
     :mf547_bc_glow_done
     const/4 v0, 0x0
@@ -88380,6 +88427,12 @@
     check-cast v8, Landroid/text/Spannable;
 
     invoke-interface {v8, v7}, Landroid/text/Spannable;->removeSpan(Ljava/lang/Object;)V
+
+    iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v8, :mf547_glow_clear
+
+    invoke-virtual {v8}, Landroid/widget/TextView;->invalidate()V
 
     :mf547_glow_clear
     const/4 v0, 0x0
