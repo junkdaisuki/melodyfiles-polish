@@ -541,7 +541,37 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 | v157.9 | 実行536 | 2026-12-16 | 画像表示で選択した時のアニメーションのおかしさを直した | 確認あり |
 | v157.10 | 実行537 | 2026-12-16 | 「その他」のメニューの上のずれを直した | 確認あり |
 | v157.11 | 実行538 | 2026-12-16 | 「その他」のメニューの位置を端に寄せた | 確認あり |
-| v158 | 実行539 | 2026-12-16 | 送られた単色アイコン21件を新しいアイコンとして同梱し、設定で「新しい」を選んだ時だけ、上のボタン、下のバー、画像表示、選択のアイコンが新しい形になる形にした | 未確認 |
+| v158 | 実行539 | 2026-12-16 | 送られた単色アイコン21件を新しいアイコンとして同梱し、設定で「新しい」を選んだ時だけ、上のボタン、下のバー、画像表示、選択のアイコンが新しい形になる形にした | 確認あり |
+| v158.1 | 実行540 | 2026-12-16 | リモート接続一覧の右上の編集ボタンを表示しない形にし、編集状態が残っていても解除して通常のタップで接続を開く形にした | 報告あり（起動しない） |
+| v158.2 | 実行541 | 2026-12-16 | 起動しない原因を直した | 確認あり |
+| v158.3 | 実行542 | 2026-12-16 | 上のボタンの位置を前の場所へ戻し、判定だけ見た目にそろえた | 確認あり |
+| v158.4 | 実行543 | 2026-12-16 | ボタンの位置は変えず、光の位置と判定をそろえた | 報告あり（起動しない） |
+| v158.5 | 実行544 | 2026-12-16 | 起動しない原因を直した | 報告あり（起動しない） |
+| v158.6 | 実行545 | 2026-12-16 | 起動しない原因を直した | 報告あり（起動しない） |
+| v158.7 | 実行546 | 2026-12-16 | 起動しない原因を直した | 確認あり |
+| v158.8 | 実行547 | 2026-12-16 | ボタンを押しても開かない時がある形を直した | 確認あり |
+| v158.9 | 実行548 | 2026-12-16 | 押した行の光が残る形を直した | 確認あり |
+| v158.10 | 実行549 | 2026-12-16 | 項目を少しスワイプすると光が残る形を直した | 確認あり |
+| v158.11 | 実行550 | 2026-12-16 | 左のメニューの崩れを直した | 確認あり |
+| v159 | 実行551 | 2026-12-16 | 全てのボタンの光る動作を再構成した | 確認あり |
+| v159.1 | 実行552 | 2026-12-16 | 光が残る形を直した | 確認あり |
+| v159.2 | 実行553 | 2026-12-16 | 光る速度を少し遅くした | 確認あり |
+| v159.3 | 実行554 | 2026-12-16 | リモート接続一覧を開く時のアニメーションを、フォルダを開く時と同じ形にした | 確認あり |
+| v159.4 | 実行555 | 2026-12-16 | 左のメニューのタブボタン（場所・お気に入り・履歴）の光る動作を付けた | 確認あり |
+| v159.5 | 実行556 | 2026-12-16 | パスのアイコンにも光を付けた | 確認あり |
+| v159.6 | 実行557 | 2026-12-16 | 光る動作が二つ重なっている形を直した | 確認あり |
+| v160 | 実行558 | 2026-12-16 | 全部の光を一つの作り方にそろえた | 確認あり |
+| v160.1 | 実行559 | 2026-12-16 | 光る動作がない所を全て確認して直し、光の付け方を一つの部品（ensureGlow）に集めた | 確認あり |
+| v160.2 | 実行560 | 2026-12-16 | 光る動作が弾むように明滅する形を直した | 確認あり |
+| v161 | 実行561 | 2026-12-16 | 全てのボタンの光の処理を確認して根本的に直した | 確認あり |
+| v161.1 | 実行562 | 2026-12-16 | 選択時の下のバーと画像表示の下のバーに光る動作を付けた | 確認あり |
+| v161.2 | 実行563 | 2026-12-16 | 下のバーと画像表示の下のバーの光を直した | 確認あり |
+| v161.3 | 実行564 | 2026-12-16 | 検索画面の右上の絞り込みボタンの光を直した | 確認あり |
+| v161.4 | 実行565 | 2026-12-16 | 右上のボタン、下のバー、パスのバーの光を直した | 確認あり |
+| v161.5 | 実行566 | 2026-12-16 | 画像表示の下のバー、フォルダ選択時の下のバー、左メニューのタブの光を直した | 確認あり |
+| v161.6 | 実行567 | 2026-12-16 | 左メニューの全体が光る形と、下のバーのボタンに光が出ない形を直した | 確認あり |
+| v161.7 | 実行568 | 2026-12-16 | 画像の一覧で選択した時の下のバーの光と、開く途中で画面が半透明に重なって見える形を直した | 確認あり |
+| v161.8 | 実行569 | 2026-12-16 | 押した時の光を全部のボタンと項目で確実に出る形にした | 未確認 |
 
 ### 新規 APK の無い実行
 
@@ -7780,5 +7810,395 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 新規追加ファイル: 新規ドローアブル21件（ic_ab_back_v2、ic_ab_menu_v2、ic_ab_overflow_v2、ic_ab_search_v2、ic_ab_sort_v2、ic_sel_all_v2、ic_sel_check_v2、ic_sel_close_v2、ic_sel_copy_v2、ic_sel_delete_v2、ic_sel_more_v2、ic_sel_move_v2、ic_sel_none_v2、ic_sel_range_v2、ic_sel_rename_v2、ic_view_info_v2、ic_view_open_v2、ic_view_play_v2、ic_view_register_v2、ic_view_rotate_v2、ic_view_share_v2）
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.apk / サイズ 333,848 bytes / SHA-256 e56f826c611991893ff5cfce2943bf7c8243f98e465959101618b0d5acf89183
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.11 の上に上書きインストールできる
-- 実機確認: 未確認。
+- 実機確認: 確認あり。
 - GitHubコミット: 912f5abbc246391316a3c7ebde37bca6e7bcb33e
+
+### v158.1（実行540、2026-12-16）
+
+- 変更内容: リモート接続一覧の右上の編集ボタンを表示しない形にし、編集状態が残っていても解除して通常のタップで接続を開く形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.1。POLISH_VERSION は恒常ルールに従い「v158.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: リモート接続一覧の右上の編集ボタンを表示しない形にし、編集状態が残っていても解除して通常のタップで接続を開く形にした。長押しの項目メニューによる編集と削除は守った。暗い表示の判定をカラーモードだけで決める形にそろえ、音楽モードでもライトモードなら白い表示になる形にした。音楽モードの機能判定（表示対象、検索、グループなど）は変えていない。スクロールするダイアログの高さ計算を現行モードでも行う形にし、設定画面の「閉じる」が下へめり込まず全部見える形にした。上のボタンの負の余白をなくし、最小の幅48dpと高さ56dpをそろえて、ホーム、フォルダ、カテゴリの全部で見た目と押せる所が一致する形にし、少しのスワイプで反応しない判定を上のバーにも付けた。押した時の光は現行モードでも消さない形にし（現行モードは角なし、Materialモードは従来の丸み）、上のボタンとダイアログの項目にも付け、色の切り替え時に光の色も更新する形にした。下のバーの波紋の色は明るい表示でも見える形にした。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、isDarkUi と暗色判定11箇所、remoteConnShow の編集状態解除と編集ボタンの非表示、buildActionBarCustomView の負の余白の除去、abIconBtn の最小寸法と光、materialRipple の現行モード対応、materialRefineTree の光の更新、materialRefine への上のバーの追加、materialDialog への項目の光の追加、materialDialogFit の現行モード対応、flatBarBtn と selIconBtn の波紋の色、installTapGuards への上のバーの追加）の1件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v158.1 と v158 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.1」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.1.apk / サイズ 333,848 bytes / SHA-256 743f8dc2b10b2e235089f4f54e08b0b8078819dca707253d75c616f3fe0f9055
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: 25d09fe3166a48e6581b1687a1b00344479f26c9
+
+### v158.2（実行541、2026-12-16）
+
+- 変更内容: 起動しない原因を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.2。POLISH_VERSION は恒常ルールに従い「v158.2」に更新した。versionCode は 7 のまま。
+  - 変更内容: 起動しない原因を直した。v158.1 で上のボタンに押した時の光を付けるため abIconBtn へ足した materialRipple の呼び出しで、対象の View のレジスタが欠けており、引数の数が署名（View、int）と合っていなかった。クラス検証で落ちる形のため、対象のボタンのレジスタを足して署名と一致させた。v158.1 の全部（リモート接続一覧の編集ボタンの非表示、音楽モードでもライトモードで白い表示、設定画面の「閉じる」が全部見える形、上のボタンの見た目と押せる所の一致と少しのスワイプで反応しない判定、全部のボタンの押した時の光）はそのまま残した。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、abIconBtn の materialRipple 呼び出しへ対象 View のレジスタ追加）の1件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。全182ファイルの全 invoke について引数の数と署名を照合し、不一致はこの1件だけだったことを確認した。再展開した v158.2 と v158.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件（2行）のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.2」と修正後の呼び出しを確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.2.apk / サイズ 333,848 bytes / SHA-256 7eb3da3a43e8a1c5905a188460a60b526a2a48acf232d14f2a02d46b691358de
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: f02ef388781281382e25e5e61f26f214bbbd80ca
+
+### v158.3（実行542、2026-12-16）
+
+- 変更内容: 上のボタンの位置を前の場所へ戻し、判定だけ見た目にそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.3。POLISH_VERSION は恒常ルールに従い「v158.3」に更新した。versionCode は 7 のまま。
+  - 変更内容: 上のボタンの位置を前の場所へ戻し、判定だけ見た目にそろえた。v158.1 で abIconBtn へ足した最小の幅48dpと高さ56dpを外し、前の大きさに戻した。左端のメニューボタンは左の余白を0、右端のその他ボタンは右の余白を0にして、負の余白を使わずにアイコンを前の場所へ戻し、押せる所がボタンの見た目の範囲と一致する形にした。上のバーの右端は6dp広げ、その他ボタンのアイコンが前の場所に収まり、検索と並び替えの位置も前のままになる形にした。選択時の右端の範囲選択ボタンは右の余白を18dpにして前の場所を守った。ボタンの光の速度を遅くし、付く時160ms、消える時300msの淡い切り替わりにした。対象は materialRipple を使う全部のボタン（上のバー、下のバー、ダイアログ、項目など）、画像表示のボタンと情報の「閉じる」、項目の一覧の光の15件で、全部同じ速度にそろえた。波紋の形の下のバーのボタンは従来の動きのまま。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、abIconBtn の最小寸法の除去、buildActionBarCustomView のメニュー・その他・範囲選択ボタンの余白と上のバーの右端の広げ、materialRipple と materialListSelector と画像表示のボタン12件と情報の「閉じる」の光の切り替わり時間）の1件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v158.3 と v158.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.3」と光の切り替わり時間15件を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.3.apk / サイズ 333,848 bytes / SHA-256 080bc09e715cee889d044d2ac6fb828f802b1548014ed92704fe876106f522bd
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 1859e29b53fe61242d6cca4701ba6753737a6635
+
+### v158.4（実行543、2026-12-16）
+
+- 変更内容: ボタンの位置は変えず、光の位置と判定をそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.4。POLISH_VERSION は恒常ルールに従い「v158.4」に更新した。versionCode は 7 のまま。
+  - 変更内容: ボタンの位置は変えず、光の位置と判定をそろえた。アイコンだけのボタン（上のバー、検索の戻る・絞り込みなど）では、押した時の光を余白の内側へ収める形にし、アイコンと光の中心がずれない形にした。余白を決めた後（上のバーのメニュー・その他・範囲選択、検索の戻る・絞り込み）に光を付け直す形にした。下のバーの波紋（flatBarBtn、selIconBtn）はマスクを付けて枠の中に収まる形にした。検索の戻る・絞り込みと貼り付けバーのボタンに、少しのスワイプで反応しない判定を付けた。光の速度は付く時160ms、消える時300msで、上のバー、下のバー、ダイアログ、項目、画像表示、項目の一覧の全部でそろえた形を守った。検索の絞り込みを含むダイアログは、背景を不透明な色にそろえ、ウィンドウと中身の透明度を1に固定して、後ろが透けて重なって見えない形にした。プレイヤーの色をカラーモードに同期した。DAP画面とミニプレイヤーの背景、ボタンの背景、文字、区切り線、シークバーの下地の色を、ライト時は白い表示（背景は明るい灰色、ボタンは白に近い色、文字は濃い灰色）にし、ダーク時は従来の黒い表示に戻る形にした。金の強調色と再生ボタンの形は守った。開く時、デザイン切り替え時、起動時の形の適用時に色をそろえる。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、materialRipple のアイコンだけのボタンでの光の内側収めと .locals の追加、buildActionBarCustomView と ensureSearchUi での余白確定後の光の付け直し、flatBarBtn と selIconBtn の波紋マスク、installTapGuards への検索行と貼り付けバーの追加、applyDialogShape の透明度固定、新規メソッド applyPlayerTheme・playerThemeColor・playerThemeTree の3件と openDap・applyDesignLive・applyMaterialOverrides からの呼び出し）の1件。新規クラス、新規の欄はない。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは InsetDrawable の生成（invoke-direct/range）、TextView.getText・getCompoundDrawables、View.getPaddingLeft・Top・Right・Bottom、GradientDrawable.setColor・getColor、ColorDrawable.getColor、SeekBar.setProgressBackgroundTintList、Window.getAttributes・setAttributes、View.setAlpha（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。再展開した v158.4 と v158.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.4」と applyPlayerTheme と InsetDrawable を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.4.apk / サイズ 333,848 bytes / SHA-256 0d6dd77a355902ca05bbeb4793ffede7ae655ff1a4f4dc5918ff9246347b1a9e
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.3 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: 305944446b1a357c2ff9158119cf1e1381653988
+
+### v158.5（実行544、2026-12-16）
+
+- 変更内容: 起動しない原因を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.5。POLISH_VERSION は恒常ルールに従い「v158.5」に更新した。versionCode は 7 のまま。
+  - 変更内容: 起動しない原因を直した。materialRipple のアイコンだけのボタンでの光の内側収めで、InsetDrawable の未初期化オブジェクトを保持したまま余白取得（getPaddingLeft・Top・Right・Bottom）の呼び出しを挟んでいたため、例外ハンドラへの合流で未初期化オブジェクトと初期化済みの参照・整数が混ざる形になっていた。余白は生成前に専用レジスタへ取り、生成直後に初期化する形にした。あわせて合流点（:mf543_glow_set）で参照と整数が混ざっていたレジスタの使い回しを専用レジスタ（v6〜v12、.locals 7→13）に替えた。v158.4で入れた全部（光の位置と判定、ボタン全部の光と速度、下のバーの波紋マスク、検索の絞り込みを含むダイアログの不透明化、プレイヤーの色のカラーモード同期）は残し、ボタンの位置は変えていない。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、materialRipple の .locals とアイコンだけのボタンでの光の内側収めのレジスタ割り当て）の1件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。再展開した v158.5 と v158.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.5」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.5.apk / サイズ 333,848 bytes / SHA-256 3b336be7b71ce20545edd3e7f8d9a77bfed300bdc1edbaf6c857d0da0bcfa8b6
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.4 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: d9232264771c7495f36e9ebd9a59f537e419e59c
+
+### v158.6（実行545、2026-12-16）
+
+- 変更内容: 起動しない原因を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.6。POLISH_VERSION は恒常ルールに従い「v158.6」に更新した。versionCode は 7 のまま。
+  - 変更内容: 起動しない原因を直した。v158.3とv158.5の差分20箇所を全部点検し、新規・変更メソッドのレジスタ割り当てを型ごとに専用化した。materialRipple は状態配列・文字・複合ドローアブル・内側収めのドローアブルを参照専用レジスタへ分け、整数と参照が合流点と例外ハンドラで混ざらない形にした。playerThemeTree は instance-of の結果、色と件数、子ビューの走査、背景と色一覧をそれぞれ専用レジスタに分け、整数と参照の合流をなくした。applyDialogShape はウィンドウ、色、半径と透明度、装飾ビュー、背景、属性を専用レジスタに分けた。flatBarBtn と selIconBtn はマスクを先に作り、RippleDrawable は生成直後に初期化する形にして、未初期化オブジェクトを分岐や呼び出しを挟んで保持する形をなくした。applyPlayerTheme と上記の例外の受け止めは Throwable までに広げた。v158.4とv158.5で入れた全部（光の位置と判定、ボタン全部の光と速度、下のバーの波紋マスク、検索の絞り込みを含むダイアログの不透明化、プレイヤーの色のカラーモード同期）は残し、ボタンの位置は変えていない。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、materialRipple、applyDialogShape、applyPlayerTheme、playerThemeTree、flatBarBtn、selIconBtn のレジスタ割り当てと初期化順序）の1件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。再展開した v158.6 と v158.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.6」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.6.apk / サイズ 333,848 bytes / SHA-256 ef546ecbd6ea3d8fcf42ca273505ee8c4637e507832174fa981369e363e5df1d
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.5 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: 83928683d68f005aaab51214a22333203fcbde05
+
+### v158.7（実行546、2026-12-16）
+
+- 変更内容: 起動しない原因を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.7。POLISH_VERSION は恒常ルールに従い「v158.7」に更新した。versionCode は 7 のまま。
+  - 変更内容: 起動しない原因を直した。v158.3とv158.6の差分（MainActivity.smali の22箇所）を全部点検した結果、v158.4で足した applyPlayerTheme で、例外が起きなかった通常経路がそのまま例外ハンドラの move-exception へ落ち込む形になっていた。move-exception は例外ハンドラの先頭でのみ有効で、通常経路から到達できる形はクラス検証に失敗するため、アプリが起動しない。全182ファイルで、通常経路から move-exception へ落ち込む形はこの1件だけだった。通常経路はハンドラへ落ち込まずに戻る形（try範囲の終わりの前に return-void）に直した。v158.4からv158.6で入れた全部（光の位置と判定、ボタン全部の光と速度、下のバーの波紋マスク、検索の絞り込みを含むダイアログの不透明化、プレイヤーの色のカラーモード同期）は残し、ボタンの位置は変えていない。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、applyPlayerTheme の通常経路の return-void 1行）の1件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。再展開した v158.7 と v158.6 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.7」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.7.apk / サイズ 333,848 bytes / SHA-256 9e00536cae2290aaad6ff34c21daec708d4f17a088b8d55d45bed47d47e59bc7
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.6 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: a1038727037df77f6836453255b742ded9cb6208
+
+### v158.8（実行547、2026-12-16）
+
+- 変更内容: ボタンを押しても開かない時がある形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.8。POLISH_VERSION は恒常ルールに従い「v158.8」に更新した。versionCode は 7 のまま。
+  - 変更内容: ボタンを押しても開かない時がある形を直した。ボタン系の少しのスワイプ判定（DrawerListener の code -3 と入力枠の code -4）は移動の許容がタッチスロップの4分の1（約2dp）しかなく、通常のタップの指のわずかな動きでも移動扱いになって離した時のクリックが取り消されていた。許容をタッチスロップの2分の1（約4dp、一覧側と同じ幅）に広げ、通常のタップは開き、約4dpを超える少しのスワイプでは反応しない形にした。ボタンの位置は選択時の右上の範囲選択ボタンだけ右の余白を0にして端へ寄せ、他のボタンの位置は変えていない。ホワイトモードのプレイヤーは、ジャケット上下に黒帯がある画像の時だけ少し拡大して帯を消し、ボタンの枠を薄い灰色にそろえ、金色の文字を白地で読める濃さにした。暗い表示は従来の形へ戻る。グリッドモードのスクロール判定は、スクロール中と慣性スクロールを止めるタップで項目を開かず、長押しも開く判定にしない形にした。フォルダを開いて戻った時は、場所ごとに覚えた一覧とグリッドの先頭位置とずれへ戻る形にした。左のメニューは閉じる時と開く時にタブを「場所」へ戻し、場所・お気に入り・履歴の行とタブに押した時の光を付け、現在地の項目の色付けをやめて押していない項目に光が出ない形にした。行の判定と光は行の幅いっぱいにした。パスのボタンは押した区間だけに光を付け、離した時と少しのスワイプで消す形にした。設定とDAP機能と拡張機能の行全部に押した時の光と少しのスワイプ判定を付けた。光の位置と速度、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali` の2件。新規クラスは作っていない。新規メソッドは onScroll と onScrollStateChanged の2件（AbsListView.OnScrollListener）、新規の欄は gridScrolling、scrollPosMap、bcGlowSpan の3件。差し込み先は POLISH_VERSION、DrawerListener の移動許容、buildActionBarCustomView の範囲選択ボタンの右余白、playerThemeColor、playerThemeTree、applyPlayerTheme、updateDapInfo、installTapGuards、onTouch、resetScrollIfLocChanged、グリッドの長押し、openDrawer、closeDrawer、drawerRow、drawerTabLabel、addDrawerHistory、settingsRow、extRow。専用レジスタで完結し、float型と参照型の使い回しはなく、合流点の型はそろえ、未初期化オブジェクトはない。再展開した v158.8 と v158.7 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.8」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.8.apk / サイズ 333,848 bytes / SHA-256 d90eec867a60b3608c95bdc154da044fecb2af899c08a044d999d71b072b25e0
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.7 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 45bc49ead281ab1c285ccae4a66aa4057968aad0
+
+### v158.9（実行548、2026-12-16）
+
+- 変更内容: 押した行の光が残る形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.9。POLISH_VERSION は恒常ルールに従い「v158.9」に更新した。versionCode は 7 のまま。
+  - 変更内容: 押した行の光が残る形を直した。設定の行を続けて押すと、押した行の光が離した後も残り、複数の行が光ったままになっていた。押した時の光（materialRipple の前景、画像表示のボタンと情報の「閉じる」の前景、一覧のセレクタの合計15件）は StateListDrawable の淡い切り替わりで、付く時160ms、消える時300msだった。付く時の160msは守り、消える時を0にして、離した瞬間に光が消えて残らない形にした。あわせて、少しのスワイプ判定（DrawerListener）で押した状態を解除する6箇所では、前景の光を現在の状態へ即座にそろえて再描画する clearGlow を呼び、切り替わりの途中でも光が残らない形にした。ボタンの位置、光の位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、materialRipple と materialListSelector と画像表示のボタン12件と情報の「閉じる」の消える時の切り替わり時間300ms→0の15件）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（新規メソッド clearGlow 1件と、押した状態を解除する6箇所からの呼び出し）の2件。新規クラス、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.getForeground、Drawable.jumpToCurrentState、View.invalidate（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。再展開した v158.9 と v158.8 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.9」と clearGlow を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.9.apk / サイズ 333,848 bytes / SHA-256 4efef0d1a98a275e60fcbed2d0542030bc3b29c42b4d9cf68933d0b13d7732bb
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.8 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 6f81291e17f91c1e5fa7f55df63766233a98d093
+
+### v158.10（実行549、2026-12-16）
+
+- 変更内容: 項目を少しスワイプすると光が残る形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.10。POLISH_VERSION は恒常ルールに従い「v158.10」に更新した。versionCode は 7 のまま。
+  - 変更内容: 項目を少しスワイプすると光が残る形を直した。少しのスワイプ判定（DrawerListener）で、移動が判定の半分を超えた時点で前景の光だけを即座に消す形にした。親が横取りして取消しが来た場合は、移動の有無によらず押した状態と光を消す形にした。離した時は光を即座に消してから通常のクリックへ渡す形にし、押した時の光が残らない形を守った。光を消す時は前景の状態を空へ戻して切り替わりを終わらせ、再描画する形にした。押した直後に残っていた光も、押し始めに消す形にした。光のアニメーション速度は、付く時の淡い切り替わりを160msから320msへ遅くし、消える時は0のままにして、離したら残らない形を守った。対象は materialRipple と materialListSelector と画像表示のボタン12件と情報の「閉じる」の15件で、全部同じ速度にそろえた。ボタンの位置、光の位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、上記15件の付く時の切り替わり時間160ms→320ms）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（clearGlow の前景の状態を空へ戻す処理と .locals、押し始め・少しの移動・取消し・離した時の光の消去）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは Drawable.setState（invoke-virtual）で、型と引数、invoke の種類を確認済み。再展開した v158.10 と v158.9 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.10」と付く時の切り替わり時間320msを確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.10.apk / サイズ 333,848 bytes / SHA-256 abe1e1d42cbcf4c9be25d5fdc40af2b5bc29eff85d09c51433c985234ef24e23
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.9 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 8d3c3b13bb31da2e86c872818c52d543d95df148
+
+### v158.11（実行550、2026-12-16）
+
+- 変更内容: 左のメニューの崩れを直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v158.11。POLISH_VERSION は恒常ルールに従い「v158.11」に更新した。versionCode は 7 のまま。
+  - 変更内容: 左のメニューの崩れを直した。履歴タブのごみ箱行は drawerRow の幅いっぱいの指定のまま横並びの見出し行へ入っていたため、題名「MelodyFiles」の幅が0になって文字が縦に折り返し、見出し行が巨大化して題名が見えず、ごみ箱が左へ寄り、タブと履歴の項目が画面の下半分へずれていた。ごみ箱行だけ幅と高さを中身に合わせる指定へ替え、題名は一行表示にして、見出し・タブ・項目が上から全部見える形にした。開く時と閉じる時にタブを「場所」へ戻す形は守った。ボタンのアニメーションがなくなっている所を直した。少しのスワイプ判定（DrawerListener）で、押し始めと少しの移動（判定の半分超え）と離した時に前景の光の状態を強制的に空へ戻していたため、押した状態のまま光だけが消え、指のわずかな動きで光のアニメーションがなくなる時があった。その3箇所の強制消去をやめ、押している間は光が出て、離したら消える形にした。移動が判定を超えた時と取消しの時の押した状態と光の消去は守り、少しのスワイプで反応しない形と離したら残らない形を守った。あわせて、少しのスワイプ判定の対象（guardWalk）で光が付いていないボタンには、ほかのボタンと同じ光を付ける形にした。既に光が付いている所は上書きしない。ボタンの位置、光の位置と速度、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、refreshDrawer の題名の一行表示とごみ箱行の幅・高さの指定、guardWalk の光が無いボタンへの光の追加）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（押し始め・少しの移動・離した時の光の強制消去3箇所の除去）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは TextView.setSingleLine、TextView.setLayoutParams、LinearLayout.LayoutParams の生成（生成直後に初期化）、View.getForeground（いずれも invoke-virtual / invoke-direct）で、型と引数、invoke の種類を確認済み。再展開した v158.11 と v158.10 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158.11」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.11.apk / サイズ 333,848 bytes / SHA-256 e36932d1d42e75f62d0c043b71d50c8f8503b3aaf0eead8706db417f937c7915
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.10 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: d3ab37189bb090b9c5aad462ba4e64af6717fec2
+
+### v159（実行551、2026-12-16）
+
+- 変更内容: 全てのボタンの光る動作を再構成した
+- 差分・変更点:
+  - 版数: 光る動作の再構成のため整数で v159。POLISH_VERSION は恒常ルールに従い「v159」に更新した。versionCode は 7 のまま。
+  - 変更内容: 全てのボタンの光る動作を再構成した。従来は状態一覧（StateListDrawable）の前景に付く時の淡い切り替わり320ms・消える時0msと、手作業で前景の状態を空へ戻す消去が組み合わさっており、光が残る、消える動きがない、付いていない所がある、といった形が面ごとに分かれていた。光の仕組みを端末標準の波紋（RippleDrawable）へ統一し、押している間は光が出て、離した時・少しのスワイプで判定を超えた時・取消しの時は押した状態の解除だけで自然に消える形にした。共通の光付け（materialRipple）は波紋の前景にし、枠の形（角の丸み、丸い背景の時は丸い形、アイコンだけのボタンは余白の内側）に合わせて光が枠の中に収まる形にした。一覧のセレクタと、画像表示のボタン12件と情報の「閉じる」も波紋にした（画像表示は従来の白い光の色を守った）。少しのスワイプ判定の対象（guardWalk）では、背景か前景に既に波紋がある所へは重ねず、それ以外の押せる所へは光を付ける形にした。ポップアップメニュー（右上のメニューと「その他」）の行にも判定と光を付け、現行モードでも光る形にした。ボタン生成の所（btn、btnBlue、btnLight、transportBtn）にも光を付けた。下のバーの波紋とダイアログ一覧の波紋は従来の形を守った。手作業の光の消去（clearGlow の呼び出し7箇所）はやめた。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、materialRipple の波紋化、materialListSelector のセレクタの波紋化、buildImagePanel のボタン12件と情報の「閉じる」の前景の波紋化、guardWalk の重ね付け防止と光の追加、ポップアップメニュー2箇所への guardWalk 追加、btn・btnBlue・btnLight・transportBtn への光の追加）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（clearGlow 呼び出し7箇所の除去）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは RippleDrawable の生成（生成直後に初期化）、ColorStateList.valueOf、GradientDrawable.getShape、GradientDrawable.setShape、View.getBackground、View.getForeground（いずれも invoke-direct / invoke-static / invoke-virtual）で、型と引数、invoke の種類を確認済み。状態一覧（StateListDrawable）の光は全182ファイルで0件になった。再展開した v159 と v158.11 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v159.apk / サイズ 333,848 bytes / SHA-256 e4e48985ab9b964eea03acbdf10b443daf52864fd2f0d40939a23c412d2e5738
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v158.11 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 5dc4f17c7afe54e6a159edac7b09f0db91a912fc
+
+### v159.1（実行552、2026-12-16）
+
+- 変更内容: 光が残る形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v159.1。POLISH_VERSION は恒常ルールに従い「v159.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: 光が残る形を直した。少しのスワイプ判定（DrawerListener）は、移動が判定を超えた時・取消しの時・移動したまま離した時に押した状態を解除してタッチを受け取り切っていたが、その経路では View 側のタップ判定の遅延処理（押した状態を後から付ける予約）が取り消されず、解除の後で予約が実行されて押した状態と光が付き直し、残っていた。設定の項目を少しスワイプするたびに開始した行へ光が残り、複数の行が光ったままになる形だった。移動が判定を超えた時、取消しの時、移動したまま離した時、2本目の指が触れた時・離れた時の各経路で、押した状態の解除と一緒に View.cancelPendingInputEvents でその予約も取り消す形にした。入力枠（code -4）も同じ形にそろえ、取消しと2本目の指の後は離しても入力へ進まない形にした。パスの光は、2本目の指が触れた時・離れた時にも消える形にした。押した時に光が出て、離したら自然に消える形、少しのスワイプで反応しない形、ボタンの位置、光の位置と速度、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、パスの光を2本目の指でも消す条件の追加）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（移動・取消し・移動したままの離し・2本目の指の7経路への cancelPendingInputEvents の追加と、2本目の指の分岐）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.cancelPendingInputEvents（invoke-virtual）で、型と引数、invoke の種類を確認済み。再展開した v159.1 と v159 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v159.1」と cancelPendingInputEvents 7件を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v159.1.apk / サイズ 333,848 bytes / SHA-256 a81544e017730f7867047902d24669187e94025560f5dab3a9fc1070ea536bab
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v159 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 070b1e81f5d4510240229471697f9b7cbe67f5de
+
+### v159.2（実行553、2026-12-16）
+
+- 変更内容: 光る速度を少し遅くした
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v159.2。POLISH_VERSION は恒常ルールに従い「v159.2」に更新した。versionCode は 7 のまま。
+  - 変更内容: 光る速度を少し遅くした。波紋（RippleDrawable）の色の濃さを半分にし、同じ濃さの光が480msかけて淡く重なる形にして、全部のボタンと項目で光が少しゆっくり付く形にした。重なる光は枠の形（角の丸み、丸い形）に合わせ、消える時は0msで離したら残らない形を守った。一覧のセレクタは選択位置に残るため、淡く重なる光は付けず波紋だけにした。フォルダを開いた時に移動先の項目も光る形を直した。場所が変わった時に、一覧とグリッドと表示中の行の押した状態、保留中の入力、セレクタと行の前景の光の状態を消し、移動先の項目が光らない形にした。一度ホームに戻ったらスクロールの位置がリセットされる形にした。ホームへ戻る時に場所ごとのスクロール位置の記録を消し、次に開く場所は先頭からになる。フォルダを開いて戻った時に位置が残る形は守った。ボタンの位置、光の位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、新規メソッド slowGlow・hasGlow・clearListGlow の3件、波紋の生成16件への slowGlow の適用、guardWalk の光の有無の判定、resetScrollIfLocChanged での clearListGlow の呼び出し、showHome でのスクロール位置の記録の消去）の1件。新規クラス、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは RippleDrawable.getColor・setColor、ColorStateList.getDefaultColor・valueOf、GradientDrawable.getShape・setShape・getCornerRadii・setCornerRadii・getCornerRadius・setCornerRadius・setColor、LayerDrawable.getDrawable・getNumberOfLayers と生成、StateListDrawable.addState・setEnterFadeDuration・setExitFadeDuration と生成、Drawable.setState・jumpToCurrentState、View.setPressed・cancelPendingInputEvents・getForeground、AbsListView.getSelector、HashMap.clear（いずれも invoke-virtual / invoke-direct / invoke-static）で、型と引数、invoke の種類を確認済み。再展開した v159.2 と v159.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v159.2」と slowGlow と clearListGlow を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v159.2.apk / サイズ 333,848 bytes / SHA-256 10174a80aff468fdd042eda4f780bab55b4f986511db9a34603e9041b15c52d5
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v159.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: bd011765c27c14df2d2eb5708a10d6525bf62c70
+
+### v159.3（実行554、2026-12-16）
+
+- 変更内容: リモート接続一覧を開く時のアニメーションを、フォルダを開く時と同じ形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v159.3。POLISH_VERSION は恒常ルールに従い「v159.3」に更新した。versionCode は 7 のまま。
+  - 変更内容: リモート接続一覧を開く時のアニメーションを、フォルダを開く時と同じ形にした。従来は一覧画面全体（背景ごと）を淡く出していたため、下のホームが透けて見えていた。背景は不透明のまま即座に出し、中の一覧だけを定位置で淡く出す形にした。閉じてホームへ戻る形は、フォルダから戻る形と同じ淡い切り替わりを守った。設定に「アニメーション速度」の行を足し、速い（100ms）・標準（200ms）・遅い（400ms）を切り替えられる形にした。初期値は標準で従来の速度と同じにし、選択は保存して再起動後も残る。フォルダを開く動き、リモートの一覧を開く動き、ホームへ戻る動きに同じ速度を適用した。確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、新規の欄 animSpeed、新規メソッド navAnimDuration、animateNavView とホームへ戻る動きの所要時間の取得、リモート接続一覧で中の一覧だけを動かす形、設定の行と切り替えと保存、起動時の読み込み）の1件。新規クラスはない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは LinearLayout.getChildAt、SharedPreferences.getInt、SharedPreferences$Editor.putInt（いずれも invoke-virtual / invoke-interface）で、型と引数、invoke の種類を確認済み。再展開した v159.3 と v159.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v159.3」と anim_speed と navAnimDuration を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v159.3.apk / サイズ 333,848 bytes / SHA-256 8c30f8a5db306219c0e82047c2b52f9d27c2fd261956d475ec77c950086f51fc
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v159.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: da89d02fb6f98700eeb537fa325454c6e94a66a2
+
+### v159.4（実行555、2026-12-16）
+
+- 変更内容: 左のメニューのタブボタン（場所・お気に入り・履歴）の光る動作を付けた
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v159.4。POLISH_VERSION は恒常ルールに従い「v159.4」に更新した。versionCode は 7 のまま。
+  - 変更内容: 左のメニューのタブボタン（場所・お気に入り・履歴）の光る動作を付けた。タブの光は前景から背景の波紋へ移し、押し始めに押した状態と光の中心を即座に付ける形にした。離した時・少しのスワイプで判定を超えた時・取消しの時は押した状態の解除で消える。パスを押した時の光を付けた。押した区間の背景の色を濃くし（暗い表示は白の35%、明るい表示は黒の35%）、付けた時と消した時に再描画し、区間の端の位置でも拾える形にした。押した所だけ光り、離したら消える。表示オプションのビュー（リスト・グリッド）とグループ表示（なし・アルバム・アーティスト・フォルダ）と非表示ファイルの行は、印と文字を押せない部品にして行全体で受ける形にし、行に少しのスワイプで反応しない判定と光を付けた。印だけでなく項目の文字と行のどこを押しても選べる。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、drawerTabLabel の光を背景へ移す処理、sheetRow の印と文字の押せない指定と行への guardWalk、パスの光の区間の拾い方と色と再描画）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（タブの押し始めに押した状態と光の中心を付ける処理）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.getForeground・setBackground・setForeground・setClickable・invalidate・setPressed・drawableHotspotChanged、CharSequence.length（いずれも invoke-virtual / invoke-interface）で、型と引数、invoke の種類を確認済み。再展開した v159.4 と v159.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v159.4」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v159.4.apk / サイズ 337,944 bytes / SHA-256 cf287375c5dd2f60a8fe6681d8a5927ecc945188f7a9d2fee6e3c6d95784865c
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v159.3 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 05d6cd0b35fe27bfe13ba8839d6bbe276709eceb
+
+### v159.5（実行556、2026-12-16）
+
+- 変更内容: パスのアイコンにも光を付けた
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v159.5。POLISH_VERSION は恒常ルールに従い「v159.5」に更新した。versionCode は 7 のまま。
+  - 変更内容: パスのアイコンにも光を付けた。区間の拾い方を文字の位置から区間の横位置の範囲へ変え、アイコンだけの区間でも右半分を含めて押した区間だけ光り、離したら消える。光がズレている所を直した。既にある光（余白付き・重ね描き）を別の光で上書きしない形にし、波紋の形を背景の枠の角の丸みに合わせ、全部のボタンと項目で光が枠の中に収まる形にした。押しても光らない物に光を付けた。押せる物全般（入力欄・一覧・シークバーを除く）と、ダイアログの一覧、検索履歴の行と削除印に光を付け、押した時に光が出て離したら消える形にした。名前の並び順で「かな」が先に来る形にした。かなで始まる名前を先にし、その中と他は日本語の読み順で並べる。履歴を削除するアイコンの光の範囲を小さくし、最後の余白とアイコンに合わせて光を付け直してアイコンの大きさに合わせた。左のメニューのタブボタン（場所・お気に入り・履歴）は、押した状態の色と波紋の両方で光る形にし、全部で押した時に光が出て離したら消える。左のメニューから内部ストレージ、次にメニューからDownloadフォルダを開いた時は内部ストレージ経由の表示を残さず、パスはホームとDownloadだけの並びになる。内部ストレージの中からDownloadを開いた時だけ両方残る形は守った。お気に入りと履歴から開いた時も同じ形にした。空のフォルダを開く時もアニメーションが出る形にした。中身が無い時は一覧の代わりに表示全体を同じ速度で淡く出し、中身のあるフォルダと同じ動きにした。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、onTouch の区間の横位置での拾い方、hasGlow の余白付き・重ね描きの判定、materialRipple の角の丸みの複写、guardWalk の対象拡大、drawerTabLabel の押した状態の色と波紋、履歴削除アイコンの光の付け直し、materialDialog の一覧への光、検索履歴の行と削除印への光、新規の欄 nameCollator と新規メソッド nameCompare・isKanaChar・bcClearFromInternal・navContentEmpty、並び替えの名前比較、メニュー経由の表示の消去、空フォルダのアニメーション）の1件。新規クラスはない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは InsetDrawable.getDrawable、LayerDrawable.getDrawable、GradientDrawable.getCornerRadii・getCornerRadius、Collator.getInstance・compare、StateListDrawable.addState・setEnterFadeDuration・setExitFadeDuration、AlertDialog.getListView、Layout.getPrimaryHorizontal、Spanned.getSpans、ListView.getAdapter、GridView.getAdapter、ListAdapter.getCount（いずれも invoke-virtual / invoke-interface / invoke-static）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v159.5 と v159.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v159.5」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v159.5.apk / サイズ 337,944 bytes / SHA-256 5e3a447a014ff46b5552db3784a5567ad2327d5bcd3197e9bd4f36a0f74ac4c6
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v159.4 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 70042e9e1b5f48eb63f779e055785446aa256a40
+
+### v159.6（実行557、2026-12-16）
+
+- 変更内容: 光る動作が二つ重なっている形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v159.6。POLISH_VERSION は恒常ルールに従い「v159.6」に更新した。versionCode は 7 のまま。
+  - 変更内容: 光る動作が二つ重なっている形を直した。共通の光（slowGlow）は、丸く広がる波紋と四角い淡い光を重ねていたため、押したボタンに丸い光と四角い光が同時に出ていた。波紋の色を透明にし、枠の形に合わせた淡い光だけが480msかけて付いて、離したら消える形にした。濃さは従来の合計と同じに保った。左のメニューのタブ（場所・お気に入り・履歴）は、前景の波紋と背景の押した状態の色が重なっていたため、背景の光だけにし、濃さと速度（480ms）を他のボタンとそろえた。状態一覧の背景を光として判定する形にし、後から別の光を重ねないようにした。パスのバーのアイコンと文字の光は、押した区間だけ背景色が付く形を濃くし、はっきり出て離したら消える形にした。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、drawerTabLabel の前景の光の除去と背景の光の濃さ・速度、hasGlow の状態一覧の判定、slowGlow の波紋の透明化と淡い光の濃さ、パスの光の濃さ）の1件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しはない。例外ハンドラへの通常経路の合流はない。再展開した v159.6 と v159.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v159.6」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v159.6.apk / サイズ 337,944 bytes / SHA-256 e475889de21dafdaaecdccb27466ed8977c4685afe270dc9f2ac7b6360db1717
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v159.5 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: dcfca2f9ed2c47d486b267e49e1f4cd6a4c6ebe9
+
+### v160（実行558、2026-12-16）
+
+- 変更内容: 全部の光を一つの作り方にそろえた
+- 差分・変更点:
+  - 版数: 光の作り方の統一のため整数で v160。POLISH_VERSION は恒常ルールに従い「v160」に更新した。versionCode は 7 のまま。
+  - 変更内容: 全部の光を一つの作り方にそろえた。共通の光（slowGlow）は、透明化した波紋（RippleDrawable）と状態一覧（StateListDrawable）の淡い光を重ねた二層構造だったため、波紋の層を外し、枠の形（角の丸み・丸い形）に合わせた状態一覧の光だけが480msかけて付いて、離したら消える形にした。濃さは従来と同じに保った。一覧のセレクタ（materialListSelector）は波紋のままだったため、同じ共通の光にそろえた。ダイアログ一覧のセレクタ（DarkListLayoutListener）も同じ共通の光にそろえ、行の背景・前景にテーマ既定の波紋が残っている場合は外して、セレクタの光と重ならない形にした。少しのスワイプ判定の対象（guardWalk）では、テーマ既定の波紋が背景・前景に残っている所はそれを外してから共通の光を付け、二重にならない形にした。左のメニューのタブとパスのバーの光は、押した時だけ色が付いて離したら消える同じ形を守った。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、slowGlow の波紋層の除去、materialListSelector への slowGlow の適用、guardWalk のテーマ既定波紋の除去）と `decoded/smali/jp/melodyfiles/app/DarkListLayoutListener.smali`（セレクタへの slowGlow の適用と判定の状態一覧化、行のテーマ既定波紋の除去）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.getBackground・setBackground・getForeground・setForeground、MainActivity.slowGlow（いずれも invoke-virtual / invoke-static）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v160 と v159.6 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v160」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v160.apk / サイズ 337,944 bytes / SHA-256 773ec5e870bca945b97155f0354056bfe5d9edd3870c6ee2b50b3dbc834d88b7
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v159.6 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 8247c1082124e8493f886fb3a8d092c18affdb6d
+
+### v160.1（実行559、2026-12-16）
+
+- 変更内容: 光る動作がない所を全て確認して直し、光の付け方を一つの部品（ensureGlow）に集めた
+- 差分・変更点:
+  - 版数: 修正のみのため v160.1。POLISH_VERSION は恒常ルールに従い「v160.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: 光る動作がない所を全て確認して直し、光の付け方を一つの部品（ensureGlow）に集めた。除外（入力欄・一覧・シークバー・チェック類・進捗・パス・左メニューの覆い・画像表示の写真）、テーマ既定の波紋（RippleDrawable）の除去、既に光がある所へ重ねない判定（hasGlow）、共通の光（materialRipple）の適用はこの部品だけで行う。少しのスワイプ判定（guardWalk）、表示の洗練（materialRefineTree、ダイアログの装飾全体を含む）、左メニューの行（drawerRow）とタブ（drawerTabLabel）は全部この部品を通す。タブの個別の背景の状態一覧の光はやめて共通部品の光だけにし、丸い光と四角い光が重ならない形にした。表示の洗練は押せる物とクリック判定のある物の両方を対象にし、一覧の中はセレクタが受け持つため走査せず、深さの上限を16に広げた。タップ判定の設置（installTapGuards）では画面全体（rootFrame）を走査し、選択バー・プレイヤー・DAP・リモート・テキスト表示など従来走査の外だった画面も含め、押せる物全部に光が一つだけ付く形にした。押した時に光が出て、離したら消える形、ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、新規メソッド ensureGlow、guardWalk と materialRefineTree と drawerRow と drawerTabLabel の共通部品経由化、installTapGuards の画面全体走査とレジスタ数）の1件。新規クラス、新規の欄はない。新規メソッドは ensureGlow の1件のみ。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.getBackground・setBackground・getForeground・setForeground・hasOnClickListeners、MainActivity.hasGlow・materialRipple・ensureGlow（いずれも invoke-virtual / invoke-static / invoke-direct）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v160.1 と v160 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v160.1」と ensureGlow を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v160.1.apk / サイズ 337,944 bytes / SHA-256 315277cf2317fb1766fd470d3263c3b253826aa5d70205e8500c6baca218c34f
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v160 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 601f7dfc4e52a09309e4402070c9e5661ebf4947
+
+### v160.2（実行560、2026-12-16）
+
+- 変更内容: 光る動作が弾むように明滅する形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため v160.2。POLISH_VERSION は恒常ルールに従い「v160.2」に更新した。versionCode は 7 のまま。
+  - 変更内容: 光る動作が弾むように明滅する形を直した。少しのスワイプ判定（DrawerListener）の押し始めでは、タブだけでなく全部の対象で押した状態を即座に付ける形にした。スクロールする箱の中では押した状態の付与が遅延し、短いタップでは離した後に光が出てすぐ消える形になっていたため、押し始めから光が出て、押している間は安定し、離したら消える形にした。光の付け直しも止めた。共通の光付け（ensureGlow・materialRipple）、一覧のセレクタ（materialListSelector）、下のバーのボタン（flatBarBtn）は、押している間で既に光がある場合は付け替えない形にし、淡い切り替わりが再開して明滅する形を止めた。光は一度だけ付け、押した状態の変化だけで出入りする。光が一つだけ出る形、ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、ensureGlow・materialRipple・materialListSelector・flatBarBtn の押下中の付け替え停止）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（押し始めの押した状態の即時付与を全対象へ拡大）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.isPressed・getForeground・getBackground、AbsListView.getSelector、MainActivity.hasGlow（いずれも invoke-virtual / invoke-static）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v160.2 と v160.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v160.2」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v160.2.apk / サイズ 337,944 bytes / SHA-256 49078d2f40c52bcbef3d393471fa2eb3cb9e468e66638978d6e2673a2e704e50
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v160.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 86489666aa18bfc4f42bca49f405f34d1625486b
+
+### v161（実行561、2026-12-16）
+
+- 変更内容: 全てのボタンの光の処理を確認して根本的に直した
+- 差分・変更点:
+  - 版数: 光の作り方の根本修正のため v161。POLISH_VERSION は恒常ルールに従い「v161」に更新した。versionCode は 7 のまま。
+  - 変更内容: 全てのボタンの光の処理を確認して根本的に直した。共通の光（slowGlow）は、押した時の淡い切り替わりが480msと長く濃さも薄かったため、短いタップでは光がほぼ見えず、左メニューのボタンも光って見えなかった。付く時は200ms、消える時は180msにし、濃さを2倍（上限0x66）にして、押し始めから見えて、押している間は安定し、離したら消える形にした。光の判定（hasGlow）は状態一覧なら何でも光とみなしていたため、テーマ既定の状態一覧を背景に持つボタン等では光付けが止まっていた。淡い切り替わりの時間を持つ状態一覧（共通の光）だけを光と判定する形にし、光がない所へも共通の光が付く形にした。光が一つだけ出る形、ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、slowGlow の濃さと淡い切り替わりの時間、hasGlow の状態一覧の判定）の1件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは StateListDrawable.getEnterFadeDuration・getExitFadeDuration（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v161 と v160.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v161」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.apk / サイズ 337,944 bytes / SHA-256 3262916f2fe29f2cea514bb3c96df06a0799868bf1cfd0d49726be06076b5d36
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v160.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: bcfb816bc0ba03abbd5170e246cb6429d7caf4b7
+
+### v161.1（実行562、2026-12-16）
+
+- 変更内容: 選択時の下のバーと画像表示の下のバーに光る動作を付けた
+- 差分・変更点:
+  - 版数: 修正のみのため v161.1。POLISH_VERSION は恒常ルールに従い「v161.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: 選択時の下のバーと画像表示の下のバーに光る動作を付けた。選択時の下のバーは少しのスワイプ判定（guardWalk）の対象に入っておらず、横スクロールの箱の中では押した状態の付与が遅れて、短いタップでは光が見えなかった。選択バーを判定の対象に加え、選択バーの表示更新（updateSelectionBar）でも判定を付け直して、ホームを経由しない開き方でも押し始めに押した状態が即座に付く形にした。下のバーのボタン（selIconBtn・flatBarBtn）は背景と前景の両方に光があり、表示の洗練（materialBar）が前景の光を付け直していた。前景の光を外して背景の光だけにそろえ、付く時の淡い切り替わりを0にして押し始めから光が見え、離したら消える形にした。materialBar は共通部品（ensureGlow）を通す形にし、既に光がある所へ重ねず、押せる項目だけに光を付ける形にした。画像表示の下のバー（通常時と選択時）の項目は光の濃さを上げ（0x26ffffff→0x40ffffff、共通の光で上限0x66）、付く時の淡い切り替わりを0にして押し始めから見える形にし、画像表示のたび（showViewerImage）に少しのスワイプ判定を付け直して押し始めに押した状態が付く形にした。上のバーと情報の「閉じる」も同じ濃さと速さにそろえた。全部の項目で押した時に光が一つだけ出て、離したら消える。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、installTapGuards・updateSelectionBar・showViewerImage への guardWalk 追加、selIconBtn・flatBarBtn の背景の光だけへの統一と付く時の淡い切り替わり0、materialBar の ensureGlow 経由化、画像表示の項目13箇所の光の濃さと付く時の淡い切り替わり0）の1件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは StateListDrawable.setEnterFadeDuration、View.setForeground・hasOnClickListeners・isClickable、MainActivity.guardWalk・ensureGlow（いずれも invoke-virtual / invoke-direct）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v161.1 と v161 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v161.1」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.1.apk / サイズ 337,944 bytes / SHA-256 b131e1bd842b7d7862fcf15832fec13263d46eb062e04243c3de0f673d59a93a
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v161 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 2c6ff53959b199f9a597f2c1384e583965377f5f
+
+### v161.2（実行563、2026-12-16）
+
+- 変更内容: 下のバーと画像表示の下のバーの光を直した
+- 差分・変更点:
+  - 版数: 修正のみのため v161.2。POLISH_VERSION は恒常ルールに従い「v161.2」に更新した。versionCode は 7 のまま。
+  - 変更内容: 下のバーと画像表示の下のバーの光を直した。少しのスワイプ判定（DrawerListener）の押し始めで、押した状態を付けた直後に背景と前景の光の切り替わりを終わらせて（jumpToCurrentState）再描画し、淡い切り替わりの途中で光が薄いままにならない形にした。下のバーのボタン（selIconBtn・flatBarBtn）の光の濃さを上げ（0x33→0x4d、共通の光 slowGlow の濃さの上限を 0x66→0x99 に上げて選択時の下のバーと貼り付けバーは約0x99、画像表示の下のバーは約0x80）、消える時の淡い切り替わりを300msにして、短くタップしても光がはっきり見える形にした。全部の項目で押した時に光が一つだけ出て、離したら消える。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、slowGlow の濃さの上限、selIconBtn・flatBarBtn の光の濃さと消える時の淡い切り替わり300ms、画像表示の項目13箇所の消える時の淡い切り替わり300ms）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（押し始めに背景と前景の切り替わりを終わらせて再描画）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.getBackground・getForeground・invalidate、Drawable.jumpToCurrentState、StateListDrawable.setExitFadeDuration（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v161.2 と v161.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v161.2」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.2.apk / サイズ 337,944 bytes / SHA-256 64f1fbbedea5ae117795b5c3c661c50605222200f419fb7a57e8b3ee30097625
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v161.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: ef4fd5b24e58655b6409bb5a246aa0db280d0480
+
+### v161.3（実行564、2026-12-16）
+
+- 変更内容: 検索画面の右上の絞り込みボタンの光を直した
+- 差分・変更点:
+  - 版数: 修正のみのため v161.3。POLISH_VERSION は恒常ルールに従い「v161.3」に更新した。versionCode は 7 のまま。
+  - 変更内容: 検索画面の右上の絞り込みボタンの光を直した。ボタンは幅40dp・右余白-12dpで親の表示範囲の外へ12dpはみ出しており、前景の光（materialRipple の InsetDrawable、左余白8dp分だけ内側）は右側が親に切り取られて直線状に欠けていた。光を付ける時だけ余白を左0・右12dpにして前景の光の範囲を親の表示範囲内に収め（光の幅は28dp、枠の中に収まる形）、付けた後に元の余白（左8dp）へ戻してアイコンの位置と判定範囲を変えない形にした。光は共通の光一つだけが出て、離したら消える。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、ensureSearchUi の絞り込みボタンへの光付け前後の余白の付け替え）の1件。新規クラス、新規メソッド、新規の欄はない。専用レジスタ（v10・v12、いずれも整数）で完結し、float値と参照の使い回しはなく、合流点の型はそろっている。呼び出しは既存の MainActivity.dp（invoke-direct）、TextView.setPadding、MainActivity.materialRipple（いずれも invoke-virtual / invoke-direct）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v161.3 と v161.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v161.3」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.3.apk / サイズ 337,944 bytes / SHA-256 108b4eb75b3a5a9f8da69a357cef5b39235c7abc0c8de82d724c758a594d3664
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v161.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 793f2bc17079e378a956a38fe7066799e0c48859
+
+### v161.4（実行565、2026-12-16）
+
+- 変更内容: 右上のボタン、下のバー、パスのバーの光を直した
+- 差分・変更点:
+  - 版数: 修正のみのため v161.4。POLISH_VERSION は恒常ルールに従い「v161.4」に更新した。versionCode は 7 のまま。
+  - 変更内容: 右上のボタン、下のバー、パスのバーの光を直した。検索画面右上の絞り込みボタンは、前景の光の範囲がアイコンに対して左へずれてアイコンの右端が光の外へ出ていた。光を付ける時だけ余白を左6dp・右6dpにして光の範囲をアイコンを収める位置へそろえ（光の幅は28dpのまま）、付けた後に元の余白（左8dp）へ戻してボタンとアイコンの位置と判定範囲を変えない形にした。選択時の下のバーと貼り付けバーのボタン（selIconBtn・flatBarBtn）は、背景に付けていた光を前景へ移してアイコンと文字の上にも光が出る形にし、濃さを上げた（0x4d→0x66、共通の光 slowGlow 経由で約0x99）。画像表示の下のバー等の項目13箇所も光の濃さを上げた（0x40→0x66、約0x99）。少しのスワイプ判定（DrawerListener）の押し始めで押した状態の反映（refreshDrawableState）を明示し、光が確実に出る形にした。パスのバーは、文字の背景色（BackgroundColorSpan）ではアイコンの区間に光が出なかったため、押した区間の範囲だけを前景の光（InsetDrawable、濃さ0x66、角丸6dp、上下2dp内側）で覆う形にし、アイコンと文字の両方に光が出て、離す・キャンセル・少しのスワイプで前景を外して消える形にした。全部の項目で押した時に光がはっきり一つだけ出て、離したら消える。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、ensureSearchUi の絞り込みボタンへの光付け時の余白、selIconBtn・flatBarBtn の光の前景化と濃さ、画像表示の項目13箇所の光の濃さ、onTouch のパスの区間の前景の光とその除去）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（押し始めの refreshDrawableState）の2件。新規クラス、新規メソッド、新規の欄はない。パスの光は専用レジスタ（左端v9、右端の余白v11、光v8、前景v7、上下v10・v12）で完結し、float値（v5）と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは Layout.getPrimaryHorizontal、TextView.getTotalPaddingLeft・getScrollX・getWidth、GradientDrawable の生成・setColor・setCornerRadius、InsetDrawable の生成（invoke-direct/range、6レジスタ連続）、View.setForeground・invalidate・refreshDrawableState（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開形のクラス数は同じ182件で、POLISH_VERSION「v161.4」と光の濃さ0x66ffffffの16箇所を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.4.apk / サイズ 337,944 bytes / SHA-256 9df637917c979a1484efa7ef811209cdfd98507f993a7f96acd7526a887b74e9
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v161.3 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 34e25163b5c2522dd54812ac0f07f8af638a936d
+
+### v161.5（実行566、2026-12-16）
+
+- 変更内容: 画像表示の下のバー、フォルダ選択時の下のバー、左メニューのタブの光を直した
+- 差分・変更点:
+  - 版数: 修正のみのため v161.5。POLISH_VERSION は恒常ルールに従い「v161.5」に更新した。versionCode は 7 のまま。
+  - 変更内容: 画像表示の下のバー、フォルダ選択時の下のバー、左メニューのタブの光を直した。少しのスワイプ判定（DrawerListener）の押し始めで、前景の光の範囲をボタンの幅と高さにそろえ、押した状態（state_pressed）を明示して切り替わりを終わらせ、押し始めから光がはっきり出る形にした。離した時は、押した状態の解除とクリック処理の後に光を再び出して約450ms残してから消す形にし、短くタップしても光が見え、タブでも一瞬で消えない形にした。次の押し始めでは残した光の予約を取り消す。全部の項目で押した時に光が一つだけ出て、離したら消える。ボタンの位置、パスの光、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（光を残す対象と段階の欄2件、押し始めの前景の範囲と押した状態の明示、離した時の光の再表示の予約、run の段階処理）の2件。新規クラス、新規メソッドはない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.removeCallbacks・getWidth・getHeight・getForeground・invalidate・postDelayed、Drawable.setBounds・setState・jumpToCurrentState（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開形のクラス数は同じ182件で、POLISH_VERSION「v161.5」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.5.apk / サイズ 337,944 bytes / SHA-256 0cef80a35a84ec6489d4d5b33e61fcdf0f4aea1a9bbb6ac2d316dfc67c4dde4a
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v161.4 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 191e7d51228d98f4569b12aad417b93661690454
+
+### v161.6（実行567、2026-12-16）
+
+- 変更内容: 左メニューの全体が光る形と、下のバーのボタンに光が出ない形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため v161.6。POLISH_VERSION は恒常ルールに従い「v161.6」に更新した。versionCode は 7 のまま。
+  - 変更内容: 左メニューの全体が光る形と、下のバーのボタンに光が出ない形を直した。共通の光（slowGlow）は、押した状態の色と通常の色を持つ状態一覧の前景だが、中の色が単色のため前景全体が「状態で変わる描画」と判定されず、View の押した状態の変化が前景へ伝わっていなかった。光の色を、押した状態を含む色状態一覧（ColorStateList）で持つ形にして、前景が状態で変わる描画として判定され、押した時に光が出て離したら消える形にした。画像表示の下のバーとフォルダ選択時の下のバーのボタン自体にも同じ共通の光が付いているため、バー全体ではなく押したボタンだけが光る。あわせて、左メニューのパネルや選択バー・貼り付けバー・画像表示パネルなど、項目を入れる容器自体には光を付けず、既に付いている光は外す形にした（ensureGlow の容器除外と、少しのスワイプ判定 guardWalk の容器除外。容器自身にクリック処理がある行やタイルは従来どおり光る）。左メニューのタブは光が付く時の淡い切り替わりを0、消える時を300msにして、短いタップでもはっきり見える形にした。離した後の光の再表示は少しのスワイプ判定の対象だけに限定した。ボタンの位置、パスの光、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、slowGlow の色状態一覧化、ensureGlow の容器除外、guardWalk の容器除外、drawerTabLabel のタブの光の切り替わり時間）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（離した後の再表示を判定対象だけに限定）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは ColorStateList の生成（invoke-direct、[[I と [I）、GradientDrawable.setColor(ColorStateList)、ViewGroup.getChildCount・getChildAt、View.hasOnClickListeners・isClickable・getForeground・setForeground、StateListDrawable.setEnterFadeDuration・setExitFadeDuration（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v161.6 と v161.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v161.6」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.6.apk / サイズ 337,944 bytes / SHA-256 fd5cec44564d04993d57e26f8306323666568e34316f8917405a74f44acfb0a2
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v161.5 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 36a2f9594cbaef5f51e37975f5cb2568e6f40afb
+
+### v161.7（実行568、2026-12-16）
+
+- 変更内容: 画像の一覧で選択した時の下のバーの光と、開く途中で画面が半透明に重なって見える形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため v161.7。POLISH_VERSION は恒常ルールに従い「v161.7」に更新した。versionCode は 7 のまま。
+  - 変更内容: 画像の一覧で選択した時の下のバーの光と、開く途中で画面が半透明に重なって見える形を直した。重なりの原因は、ダイアログの開閉アニメーション（mf_dialog_enter・mf_dialog_exit）が半透明の淡い切り替わりを含み、下の画面が透けて見えていたことと、「その他」の一覧（animatePopupIn）と左メニューのタブ切り替え（animateDrawerContent）が項目を半透明にして出していたこと。ダイアログのアニメーションから半透明の要素を外して大きさの変化だけにし、共通のダイアログ整形（applyDialogShape）でそのアニメーション（MF_DialogAnim）を付ける形にした。表示オプションは表示前に、設定と履歴消去の確認は生成後・表示前に同じアニメーションを付ける形にした。並び替えは表示前に共通整形を通るため同じ形になる。「その他」の一覧と左メニューのタブ切り替えは、不透明のまま移動する形にした。選択時の下のバーのボタン（selIconBtn・flatBarBtn）は、光を前景から背景へ移し、押した状態で確実に光って離したら消える形にした。Downloadからホームへ戻る動き、ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、animateDrawerContent と animatePopupIn の不透明化、applyDialogShape のアニメーション指定、selIconBtn・flatBarBtn の光の背景化、confirmClearHistory・showSettingsDialog の生成後・表示前のアニメーション指定、showViewOptionsSheet の表示前のアニメーション指定）と `decoded/res/anim/mf_dialog_enter.xml`・`decoded/res/anim/mf_dialog_exit.xml`（半透明の要素の除去）の3件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは Window.setWindowAnimations、AlertDialog.getWindow・show、AlertDialog$Builder.create（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v161.7 と v161.6 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記3件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v161.7」と半透明の要素のないダイアログアニメーションを確認した。AndroidManifest.xml、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.7.apk / サイズ 337,944 bytes / SHA-256 ffdd5898f4afa7309f5b19162e7628d7e80a86cbe42a963a61500e3901706463
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v161.6 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: c236f42281b2a2096697cbba35bc91d845504770
+
+### v161.8（実行569、2026-12-16）
+
+- 変更内容: 押した時の光を全部のボタンと項目で確実に出る形にした
+- 差分・変更点:
+  - 版数: 修正のみのため v161.8。POLISH_VERSION は恒常ルールに従い「v161.8」に更新した。versionCode は 7 のまま。
+  - 変更内容: 押した時の光を全部のボタンと項目で確実に出る形にした。共通の光（slowGlow）は付く時の淡い切り替わりが200msあり、短いタップでは光が薄いまま終わっていたため、付く時は即座に全濃度で出し、消える時は250msかけて消す形にした。光の濃さも上げた（元の濃さの3倍、上限0x99）。ホームの項目、一覧の行のセレクタ、左のメニュー、上のボタン、設定の項目、画像表示の上下のバーと「その他」の項目など、共通の光を使う全部の所で同じ形になる。少しのスワイプ判定（DrawerListener）は前景の光だけを押し始めの明示と離した後の再表示の対象にしていたため、背景に光を持つ選択時の下のバーのボタンでは離した直後の再表示が効かず、短いタップで光が見えなかった。前景と背景の両方の光を押し始め・離した後の再表示・消去の対象にし、前景が無いボタンでも背景の光が再表示される形にした。押した所だけがはっきり光って離したら消える。ボタンの位置、パスの光、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、slowGlow の濃さの倍率と付く時・消える時の切り替わり時間）と `decoded/smali/jp/melodyfiles/app/MainActivity$DrawerListener.smali`（clearGlow・押し始め・run の再表示で背景の光も対象にした）の2件。新規クラス、新規メソッド、新規の欄はない。専用レジスタで完結し、float値と参照の使い回しはなく、合流点の型はそろっている。新規の呼び出しは View.getBackground・getWidth・getHeight・invalidate、Drawable.setBounds・setState・jumpToCurrentState、MainActivity.hasGlow（いずれも invoke-virtual / invoke-static）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v161.8 と v161.7 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記2件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v161.8」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v161.8.apk / サイズ 337,944 bytes / SHA-256 8b5b74174ac345a64e904ab0b6b5fd1d51897076362b2c702ace6ed5ad8177c5
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v161.7 の上に上書きインストールできる
+- 実機確認: 未確認。
+- GitHubコミット: 0ea2916eea67598a305fbb72579eb980d3f8431a
