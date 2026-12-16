@@ -244,8 +244,6 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
-
     :cond_mf379_consume
     const/4 v0, 0x1
 
@@ -266,8 +264,6 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
-
     const/4 v0, 0x1
 
     return v0
@@ -276,8 +272,6 @@
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
-
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
 
     invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
 
@@ -308,8 +302,6 @@
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setPressed(Z)V
-
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
 
     const/4 v0, 0x1
 
@@ -476,8 +468,6 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
-
     return v0
 
     :cond_6
@@ -500,8 +490,6 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
-
     const/4 v0, 0x1
 
     return v0
@@ -516,8 +504,6 @@
     if-eqz v0, :cond_mf549_up
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
-
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
 
     const/4 v0, 0x1
 
