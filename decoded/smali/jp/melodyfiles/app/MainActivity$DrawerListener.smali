@@ -40,7 +40,7 @@
 
 # virtual methods
 .method private clearGlow(Landroid/view/View;)V
-    .locals 1
+    .locals 2
 
     if-eqz p1, :cond_mf548_done
 
@@ -49,6 +49,12 @@
     move-result-object v0
 
     if-eqz v0, :cond_mf548_invalidate
+
+    const/4 v1, 0x0
+
+    new-array v1, v1, [I
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
 
@@ -371,6 +377,8 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
 
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
+
     return v0
 
     :cond_3
@@ -424,6 +432,8 @@
 
     move-result v1
 
+    move v4, v1
+
     cmpg-float v3, v1, v0
 
     if-gtz v3, :cond_5
@@ -442,7 +452,24 @@
 
     cmpg-float v3, v1, v0
 
+    if-gtz v3, :cond_5
+
+    const/high16 v2, 0x40000000    # 2.0f
+
+    div-float v2, v0, v2
+
+    cmpg-float v3, v4, v2
+
+    if-gtz v3, :cond_mf549_clear
+
+    cmpg-float v3, v1, v2
+
     if-lez v3, :cond_6
+
+    :cond_mf549_clear
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
+
+    goto :cond_6
 
     :cond_5
     const/4 v0, 0x1
@@ -471,14 +498,9 @@
 
     if-ne v0, v1, :cond_9
 
-    :cond_8
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
-
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
-
-    if-eqz v0, :cond_9
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
@@ -487,6 +509,26 @@
     const/4 v0, 0x1
 
     return v0
+
+    :cond_8
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    if-eqz v0, :cond_mf549_up
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf549_up
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
 
     :cond_9
     const/4 v0, 0x0
