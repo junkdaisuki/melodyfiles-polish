@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v158"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -1544,6 +1544,26 @@
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
     :cond_0
+    const/16 v1, 0x30
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinimumWidth(I)V
+
+    const/16 v1, 0x38
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
+
+    const/16 v1, 0x14
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
@@ -5354,7 +5374,7 @@
 
     if-nez v0, :cond_1
 
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-nez v0, :cond_1
 
@@ -5707,7 +5727,7 @@
 
     if-nez v0, :cond_0
 
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v0, :cond_1
 
@@ -8501,13 +8521,7 @@
 
     invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/16 v5, 0xc
-
-    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v5
-
-    neg-int v5, v5
+    const/4 v5, 0x0
 
     iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
@@ -8625,13 +8639,7 @@
 
     invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/16 v5, 0x12
-
-    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v5
-
-    neg-int v5, v5
+    const/4 v5, 0x0
 
     iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
@@ -24531,7 +24539,20 @@
 
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :mf540_flat_light
+
     const v1, 0x33ffffff
+
+    goto :mf540_flat_color
+
+    :mf540_flat_light
+    const v1, 0x33000000
+
+    :mf540_flat_color
 
     invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
@@ -26407,6 +26428,13 @@
     .locals 2
 
     :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :mf540_ab_guard_done
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
+
+    :mf540_ab_guard_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_0
@@ -26647,7 +26675,7 @@
 
     if-nez v0, :cond_0
 
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v0, :cond_1
 
@@ -27945,6 +27973,23 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialDialogButton(Landroid/widget/Button;)V
 
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :mf540_dlg_glow_done
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->materialRefineTree(Landroid/view/View;II)V
+
+    :mf540_dlg_glow_done
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->materialDialogFit(Landroid/app/AlertDialog;)V
 
     :cond_8
@@ -28442,10 +28487,6 @@
 
     :try_start_0
     if-eqz p1, :cond_a
-
-    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
-
-    if-eqz v4, :cond_a
 
     const/4 v3, 0x0
 
@@ -29721,6 +29762,14 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
     :cond_e
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    const/4 v1, 0x0
+
+    const/16 v2, 0x14
+
+    invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->materialRefineTree(Landroid/view/View;II)V
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
@@ -29837,14 +29886,6 @@
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    instance-of v0, v0, Landroid/graphics/drawable/StateListDrawable;
-
-    if-nez v0, :cond_0
-
     invoke-direct {p0, p1, p3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     :cond_0
@@ -29900,13 +29941,7 @@
 
     if-nez v0, :cond_0
 
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setClipToOutline(Z)V
-
-    return-void
+    const/4 p2, 0x0
 
     :cond_0
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
@@ -38466,6 +38501,15 @@
     move-result v5
 
     :cond_4
+    if-eqz v5, :mf540_edit_done
+
+    const/4 v9, 0x0
+
+    iput-object v9, p0, Ljp/melodyfiles/app/MainActivity;->remoteSel:Ljava/lang/String;
+
+    const/4 v5, 0x0
+
+    :mf540_edit_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->remoteLoad()Lorg/json/JSONArray;
 
     move-result-object v2
@@ -39081,6 +39125,8 @@
     const/4 v13, 0x0
 
     invoke-virtual {v10, v13}, Landroid/view/View;->setClipToOutline(Z)V
+
+    const/16 v13, 0x8
 
     invoke-virtual {v10, v13}, Landroid/view/View;->setVisibility(I)V
 
@@ -48403,7 +48449,20 @@
 
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :mf540_sel_light
+
     const v1, 0x33ffffff
+
+    goto :mf540_sel_color
+
+    :mf540_sel_light
+    const v1, 0x33000000
+
+    :mf540_sel_color
 
     invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
@@ -50796,7 +50855,7 @@
 
     if-nez v1, :cond_4
 
-    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v1, :cond_5
 
@@ -51475,7 +51534,7 @@
 
     if-nez v2, :cond_3
 
-    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v2, :cond_4
 
@@ -52121,7 +52180,7 @@
 
     if-nez v4, :cond_0
 
-    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v4, :cond_1
 
@@ -52198,7 +52257,7 @@
 
     if-nez v8, :cond_2
 
-    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v8, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v8, :cond_3
 
@@ -53711,7 +53770,7 @@
 
     if-nez v1, :cond_d
 
-    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v1, :cond_e
 
@@ -60943,7 +61002,7 @@
 
     if-nez v6, :cond_3
 
-    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v6, :cond_4
 
@@ -65431,7 +65490,7 @@
 
     if-nez v6, :cond_0
 
-    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v6, :cond_1
 
@@ -94458,7 +94517,7 @@
 
     if-nez v1, :cond_0
 
-    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->musicMode:Z
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-eqz v1, :cond_1
 
