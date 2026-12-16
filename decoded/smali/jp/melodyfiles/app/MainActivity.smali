@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -13729,81 +13729,6 @@
     invoke-direct {v9, v7, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v4, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string v10, "\u79fb\u52d5"
-    const/high16 v11, 0x41500000
-    const/4 v12, -0x1
-    invoke-direct {p0, v10, v11, v12}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
-    move-result-object v5
-    const/16 v7, 0x11
-    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
-    const/4 v7, 0x1
-    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setSingleLine(Z)V
-    const/16 v7, 0x8
-    const/16 v8, 0xd
-    const/4 v9, 0x1
-    const/4 v12, 0x2
-    invoke-virtual {v5, v7, v8, v9, v12}, Landroid/widget/TextView;->setAutoSizeTextTypeUniformWithConfiguration(IIII)V
-    const/4 v7, 0x0
-    invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumWidth(I)V
-    const/16 v7, 54
-    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-    move-result v7
-    invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
-    const v7, 0x7f02000f
-    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
-    move-result-object v8
-    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-    move-result-object v7
-    const/16 v8, 0x1e
-    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-    move-result v8
-    const/4 v9, 0x0
-    invoke-virtual {v7, v9, v9, v8, v8}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
-    const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-    const/4 v7, 0x4
-    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-    move-result v7
-    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
-    const/4 v7, 0x2
-    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-    move-result v7
-    const/4 v8, 0x0
-    invoke-virtual {v5, v8, v7, v8, v7}, Landroid/widget/TextView;->setPadding(IIII)V
-    const/16 v7, 22
-    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-    move-result-object v7
-    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    const/4 v7, 0x1
-    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
-    new-instance v9, Landroid/graphics/drawable/StateListDrawable;
-    invoke-direct {v9}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
-    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
-    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-    const v12, 0x26ffffff
-    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const/4 v7, 0x1
-    new-array v7, v7, [I
-    const v12, 0x10100a7
-    const/4 v10, 0x0
-    aput v12, v7, v10
-    invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
-    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
-    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-    const/4 v12, 0x0
-    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const/4 v7, 0x0
-    new-array v7, v7, [I
-    invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
-    invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v7, 0x0
-    const/4 v8, -0x2
-    const/high16 v11, 0x3f800000
-    invoke-direct {v9, v7, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-    invoke-virtual {v4, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
     const-string v10, "\u524a\u9664"
     const/high16 v11, 0x41500000
     const/4 v12, -0x1
@@ -13846,6 +13771,81 @@
     const/4 v8, 0x0
     invoke-virtual {v5, v8, v7, v8, v7}, Landroid/widget/TextView;->setPadding(IIII)V
     const/16 v7, 23
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v7
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const/4 v7, 0x1
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setClickable(Z)V
+    new-instance v9, Landroid/graphics/drawable/StateListDrawable;
+    invoke-direct {v9}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const v12, 0x26ffffff
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v7, 0x1
+    new-array v7, v7, [I
+    const v12, 0x10100a7
+    const/4 v10, 0x0
+    aput v12, v7, v10
+    invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v12, 0x0
+    invoke-virtual {v8, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/4 v7, 0x0
+    new-array v7, v7, [I
+    invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v7, 0x0
+    const/4 v8, -0x2
+    const/high16 v11, 0x3f800000
+    invoke-direct {v9, v7, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v4, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string v10, "\u79fb\u52d5"
+    const/high16 v11, 0x41500000
+    const/4 v12, -0x1
+    invoke-direct {p0, v10, v11, v12}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+    move-result-object v5
+    const/16 v7, 0x11
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setGravity(I)V
+    const/4 v7, 0x1
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setSingleLine(Z)V
+    const/16 v7, 0x8
+    const/16 v8, 0xd
+    const/4 v9, 0x1
+    const/4 v12, 0x2
+    invoke-virtual {v5, v7, v8, v9, v12}, Landroid/widget/TextView;->setAutoSizeTextTypeUniformWithConfiguration(IIII)V
+    const/4 v7, 0x0
+    invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumWidth(I)V
+    const/16 v7, 54
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v7
+    invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
+    const v7, 0x7f02000f
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v8
+    invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v7
+    const/16 v8, 0x1e
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v8
+    const/4 v9, 0x0
+    invoke-virtual {v7, v9, v9, v8, v8}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+    const/4 v8, 0x0
+    invoke-virtual {v5, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    const/4 v7, 0x4
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v7
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
+    const/4 v7, 0x2
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v7
+    const/4 v8, 0x0
+    invoke-virtual {v5, v8, v7, v8, v7}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/16 v7, 22
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
     move-result-object v7
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
