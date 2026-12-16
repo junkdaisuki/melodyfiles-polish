@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -21261,9 +21261,29 @@
 
     invoke-virtual {v6, v10}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
+    const/16 v10, 0xc
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v6, v12, v12, v10, v12}, Landroid/widget/TextView;->setPadding(IIII)V
+
     const/16 v10, 0x14
 
     invoke-direct {p0, v6, v10}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    const/16 v10, 0x8
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v6, v10, v12, v12, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
     new-instance v7, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
 
