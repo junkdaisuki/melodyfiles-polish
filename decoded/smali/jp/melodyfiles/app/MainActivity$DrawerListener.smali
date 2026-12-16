@@ -387,6 +387,8 @@
 
     invoke-virtual {p1, v1, v2}, Landroid/view/View;->drawableHotspotChanged(FF)V
 
+    invoke-virtual {p1}, Landroid/view/View;->refreshDrawableState()V
+
     invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v3
