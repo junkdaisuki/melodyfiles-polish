@@ -413,98 +413,12 @@
 
     invoke-virtual {p1}, Landroid/view/View;->refreshDrawableState()V
 
-    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_mf563_bg_done
-
-    invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
-
-    :cond_mf563_bg_done
-    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_mf563_fg_done
-
-    invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
-
-    :cond_mf563_fg_done
     invoke-virtual {p1, p0}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
     const/4 v4, 0x0
 
     iput v4, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowStage:I
 
-    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_mf566_bounds_done
-
-    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
-
-    move-result v1
-
-    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
-
-    move-result v2
-
-    invoke-virtual {v3, v4, v4, v1, v2}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
-
-    const/4 v1, 0x1
-
-    new-array v1, v1, [I
-
-    const v2, 0x10100a7
-
-    aput v2, v1, v4
-
-    invoke-virtual {v3, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
-
-    :cond_mf566_bounds_done
-    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_mf569_bg_done
-
-    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_mf569_bg_done
-
-    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
-
-    move-result v1
-
-    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
-
-    move-result v2
-
-    invoke-virtual {v3, v4, v4, v1, v2}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
-
-    const/4 v1, 0x1
-
-    new-array v1, v1, [I
-
-    const v2, 0x10100a7
-
-    aput v2, v1, v4
-
-    invoke-virtual {v3, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
-
-    :cond_mf569_bg_done
     invoke-virtual {p1}, Landroid/view/View;->invalidate()V
 
     const/4 v0, 0x0
@@ -678,7 +592,9 @@
 
     const-wide/16 v0, 0x32
 
-    invoke-virtual {p1, p0, v0, v1}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+    const/4 v2, 0x0
+
+    invoke-virtual {p1, p0, v0, v2}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
     :cond_9
     const/4 v0, 0x0
@@ -730,17 +646,7 @@
 
     if-eqz v5, :cond_mf569_bg_reshow
 
-    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
-
-    move-result v2
-
-    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
-
-    move-result v3
-
     const/4 v4, 0x0
-
-    invoke-virtual {v5, v4, v4, v2, v3}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
 
     const/4 v1, 0x1
 
@@ -751,10 +657,6 @@
     aput v2, v1, v4
 
     invoke-virtual {v5, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v5}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
@@ -771,17 +673,7 @@
 
     if-eqz v1, :cond_mf566_sched
 
-    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
-
-    move-result v2
-
-    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
-
-    move-result v3
-
     const/4 v4, 0x0
-
-    invoke-virtual {v5, v4, v4, v2, v3}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
 
     const/4 v1, 0x1
 
@@ -793,14 +685,12 @@
 
     invoke-virtual {v5, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
-    const/4 v4, 0x0
-
-    invoke-virtual {v5}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
-
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
     :cond_mf566_sched
     const-wide/16 v2, 0x1c2
+
+    const/4 v3, 0x0
 
     invoke-virtual {v0, p0, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
