@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -20348,20 +20348,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    invoke-direct {p0, v0, v3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
-
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v1
 
     if-eqz v1, :mf556_tab_light
 
-    const v3, 0x59ffffff
+    const v3, 0x2effffff
 
     goto :mf556_tab_color
 
     :mf556_tab_light
-    const v3, 0x59000000
+    const v3, 0x2e000000
 
     :mf556_tab_color
     new-instance v1, Landroid/graphics/drawable/StateListDrawable;
@@ -20398,7 +20396,7 @@
 
     invoke-virtual {v1, v4, v2}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    const/16 v3, 0xf0
+    const/16 v3, 0x1e0
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
@@ -30482,6 +30480,15 @@
     return v0
 
     :cond_1
+    instance-of v0, p0, Landroid/graphics/drawable/StateListDrawable;
+
+    if-eqz v0, :mf557_not_state
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf557_not_state
     instance-of v0, p0, Landroid/graphics/drawable/InsetDrawable;
 
     if-eqz v0, :cond_2
@@ -30584,7 +30591,9 @@
 
     or-int v2, v2, v7
 
-    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+    const/4 v7, 0x0
+
+    invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object v6
 
@@ -30594,7 +30603,7 @@
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    invoke-virtual {v3, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {v3, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     const/4 v7, 0x1
 
