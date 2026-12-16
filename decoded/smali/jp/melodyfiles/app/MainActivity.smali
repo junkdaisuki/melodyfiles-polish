@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -1544,22 +1544,6 @@
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
     :cond_0
-    const/16 v1, 0x30
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinimumWidth(I)V
-
-    const/16 v1, 0x38
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
-
     const/16 v1, 0x14
 
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
@@ -8533,6 +8517,16 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/4 v5, 0x0
+
+    const/16 v6, 0xc
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    invoke-virtual {v3, v5, v5, v6, v5}, Landroid/widget/TextView;->setPadding(IIII)V
+
     const/4 v4, 0x0
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
@@ -8651,6 +8645,16 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/16 v5, 0xc
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v3, v5, v6, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+
     const/4 v4, 0x0
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
@@ -8695,6 +8699,22 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/4 v4, 0x0
+
+    const/16 v5, 0xc
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v5
+
+    const/16 v6, 0x12
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    invoke-virtual {v3, v5, v4, v6, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Landroid/app/ActionBar;->setDisplayShowCustomEnabled(Z)V
@@ -8710,6 +8730,16 @@
     const/4 v4, -0x1
 
     invoke-direct {v2, v3, v4}, Landroid/app/ActionBar$LayoutParams;-><init>(II)V
+
+    const/4 v3, 0x6
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    neg-int v3, v3
+
+    iput v3, v2, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
     invoke-virtual {v0, v1, v2}, Landroid/app/ActionBar;->setCustomView(Landroid/view/View;Landroid/app/ActionBar$LayoutParams;)V
 
@@ -13054,6 +13084,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/16 v7, 56
@@ -13130,6 +13168,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/16 v7, 56
@@ -13276,6 +13322,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -13355,6 +13409,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -13434,6 +13496,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -13513,6 +13583,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -13592,6 +13670,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -13704,6 +13790,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -13783,6 +13877,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -13862,6 +13964,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -13941,6 +14051,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -14020,6 +14138,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, 0x0
@@ -29281,6 +29407,14 @@
 
     invoke-virtual {v3, v1, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
+    const/16 v1, 0xa0
+
+    invoke-virtual {v3, v1}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v1, 0x12c
+
+    invoke-virtual {v3, v1}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {p1, v3}, Landroid/widget/AbsListView;->setSelector(Landroid/graphics/drawable/Drawable;)V
 
     const/4 v0, 0x1
@@ -29991,6 +30125,14 @@
     new-array v1, v1, [I
 
     invoke-virtual {v2, v1, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    const/16 v1, 0xa0
+
+    invoke-virtual {v2, v1}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v1, 0x12c
+
+    invoke-virtual {v2, v1}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
@@ -76185,6 +76327,14 @@
     const/4 v7, 0x0
     new-array v7, v7, [I
     invoke-virtual {v9, v7, v6}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    const/16 v7, 0xa0
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v7, 0x12c
+
+    invoke-virtual {v9, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     invoke-virtual {v8, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v7, -0x2
