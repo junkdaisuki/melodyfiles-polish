@@ -2686,6 +2686,16 @@
 
     invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v1, -0x1
+
+    const/4 v2, -0x2
+
+    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
     new-instance v0, Ljp/melodyfiles/app/MainActivity$DrawerListener;
 
     add-int/lit16 v1, v9, 0xd2
@@ -19644,11 +19654,6 @@
     const v0, -0xdededf
 
     :goto_0
-    if-eqz p3, :cond_1
-
-    const v0, -0xff7685
-
-    :cond_1
     const/high16 v1, 0x41800000    # 16.0f
 
     invoke-direct {p0, p1, v1, v0}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
@@ -19690,6 +19695,16 @@
     const/4 v1, 0x0
 
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v2, -0x1
+
+    const/4 v3, -0x2
+
+    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     return-object v0
 .end method
