@@ -60,6 +60,8 @@
 
 .field public static sPlaying:Z
 
+.field public static sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
 .field public static sPositionMs:I
 
 .field public static sRepeat:I

@@ -33709,6 +33709,10 @@
 
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, p0, v1}, Landroid/media/MediaPlayer;->setWakeMode(Landroid/content/Context;I)V
+
     .line 2254
     iget-object v1, p1, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
 
@@ -60462,6 +60466,8 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
 
+    sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
 
     .line 2322
@@ -83301,6 +83307,8 @@
     .line 277
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->adoptRetainedPlayback()V
+
     .line 278
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
 
@@ -83508,6 +83516,167 @@
     return-void
 .end method
 
+
+.method private adoptRetainedPlayback()V
+    .locals 4
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    if-eqz v0, :cond_mf529_adopt_done
+
+    if-eq v0, p0, :cond_mf529_adopt_done
+
+    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v1, :cond_mf529_adopt_clear
+
+    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-eqz v2, :cond_mf529_adopt_clear
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    iget-object v3, v0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
+
+    invoke-interface {v2, v3}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    iget v2, v0, Ljp/melodyfiles/app/MainActivity;->queueIndex:I
+
+    iput v2, p0, Ljp/melodyfiles/app/MainActivity;->queueIndex:I
+
+    iget-boolean v2, v0, Ljp/melodyfiles/app/MainActivity;->shuffle:Z
+
+    iput-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->shuffle:Z
+
+    iget v2, v0, Ljp/melodyfiles/app/MainActivity;->repeat:I
+
+    iput v2, p0, Ljp/melodyfiles/app/MainActivity;->repeat:I
+
+    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->equalizer:Landroid/media/audiofx/Equalizer;
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->equalizer:Landroid/media/audiofx/Equalizer;
+
+    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->bassBoost:Landroid/media/audiofx/BassBoost;
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->bassBoost:Landroid/media/audiofx/BassBoost;
+
+    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->currentLyrics:Ljp/melodyfiles/app/Lyrics;
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->currentLyrics:Ljp/melodyfiles/app/Lyrics;
+
+    iget v2, v0, Ljp/melodyfiles/app/MainActivity;->lastLyricIndex:I
+
+    iput v2, p0, Ljp/melodyfiles/app/MainActivity;->lastLyricIndex:I
+
+    iget-object v2, v0, Ljp/melodyfiles/app/MainActivity;->lyricsForFile:Ljava/io/File;
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->lyricsForFile:Ljava/io/File;
+
+    const/4 v2, 0x0
+
+    iput-object v2, v0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    iput-object v2, v0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    sput-object v2, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda23;
+
+    invoke-direct {v3, p0, v2}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda23;-><init>(Ljp/melodyfiles/app/MainActivity;Ljp/melodyfiles/app/AudioInfo;)V
+
+    invoke-virtual {v1, v3}, Landroid/media/MediaPlayer;->setOnPreparedListener(Landroid/media/MediaPlayer$OnPreparedListener;)V
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda24;
+
+    invoke-direct {v3, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda24;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v1, v3}, Landroid/media/MediaPlayer;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda25;
+
+    invoke-direct {v3, p0, v2}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda25;-><init>(Ljp/melodyfiles/app/MainActivity;Ljp/melodyfiles/app/AudioInfo;)V
+
+    invoke-virtual {v1, v3}, Landroid/media/MediaPlayer;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePlayerVisibility()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateToggleLabels()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->nowPlaying:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_mf529_adopt_title_done
+
+    invoke-virtual {v2}, Ljp/melodyfiles/app/AudioInfo;->displayTitle()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-direct {p0, v0, v3}, Ljp/melodyfiles/app/MainActivity;->setMarqueeText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
+
+    :cond_mf529_adopt_title_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->nowSpec:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_mf529_adopt_spec_done
+
+    invoke-virtual {v2}, Ljp/melodyfiles/app/AudioInfo;->specLine()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_mf529_adopt_spec_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateDapInfo()V
+
+    :try_start_mf529_adopt
+    invoke-virtual {v1}, Landroid/media/MediaPlayer;->getDuration()I
+
+    move-result v0
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->seekBar:Landroid/widget/SeekBar;
+
+    if-eqz v2, :cond_mf529_adopt_seek_done
+
+    invoke-virtual {v2, v0}, Landroid/widget/SeekBar;->setMax(I)V
+
+    :cond_mf529_adopt_seek_done
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->dapSeek:Landroid/widget/SeekBar;
+
+    if-eqz v2, :cond_mf529_adopt_dapseek_done
+
+    invoke-virtual {v2, v0}, Landroid/widget/SeekBar;->setMax(I)V
+
+    :cond_mf529_adopt_dapseek_done
+    invoke-virtual {v1}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
+    :try_end_mf529_adopt
+    .catch Ljava/lang/Exception; {:try_start_mf529_adopt .. :try_end_mf529_adopt} :catch_mf529_adopt
+
+    goto :cond_mf529_adopt_done
+
+    :catch_mf529_adopt
+    move-exception v0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    goto :cond_mf529_adopt_done
+
+    :cond_mf529_adopt_clear
+    const/4 v0, 0x0
+
+    sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    :cond_mf529_adopt_done
+    return-void
+.end method
+
 .method protected onDestroy()V
     .locals 2
 
@@ -83535,9 +83704,33 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v0, :cond_mf529_release
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-eqz v0, :cond_mf529_release
+
+    sput-object p0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    goto :cond_mf529_destroy_done
+
+    :cond_mf529_release
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    if-ne v0, p0, :cond_mf529_release_go
+
+    const/4 v0, 0x0
+
+    sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    :cond_mf529_release_go
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
 
     invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->unregisterActivity(Ljp/melodyfiles/app/MainActivity;)V
+
+    :cond_mf529_destroy_done
 
     .line 2728
     invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
