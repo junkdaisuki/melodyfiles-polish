@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -20969,6 +20969,16 @@
     move-result v12
 
     invoke-virtual {v3, v10, v12, v10, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    const/4 v10, 0x0
+
+    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
+
+    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
+
+    invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
+
+    invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
 
     const-string v11, "ic_ab_back"
 
