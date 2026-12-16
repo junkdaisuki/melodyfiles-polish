@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -3682,7 +3682,7 @@
 
     invoke-virtual {v4, v1}, Landroid/view/View;->setTranslationX(F)V
 
-    const/4 v5, 0x0
+    const/high16 v5, 0x3f800000    # 1.0f
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setAlpha(F)V
 
@@ -3973,7 +3973,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationY(F)V
 
-    const/high16 v0, 0x3f000000    # 0.5f
+    const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
@@ -6063,6 +6063,10 @@
     move-result-object v0
 
     if-eqz v0, :cond_2
+
+    const v1, 0x7f050002
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
@@ -17567,9 +17571,22 @@
 
     invoke-virtual {v1, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v1
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v2
+
+    if-eqz v2, :mf568_hist_anim_done
+
+    const v3, 0x7f050002
+
+    invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf568_hist_anim_done
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
@@ -25172,11 +25189,11 @@
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_flat_bg
-    invoke-virtual {p1, v0}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     const/4 v0, 0x0
 
-    invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p1, v0}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     const/4 v0, -0x1
 
@@ -50788,11 +50805,11 @@
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_sel_bg
-    invoke-virtual {p1, v0}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     const/4 v0, 0x0
 
-    invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p1, v0}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     const/4 v0, -0x1
 
@@ -56196,9 +56213,22 @@
 
     move-result-object v2
 
-    invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v2
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    if-eqz v3, :mf568_set_anim_done
+
+    const v4, 0x7f050002
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf568_set_anim_done
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->show()V
 
     iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
 
@@ -56974,6 +57004,10 @@
     move-result-object v6
 
     if-eqz v6, :cond_mf492_sheet_show
+
+    const v1, 0x7f050002
+
+    invoke-virtual {v6, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
     :cond_mf492_sheet_show
     invoke-virtual {v5}, Landroid/app/AlertDialog;->show()V
