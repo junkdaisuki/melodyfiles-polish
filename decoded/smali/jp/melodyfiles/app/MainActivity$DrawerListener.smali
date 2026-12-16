@@ -463,43 +463,6 @@
 
     invoke-virtual {v3, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
-    instance-of v4, v3, Landroid/graphics/drawable/InsetDrawable;
-
-    if-eqz v4, :mf570_down_fg_not_inset
-
-    move-object v1, v3
-
-    check-cast v1, Landroid/graphics/drawable/InsetDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/InsetDrawable;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    goto :mf570_down_fg_unwrapped
-
-    :mf570_down_fg_not_inset
-    move-object v1, v3
-
-    :mf570_down_fg_unwrapped
-    if-eqz v1, :mf570_down_fg_alpha_done
-
-    instance-of v4, v1, Landroid/graphics/drawable/StateListDrawable;
-
-    if-eqz v4, :mf570_down_fg_alpha_done
-
-    check-cast v1, Landroid/graphics/drawable/StateListDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/StateListDrawable;->getCurrent()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    if-eqz v1, :mf570_down_fg_alpha_done
-
-    const/16 v4, 0xff
-
-    invoke-virtual {v1, v4}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
-
-    :mf570_down_fg_alpha_done
     const/4 v4, 0x0
 
     invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
@@ -537,43 +500,6 @@
 
     invoke-virtual {v3, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
-    instance-of v4, v3, Landroid/graphics/drawable/InsetDrawable;
-
-    if-eqz v4, :mf570_down_bg_not_inset
-
-    move-object v1, v3
-
-    check-cast v1, Landroid/graphics/drawable/InsetDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/InsetDrawable;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    goto :mf570_down_bg_unwrapped
-
-    :mf570_down_bg_not_inset
-    move-object v1, v3
-
-    :mf570_down_bg_unwrapped
-    if-eqz v1, :mf570_down_bg_alpha_done
-
-    instance-of v4, v1, Landroid/graphics/drawable/StateListDrawable;
-
-    if-eqz v4, :mf570_down_bg_alpha_done
-
-    check-cast v1, Landroid/graphics/drawable/StateListDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/StateListDrawable;->getCurrent()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    if-eqz v1, :mf570_down_bg_alpha_done
-
-    const/16 v4, 0xff
-
-    invoke-virtual {v1, v4}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
-
-    :mf570_down_bg_alpha_done
     const/4 v4, 0x0
 
     invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
@@ -826,43 +752,6 @@
 
     invoke-virtual {v5, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
-    instance-of v4, v5, Landroid/graphics/drawable/InsetDrawable;
-
-    if-eqz v4, :mf570_run_fg_not_inset
-
-    move-object v1, v5
-
-    check-cast v1, Landroid/graphics/drawable/InsetDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/InsetDrawable;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    goto :mf570_run_fg_unwrapped
-
-    :mf570_run_fg_not_inset
-    move-object v1, v5
-
-    :mf570_run_fg_unwrapped
-    if-eqz v1, :mf570_run_fg_alpha_done
-
-    instance-of v4, v1, Landroid/graphics/drawable/StateListDrawable;
-
-    if-eqz v4, :mf570_run_fg_alpha_done
-
-    check-cast v1, Landroid/graphics/drawable/StateListDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/StateListDrawable;->getCurrent()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    if-eqz v1, :mf570_run_fg_alpha_done
-
-    const/16 v4, 0xff
-
-    invoke-virtual {v1, v4}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
-
-    :mf570_run_fg_alpha_done
     const/4 v4, 0x0
 
     invoke-virtual {v5}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
@@ -904,43 +793,6 @@
 
     invoke-virtual {v5, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
-    instance-of v4, v5, Landroid/graphics/drawable/InsetDrawable;
-
-    if-eqz v4, :mf570_run_bg_not_inset
-
-    move-object v1, v5
-
-    check-cast v1, Landroid/graphics/drawable/InsetDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/InsetDrawable;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    goto :mf570_run_bg_unwrapped
-
-    :mf570_run_bg_not_inset
-    move-object v1, v5
-
-    :mf570_run_bg_unwrapped
-    if-eqz v1, :mf570_run_bg_alpha_done
-
-    instance-of v4, v1, Landroid/graphics/drawable/StateListDrawable;
-
-    if-eqz v4, :mf570_run_bg_alpha_done
-
-    check-cast v1, Landroid/graphics/drawable/StateListDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/StateListDrawable;->getCurrent()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    if-eqz v1, :mf570_run_bg_alpha_done
-
-    const/16 v4, 0xff
-
-    invoke-virtual {v1, v4}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
-
-    :mf570_run_bg_alpha_done
     const/4 v4, 0x0
 
     invoke-virtual {v5}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V

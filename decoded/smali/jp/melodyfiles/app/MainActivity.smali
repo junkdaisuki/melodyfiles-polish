@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.10"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -13393,11 +13393,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -13482,11 +13482,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -13641,11 +13641,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -13733,11 +13733,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -13825,11 +13825,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -13917,11 +13917,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -14009,11 +14009,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -14134,11 +14134,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -14226,11 +14226,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -14318,11 +14318,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -14410,11 +14410,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -14502,11 +14502,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -20595,11 +20595,11 @@
 
     check-cast v1, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v2, 0x28
+    const/16 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v2, 0x12c
+    const/16 v2, 0x96
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -25180,11 +25180,11 @@
 
     check-cast v1, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v3, 0x28
+    const/16 v3, 0x0
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v3, 0x12c
+    const/16 v3, 0x96
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -30950,11 +30950,11 @@
 
     const/16 v2, 0x99
 
-    if-le v7, v2, :mf561_alpha_ok
+    if-le v7, v2, :mf571_alpha_ok
 
     move v7, v2
 
-    :mf561_alpha_ok
+    :mf571_alpha_ok
     shl-int/lit8 v2, v7, 0x18
 
     const v7, 0xffffff
@@ -30975,47 +30975,17 @@
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    const/4 v7, 0x2
+    invoke-virtual {v3, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    new-array v11, v7, [[I
+    invoke-virtual {v0}, Landroid/graphics/drawable/LayerDrawable;->getNumberOfLayers()I
 
-    const/4 v7, 0x1
+    move-result v7
 
-    new-array v7, v7, [I
-
-    const v8, 0x10100a7
-
-    const/4 v9, 0x0
-
-    aput v8, v7, v9
-
-    aput-object v7, v11, v9
+    if-eqz v7, :cond_1
 
     const/4 v7, 0x0
 
-    new-array v7, v7, [I
-
-    const/4 v8, 0x1
-
-    aput-object v7, v11, v8
-
-    const/4 v7, 0x2
-
-    new-array v7, v7, [I
-
-    aput v1, v7, v9
-
-    aput v1, v7, v8
-
-    new-instance v8, Landroid/content/res/ColorStateList;
-
-    invoke-direct {v8, v11, v7}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
-
-    invoke-virtual {v3, v8}, Landroid/graphics/drawable/GradientDrawable;->setColor(Landroid/content/res/ColorStateList;)V
-
-    const v7, 0x102002e
-
-    invoke-virtual {v0, v7}, Landroid/graphics/drawable/LayerDrawable;->findDrawableByLayerId(I)Landroid/graphics/drawable/Drawable;
+    invoke-virtual {v0, v7}, Landroid/graphics/drawable/LayerDrawable;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v6
 
@@ -31057,11 +31027,11 @@
 
     new-array v11, v7, [I
 
-    const/4 v1, 0x0
+    const/4 v7, 0x0
 
-    const v7, 0x10100a7
+    const v2, 0x10100a7
 
-    aput v7, v11, v1
+    aput v2, v11, v7
 
     invoke-virtual {v4, v11, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
@@ -31069,45 +31039,9 @@
 
     invoke-direct {v10}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    const/4 v7, 0x2
-
-    new-array v11, v7, [[I
-
-    const/4 v7, 0x1
-
-    new-array v7, v7, [I
-
-    const v8, 0x10100a7
-
-    const/4 v9, 0x0
-
-    aput v8, v7, v9
-
-    aput-object v7, v11, v9
-
     const/4 v7, 0x0
 
-    new-array v7, v7, [I
-
-    const/4 v8, 0x1
-
-    aput-object v7, v11, v8
-
-    const/4 v7, 0x2
-
-    new-array v7, v7, [I
-
-    const/4 v6, 0x0
-
-    aput v6, v7, v9
-
-    aput v6, v7, v8
-
-    new-instance v8, Landroid/content/res/ColorStateList;
-
-    invoke-direct {v8, v11, v7}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
-
-    invoke-virtual {v10, v8}, Landroid/graphics/drawable/GradientDrawable;->setColor(Landroid/content/res/ColorStateList;)V
+    invoke-virtual {v10, v7}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     const/4 v7, 0x0
 
@@ -31115,11 +31049,11 @@
 
     invoke-virtual {v4, v11, v10}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    const/16 v7, 0x28
+    const/4 v7, 0x0
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v7, 0xfa
+    const/16 v7, 0x96
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -50796,11 +50730,11 @@
 
     check-cast v1, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v3, 0x28
+    const/16 v3, 0x0
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v3, 0x12c
+    const/16 v3, 0x96
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
@@ -78653,11 +78587,11 @@
 
     check-cast v7, Landroid/graphics/drawable/StateListDrawable;
 
-    const/16 v10, 0x28
+    const/16 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v10, 0x12c
+    const/16 v10, 0x96
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
