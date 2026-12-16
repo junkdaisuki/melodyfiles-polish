@@ -688,8 +688,6 @@
     :cond_mf566_sched
     const-wide/16 v2, 0x1c2
 
-    const/4 v3, 0x0
-
     invoke-virtual {v0, p0, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
     :cond_mf566_done
