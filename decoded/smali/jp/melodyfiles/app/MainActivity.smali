@@ -29489,9 +29489,6 @@
 
     invoke-direct {v3, v4, v1, v0}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->slowGlow(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v3
 
     invoke-virtual {p1, v3}, Landroid/widget/AbsListView;->setSelector(Landroid/graphics/drawable/Drawable;)V
 
@@ -48126,6 +48123,140 @@
     return-void
 .end method
 
+.method private clearListGlow()V
+    .locals 6
+
+    :try_start_0
+    const/4 v2, 0x0
+
+    new-array v5, v2, [I
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :mf553_clear_grid
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/widget/ListView;->setPressed(Z)V
+
+    invoke-virtual {v0}, Landroid/widget/ListView;->cancelPendingInputEvents()V
+
+    invoke-virtual {v0}, Landroid/widget/AbsListView;->getSelector()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :mf553_clear_list_children
+
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :mf553_clear_list_children
+    invoke-virtual {v0}, Landroid/widget/ListView;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :mf553_clear_list_loop
+    if-ge v3, v2, :mf553_clear_grid
+
+    invoke-virtual {v0, v3}, Landroid/widget/ListView;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :mf553_clear_list_next
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v4, v1}, Landroid/view/View;->setPressed(Z)V
+
+    invoke-virtual {v4}, Landroid/view/View;->cancelPendingInputEvents()V
+
+    invoke-virtual {v4}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :mf553_clear_list_next
+
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :mf553_clear_list_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :mf553_clear_list_loop
+
+    :mf553_clear_grid
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :mf553_clear_done
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/widget/GridView;->setPressed(Z)V
+
+    invoke-virtual {v0}, Landroid/widget/GridView;->cancelPendingInputEvents()V
+
+    invoke-virtual {v0}, Landroid/widget/AbsListView;->getSelector()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :mf553_clear_grid_children
+
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :mf553_clear_grid_children
+    invoke-virtual {v0}, Landroid/widget/GridView;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :mf553_clear_grid_loop
+    if-ge v3, v2, :mf553_clear_done
+
+    invoke-virtual {v0, v3}, Landroid/widget/GridView;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :mf553_clear_grid_next
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v4, v1}, Landroid/view/View;->setPressed(Z)V
+
+    invoke-virtual {v4}, Landroid/view/View;->cancelPendingInputEvents()V
+
+    invoke-virtual {v4}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :mf553_clear_grid_next
+
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :mf553_clear_grid_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :mf553_clear_grid_loop
+
+    :mf553_clear_done
+    return-void
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
 .method private resetScrollIfLocChanged()V
     .locals 6
 
@@ -48267,6 +48398,8 @@
 
     :cond_5
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->scrollLocKey:Ljava/lang/String;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->clearListGlow()V
 
     move-object v3, v0
 
