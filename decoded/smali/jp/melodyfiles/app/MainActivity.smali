@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -22578,6 +22578,34 @@
 
     invoke-virtual {v2, v5, v6}, Landroid/app/ActionBar;->setCustomView(Landroid/view/View;Landroid/app/ActionBar$LayoutParams;)V
 
+    move-object v6, v5
+
+    const/4 v7, 0x0
+
+    :mf584_clip_loop
+    invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v6
+
+    instance-of v1, v6, Landroid/view/ViewGroup;
+
+    if-eqz v1, :mf584_clip_done
+
+    check-cast v6, Landroid/view/ViewGroup;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v6, v1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
+    invoke-virtual {v6, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
+
+    add-int/lit8 v7, v7, 0x1
+
+    const/4 v1, 0x4
+
+    if-lt v7, v1, :mf584_clip_loop
+
+    :mf584_clip_done
     const/4 v1, 0x1
 
     invoke-virtual {v2, v1}, Landroid/app/ActionBar;->setDisplayShowCustomEnabled(Z)V
