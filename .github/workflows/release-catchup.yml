@@ -1,0 +1,27 @@
+name: release-catchup
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release-catchup.yml'
+permissions:
+  contents: write
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive fix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/apk
+          for v in v44 v35 v31; do
+            gh release download "$v" --repo junkdaisuki/melodyfiles-polish --pattern '*.apk' --dir /tmp/apk || echo "download failed $v"
+          done
+          ls /tmp/apk
+          for f in /tmp/apk/*.apk; do gh release upload apk-archive-v1-v129.1 "$f" --repo junkdaisuki/melodyfiles-polish --clobber || echo "upload failed $f"; done
+          gh api repos/junkdaisuki/melodyfiles-polish/releases/tags/apk-archive-v1-v129.1 --jq '[.assets[] | select(.name | endswith(".apk"))] | length'
+          gh api -X DELETE repos/junkdaisuki/melodyfiles-polish/contents/.github/workflows/release-catchup.yml -f message='Release作業用ワークフローを削除' -f sha="$(gh api repos/junkdaisuki/melodyfiles-polish/contents/.github/workflows/release-catchup.yml --jq .sha)"
+          echo done
