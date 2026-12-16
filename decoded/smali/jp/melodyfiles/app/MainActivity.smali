@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.9"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -54966,10 +54966,9 @@
     :cond_bars_keep
     if-eqz v12, :cond_selanim_done
     if-eqz v7, :cond_selanim_bottom
-    const/4 v4, 0x0
-    int-to-float v4, v4
+    const v4, 0x3ecccccd
     invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setAlpha(F)V
-    const/16 v4, 96
+    const/4 v4, 0x0
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v4
     int-to-float v4, v4
@@ -54994,10 +54993,9 @@
     move-object v13, v9
     :cond_selanim_have
     if-eqz v13, :cond_selanim_done
-    const/4 v4, 0x0
-    int-to-float v4, v4
+    const v4, 0x3ecccccd
     invoke-virtual {v13, v4}, Landroid/widget/LinearLayout;->setAlpha(F)V
-    const/16 v4, 96
+    const/4 v4, 0x0
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v4
     int-to-float v4, v4
