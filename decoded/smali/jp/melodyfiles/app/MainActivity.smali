@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -1562,7 +1562,7 @@
 
     const/16 v1, 0x14
 
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     const/16 v1, 0x8
 
