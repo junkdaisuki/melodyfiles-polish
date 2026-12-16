@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7507,6 +7507,8 @@
 
     invoke-virtual {v0, v2, v1, v3, v4}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
+    move v6, v1
+
     const/4 v1, 0x2
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
@@ -7518,6 +7520,24 @@
     invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v0
+
+    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v3
+
+    new-instance v5, Ljava/io/File;
+
+    const-string v1, ""
+
+    invoke-direct {v5, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    invoke-direct {v2, p0, v5}, Ljp/melodyfiles/app/MainActivity$BcSpan;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
+
+    const/16 v4, 0x21
+
+    invoke-virtual {v0, v2, v6, v3, v4}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     return-object v0
 
@@ -7922,12 +7942,6 @@
 
     move-result v6
 
-    const-string v2, "\ufffc"
-
-    invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
-
-    move-result-object v5
-
     invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v4
@@ -7938,13 +7952,13 @@
 
     move-result-object v7
 
-    if-eqz v7, :bc_seg_folder
+    if-eqz v7, :bc_seg_extra_check
 
     invoke-virtual {v4, v7}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-eqz v7, :bc_seg_folder
+    if-eqz v7, :bc_seg_extra_check
 
     const-string v2, "ic_bc_download"
 
@@ -7952,12 +7966,24 @@
 
     goto :bc_seg_icon
 
-    :bc_seg_folder
+    :bc_seg_extra_check
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->isExtraRoot(Ljava/io/File;)Z
+
+    move-result v7
+
+    if-eqz v7, :bc_seg_name_only
+
     const-string v2, "ic_bc_folder"
 
-    const/4 v9, 0x0
+    const/4 v9, 0x2
 
     :bc_seg_icon
+    const-string v7, "\ufffc"
+
+    invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    move-result-object v5
+
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
 
     move-result-object v2
@@ -7971,13 +7997,20 @@
     invoke-virtual {v5, v2, v6, v4, v7}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     :cond_e
-    if-nez v9, :bc_dl_no_space
+    const/4 v7, 0x2
+
+    if-ne v9, v7, :bc_dl_no_space
 
     const-string v2, " "
 
     invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v5
+
+    goto :bc_dl_no_space
+
+    :bc_seg_name_only
+    const/4 v9, 0x0
 
     :bc_dl_no_space
     invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -8003,7 +8036,9 @@
     move-object v2, v4
 
     :cond_f
-    if-eqz v9, :bc_seg_label
+    const/4 v4, 0x1
+
+    if-ne v9, v4, :bc_seg_label
 
     const-string v2, ""
 
@@ -37178,6 +37213,8 @@
 
     move-result v6
 
+    if-nez v5, :remote_bc_name_only
+
     const-string v10, "\ufffc"
 
     invoke-virtual {v0, v10}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
@@ -37205,6 +37242,7 @@
 
     move-result-object v0
 
+    :remote_bc_name_only
     invoke-virtual {v0, v8}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v0
@@ -71848,12 +71886,6 @@
     return-void
 
     :goto_0
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isAudioCategory()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_6
-
     invoke-virtual {p1}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v0
@@ -71862,24 +71894,24 @@
 
     move-result v0
 
-    if-eqz v0, :bc_open_group_check
+    if-eqz v0, :bc_open_not_sentinel
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
-    if-eqz v0, :bc_open_sentinel_artist
+    const/4 v1, 0x1
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioGroup()V
-
-    return-void
-
-    :bc_open_sentinel_artist
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
-
-    if-eqz v0, :cond_7
+    if-ne v0, v1, :cond_7
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitAudioArtist()V
 
     return-void
+
+    :bc_open_not_sentinel
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isAudioCategory()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6
 
     :bc_open_group_check
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
