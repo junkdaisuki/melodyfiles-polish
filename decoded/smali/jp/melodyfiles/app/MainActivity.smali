@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v160.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v161"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30470,6 +30470,27 @@
 
     if-eqz v0, :mf557_not_state
 
+    move-object v0, p0
+
+    check-cast v0, Landroid/graphics/drawable/StateListDrawable;
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/StateListDrawable;->getEnterFadeDuration()I
+
+    move-result v0
+
+    if-nez v0, :mf561_glow_yes
+
+    move-object v0, p0
+
+    check-cast v0, Landroid/graphics/drawable/StateListDrawable;
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/StateListDrawable;->getExitFadeDuration()I
+
+    move-result v0
+
+    if-eqz v0, :mf557_not_state
+
+    :mf561_glow_yes
     const/4 v0, 0x1
 
     return v0
@@ -30567,15 +30588,22 @@
 
     and-int/lit16 v7, v7, 0xff
 
-    div-int/lit8 v7, v7, 0x2
+    mul-int/lit8 v7, v7, 0x2
 
+    const/16 v2, 0x66
+
+    if-le v7, v2, :mf561_alpha_ok
+
+    move v7, v2
+
+    :mf561_alpha_ok
     shl-int/lit8 v2, v7, 0x18
 
     const v7, 0xffffff
 
     and-int v7, v1, v7
 
-    or-int v2, v2, v7
+    or-int v1, v2, v7
 
     const/4 v7, 0x0
 
@@ -30655,11 +30683,11 @@
 
     invoke-virtual {v4, v11, v10}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    const/16 v7, 0x1e0
+    const/16 v7, 0xc8
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/4 v7, 0x0
+    const/16 v7, 0xb4
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
