@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -32072,6 +32072,8 @@
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->playerPanel:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->playerThemeTree(Landroid/view/View;)V
+
+    return-void
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
