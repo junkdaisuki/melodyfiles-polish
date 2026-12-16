@@ -20713,7 +20713,7 @@
 .end method
 
 .method private enterAudioGroup(Ljava/io/File;)V
-    .locals 5
+    .locals 6
 
     const/4 v0, 0x1
 
@@ -20767,6 +20767,10 @@
 
     if-eqz v4, :cat_bc_folder
 
+    invoke-virtual {v2}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v3
+
     invoke-virtual {v4}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v4
@@ -20774,6 +20778,20 @@
     invoke-virtual {v2, v4}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v2
+
+    new-instance v5, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    invoke-direct {v5, p0, v4}, Ljp/melodyfiles/app/MainActivity$BcSpan;-><init>(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
+
+    invoke-virtual {v2}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v4
+
+    const/16 v0, 0x21
+
+    invoke-virtual {v2, v5, v3, v4, v0}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     const-string v4, " > "
 
