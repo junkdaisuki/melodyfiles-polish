@@ -728,6 +728,64 @@
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
 
+    const/4 v1, -0x6
+
+    if-ne v0, v1, :mf585_not_set_scroll
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->activity:Ljp/melodyfiles/app/MainActivity;
+
+    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->settingsScrollView:Landroid/widget/ScrollView;
+
+    if-eqz v1, :cond_mf566_done
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/widget/ScrollView;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :mf585_set_scroll_apply
+
+    invoke-virtual {v2}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    if-gtz v2, :mf585_set_scroll_apply
+
+    iget v2, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->gen:I
+
+    const/16 v3, 0x1e
+
+    if-ge v2, v3, :mf585_set_scroll_apply
+
+    add-int/lit8 v4, v2, 0x1
+
+    new-instance v3, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v5, -0x6
+
+    invoke-direct {v3, v0, v5, v4}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    const-wide/16 v4, 0x10
+
+    invoke-virtual {v1, v3, v4, v5}, Landroid/widget/ScrollView;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+
+    :mf585_set_scroll_apply
+    iget v2, v0, Ljp/melodyfiles/app/MainActivity;->settingsScrollY:I
+
+    const/4 v3, 0x0
+
+    iput v3, v0, Ljp/melodyfiles/app/MainActivity;->settingsScrollY:I
+
+    invoke-virtual {v1, v3, v2}, Landroid/widget/ScrollView;->scrollTo(II)V
+
+    return-void
+
+    :mf585_not_set_scroll
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
+
     const/4 v1, -0x5
 
     if-eq v0, v1, :cond_mf566_done
