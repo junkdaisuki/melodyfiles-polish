@@ -23559,6 +23559,20 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v3, -0x3
+
+    const/4 v4, 0x0
+
+    invoke-direct {v2, p0, v3, v4}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    const/4 v2, 0x0
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
     if-ltz p4, :cond_0
 
     new-instance v2, Ljp/melodyfiles/app/MainActivity$ExtDeleteListener;
@@ -50279,6 +50293,20 @@
     invoke-direct {v2, p0, p3}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda217;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v3, -0x3
+
+    const/4 v4, 0x0
+
+    invoke-direct {v2, p0, v3, v4}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    const/4 v2, 0x0
+
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
