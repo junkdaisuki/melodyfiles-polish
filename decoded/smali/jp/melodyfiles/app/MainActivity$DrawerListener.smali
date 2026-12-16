@@ -592,9 +592,7 @@
 
     const-wide/16 v0, 0x32
 
-    const/4 v2, 0x0
-
-    invoke-virtual {p1, p0, v0, v2}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+    invoke-virtual {p1, p0, v0, v1}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
     :cond_9
     const/4 v0, 0x0
