@@ -392,7 +392,7 @@
 
     move-result-object v11
 
-    instance-of v10, v11, Landroid/graphics/drawable/RippleDrawable;
+    instance-of v10, v11, Landroid/graphics/drawable/StateListDrawable;
 
     if-nez v10, :cond_sel_ok
 
@@ -448,6 +448,32 @@
 
     move-result-object v8
 
+    invoke-virtual {v8}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v10
+
+    instance-of v1, v10, Landroid/graphics/drawable/RippleDrawable;
+
+    if-eqz v1, :mf558_child_bg_ok
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v8, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    :mf558_child_bg_ok
+    invoke-virtual {v8}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v10
+
+    instance-of v1, v10, Landroid/graphics/drawable/RippleDrawable;
+
+    if-eqz v1, :mf558_child_fg_ok
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v8, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    :mf558_child_fg_ok
     if-eqz v9, :cond_mf483_radio_done
 
     instance-of v1, v8, Landroid/widget/CheckedTextView;

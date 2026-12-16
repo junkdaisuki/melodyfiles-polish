@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v160"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -25890,6 +25890,32 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/graphics/drawable/RippleDrawable;
+
+    if-eqz v4, :mf558_bg_ok
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p1, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    :mf558_bg_ok
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/graphics/drawable/RippleDrawable;
+
+    if-eqz v4, :mf558_fg_ok
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p1, v4}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    :mf558_fg_ok
     invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
@@ -29812,6 +29838,9 @@
 
     invoke-direct {v3, v4, v1, v0}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
+    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->slowGlow(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
 
     invoke-virtual {p1, v3}, Landroid/widget/AbsListView;->setSelector(Landroid/graphics/drawable/Drawable;)V
 
@@ -30677,23 +30706,7 @@
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
-    const/4 v7, 0x2
-
-    new-array v5, v7, [Landroid/graphics/drawable/Drawable;
-
-    const/4 v7, 0x0
-
-    aput-object v0, v5, v7
-
-    const/4 v7, 0x1
-
-    aput-object v4, v5, v7
-
-    new-instance v3, Landroid/graphics/drawable/LayerDrawable;
-
-    invoke-direct {v3, v5}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
-
-    return-object v3
+    return-object v4
 
     :cond_0
     return-object p0
