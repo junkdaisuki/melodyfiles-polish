@@ -7,6 +7,7 @@
 .implements Landroid/content/DialogInterface$OnClickListener;
 .implements Ljava/lang/Runnable;
 .implements Landroid/view/View$OnTouchListener;
+.implements Landroid/widget/AbsListView$OnScrollListener;
 
 
 # annotations
@@ -454,6 +455,10 @@
 .field private listGuardDownY:F
 
 .field private listGuardMoved:Z
+
+.field private gridScrolling:Z
+
+.field private scrollPosMap:Ljava/util/HashMap;
 
 .field private listView:Landroid/widget/ListView;
 
@@ -2688,6 +2693,10 @@
     invoke-direct {v0, p0, v1, v2}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
 
     invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    invoke-direct {p0, v12, v2}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     const/high16 v1, 0x41700000    # 15.0f
 
@@ -19676,6 +19685,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
     return-object v0
 .end method
 
@@ -20220,6 +20233,10 @@
     invoke-direct {v1, p0, v2, v3}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    invoke-direct {p0, v0, v3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -26595,10 +26612,156 @@
     return-object v0
 .end method
 
+.method public onScroll(Landroid/widget/AbsListView;III)V
+    .locals 6
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->scrollLocKey:Ljava/lang/String;
+
+    if-eqz v0, :mf547_scroll_done
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->scrollPosMap:Ljava/util/HashMap;
+
+    if-nez v1, :mf547_scroll_map_ready
+
+    new-instance v1, Ljava/util/HashMap;
+
+    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->scrollPosMap:Ljava/util/HashMap;
+
+    :mf547_scroll_map_ready
+    invoke-virtual {v1, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, [I
+
+    if-nez v2, :mf547_scroll_arr_ready
+
+    const/4 v3, 0x4
+
+    new-array v2, v3, [I
+
+    invoke-virtual {v1, v0, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :mf547_scroll_arr_ready
+    const/4 v3, 0x0
+
+    invoke-virtual {p1, v3}, Landroid/widget/AbsListView;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :mf547_scroll_top_zero
+
+    invoke-virtual {v4}, Landroid/view/View;->getTop()I
+
+    move-result v3
+
+    invoke-virtual {p1}, Landroid/widget/AbsListView;->getPaddingTop()I
+
+    move-result v4
+
+    sub-int/2addr v3, v4
+
+    goto :mf547_scroll_top_done
+
+    :mf547_scroll_top_zero
+    const/4 v3, 0x0
+
+    :mf547_scroll_top_done
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-ne p1, v4, :mf547_scroll_not_list
+
+    const/4 v4, 0x0
+
+    aput p2, v2, v4
+
+    const/4 v4, 0x1
+
+    aput v3, v2, v4
+
+    return-void
+
+    :mf547_scroll_not_list
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-ne p1, v4, :mf547_scroll_done
+
+    const/4 v4, 0x2
+
+    aput p2, v2, v4
+
+    const/4 v4, 0x3
+
+    aput v3, v2, v4
+
+    :mf547_scroll_done
+    return-void
+.end method
+
+.method public onScrollStateChanged(Landroid/widget/AbsListView;I)V
+    .locals 1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-ne p1, v0, :mf547_state_done
+
+    if-nez p2, :mf547_state_scrolling
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->gridScrolling:Z
+
+    return-void
+
+    :mf547_state_scrolling
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->gridScrolling:Z
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    :mf547_state_done
+    return-void
+.end method
+
 .method private installTapGuards()V
     .locals 2
 
     :try_start_0
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    invoke-virtual {v0, p0}, Landroid/widget/ListView;->setOnScrollListener(Landroid/widget/AbsListView$OnScrollListener;)V
+
+    :cond_1
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    invoke-virtual {v0, p0}, Landroid/widget/GridView;->setOnScrollListener(Landroid/widget/AbsListView$OnScrollListener;)V
+
+    :cond_2
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appsListView:Landroid/widget/ListView;
+
+    if-eqz v0, :mf547_apps_guard_done
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    :mf547_apps_guard_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :mf547_bc_guard_done
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    :mf547_bc_guard_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
 
     if-eqz v0, :mf540_ab_guard_done
@@ -26629,36 +26792,9 @@
     :mf543_search_guard_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
 
-    if-eqz v0, :mf543_paste_guard_done
+    if-eqz v0, :cond_3
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
-
-    :mf543_paste_guard_done
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
-
-    if-eqz v0, :cond_1
-
-    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
-
-    :cond_1
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
-
-    if-eqz v0, :cond_2
-
-    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
-
-    :cond_2
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appsListView:Landroid/widget/ListView;
-
-    if-eqz v0, :cond_3
-
-    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
-
-    if-eqz v0, :cond_3
-
-    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -32831,6 +32967,10 @@
     return-void
 
     :cond_0
+    const/4 v1, 0x0
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerTab:I
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
 
     iget v1, p0, Ljp/melodyfiles/app/MainActivity;->drawerGen:I
@@ -47881,7 +48021,7 @@
 .end method
 
 .method private resetScrollIfLocChanged()V
-    .locals 4
+    .locals 6
 
     iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
 
@@ -48022,17 +48162,64 @@
     :cond_5
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->scrollLocKey:Ljava/lang/String;
 
+    move-object v3, v0
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->maybeAnimateNavSwap()V
+
+    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->scrollPosMap:Ljava/util/HashMap;
+
+    if-eqz v4, :mf547_reset_top
+
+    invoke-virtual {v4, v3}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, [I
+
+    if-eqz v4, :mf547_reset_top
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
-    if-eqz v0, :cond_6
+    if-eqz v0, :mf547_reset_grid
+
+    const/4 v5, 0x0
+
+    aget v1, v4, v5
+
+    const/4 v5, 0x1
+
+    aget v2, v4, v5
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/AbsListView;->setSelectionFromTop(II)V
+
+    :mf547_reset_grid
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :mf547_reset_done
+
+    const/4 v5, 0x2
+
+    aget v1, v4, v5
+
+    const/4 v5, 0x3
+
+    aget v2, v4, v5
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/AbsListView;->setSelectionFromTop(II)V
+
+    :mf547_reset_done
+    return-void
+
+    :mf547_reset_top
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :mf547_reset_top_grid
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setSelection(I)V
 
-    :cond_6
+    :mf547_reset_top_grid
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
 
     if-eqz v0, :cond_7
@@ -73518,6 +73705,8 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerOpen:Z
 
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerTab:I
+
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerGen:I
 
     add-int/lit8 v0, v0, 0x1
@@ -76252,6 +76441,15 @@
 .method synthetic lambda$buildBrowsePanel$31$jp-melodyfiles-app-MainActivity(Landroid/widget/AdapterView;Landroid/view/View;IJ)Z
     .locals 0
 
+    iget-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-eqz p1, :mf547_long_ok
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :mf547_long_ok
     .line 954
     if-ltz p3, :cond_2
 
@@ -87572,6 +87770,17 @@
 
     const/4 v0, 0x0
 
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-ne p1, v7, :mf547_down_reset
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->gridScrolling:Z
+
+    if-eqz v1, :mf547_down_reset
+
+    const/4 v0, 0x1
+
+    :mf547_down_reset
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
 
     goto :cond_3
@@ -87640,8 +87849,13 @@
     :cond_3
     const/4 v0, 0x5
 
+    if-eq v6, v0, :mf547_mark_moved
+
+    const/4 v0, 0x3
+
     if-ne v6, v0, :mf487_not_pdown
 
+    :mf547_mark_moved
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
