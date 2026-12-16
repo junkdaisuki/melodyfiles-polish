@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v163.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v164"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -6136,6 +6136,14 @@
     const/high16 v2, 0x3f800000    # 1.0f
 
     iput v2, v5, Landroid/view/WindowManager$LayoutParams;->alpha:F
+
+    const v2, 0x3f59999a    # 0.85f
+
+    iput v2, v5, Landroid/view/WindowManager$LayoutParams;->dimAmount:F
+
+    const/4 v6, 0x2
+
+    invoke-virtual {v0, v6}, Landroid/view/Window;->addFlags(I)V
 
     invoke-virtual {v0, v5}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
@@ -54803,6 +54811,10 @@
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
 
+    const v5, 0x7f050003
+
+    invoke-virtual {v4, v5}, Landroid/widget/PopupWindow;->setAnimationStyle(I)V
+
     invoke-virtual {v4, v1, v9, v8}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;II)V
 
     :cond_8
@@ -55794,9 +55806,11 @@
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
 
-    invoke-virtual {v4, v7, v8, v5, v6}, Landroid/widget/PopupWindow;->showAtLocation(Landroid/view/View;III)V
+    const v9, 0x7f050004
 
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->animatePopupIn(Landroid/view/View;)V
+    invoke-virtual {v4, v9}, Landroid/widget/PopupWindow;->setAnimationStyle(I)V
+
+    invoke-virtual {v4, v7, v8, v5, v6}, Landroid/widget/PopupWindow;->showAtLocation(Landroid/view/View;III)V
 
     :cond_c
     return-void
@@ -56772,6 +56786,17 @@
     :cond_mf481_sort_scroll_done
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v2
+
+    if-eqz v2, :mf597_sort_anim_done
+
+    const v3, 0x7f050005
+
+    invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf597_sort_anim_done
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkListMenu(Landroid/app/AlertDialog;)V
 
     if-eqz v0, :cond_mf484_sort_height_done
@@ -57282,7 +57307,7 @@
 
     if-eqz v6, :cond_mf492_sheet_show
 
-    const v1, 0x7f050002
+    const v1, 0x7f050005
 
     invoke-virtual {v6, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -78963,6 +78988,13 @@
     const/16 v7, 0x8
     invoke-virtual {v8, v7, v7}, Landroid/view/Window;->setFlags(II)V
     :cond_info_nav_show
+    if-eqz v8, :mf597_info_anim_done
+
+    const v7, 0x7f050006
+
+    invoke-virtual {v8, v7}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf597_info_anim_done
     invoke-virtual {v6}, Landroid/app/AlertDialog;->show()V
     invoke-virtual {v6}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
     move-result-object v8
@@ -79000,6 +79032,8 @@
     invoke-virtual {v6}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
     move-result-object v8
     if-eqz v8, :cond_info_win
+    const v7, 0x7f050006
+    invoke-virtual {v8, v7}, Landroid/view/Window;->setWindowAnimations(I)V
     const/16 v7, 0x50
     invoke-virtual {v8, v7}, Landroid/view/Window;->setGravity(I)V
     const/4 v7, -0x1
@@ -79146,6 +79180,13 @@
     const/16 v7, 0x8
     invoke-virtual {v8, v7, v7}, Landroid/view/Window;->setFlags(II)V
     :cond_other_nav_show
+    if-eqz v8, :mf597_other_anim_done
+
+    const v7, 0x7f050004
+
+    invoke-virtual {v8, v7}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf597_other_anim_done
     invoke-virtual {v6}, Landroid/app/AlertDialog;->show()V
     invoke-virtual {v6}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
     move-result-object v8
@@ -79181,6 +79222,8 @@
     invoke-virtual {v6}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
     move-result-object v8
     if-eqz v8, :cond_other_win
+    const v7, 0x7f050004
+    invoke-virtual {v8, v7}, Landroid/view/Window;->setWindowAnimations(I)V
     const/16 v7, 0x55
     invoke-virtual {v8, v7}, Landroid/view/Window;->setGravity(I)V
     const/16 v7, 260

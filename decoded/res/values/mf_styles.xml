@@ -12,4 +12,20 @@
         <item name="android:windowEnterAnimation">@anim/mf_dialog_enter</item>
         <item name="android:windowExitAnimation">@anim/mf_dialog_exit</item>
     </style>
+    <style name="MF_PopupTopAnim">
+        <item name="android:windowEnterAnimation">@anim/mf_popup_top_enter</item>
+        <item name="android:windowExitAnimation">@anim/mf_popup_top_exit</item>
+    </style>
+    <style name="MF_PopupBottomAnim">
+        <item name="android:windowEnterAnimation">@anim/mf_popup_bottom_enter</item>
+        <item name="android:windowExitAnimation">@anim/mf_popup_bottom_exit</item>
+    </style>
+    <style name="MF_PopupCenterAnim">
+        <item name="android:windowEnterAnimation">@anim/mf_popup_center_enter</item>
+        <item name="android:windowExitAnimation">@anim/mf_popup_center_exit</item>
+    </style>
+    <style name="MF_PopupSheetAnim">
+        <item name="android:windowEnterAnimation">@anim/mf_popup_sheet_enter</item>
+        <item name="android:windowExitAnimation">@anim/mf_popup_sheet_exit</item>
+    </style>
 </resources>

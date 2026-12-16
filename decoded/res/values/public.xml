@@ -131,4 +131,16 @@
     <public type="anim" name="mf_dialog_enter" id="0x7f040003" />
     <public type="anim" name="mf_dialog_exit" id="0x7f040004" />
     <public type="style" name="MF_DialogAnim" id="0x7f050002" />
+    <public type="anim" name="mf_popup_top_enter" id="0x7f040005" />
+    <public type="anim" name="mf_popup_top_exit" id="0x7f040006" />
+    <public type="anim" name="mf_popup_bottom_enter" id="0x7f040007" />
+    <public type="anim" name="mf_popup_bottom_exit" id="0x7f040008" />
+    <public type="anim" name="mf_popup_center_enter" id="0x7f040009" />
+    <public type="anim" name="mf_popup_center_exit" id="0x7f04000a" />
+    <public type="anim" name="mf_popup_sheet_enter" id="0x7f04000b" />
+    <public type="anim" name="mf_popup_sheet_exit" id="0x7f04000c" />
+    <public type="style" name="MF_PopupTopAnim" id="0x7f050003" />
+    <public type="style" name="MF_PopupBottomAnim" id="0x7f050004" />
+    <public type="style" name="MF_PopupCenterAnim" id="0x7f050005" />
+    <public type="style" name="MF_PopupSheetAnim" id="0x7f050006" />
 </resources>
