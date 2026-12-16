@@ -170,7 +170,7 @@
 
     move-result v0
 
-    const/4 v3, 0x4
+    const/4 v3, 0x2
 
     div-int/2addr v0, v3
 
@@ -376,7 +376,7 @@
 
     if-ne v4, v3, :cond_mf376_slop
 
-    const/4 v3, 0x4
+    const/4 v3, 0x2
 
     div-int/2addr v0, v3
 

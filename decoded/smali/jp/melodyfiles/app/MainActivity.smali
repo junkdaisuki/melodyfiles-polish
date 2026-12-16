@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -8736,11 +8736,7 @@
 
     move-result v5
 
-    const/16 v6, 0x12
-
-    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v6
+    const/4 v6, 0x0
 
     invoke-virtual {v3, v5, v4, v6, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
@@ -32062,7 +32058,7 @@
 
 
 .method private applyPlayerTheme()V
-    .locals 2
+    .locals 9
 
     :try_start_0
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPanel:Landroid/widget/FrameLayout;
@@ -32072,6 +32068,191 @@
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->playerPanel:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->playerThemeTree(Landroid/view/View;)V
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->dapArt:Landroid/widget/ImageView;
+
+    if-eqz v2, :mf547_art_done
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v7
+
+    if-nez v7, :mf547_art_set
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    instance-of v7, v3, Landroid/graphics/drawable/BitmapDrawable;
+
+    if-eqz v7, :mf547_art_set
+
+    check-cast v3, Landroid/graphics/drawable/BitmapDrawable;
+
+    invoke-virtual {v3}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
+
+    move-result-object v3
+
+    if-eqz v3, :mf547_art_set
+
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v4
+
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v5
+
+    const/16 v7, 0xa
+
+    if-lt v4, v7, :mf547_art_set
+
+    if-lt v5, v7, :mf547_art_set
+
+    div-int/lit8 v7, v4, 0x4
+
+    div-int/lit8 v8, v5, 0x32
+
+    invoke-virtual {v3, v7, v8}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v7
+
+    const v8, 0xe0e0e0
+
+    and-int/2addr v7, v8
+
+    if-nez v7, :mf547_art_set
+
+    mul-int/lit8 v7, v4, 0x3
+
+    div-int/lit8 v7, v7, 0x4
+
+    div-int/lit8 v8, v5, 0x32
+
+    invoke-virtual {v3, v7, v8}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v7
+
+    const v8, 0xe0e0e0
+
+    and-int/2addr v7, v8
+
+    if-nez v7, :mf547_art_set
+
+    div-int/lit8 v7, v4, 0x4
+
+    div-int/lit8 v8, v5, 0x32
+
+    sub-int v8, v5, v8
+
+    add-int/lit8 v8, v8, -0x1
+
+    invoke-virtual {v3, v7, v8}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v7
+
+    const v8, 0xe0e0e0
+
+    and-int/2addr v7, v8
+
+    if-nez v7, :mf547_art_set
+
+    mul-int/lit8 v7, v4, 0x3
+
+    div-int/lit8 v7, v7, 0x4
+
+    div-int/lit8 v8, v5, 0x32
+
+    sub-int v8, v5, v8
+
+    add-int/lit8 v8, v8, -0x1
+
+    invoke-virtual {v3, v7, v8}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v7
+
+    const v8, 0xe0e0e0
+
+    and-int/2addr v7, v8
+
+    if-nez v7, :mf547_art_set
+
+    div-int/lit8 v7, v4, 0x4
+
+    div-int/lit8 v8, v5, 0xa
+
+    invoke-virtual {v3, v7, v8}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v7
+
+    const v8, 0xe0e0e0
+
+    and-int/2addr v7, v8
+
+    if-nez v7, :mf547_top_light_ok
+
+    mul-int/lit8 v7, v4, 0x3
+
+    div-int/lit8 v7, v7, 0x4
+
+    div-int/lit8 v8, v5, 0xa
+
+    invoke-virtual {v3, v7, v8}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v7
+
+    const v8, 0xe0e0e0
+
+    and-int/2addr v7, v8
+
+    if-eqz v7, :mf547_art_set
+
+    :mf547_top_light_ok
+    div-int/lit8 v7, v4, 0x4
+
+    mul-int/lit8 v8, v5, 0x9
+
+    div-int/lit8 v8, v8, 0xa
+
+    invoke-virtual {v3, v7, v8}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v7
+
+    const v8, 0xe0e0e0
+
+    and-int/2addr v7, v8
+
+    if-nez v7, :mf547_bot_light_ok
+
+    mul-int/lit8 v7, v4, 0x3
+
+    div-int/lit8 v7, v7, 0x4
+
+    mul-int/lit8 v8, v5, 0x9
+
+    div-int/lit8 v8, v8, 0xa
+
+    invoke-virtual {v3, v7, v8}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v7
+
+    const v8, 0xe0e0e0
+
+    and-int/2addr v7, v8
+
+    if-eqz v7, :mf547_art_set
+
+    :mf547_bot_light_ok
+    const v6, 0x3f8ccccd    # 1.1f
+
+    :mf547_art_set
+    invoke-virtual {v2, v6}, Landroid/widget/ImageView;->setScaleX(F)V
+
+    invoke-virtual {v2, v6}, Landroid/widget/ImageView;->setScaleY(F)V
+
+    :mf547_art_done
 
     return-void
     :try_end_0
@@ -32157,9 +32338,27 @@
     :mf543_l7
     const v0, -0xaaaaab
 
-    if-ne p1, v0, :mf543_same
+    if-ne p1, v0, :mf547_l8
 
     const v0, -0x333334
+
+    return v0
+
+    :mf547_l8
+    const v0, -0x4d00
+
+    if-ne p1, v0, :mf547_l9
+
+    const v0, -0x579c00
+
+    return v0
+
+    :mf547_l9
+    const v0, -0x265bbf
+
+    if-ne p1, v0, :mf543_same
+
+    const v0, -0x75a600
 
     return v0
 
@@ -32211,9 +32410,27 @@
     :mf543_d5
     const v0, -0x9e9e9f
 
-    if-ne p1, v0, :mf543_same
+    if-ne p1, v0, :mf547_d6
 
     const v0, -0x555556
+
+    return v0
+
+    :mf547_d6
+    const v0, -0x579c00
+
+    if-ne p1, v0, :mf547_d7
+
+    const v0, -0x4d00
+
+    return v0
+
+    :mf547_d7
+    const v0, -0x75a600
+
+    if-ne p1, v0, :mf543_same
+
+    const v0, -0x265bbf
 
     return v0
 
@@ -32222,7 +32439,7 @@
 .end method
 
 .method private playerThemeTree(Landroid/view/View;)V
-    .locals 7
+    .locals 8
 
     :try_start_0
     if-eqz p1, :mf545_done
@@ -32273,6 +32490,45 @@
     move-result v1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const v7, -0x161613
+
+    if-eq v1, v7, :mf547_stroke
+
+    const v7, -0x10100e
+
+    if-eq v1, v7, :mf547_stroke
+
+    const v7, -0xe4e4e5
+
+    if-eq v1, v7, :mf547_stroke
+
+    const v7, -0xf5f5f6
+
+    if-ne v1, v7, :mf545_bg_done
+
+    :mf547_stroke
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v4
+
+    if-eqz v4, :mf547_stroke_light
+
+    const v7, -0xd9d9da
+
+    goto :mf547_stroke_set
+
+    :mf547_stroke_light
+    const v7, -0x2c2c27
+
+    :mf547_stroke_set
+    const/4 v4, 0x1
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {v0, v4, v7}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
     :mf545_bg_done
     instance-of v4, p1, Landroid/widget/SeekBar;
@@ -67775,6 +68031,8 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyPlayerTheme()V
+
     .line 2461
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPlaceholder:Landroid/widget/TextView;
 
@@ -67789,6 +68047,8 @@
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapArt:Landroid/widget/ImageView;
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyPlayerTheme()V
 
     .line 2464
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->dapPlaceholder:Landroid/widget/TextView;
