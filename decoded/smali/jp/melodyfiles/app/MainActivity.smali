@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.10"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -53231,11 +53231,8 @@
     move-result v6
 
     :cond_a
-    if-gtz v6, :cond_b
+    if-gtz v6, :goto_3
 
-    goto :goto_3
-
-    :cond_b
     const/16 v5, 0x40
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
