@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -242,6 +242,8 @@
 .field private bcFirstLabel:Ljava/lang/String;
 
 .field private bcFromInternal:Z
+
+.field private static nameCollator:Ljava/text/Collator;
 
 .field private viewerAbShift:Landroid/view/View;
 
@@ -3818,6 +3820,53 @@
     return-void
 .end method
 
+.method private navContentEmpty()Z
+    .locals 3
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
+
+    if-eqz v0, :mf556_grid
+
+    invoke-virtual {v0}, Landroid/widget/ListView;->getAdapter()Landroid/widget/ListAdapter;
+
+    move-result-object v0
+
+    if-eqz v0, :mf556_grid
+
+    invoke-interface {v0}, Landroid/widget/ListAdapter;->getCount()I
+
+    move-result v0
+
+    if-nez v0, :mf556_not_empty
+
+    :mf556_grid
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
+
+    if-eqz v0, :mf556_empty
+
+    invoke-virtual {v0}, Landroid/widget/GridView;->getAdapter()Landroid/widget/ListAdapter;
+
+    move-result-object v0
+
+    if-eqz v0, :mf556_empty
+
+    invoke-interface {v0}, Landroid/widget/ListAdapter;->getCount()I
+
+    move-result v0
+
+    if-nez v0, :mf556_not_empty
+
+    :mf556_empty
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf556_not_empty
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method private navAnimDuration()J
     .locals 4
 
@@ -7390,6 +7439,166 @@
     const/4 v0, 0x0
 
     return-object v0
+.end method
+
+.method private bcClearFromInternal()V
+    .locals 3
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->bcFromInternal:Z
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->breadcrumbSpanned()Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    sget-object v2, Landroid/widget/TextView$BufferType;->SPANNABLE:Landroid/widget/TextView$BufferType;
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public static nameCompare(Ljava/lang/String;Ljava/lang/String;)I
+    .locals 6
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
+
+    move-result v1
+
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->isKanaChar(I)Z
+
+    move-result v0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p1, v2}, Ljava/lang/String;->charAt(I)C
+
+    move-result v2
+
+    invoke-static {v2}, Ljp/melodyfiles/app/MainActivity;->isKanaChar(I)Z
+
+    move-result v1
+
+    :cond_1
+    if-eq v0, v1, :cond_2
+
+    if-eqz v0, :cond_3
+
+    const/4 v0, -0x1
+
+    return v0
+
+    :cond_3
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_2
+    sget-object v2, Ljp/melodyfiles/app/MainActivity;->nameCollator:Ljava/text/Collator;
+
+    if-nez v2, :cond_4
+
+    sget-object v2, Ljava/util/Locale;->JAPAN:Ljava/util/Locale;
+
+    invoke-static {v2}, Ljava/text/Collator;->getInstance(Ljava/util/Locale;)Ljava/text/Collator;
+
+    move-result-object v2
+
+    sput-object v2, Ljp/melodyfiles/app/MainActivity;->nameCollator:Ljava/text/Collator;
+
+    :cond_4
+    if-eqz p0, :cond_5
+
+    if-nez p1, :cond_6
+
+    :cond_5
+    const-string v3, ""
+
+    if-nez p0, :cond_7
+
+    move-object p0, v3
+
+    :cond_7
+    if-nez p1, :cond_6
+
+    move-object p1, v3
+
+    :cond_6
+    invoke-virtual {v2, p0, p1}, Ljava/text/Collator;->compare(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->compareToIgnoreCase(Ljava/lang/String;)I
+
+    move-result v0
+
+    :cond_8
+    return v0
+.end method
+
+.method public static isKanaChar(I)Z
+    .locals 2
+
+    const v0, 0x3040
+
+    if-lt p0, v0, :cond_0
+
+    const v0, 0x30ff
+
+    if-gt p0, v0, :cond_0
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_0
+    const v0, 0xff66
+
+    if-lt p0, v0, :cond_1
+
+    const v0, 0xff9d
+
+    if-gt p0, v0, :cond_1
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_1
+    const/4 v0, 0x0
+
+    return v0
 .end method
 
 .method private bcLabel(Ljava/lang/String;)Ljava/lang/CharSequence;
@@ -20141,15 +20350,63 @@
 
     invoke-direct {p0, v0, v3}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
-    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
-    move-result-object v1
+    move-result v1
+
+    if-eqz v1, :mf556_tab_light
+
+    const v3, 0x59ffffff
+
+    goto :mf556_tab_color
+
+    :mf556_tab_light
+    const v3, 0x59000000
+
+    :mf556_tab_color
+    new-instance v1, Landroid/graphics/drawable/StateListDrawable;
+
+    invoke-direct {v1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+
+    new-instance v2, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/4 v3, 0x1
+
+    new-array v4, v3, [I
+
+    const/4 v5, 0x0
+
+    const v3, 0x10100a7
+
+    aput v3, v4, v5
+
+    invoke-virtual {v1, v4, v2}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    new-instance v2, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    new-array v4, v3, [I
+
+    invoke-virtual {v1, v4, v2}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    const/16 v3, 0xf0
+
+    invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -25604,8 +25861,27 @@
 
     move-result v0
 
+    if-nez v0, :mf556_guard_yes
+
+    invoke-virtual {p1}, Landroid/view/View;->isClickable()Z
+
+    move-result v0
+
     if-eqz v0, :cond_0
 
+    instance-of v0, p1, Landroid/widget/EditText;
+
+    if-nez v0, :cond_0
+
+    instance-of v0, p1, Landroid/widget/AbsListView;
+
+    if-nez v0, :cond_0
+
+    instance-of v0, p1, Landroid/widget/SeekBar;
+
+    if-nez v0, :cond_0
+
+    :mf556_guard_yes
     new-instance v0, Ljp/melodyfiles/app/MainActivity$DrawerListener;
 
     const/4 v1, -0x3
@@ -27280,7 +27556,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p0, p1}, Ljava/lang/String;->compareToIgnoreCase(Ljava/lang/String;)I
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/MainActivity;->nameCompare(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p0
 
@@ -28266,6 +28542,15 @@
     invoke-direct {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->materialRefineTree(Landroid/view/View;II)V
 
     :mf540_dlg_glow_done
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
+
+    move-result-object v0
+
+    if-eqz v0, :mf556_dlg_list_done
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialListSelector(Landroid/widget/AbsListView;)V
+
+    :mf556_dlg_list_done
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->materialDialogFit(Landroid/app/AlertDialog;)V
 
     :cond_8
@@ -30181,9 +30466,9 @@
 .end method
 
 .method public static hasGlow(Landroid/graphics/drawable/Drawable;)Z
-    .locals 3
+    .locals 4
 
-    const/4 v1, 0x0
+    const/4 v3, 0x0
 
     :try_start_0
     if-eqz p0, :cond_0
@@ -30197,29 +30482,56 @@
     return v0
 
     :cond_1
+    instance-of v0, p0, Landroid/graphics/drawable/InsetDrawable;
+
+    if-eqz v0, :cond_2
+
+    check-cast p0, Landroid/graphics/drawable/InsetDrawable;
+
+    invoke-virtual {p0}, Landroid/graphics/drawable/InsetDrawable;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v0
+
+    return v0
+
+    :cond_2
     instance-of v0, p0, Landroid/graphics/drawable/LayerDrawable;
 
     if-eqz v0, :cond_0
 
-    move-object v1, p0
+    check-cast p0, Landroid/graphics/drawable/LayerDrawable;
 
-    check-cast v1, Landroid/graphics/drawable/LayerDrawable;
+    invoke-virtual {p0}, Landroid/graphics/drawable/LayerDrawable;->getNumberOfLayers()I
 
-    invoke-virtual {v1}, Landroid/graphics/drawable/LayerDrawable;->getNumberOfLayers()I
-
-    move-result v0
-
-    if-lez v0, :cond_0
+    move-result v1
 
     const/4 v2, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/graphics/drawable/LayerDrawable;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    :goto_0
+    if-ge v2, v1, :cond_0
 
-    move-result-object v1
+    invoke-virtual {p0, v2}, Landroid/graphics/drawable/LayerDrawable;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
-    instance-of v0, v1, Landroid/graphics/drawable/RippleDrawable;
+    move-result-object v3
+
+    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_3
+
+    const/4 v0, 0x1
 
     return v0
+
+    :cond_3
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
 
     :cond_0
     const/4 v0, 0x0
@@ -30426,9 +30738,37 @@
 
     const/4 v4, 0x1
 
-    if-ne v1, v4, :mf551_radius
+    if-ne v1, v4, :mf556_radius_copy
 
     invoke-virtual {v0, v4}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
+
+    goto :mf551_mask_done
+
+    :mf556_radius_copy
+    invoke-virtual {v3}, Landroid/graphics/drawable/GradientDrawable;->getCornerRadii()[F
+
+    move-result-object v4
+
+    if-eqz v4, :mf556_radius_one
+
+    invoke-virtual {v0, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
+
+    goto :mf551_mask_done
+
+    :mf556_radius_one
+    invoke-virtual {v3}, Landroid/graphics/drawable/GradientDrawable;->getCornerRadius()F
+
+    move-result v4
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    cmpg-float v1, v4, v1
+
+    if-lez v1, :mf551_radius
+
+    invoke-virtual {v0, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     goto :mf551_mask_done
 
@@ -36581,6 +36921,10 @@
 
     invoke-virtual {v5, v6, v7, v9, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
+    const/4 v6, 0x0
+
+    invoke-direct {p0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
     invoke-virtual {v8, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     :cond_3
@@ -37409,6 +37753,10 @@
 
     invoke-virtual {v11, v12, v13, v13, v13}, Landroid/widget/TextView;->setPadding(IIII)V
 
+    const/4 v12, 0x0
+
+    invoke-direct {p0, v11, v12}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
     const/4 v12, 0x1
 
     invoke-virtual {v11, v12}, Landroid/widget/TextView;->setClickable(Z)V
@@ -37456,6 +37804,10 @@
     move-result v13
 
     invoke-virtual {v11, v12, v13, v12, v13}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    const/4 v12, 0x0
+
+    invoke-direct {p0, v11, v12}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     const/4 v12, 0x1
 
@@ -74607,6 +74959,8 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->bcClearFromInternal()V
+
     return-void
 .end method
 
@@ -74767,6 +75121,8 @@
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->openDir(Ljava/io/File;)V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->bcClearFromInternal()V
+
     return-void
 
     :cond_5
@@ -74837,6 +75193,8 @@
     const/4 v2, 0x0
 
     invoke-virtual {p0, v0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->lambda$navMenuClick$210$jp-melodyfiles-app-MainActivity(Ljava/util/List;Landroid/content/DialogInterface;I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->bcClearFromInternal()V
 
     return-void
 .end method
@@ -80023,6 +80381,21 @@
 
     if-eqz v0, :cond_0
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->navContentEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :mf556_folder_items
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+
+    const/4 v1, 0x1
+
+    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    goto :cond_0
+
+    :mf556_folder_items
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
     const/4 v1, 0x1
@@ -80557,6 +80930,19 @@
 
     if-nez v0, :cond_0
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->navContentEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :mf556_swap_items
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+
+    goto :cond_0
+
+    :mf556_swap_items
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
     invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
@@ -86231,7 +86617,7 @@
 .end method
 
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 12
+    .locals 13
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
 
@@ -88246,36 +88632,73 @@
 
     move-result v0
 
-    add-int/lit8 v1, v3, 0x1
-
-    if-le v1, v0, :mf555_bc_range
-
-    move v1, v3
-
-    :mf555_bc_range
     const-class v10, Ljp/melodyfiles/app/MainActivity$BcSpan;
 
-    invoke-interface {v9, v3, v1, v10}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+    const/4 v1, 0x0
+
+    invoke-interface {v9, v1, v0, v10}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
 
     move-result-object v10
 
     if-eqz v10, :mf547_bc_glow_done
 
-    array-length v1, v10
+    array-length v12, v10
 
-    if-eqz v1, :mf547_bc_glow_done
+    if-eqz v12, :mf547_bc_glow_done
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    aget-object v10, v10, v1
+    const/4 v11, 0x0
 
-    invoke-interface {v9, v10}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
+    const/4 v1, -0x1
+
+    const/4 v3, -0x1
+
+    const/4 v5, 0x0
+
+    int-to-float v5, v5
+
+    :mf556_bc_loop
+    if-ge v0, v12, :mf556_bc_loop_done
+
+    aget-object v11, v10, v0
+
+    invoke-interface {v9, v11}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
 
     move-result v1
 
-    invoke-interface {v9, v10}, Landroid/text/Spanned;->getSpanEnd(Ljava/lang/Object;)I
+    invoke-interface {v9, v11}, Landroid/text/Spanned;->getSpanEnd(Ljava/lang/Object;)I
 
-    move-result v2
+    move-result v3
+
+    invoke-virtual {v8, v1}, Landroid/text/Layout;->getPrimaryHorizontal(I)F
+
+    move-result v5
+
+    cmpg-float v11, v2, v5
+
+    if-ltz v11, :mf556_bc_next
+
+    invoke-virtual {v8, v3}, Landroid/text/Layout;->getPrimaryHorizontal(I)F
+
+    move-result v5
+
+    cmpg-float v11, v2, v5
+
+    if-gtz v11, :mf556_bc_next
+
+    goto :mf556_bc_found
+
+    :mf556_bc_next
+    add-int/lit8 v0, v0, 0x1
+
+    goto :mf556_bc_loop
+
+    :mf556_bc_loop_done
+    goto :mf547_bc_glow_done
+
+    :mf556_bc_found
+    move v2, v3
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
