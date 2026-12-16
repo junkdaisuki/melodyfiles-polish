@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v159"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -87811,6 +87811,14 @@
     if-eq v6, v0, :mf547_glow_remove
 
     const/4 v0, 0x3
+
+    if-eq v6, v0, :mf547_glow_remove
+
+    const/4 v0, 0x5
+
+    if-eq v6, v0, :mf547_glow_remove
+
+    const/4 v0, 0x6
 
     if-eq v6, v0, :mf547_glow_remove
 

@@ -240,6 +240,8 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
 
+    invoke-virtual {p1}, Landroid/view/View;->cancelPendingInputEvents()V
+
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
@@ -261,6 +263,8 @@
     iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
 
     if-eqz v0, :cond_mf379_focus
+
+    invoke-virtual {p1}, Landroid/view/View;->cancelPendingInputEvents()V
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
@@ -297,9 +301,13 @@
     return v0
 
     :cond_mf379_cancel
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    invoke-virtual {p1}, Landroid/view/View;->cancelPendingInputEvents()V
+
+    const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setPressed(Z)V
 
@@ -464,6 +472,8 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
 
+    invoke-virtual {p1}, Landroid/view/View;->cancelPendingInputEvents()V
+
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
@@ -476,6 +486,14 @@
     return v0
 
     :cond_7
+    const/4 v1, 0x5
+
+    if-eq v0, v1, :cond_mf552_pointer
+
+    const/4 v1, 0x6
+
+    if-eq v0, v1, :cond_mf552_pointer
+
     const/4 v1, 0x1
 
     if-eq v0, v1, :cond_8
@@ -487,6 +505,8 @@
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    invoke-virtual {p1}, Landroid/view/View;->cancelPendingInputEvents()V
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
@@ -503,6 +523,8 @@
 
     if-eqz v0, :cond_mf549_up
 
+    invoke-virtual {p1}, Landroid/view/View;->cancelPendingInputEvents()V
+
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
     const/4 v0, 0x1
@@ -513,6 +535,21 @@
 
     :cond_9
     const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf552_pointer
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
+
+    invoke-virtual {p1}, Landroid/view/View;->cancelPendingInputEvents()V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
+
+    const/4 v0, 0x1
 
     return v0
 .end method
