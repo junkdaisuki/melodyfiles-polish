@@ -525,7 +525,23 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 | v155.11 | 実行520 | 2026-12-16 | パスのオーディオアイコンの横長を直し元の比率に戻した | 確認あり |
 | v155.12 | 実行521 | 2026-12-16 | パスのオーディオアイコンと文字の隙間を減らし画像・動画アイコンの上のずれを直した | 確認あり |
 | v155.13 | 実行522 | 2026-12-16 | パスのオーディオアイコンと文字を左へ寄せ画像の位置にそろえた | 確認あり |
-| v155.14 | 実行523 | 2026-12-16 | パスのアイコンと文字の位置と大きさを均等にした | 未確認 |
+| v155.14 | 実行523 | 2026-12-16 | パスのアイコンと文字の位置と大きさを均等にした | 確認あり |
+| v155.15 | 実行524 | 2026-12-16 | 書類とオーディオのパスのアイコンの左右の余白をほかのカテゴリに合わせた | 確認あり |
+| v156 | 実行525 | 2026-12-16 | パスのアイコンの横に文字を出さない形にした | 確認あり |
+| v156.1 | 実行526 | 2026-12-16 | 内部ストレージのパスの文字を出す形にした | 確認あり |
+| v157 | 実行527 | 2026-12-16 | 新しいアイコン30件を同梱し、設定で切り替えられる形にした | 確認あり |
+| v157.1 | 実行528 | 2026-12-16 | パスの中の新しいアイコンの上のずれを直した | 確認あり |
+| v157.2 | 実行529 | 2026-12-16 | Downloadのパスのアイコン、アーティスト名の押下、閉じた後も音が続く形にした | 確認あり |
+| v157.3 | 実行530 | 2026-12-16 | 新しいファイルと大きなファイルのパスの専用アイコンとDownloadの文字削除 | 確認あり |
+| v157.4 | 実行531 | 2026-12-16 | 内部ストレージのパスの専用アイコンと文字削除 | 確認あり |
+| v157.5 | 実行532 | 2026-12-16 | ホームの内部ストレージ専用アイコン、カテゴリ押下、普通のフォルダは名前だけの形にした | 確認あり |
+| v157.6 | 実行533 | 2026-12-16 | 画像表示の選択時の「その他」とホワイトモードの上のバーを直した | 確認あり |
+| v157.7 | 実行534 | 2026-12-16 | 画像表示の選択時の削除の位置と下のバーの大きさをそろえた | 確認あり |
+| v157.8 | 実行535 | 2026-12-16 | 画像表示で選択した時のアニメーションを入れた | 確認あり |
+| v157.9 | 実行536 | 2026-12-16 | 画像表示で選択した時のアニメーションのおかしさを直した | 確認あり |
+| v157.10 | 実行537 | 2026-12-16 | 「その他」のメニューの上のずれを直した | 確認あり |
+| v157.11 | 実行538 | 2026-12-16 | 「その他」のメニューの位置を端に寄せた | 確認あり |
+| v158 | 実行539 | 2026-12-16 | 送られた単色アイコン21件を新しいアイコンとして同梱し、設定で「新しい」を選んだ時だけ、上のボタン、下のバー、画像表示、選択のアイコンが新しい形になる形にした | 未確認 |
 
 ### 新規 APK の無い実行
 
@@ -7556,5 +7572,213 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 新規追加ファイル: 無し
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v155.14.apk / サイズ 280,084 bytes / SHA-256 da7d120e0603eaeaaaaaedd64c4879e966a22a23968230266330ec9f664305b8
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v155.13 の上に上書きインストールできる
-- 実機確認: 未確認。
+- 実機確認: 確認あり。
 - GitHubコミット: de4b329951c271c5786b8dd64199a9583a3dcfa7
+
+### v155.15（実行524、2026-12-16）
+
+- 変更内容: 書類とオーディオのパスのアイコンの左右の余白をほかのカテゴリに合わせた
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v155.15。POLISH_VERSION は恒常ルールに従い「v155.15」に更新した。versionCode は 7 のまま。
+  - 変更内容: 書類とオーディオのパスのアイコンの左右の余白をほかのカテゴリに合わせた。音符とピンの絵は細く、29dpの箱の中で左右の余白が約6dpあり、画像・動画・家の約3dpより大きかった。絵の高さと上下の中心、見た目の幅と比率はそのままに、オーディオの箱の幅を23dp、書類（ピン）の箱の幅を21dpへ狭め、箱の横の縮みを絵の横方向の拡大（オーディオ scaleX 1.0323 から 1.301、ピン scaleX 1.0127 から 1.398）で相殺して、左右の余白を全部約3dpへそろえた。文字の大きさと名称の前の空白は共通の指定のまま。フォルダの中でも同じパスの組み立てを使うため同じ形になる。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、bcIconSpan でオーディオの箱の幅を23dp、ピンの箱の幅を21dpにする分岐のみ）、`decoded/res/drawable/ic_bc_cat_audio.xml`（scaleX 1.0323 から 1.301、translateX -5 から -5.1。scaleY、translateY はそのまま）、`decoded/res/drawable/ic_bc_pin.xml`（scaleX 1.0127 から 1.398。scaleY、translateY はそのまま）の3件。新規クラス、新規メソッド、新規の欄はない。分岐は既存の dp 呼び出しと String.equals 呼び出しを使い、専用レジスタ v2・v3 で完結させ、合流点の型はそろっている。再展開した v155.15 と v155.14 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記3件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v155.15」、23dp（0x17）と21dp（0x15）の分岐、2件の scaleX を確認した。AndroidManifest.xml は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v155.15.apk / サイズ 280,084 bytes / SHA-256 737f168b5051eda5c256d0a3635717b3039476d27c65c4113fc8470290870b54
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v155.14 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 37583c2e01ba7523bed296079ccfe336fe414690
+
+### v156（実行525、2026-12-16）
+
+- 変更内容: パスのアイコンの横に文字を出さない形にした
+- 差分・変更点:
+  - 版数: 新機能のため整数で v156。POLISH_VERSION は恒常ルールに従い「v156」に更新した。versionCode は 7 のまま。
+  - 変更内容: パスのアイコンの横に文字を出さない形にした。bcLabel でカテゴリ（画像、オーディオ、動画）とピン（書類、アプリなど）の名称を付けていた指定を空にし、家のアイコン、矢印、カテゴリや保存先のアイコンだけの形にした。内部ストレージの区間もアイコンだけにした。フォルダの中ではその後ろに矢印とフォルダ名が付く形、題名、カテゴリの所を押すとカテゴリの一覧へ戻る形、アイコンの位置や大きさと横の間は従来の形を守った。色は今の表示に合う形のまま。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、bcLabel のカテゴリ名称3件とピン名称、breadcrumbSpannedFor の内部ストレージ区間の名称の文字列値のみ）の1件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。文字列レジスタへの空文字列の代入のみで、合流点の型はそろっている。再展開した v156 と v155.15 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v156.apk / サイズ 280,084 bytes / SHA-256 a3d9eb437e8e9629ecc40c7bf9cd40fa71ccd195fafc40419a01b4e88454c1ee
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v155.15 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 92c59e785e02ee6476faf98112c47267112480b0
+
+### v156.1（実行526、2026-12-16）
+
+- 変更内容: 内部ストレージのパスの文字を出す形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v156.1。POLISH_VERSION は恒常ルールに従い「v156.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: 内部ストレージのパスの文字を出す形にした。内部ストレージのルート表示ではフォルダアイコンの横に「内部ストレージ」を出し、内部ストレージからフォルダを開いた時も内部ストレージ区間にアイコンと「内部ストレージ」が残る形にした。カテゴリとピン（書類、アプリなど）はアイコンだけの形を守り、直接フォルダを開いた時の形も守った。題名、押せる範囲、アイコンの位置や大きさと横の間は従来の形を守った。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、breadcrumbSpannedFor の内部ストレージ区間の名称2か所のみ）の1件。ルート表示の区間は名称が内部ストレージの場合だけ残し、ほかの保存先は空のままにした。新規クラス、新規メソッド、新規の欄はない。新規の呼び出しは String.equals（invoke-virtual）のみで、型と引数、invoke の種類を確認済み。専用レジスタ v3 で完結し、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v156.1 と v156 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v156.1.apk / サイズ 280,084 bytes / SHA-256 f1f35ed1304b9d36416342ec1d2d53fd52c198383c3ff5bbf0f73b8923f327e4
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v156 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 未記録
+
+### v157（実行527、2026-12-16）
+
+- 変更内容: 新しいアイコン30件を同梱し、設定で切り替えられる形にした
+- 差分・変更点:
+  - 版数: 新機能のため整数で v157。POLISH_VERSION は恒常ルールに従い「v157」に更新した。versionCode は 7 のまま。
+  - 変更内容: 送られたアイコン素材30件を新しいアイコンとして同梱し、設定に「アイコン」行（現在／新しい）を足して切り替えられる形にした。初期値は現在のアイコンのままにし、選択は保存されて再起動後も残る形にした。ホームのタイル、パスのアイコン、カテゴリの代表画像の印と格子の印、フォルダとファイルのアイコン、遠隔接続のホームタイルと接続一覧のアイコンが切り替えに追従し、切り替えた直後にホーム、一覧、パス、横の画面を再表示する形にした。新しいアイコンの時は書類とアプリのカテゴリも専用のアイコンにし、遠隔接続は専用のアイコンにした。現在のアイコンの時の形（内部ストレージの文字、カテゴリはアイコンだけ、書類とオーディオの余白など確定形）は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、iconV2 の欄、iconIdV2・iconNameV2・refreshBreadcrumbIcons・toggleIconV2 の新規メソッド4件、onCreate の読み込み、bcIconSpan・bcLabel・iconById・namedDrawable・remoteDrawable・tileBadge・ensureRemoteHomeTile の追従、設定行と切り替えの受け付け）、`decoded/smali/jp/melodyfiles/app/MainActivity$FileAdapter.smali` と `decoded/smali/jp/melodyfiles/app/MainActivity$ImageGridAdapter.smali`（カテゴリの印の追従1か所ずつ）、`decoded/res/values/public.xml`（新しいアイコン30件の番号）、新規の `decoded/res/drawable/` 配下の `_v2` 付きベクタードローアブル30件。フォルダとファイルのアイコンは gicon 系の番号も含めて変換する形にした。パスのアイコンは新しいアイコンの時は幅をそろえて潰れない形にし、現在のアイコンの時の余白は守った。新規クラスはない。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開形で新しいアイコン30件の番号と POLISH_VERSION「v157」を確認した。クラス数は同じ182件。AndroidManifest.xml は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: `decoded/res/drawable/` 配下の `_v2` 付きベクタードローアブル30件
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.apk / サイズ 307,019 bytes / SHA-256 ed36cf4528c832a4cdbf5cee5a298485fd615621ef884e55b4584e5a73c33890
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v156.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 13951caa60887d7f7580287352e812835c205976
+
+### v157.1（実行528、2026-12-16）
+
+- 変更内容: パスの中の新しいアイコンの上のずれを直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.1。POLISH_VERSION は恒常ルールに従い「v157.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: パスの中のアイコンの上のずれを直した。今のアイコンには上下の中心を文字と矢印にそろえる縦の平行移動（ビューポート24で translateY 4.2、48で8.4）があるが、新しいアイコンのパスの絵8件には無く、家のアイコンとフォルダのアイコンが文字と矢印より上に見えていた。新しいアイコンのパスの絵8件へ同じ縦の平行移動（translateY 4.2）を足し、家のアイコン、矢印、カテゴリやフォルダのアイコン、文字の上下の中心をそろえた。今のアイコンはそのままにし、横の間と大きさは均等な形を守った。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION のみ）と `decoded/res/drawable/` 配下の `ic_bc_home_v2.xml`、`ic_bc_folder_v2.xml`、`ic_bc_pin_v2.xml`、`ic_bc_cat_image_v2.xml`、`ic_bc_cat_video_v2.xml`、`ic_bc_cat_audio_v2.xml`、`ic_bc_cat_doc_v2.xml`、`ic_bc_cat_app_v2.xml` の8件（絵全体を translateY 4.2 のグループで包むのみ。パスの座標・色・形は無変更）。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。再展開した v157.1 と v157 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記9件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.1」と8件の translateY を確認した。AndroidManifest.xml は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.1.apk / サイズ 307,019 bytes / SHA-256 64758463a909915c090e22454d3815d352eeaee200e05d9874e036c1225899d2
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 1eddcd6aa2148a05d7fd25ef2a0b92530a720f3a
+
+### v157.2（実行529、2026-12-16）
+
+- 変更内容: Downloadのパスのアイコン、アーティスト名の押下、閉じた後も音が続く形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.2。POLISH_VERSION は恒常ルールに従い「v157.2」に更新した。versionCode は 7 のまま。
+  - 変更内容: Downloadフォルダのパスのアイコンをダウンロードのアイコンにした。今のアイコンと新しいアイコンの両方で効く形にし、Downloadの中のフォルダを開いた時もDownloadの区間はダウンロードのアイコンで残る形にした。ほかのフォルダの形、上下の中心と横の間は守った。パスの音楽のアーティスト名が2つ出る形で左のアーティスト名を押せる形にし、押したらそのアーティストの一覧へ戻る形にした。アイコンだけのカテゴリの所も押せる形を守った。音楽再生時に画面を閉じても音が消えない形にした。再生中の曲がある状態で画面が破棄されてもプレイヤーを止めずに保持し、通知と通知からの操作（再生・一時停止、次・前、シーク、シャッフル、リピート、停止）を守った。再び開いた時は保持していたプレイヤー、曲、キュー、シャッフル、リピート、イコライザ等を新しい画面へ引き継ぎ、再生位置と音を途切れさせずに表示と操作を戻す形にした。画面を消した後も再生が続くよう、プレイヤーにウェイクモードを設定し、WAKE_LOCK権限を足した。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、breadcrumbSpannedFor で区間自体がDownloadのルートと一致する時だけダウンロードのアイコン名を使う分岐、enterAudioGroup で左のアーティスト名へ既存の BcSpan を付ける指定、onDestroy で再生中の曲がある時はプレイヤーを解放せず保持する分岐、stopPlayback で保持を解く指定、onCreate で保持した再生を引き継ぐ呼び出し、adoptRetainedPlayback の新規メソッド1件、playAt で MediaPlayer.setWakeMode の呼び出し）、`decoded/smali/jp/melodyfiles/app/PlaybackService.smali`（保持した画面の欄 sRetainedActivity の追加のみ）、`decoded/AndroidManifest.xml`（WAKE_LOCK権限の追加のみ）、`decoded/res/values/public.xml`（ic_bc_download と ic_bc_download_v2 の番号）、新規の `decoded/res/drawable/ic_bc_download.xml` と `decoded/res/drawable/ic_bc_download_v2.xml`（どちらも translateY 4.2 で上下の中心をそろえた形）の6件。新規クラスはない。新規メソッドは adoptRetainedPlayback の1件、新規の欄は sRetainedActivity の1件。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v157.2 と v157.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記6件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.2」、保持と引き継ぎの指定、WAKE_LOCK権限を確認した。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: `decoded/res/drawable/ic_bc_download.xml`、`decoded/res/drawable/ic_bc_download_v2.xml`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.2.apk / サイズ 311,272 bytes / SHA-256 e804d05c391c5373d3a899e3046c21be3e67c7984c5abdeb6a4bb489353b04ac
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 253e707de1fdf29cd4b0038e292dda96c4f80f9c
+
+### v157.3（実行530、2026-12-16）
+
+- 変更内容: 新しいファイルと大きなファイルのパスの専用アイコンとDownloadの文字削除
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.3。POLISH_VERSION は恒常ルールに従い「v157.3」に更新した。versionCode は 7 のまま。
+  - 変更内容: 新しいファイルと大きなファイルのパスのアイコンを専用アイコンにした。今のアイコンでは時計と虫眼鏡付きフォルダ、新しいアイコンでは時計付きフォルダと虫眼鏡付きフォルダを使い、両方で効く形にした。Downloadフォルダのパスの横の文字を削除し、ダウンロードのアイコンだけの形にした。Downloadの中のフォルダを開いた時もDownload区間は文字なしで残り、題名はそのままにした。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、bcLabel で新しいファイルと大きなファイルの名称の時に専用アイコン名を使う分岐、breadcrumbSpannedFor でDownload区間の空白と名称を付けない分岐と専用レジスタ v9 の追加）、`decoded/res/values/public.xml`（ic_bc_recent、ic_bc_recent_v2、ic_bc_large、ic_bc_large_v2 の番号）、新規の `decoded/res/drawable/ic_bc_recent.xml`、`ic_bc_recent_v2.xml`、`ic_bc_large.xml`、`ic_bc_large_v2.xml`（上下の中心をそろえる縦の平行移動付き）の6件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v157.3 と v157.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記6件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.3」を確認した。AndroidManifest.xml は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: `decoded/res/drawable/ic_bc_recent.xml`、`ic_bc_recent_v2.xml`、`ic_bc_large.xml`、`ic_bc_large_v2.xml`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.3.apk / サイズ 315,672 bytes / SHA-256 37005db1af3cb1d475beb68ca2cdc2e51dde8ac2f621cd5af15952ee20bceb72
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 831a106c458cc5013c644aadf1b127f325de10ed
+
+### v157.4（実行531、2026-12-16）
+
+- 変更内容: 内部ストレージのパスの専用アイコンと文字削除
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.4。POLISH_VERSION は恒常ルールに従い「v157.4」に更新した。versionCode は 7 のまま。
+  - 変更内容: 内部ストレージのパスのアイコンを専用アイコンにした。今のアイコンではフォルダにドーナツチャート、新しいアイコンでは送られた素材のフォルダにドーナツチャートを使い、両方で効く形にした。内部ストレージのパスの横の文字を削除し、専用アイコンだけの形にした。内部ストレージからフォルダを開いた時も内部ストレージ区間は文字なしで残り、題名はそのままにした。区間を押せる形と上下の中心、横の間は守った。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、breadcrumbSpannedFor のルート区間で rootDir と一致する時だけ専用アイコン名を使う分岐と名称の削除、内部ストレージ区間の専用アイコン名と空白・名称の削除）、`decoded/res/values/public.xml`（ic_bc_storage と ic_bc_storage_v2 の番号）、新規の `decoded/res/drawable/ic_bc_storage.xml` と `ic_bc_storage_v2.xml`（上下の中心をそろえる縦の平行移動付き）の4件。新規クラス、新規メソッド、新規の欄はない。新規の呼び出しは File.equals（invoke-virtual）のみで、型と引数、invoke の種類を確認済み。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v157.4 と v157.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記4件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.4」を確認した。AndroidManifest.xml は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: `decoded/res/drawable/ic_bc_storage.xml`、`decoded/res/drawable/ic_bc_storage_v2.xml`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.4.apk / サイズ 315,827 bytes / SHA-256 8597fa73caf7f540e6567680d9522e59a885c131f1158f6518e1fcded472f2d4
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.3 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 9930d5db8c867dd23b4eac509512fa615af9febc
+
+### v157.5（実行532、2026-12-16）
+
+- 変更内容: ホームの内部ストレージ専用アイコン、カテゴリ押下、普通のフォルダは名前だけの形にした
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.5。POLISH_VERSION は恒常ルールに従い「v157.5」に更新した。versionCode は 7 のまま。
+  - 変更内容: ホームの内部ストレージのアイコンにも専用アイコンを適応した。今のアイコンと新しいアイコンの両方で、フォルダにドーナツチャートの形にした。パスのカテゴリのアイコンを押したら、そのカテゴリの一覧へ直接戻る形にした。アーティストやフォルダを開いている途中でも、オーディオのアイコンを押せばオーディオの一覧へ戻る。画像、動画、書類、アプリ、新しいファイル、大きなファイルなど、ほかのカテゴリのアイコンも押せる形にし、カテゴリ表示ではそのカテゴリの一覧へ戻る形にした。アーティスト名を押したらそのアーティストの一覧へ戻る形は守った。普通のフォルダにアクセスした時はパスのフォルダのアイコンを出さず、名前だけの形にした。Download、内部ストレージ、カテゴリ、SDカードやUSBなどの専用アイコンの区間はそのままにした。遠隔接続のパスでも、最初の区間はそのままにし、普通のフォルダの区間は名前だけの形にした。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、bcLabel のピンカテゴリ区間へ既存の BcSpan を付ける指定、breadcrumbSpannedFor でDownload区間とSD・USBの区間だけアイコンを付け、普通のフォルダ区間はアイコンと空白を付けず名前だけにする分岐、remoteBreadcrumb で最初の区間以外はアイコンと空白を付けない分岐、bcSpanOpen でカテゴリ区間の目印を押した時にグループやアーティストの途中ではなくカテゴリの一覧へ直接戻す分岐）、`decoded/res/drawable/ic_tile_storage.xml` と `ic_tile_storage_v2.xml`（ドーナツチャートだけの形からフォルダにドーナツチャートの専用アイコンへ描き替え、パス用の縦の平行移動は付けない形）の3件。新規クラス、新規メソッド、新規の欄はない。新規の呼び出しは isExtraRoot（invoke-direct）のみで、型と引数、invoke の種類を確認済み。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v157.5 と v157.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記3件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.5」を確認した。AndroidManifest.xml は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.5.apk / サイズ 315,827 bytes / SHA-256 1cf7f7aefa71e9b378608f4fd296ed49b41251ef836cd876491833474d36d56a
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.4 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: bd190b4fb5d03f51ab906e70b2312174a1296802
+
+### v157.6（実行533、2026-12-16）
+
+- 変更内容: 画像表示の選択時の「その他」とホワイトモードの上のバーを直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.6。POLISH_VERSION は恒常ルールに従い「v157.6」に更新した。versionCode は 7 のまま。
+  - 変更内容: 画像表示で選択した時の下のバーの右端「場所を開く」を「その他」にした。表示とアイコンを通常時の「その他」と同じ形にし、押した時の処理も通常時の「その他」と同じ処理へつないだため、スライドショー、登録、アプリで開くのメニューが通常時と同じ形で開く。選択の形は守り、共有、コピー、移動、削除はそのままにした。ホワイトモードで上のバーがステータスバーにめり込まない形にした。カラーモードやデザインの切り替えの最後と、画面へフォーカスが戻った時に、上のバーの形を再適用し、少し遅れて再適用する形も足した。画像表示中は再適用しないため、暗い表示と画像表示の形は守った。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、buildImagePanel の選択時の下のバーの右端の表示を「場所を開く」から「その他」へ、アイコンを ic_view_open（0x7f020038）から通常時の「その他」と同じ ic_ab_overflow（0x7f02002b）へ、タグを24から通常時の「その他」と同じ6へ変更、applyDesignLive の最後に applyActionBarTheme の再適用と300ms遅れの再適用の予約を追加、onWindowFocusChanged の新規メソッド1件でフォーカスが戻り画像表示中でない時だけ applyActionBarTheme と300ms遅れの再適用の予約を行う形）の1件。新規クラス、新規の欄はない。新規メソッドは onWindowFocusChanged の1件。新規の呼び出しは Activity.onWindowFocusChanged（invoke-super）、FrameLayout.getVisibility、Handler.postDelayed（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v157.6 と v157.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.6」と onWindowFocusChanged を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.6.apk / サイズ 315,827 bytes / SHA-256 4eff2c14d416bd4864f07277d8e4c4d7912fa7a8dcd81afba6169a013c8e86e5
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.5 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: a8fef92abf63b6349c8018e486e098ed819249f0
+
+### v157.7（実行534、2026-12-16）
+
+- 変更内容: 画像表示の選択時の削除の位置と下のバーの大きさをそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.7。POLISH_VERSION は恒常ルールに従い「v157.7」に更新した。versionCode は 7 のまま。
+  - 変更内容: 画像表示で選択している時の削除の位置を、選択していない時の削除の位置と同じ中央にした。選択時の下のバーの並びを共有、コピー、削除、移動、その他にし、表示とアイコンとタグをそろえて入れ替えたため、処理は従来のタグでつながり、ほかの項目も押せる形を守った。フォルダの下のバーと選択時の下のバーの大きさを、画像表示の下のバーと同じ大きさにした。バーの余白を画像表示と同じく上下左右0にし、最低の高さを画像表示と同じ54dpにし、項目のアイコンを画像表示と同じ30dpにした。項目の最低の高さ54dpと文字の大きさ13は従来のままそろっている。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、buildImagePanel の選択時の下のバーの3番目と4番目の表示・アイコン・タグの入れ替え、equalizeSelectionBar のバーの余白を0にして最低の高さ54dpを追加、pasteBarSync のバーの余白を0にして最低の高さ54dpを追加、selIconBtn のアイコンの大きさを34dpから30dpへ）の1件。新規クラス、新規メソッド、新規の欄はない。新規の呼び出しは LinearLayout.setMinimumHeight（invoke-virtual）のみで、型と引数、invoke の種類を確認済み。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v157.7 と v157.6 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.7」と選択時の並び（共有、コピー、削除、移動、その他）を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.7.apk / サイズ 315,827 bytes / SHA-256 8d57db9f9b475c11946a9834ac7cc1f5a52ca8b5b546fc590c57ff080c0ad4b9
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.6 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 60cc71a7037bca0d195ff89df1a71ecb2ecccdb6
+
+### v157.8（実行535、2026-12-16）
+
+- 変更内容: 画像表示で選択した時のアニメーションを入れた
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.8。POLISH_VERSION は恒常ルールに従い「v157.8」に更新した。versionCode は 7 のまま。
+  - 変更内容: 画像表示で選択した時のアニメーションを入れた。showViewerImage で、選択状態と選択時の下のバーの表示状態が食い違う時だけを切り替わりとして検出し、上のバーと入れ替わる下のバーを、バーの表示・非表示と同じ形（220ms、透明から表示、上のバーは96dp上から、下のバーは96dp下から）で出した。選択を外した時も同じ動きで戻る形にした。バーが隠れている時と画像表示が開いていない時は動かさず、写真を送った時や開いた時は動かない形にした。画像の倍率と位置は触っていない。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、showViewerImage の .locals を12から15へ、切り替わり検出の専用レジスタ v12 と下のバー・動きの専用レジスタ v13・v14、上のバーと下のバーの動き）の1件。新規クラス、新規メソッド、新規の欄はない。新規の呼び出しは FrameLayout.getVisibility、LinearLayout.getVisibility・setAlpha・setTranslationY・animate、ViewPropertyAnimator.alpha・translationY・setDuration・start（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。float値は専用の v4 で完結させ、参照と使い回さず、合流点の型はそろっている。再展開した v157.8 と v157.7 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.8」と切り替わり検出と動きを確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.8.apk / サイズ 315,827 bytes / SHA-256 bf5f2c86ccf5ae8c53baeb9e04bed0bf604b0c7512d5d645d2f3b2b50e833524
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.7 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 625a458839c914dfca4e93e9cb1fcd1335c4326b
+
+### v157.9（実行536、2026-12-16）
+
+- 変更内容: 画像表示で選択した時のアニメーションのおかしさを直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.9。POLISH_VERSION は恒常ルールに従い「v157.9」に更新した。versionCode は 7 のまま。
+  - 変更内容: 画像表示で選択した時のアニメーションのおかしさを直した。選択の切り替わりで上のバーを96dp上から、下のバーを96dp下から滑り込ませていたため、ステータスバーや画面端と重なって見えていた。移動量を0にして定位置のまま淡く切り替わる形にし、開始時の透明度を0から0.4へ上げて、消えて見えるちらつきをなくした。選択を外した時も同じ形にした。時間は220msのまま。画像の倍率と位置は触っていない。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、showViewerImage の選択切り替わり時の上のバーと下のバーの開始透明度と移動量）の1件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。float値は専用の v4 で完結させ、参照と使い回さず、合流点の型はそろっている。再展開した v157.9 と v157.8 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.9」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.9.apk / サイズ 315,827 bytes / SHA-256 7c1730752606bd43959565f056979dc61a491816a43afd2a76f4ea3855f471c9
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.8 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: eaf72d8410848850340493eb3bd20dde2b9a2e92
+
+### v157.10（実行537、2026-12-16）
+
+- 変更内容: 「その他」のメニューの上のずれを直した
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.10。POLISH_VERSION は恒常ルールに従い「v157.10」に更新した。versionCode は 7 のまま。
+  - 変更内容: 「その他」のメニューの上のずれを直した。showSelectionMore で下のバーの高さが取れている時にも64dpで上書きしていたため、メニューが実際のバーの高さより上にずれていた。取れた高さをそのまま使い、取れない時だけ64dpにする形にした。下のバーのすぐ上に、右と下の間が8dpでそろう形で出る。開く動きと閉じる動きは守った。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、showSelectionMore の下のバーの高さの分岐）の1件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v157.10 と v157.9 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.10」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.10.apk / サイズ 315,827 bytes / SHA-256 4b2053766e9ba7161a5c11cb99c19aeea7d3ae059292e270101b354f453e2870
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.9 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 96723ae08829b66eecad777b6562beb474b1dd18
+
+### v157.11（実行538、2026-12-16）
+
+- 変更内容: 「その他」のメニューの位置を端に寄せた
+- 差分・変更点:
+  - 版数: 修正のみのため小数で v157.11。POLISH_VERSION は恒常ルールに従い「v157.11」に更新した。versionCode は 7 のまま。
+  - 変更内容: 「その他」のメニューの位置を端に寄せた。showSelectionMore の表示位置は右・下とも8dpの間があったため、右の間と下のバーの上の間を0にして、右端と下のバーのすぐ上にそろう形にした。開く動きと閉じる動きは守った。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、showSelectionMore の表示位置の右と下の間を0にする指定）の1件。新規クラス、新規メソッド、新規の欄、新規の呼び出しはない。専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。再展開した v157.11 と v157.10 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v157.11」を確認した。AndroidManifest.xml、リソース・アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v157.11.apk / サイズ 315,827 bytes / SHA-256 76bf8ff9bfa6ade96bf8ba62ef526bd2e7b732a01e55f5f13926ac19dc60d652
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.10 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 96dfdf6fe16e8273972ac9985766b338840e40a0
+
+### v158（実行539、2026-12-16）
+
+- 変更内容: 送られた単色アイコン21件を新しいアイコンとして同梱し、設定で「新しい」を選んだ時だけ、上のボタン、下のバー、画像表示、選択のアイコンが新しい形になる形にした
+- 差分・変更点:
+  - 版数: 新機能のため整数で v158。POLISH_VERSION は恒常ルールに従い「v158」に更新した。versionCode は 7 のまま。
+  - 変更内容: 送られた単色アイコン21件を新しいアイコンとして同梱し、設定で「新しい」を選んだ時だけ、上のボタン、下のバー、画像表示、選択のアイコンが新しい形になる形にした。「現在」の時は今の形のまま。名前で読む所（上のボタン、選択と貼り付けの下のバー、横の画面の消去、全選択の切り替え、遠隔接続を閉じた後のその他）と、番号で読む所（画像表示の下のバーとその他の項目、選択のチェック）の両方を切り替えに追従させた。切り替え直後に上のバー、選択と貼り付けの下のバー、画像表示のアイコンを再表示し、すぐ見た目が変わる形にした。大きさは従来の枠のままそろえ、色は白の線画で、Material表示では白に染める従来の形を守った。確定形は変更していない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、iconIdV2 へ単色アイコン21件の対応追加、abIconBtn・selIconBtn・applyDrawerClearIcon・updateSelAllIcon・remotePanelHide の名前読み込みを iconNameV2 経由にして見つからない時は従来名へ戻す形、画像表示のアイコン番号13件を iconIdV2 経由にする指定、切り替え直後の再表示 refreshMonoIcons 新規メソッド1件と toggleIconV2 からの呼び出し）、`decoded/smali/jp/melodyfiles/app/MainActivity$FileAdapter.smali` と `MainActivity$ImageGridAdapter.smali`（選択チェックの番号を iconIdV2 経由にする指定）、`decoded/res/values/public.xml`（新規ドローアブル21件の番号）、新規ドローアブル21件（ic_ab_back_v2、ic_ab_menu_v2、ic_ab_overflow_v2、ic_ab_search_v2、ic_ab_sort_v2、ic_sel_all_v2、ic_sel_check_v2、ic_sel_close_v2、ic_sel_copy_v2、ic_sel_delete_v2、ic_sel_more_v2、ic_sel_move_v2、ic_sel_none_v2、ic_sel_range_v2、ic_sel_rename_v2、ic_view_info_v2、ic_view_open_v2、ic_view_play_v2、ic_view_register_v2、ic_view_rotate_v2、ic_view_share_v2）の25件。新規クラス、新規の欄はない。新規メソッドは refreshMonoIcons の1件のみで、専用レジスタで完結させ、float値と参照の使い回しはなく、合流点の型はそろっている。例外で囲み、失敗しても切り替え自体は止まらない形にした。再展開した v158 と v157.11 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記25件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v158」と新規ドローアブル21件を確認した。AndroidManifest.xml は無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 新規ドローアブル21件（ic_ab_back_v2、ic_ab_menu_v2、ic_ab_overflow_v2、ic_ab_search_v2、ic_ab_sort_v2、ic_sel_all_v2、ic_sel_check_v2、ic_sel_close_v2、ic_sel_copy_v2、ic_sel_delete_v2、ic_sel_more_v2、ic_sel_move_v2、ic_sel_none_v2、ic_sel_range_v2、ic_sel_rename_v2、ic_view_info_v2、ic_view_open_v2、ic_view_play_v2、ic_view_register_v2、ic_view_rotate_v2、ic_view_share_v2）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v158.apk / サイズ 333,848 bytes / SHA-256 e56f826c611991893ff5cfce2943bf7c8243f98e465959101618b0d5acf89183
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v157.11 の上に上書きインストールできる
+- 実機確認: 未確認。
+- GitHubコミット: 912f5abbc246391316a3c7ebde37bca6e7bcb33e
