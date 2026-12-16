@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v160.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v160.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -24845,6 +24845,24 @@
 .method private flatBarBtn(Landroid/widget/Button;)V
     .locals 5
 
+    invoke-virtual {p1}, Landroid/view/View;->isPressed()Z
+
+    move-result v0
+
+    if-eqz v0, :mf560_flat_go
+
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v0
+
+    if-nez v0, :mf560_flat_done
+
+    :mf560_flat_go
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v1
@@ -24914,6 +24932,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setMinimumHeight(I)V
 
+    :mf560_flat_done
     return-void
 .end method
 
@@ -29726,6 +29745,22 @@
     :try_start_0
     if-eqz p1, :cond_1
 
+    invoke-virtual {p1}, Landroid/view/View;->isPressed()Z
+
+    move-result v0
+
+    if-eqz v0, :mf560_sel_go
+
+    invoke-virtual {p1}, Landroid/widget/AbsListView;->getSelector()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/graphics/drawable/StateListDrawable;
+
+    if-nez v0, :cond_1
+
+    :mf560_sel_go
+
     :cond_0
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
@@ -30647,6 +30682,24 @@
     :try_start_0
     if-eqz p1, :cond_1
 
+    invoke-virtual {p1}, Landroid/view/View;->isPressed()Z
+
+    move-result v0
+
+    if-eqz v0, :mf560_ensure_go
+
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    :mf560_ensure_go
+
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
     if-eq p1, v2, :cond_1
@@ -30743,6 +30796,24 @@
 
     :try_start_0
     if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Landroid/view/View;->isPressed()Z
+
+    move-result v1
+
+    if-eqz v1, :mf560_ripple_go
+
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    invoke-static {v2}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    :mf560_ripple_go
 
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 

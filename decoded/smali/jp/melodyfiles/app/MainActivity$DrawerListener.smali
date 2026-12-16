@@ -377,16 +377,6 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
 
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->code:I
-
-    const/16 v2, 0x64
-
-    if-lt v1, v2, :mf555_tab_done
-
-    const/16 v2, 0x66
-
-    if-gt v1, v2, :mf555_tab_done
-
     const/4 v1, 0x1
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
@@ -397,7 +387,6 @@
 
     invoke-virtual {p1, v1, v2}, Landroid/view/View;->drawableHotspotChanged(FF)V
 
-    :mf555_tab_done
     const/4 v0, 0x0
 
     return v0
