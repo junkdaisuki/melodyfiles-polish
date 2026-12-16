@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -5919,6 +5919,17 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->materialRefine()V
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_mf533_design_done
+
+    const-wide/16 v1, 0x12c
+
+    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :cond_mf533_design_done
     return-void
 .end method
 
@@ -13868,7 +13879,7 @@
     invoke-direct {v9, v7, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v4, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string v10, "\u5834\u6240\u3092\u958b\u304f"
+    const-string v10, "\u305d\u306e\u4ed6"
     const/high16 v11, 0x41500000
     const/4 v12, -0x1
     invoke-direct {p0, v10, v11, v12}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
@@ -13888,7 +13899,7 @@
     invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
-    const v7, 0x7f020038
+    const v7, 0x7f02002b
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13909,7 +13920,7 @@
     move-result v7
     const/4 v8, 0x0
     invoke-virtual {v5, v8, v7, v8, v7}, Landroid/widget/TextView;->setPadding(IIII)V
-    const/16 v7, 24
+    const/16 v7, 6
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
     move-result-object v7
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
@@ -84030,6 +84041,38 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->loadDir()V
 
     .line 1305
+    return-void
+.end method
+
+.method public onWindowFocusChanged(Z)V
+    .locals 3
+
+    invoke-super {p0, p1}, Landroid/app/Activity;->onWindowFocusChanged(Z)V
+
+    if-eqz p1, :cond_mf533_focus_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_mf533_focus_apply
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v0
+
+    if-eqz v0, :cond_mf533_focus_done
+
+    :cond_mf533_focus_apply
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyActionBarTheme()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_mf533_focus_done
+
+    const-wide/16 v1, 0x12c
+
+    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :cond_mf533_focus_done
     return-void
 .end method
 
