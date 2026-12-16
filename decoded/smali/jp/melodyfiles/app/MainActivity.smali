@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -5953,7 +5953,7 @@
 .end method
 
 .method private applyDialogShape(Landroid/app/AlertDialog;)V
-    .locals 3
+    .locals 7
 
     :try_start_0
     if-eqz p1, :cond_2
@@ -5978,54 +5978,54 @@
     const/4 v1, -0x1
 
     :goto_0
-    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-eqz v2, :cond_1
+    if-eqz v6, :cond_1
 
     const/high16 v2, 0x41e00000    # 28.0f
 
     goto :goto_1
 
     :cond_1
-    const/4 v2, 0x0
+    const/4 v6, 0x0
 
-    int-to-float v2, v2
+    int-to-float v2, v6
 
     :goto_1
     invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v1
+    move-result-object v4
 
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v4}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
 
-    move-result-object v1
+    move-result-object v5
 
-    if-eqz v1, :mf543_dlg_alpha_done
+    if-eqz v5, :mf545_dlg_alpha_done
 
     const/high16 v2, 0x3f800000    # 1.0f
 
-    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->alpha:F
+    iput v2, v5, Landroid/view/WindowManager$LayoutParams;->alpha:F
 
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    invoke-virtual {v0, v5}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
-    :mf543_dlg_alpha_done
+    :mf545_dlg_alpha_done
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v0
+    move-result-object v3
 
-    if-eqz v0, :cond_2
+    if-eqz v3, :cond_2
 
-    const/high16 v1, 0x3f800000    # 1.0f
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+    invoke-virtual {v3, v2}, Landroid/view/View;->setAlpha(F)V
 
-    const/4 v1, 0x1
+    const/4 v6, 0x1
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setClipToOutline(Z)V
+    invoke-virtual {v3, v6}, Landroid/view/View;->setClipToOutline(Z)V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     goto :goto_2
 
@@ -24702,9 +24702,7 @@
 .end method
 
 .method private flatBarBtn(Landroid/widget/Button;)V
-    .locals 4
-
-    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
+    .locals 5
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
@@ -24723,7 +24721,7 @@
 
     invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
-    move-result-object v1
+    move-result-object v4
 
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
@@ -24735,7 +24733,9 @@
 
     const/4 v3, 0x0
 
-    invoke-direct {v0, v1, v3, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
+
+    invoke-direct {v0, v4, v3, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
@@ -30134,9 +30134,9 @@
     :try_start_0
     if-eqz p1, :cond_1
 
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-nez v0, :cond_0
+    if-nez v1, :cond_0
 
     const/4 p2, 0x0
 
@@ -30165,15 +30165,15 @@
 
     const/4 v1, 0x1
 
-    new-array v1, v1, [I
+    new-array v5, v1, [I
 
     const v3, 0x10100a7
 
-    const/4 p2, 0x0
+    const/4 v1, 0x0
 
-    aput v3, v1, p2
+    aput v3, v5, v1
 
-    invoke-virtual {v2, v1, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v2, v5, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
@@ -30185,9 +30185,9 @@
 
     const/4 v1, 0x0
 
-    new-array v1, v1, [I
+    new-array v5, v1, [I
 
-    invoke-virtual {v2, v1, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v2, v5, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
     const/16 v1, 0xa0
 
@@ -30197,9 +30197,9 @@
 
     invoke-virtual {v2, v1}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
-    instance-of v12, p1, Landroid/widget/TextView;
+    instance-of v1, p1, Landroid/widget/TextView;
 
-    if-eqz v12, :mf543_glow_set
+    if-eqz v1, :mf545_glow_set
 
     move-object v6, p1
 
@@ -30207,63 +30207,63 @@
 
     invoke-virtual {v6}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
-    move-result-object v7
+    move-result-object v5
 
-    if-eqz v7, :mf543_glow_set
+    if-eqz v5, :mf545_glow_set
 
-    invoke-interface {v7}, Ljava/lang/CharSequence;->length()I
+    invoke-interface {v5}, Ljava/lang/CharSequence;->length()I
 
-    move-result v12
+    move-result v1
 
-    if-nez v12, :mf543_glow_set
+    if-nez v1, :mf545_glow_set
 
     invoke-virtual {v6}, Landroid/widget/TextView;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
 
-    move-result-object v7
+    move-result-object v5
 
-    if-eqz v7, :mf543_glow_set
+    if-eqz v5, :mf545_glow_set
 
-    const/4 v12, 0x0
+    const/4 v1, 0x0
 
-    aget-object v7, v7, v12
+    aget-object v5, v5, v1
 
-    if-eqz v7, :mf543_glow_set
+    if-eqz v5, :mf545_glow_set
 
     invoke-virtual {p1}, Landroid/view/View;->getPaddingLeft()I
 
-    move-result v8
+    move-result v9
 
     invoke-virtual {p1}, Landroid/view/View;->getPaddingTop()I
 
-    move-result v9
+    move-result v10
 
     invoke-virtual {p1}, Landroid/view/View;->getPaddingRight()I
 
-    move-result v10
+    move-result v11
 
     invoke-virtual {p1}, Landroid/view/View;->getPaddingBottom()I
 
-    move-result v11
+    move-result v12
 
-    move-object v7, v2
+    move-object v8, v2
 
-    new-instance v6, Landroid/graphics/drawable/InsetDrawable;
+    new-instance v7, Landroid/graphics/drawable/InsetDrawable;
 
-    invoke-direct/range {v6 .. v11}, Landroid/graphics/drawable/InsetDrawable;-><init>(Landroid/graphics/drawable/Drawable;IIII)V
+    invoke-direct/range {v7 .. v12}, Landroid/graphics/drawable/InsetDrawable;-><init>(Landroid/graphics/drawable/Drawable;IIII)V
 
-    move-object v2, v6
+    move-object v2, v7
 
-    :mf543_glow_set
+    :mf545_glow_set
     invoke-virtual {p1, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v0, 0x0
+    const/4 v1, 0x0
 
-    invoke-virtual {p1, v0}, Landroid/view/View;->setClipToOutline(Z)V
+    invoke-virtual {p1, v1}, Landroid/view/View;->setClipToOutline(Z)V
 
     :cond_1
     return-void
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
     move-exception v0
@@ -32069,11 +32069,11 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->playerThemeTree(Landroid/view/View;)V
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->playerPanel:Landroid/widget/LinearLayout;
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->playerPanel:Landroid/widget/LinearLayout;
 
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->playerThemeTree(Landroid/view/View;)V
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->playerThemeTree(Landroid/view/View;)V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
     move-exception v0
@@ -32220,20 +32220,20 @@
 .end method
 
 .method private playerThemeTree(Landroid/view/View;)V
-    .locals 6
+    .locals 7
 
     :try_start_0
-    if-eqz p1, :mf543_done
+    if-eqz p1, :mf545_done
 
     invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
-    if-eqz v0, :mf543_bg_done
+    if-eqz v0, :mf545_bg_done
 
-    instance-of v1, v0, Landroid/graphics/drawable/ColorDrawable;
+    instance-of v4, v0, Landroid/graphics/drawable/ColorDrawable;
 
-    if-eqz v1, :mf543_bg_grad
+    if-eqz v4, :mf545_bg_grad
 
     check-cast v0, Landroid/graphics/drawable/ColorDrawable;
 
@@ -32247,22 +32247,22 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    goto :mf543_bg_done
+    goto :mf545_bg_done
 
-    :mf543_bg_grad
-    instance-of v1, v0, Landroid/graphics/drawable/GradientDrawable;
+    :mf545_bg_grad
+    instance-of v4, v0, Landroid/graphics/drawable/GradientDrawable;
 
-    if-eqz v1, :mf543_bg_done
+    if-eqz v4, :mf545_bg_done
 
     check-cast v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {v0}, Landroid/graphics/drawable/GradientDrawable;->getColor()Landroid/content/res/ColorStateList;
 
-    move-result-object v1
+    move-result-object v6
 
-    if-eqz v1, :mf543_bg_done
+    if-eqz v6, :mf545_bg_done
 
-    invoke-virtual {v1}, Landroid/content/res/ColorStateList;->getDefaultColor()I
+    invoke-virtual {v6}, Landroid/content/res/ColorStateList;->getDefaultColor()I
 
     move-result v1
 
@@ -32272,45 +32272,45 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    :mf543_bg_done
-    instance-of v0, p1, Landroid/widget/SeekBar;
+    :mf545_bg_done
+    instance-of v4, p1, Landroid/widget/SeekBar;
 
-    if-eqz v0, :mf543_not_seek
+    if-eqz v4, :mf545_not_seek
 
-    move-object v0, p1
+    move-object v5, p1
 
-    check-cast v0, Landroid/widget/SeekBar;
+    check-cast v5, Landroid/widget/SeekBar;
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v1
 
-    if-eqz v1, :mf543_seek_light
+    if-eqz v1, :mf545_seek_light
 
     const v1, -0xaaaaab
 
-    goto :mf543_seek_color
+    goto :mf545_seek_color
 
-    :mf543_seek_light
+    :mf545_seek_light
     const v1, -0x333334
 
-    :mf543_seek_color
+    :mf545_seek_color
     invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
-    move-result-object v1
+    move-result-object v6
 
-    invoke-virtual {v0, v1}, Landroid/widget/SeekBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
+    invoke-virtual {v5, v6}, Landroid/widget/SeekBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
-    :mf543_not_seek
-    instance-of v0, p1, Landroid/widget/TextView;
+    :mf545_not_seek
+    instance-of v4, p1, Landroid/widget/TextView;
 
-    if-eqz v0, :mf543_not_text
+    if-eqz v4, :mf545_not_text
 
-    move-object v0, p1
+    move-object v5, p1
 
-    check-cast v0, Landroid/widget/TextView;
+    check-cast v5, Landroid/widget/TextView;
 
-    invoke-virtual {v0}, Landroid/widget/TextView;->getCurrentTextColor()I
+    invoke-virtual {v5}, Landroid/widget/TextView;->getCurrentTextColor()I
 
     move-result v1
 
@@ -32318,27 +32318,27 @@
 
     move-result v1
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v5, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    :mf543_not_text
-    instance-of v0, p1, Landroid/view/ViewGroup;
+    :mf545_not_text
+    instance-of v4, p1, Landroid/view/ViewGroup;
 
-    if-eqz v0, :mf543_done
+    if-eqz v4, :mf545_done
 
-    move-object v0, p1
+    move-object v5, p1
 
-    check-cast v0, Landroid/view/ViewGroup;
+    check-cast v5, Landroid/view/ViewGroup;
 
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+    invoke-virtual {v5}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
     const/4 v2, 0x0
 
-    :mf543_loop
-    if-ge v2, v1, :mf543_done
+    :mf545_loop
+    if-ge v2, v1, :mf545_done
 
-    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {v5, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
 
@@ -32346,15 +32346,15 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    goto :mf543_loop
+    goto :mf545_loop
 
-    :mf543_done
+    :mf545_done
     return-void
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
-    move-exception v0
+    move-exception v3
 
     return-void
 .end method
@@ -49010,8 +49010,6 @@
 .method private selIconBtn(Landroid/widget/Button;Ljava/lang/String;)V
     .locals 5
 
-    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
-
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v1
@@ -49029,7 +49027,7 @@
 
     invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
-    move-result-object v1
+    move-result-object v4
 
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
@@ -49041,7 +49039,9 @@
 
     const/4 v3, 0x0
 
-    invoke-direct {v0, v1, v3, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
+
+    invoke-direct {v0, v4, v3, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
