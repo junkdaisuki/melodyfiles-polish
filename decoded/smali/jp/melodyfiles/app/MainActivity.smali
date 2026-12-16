@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v155.15"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v156"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7330,7 +7330,7 @@
 
     const-string v5, "ic_bc_cat_image"
 
-    const-string p1, " \u753b\u50cf"
+    const-string p1, ""
 
     goto :bc_cat_icon
 
@@ -7345,7 +7345,7 @@
 
     const-string v5, "ic_bc_cat_audio"
 
-    const-string p1, " \u30aa\u30fc\u30c7\u30a3\u30aa"
+    const-string p1, ""
 
     goto :bc_cat_icon
 
@@ -7360,7 +7360,7 @@
 
     const-string v5, "ic_bc_cat_video"
 
-    const-string p1, " \u52d5\u753b"
+    const-string p1, ""
 
     :bc_cat_icon
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
@@ -7439,6 +7439,8 @@
     invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v1
+
+    const-string v1, ""
 
     invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
@@ -7638,7 +7640,7 @@
     invoke-virtual {v5, v2, v6, v4, v3}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     :cond_5
-    const-string v2, " "
+    const-string v2, ""
 
     invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
@@ -7692,6 +7694,8 @@
     const-string v2, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
 
     :goto_1
+    const-string v2, ""
+
     invoke-virtual {v5, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v5
@@ -7774,13 +7778,13 @@
     invoke-virtual {v5, v7, v6, v4, v3}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
     :cond_c
-    const-string v7, " "
+    const-string v7, ""
 
     invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
     move-result-object v5
 
-    const-string v7, "\u5185\u90e8\u30b9\u30c8\u30ec\u30fc\u30b8"
+    const-string v7, ""
 
     invoke-virtual {v5, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
