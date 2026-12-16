@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.10"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -21014,23 +21014,7 @@
 
     invoke-virtual {v4, v10}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
-    const/16 v10, 0x6
-
-    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v10
-
-    const/4 v12, 0x2
-
-    invoke-direct {p0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v12
-
-    invoke-virtual {v4, v12, v10, v12, v10}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    const/16 v10, 0x14
-
-    invoke-direct {p0, v4, v10}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->searchBtnGlow(Landroid/view/View;)V
 
     const/16 v10, 0x8
 
@@ -21261,23 +21245,7 @@
 
     invoke-virtual {v6, v10}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
-    const/16 v10, 0x6
-
-    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v10
-
-    const/4 v12, 0x2
-
-    invoke-direct {p0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v12
-
-    invoke-virtual {v6, v12, v10, v12, v10}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    const/16 v10, 0x14
-
-    invoke-direct {p0, v6, v10}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->searchBtnGlow(Landroid/view/View;)V
 
     const/16 v10, 0x8
 
@@ -31394,6 +31362,89 @@
     invoke-virtual {p1, v1}, Landroid/view/View;->setClipToOutline(Z)V
 
     :cond_1
+    return-void
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
+.method private searchBtnGlow(Landroid/view/View;)V
+    .locals 11
+
+    :try_start_0
+    if-eqz p1, :cond_0
+
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
+
+    const/4 v1, -0x1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->materialStateColor()I
+
+    move-result v2
+
+    const v3, 0xffffff
+
+    and-int v2, v2, v3
+
+    const v3, 0x66000000
+
+    or-int v2, v2, v3
+
+    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v2
+
+    new-instance v4, Landroid/graphics/drawable/RippleDrawable;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v4, v2, v1, v0}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    const/16 v1, 0x10
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    invoke-virtual {v4, v1}, Landroid/graphics/drawable/RippleDrawable;->setRadius(I)V
+
+    const/4 v1, 0x4
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
+
+    move v8, v7
+
+    move v9, v7
+
+    move v10, v7
+
+    move-object v6, v4
+
+    new-instance v5, Landroid/graphics/drawable/InsetDrawable;
+
+    invoke-direct/range {v5 .. v10}, Landroid/graphics/drawable/InsetDrawable;-><init>(Landroid/graphics/drawable/Drawable;IIII)V
+
+    invoke-virtual {p1, v5}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setClipToOutline(Z)V
+
+    :cond_0
     return-void
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
