@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v159.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -531,6 +531,8 @@
 .field private pdTotalItems:I
 
 .field private pendingNavAnim:I
+
+.field private animSpeed:I
 
 .field private pendingReveal:Ljava/io/File;
 
@@ -3816,6 +3818,32 @@
     return-void
 .end method
 
+.method private navAnimDuration()J
+    .locals 4
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->animSpeed:I
+
+    if-eqz v0, :mf554_fast
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :mf554_slow
+
+    const-wide/16 v0, 0xc8
+
+    return-wide v0
+
+    :mf554_fast
+    const-wide/16 v0, 0x64
+
+    return-wide v0
+
+    :mf554_slow
+    const-wide/16 v0, 0x190
+
+    return-wide v0
+.end method
+
 .method private animateNavView(Landroid/view/View;I)V
     .locals 7
 
@@ -3857,7 +3885,9 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
-    const-wide/16 v1, 0xc8
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->navAnimDuration()J
+
+    move-result-wide v1
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
@@ -40202,7 +40232,15 @@
 
     if-eqz v9, :cond_f
 
-    invoke-direct {p0, v0, v9}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
+    const/4 v13, 0x0
+
+    invoke-virtual {v0, v13}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_f
+
+    invoke-direct {p0, v10, v9}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
 
     :cond_f
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->pasteBarSync()V
@@ -55007,6 +55045,37 @@
     const-string v1, "\u30a2\u30a4\u30b3\u30f3"
 
     const/16 v3, 0x15
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->animSpeed:I
+
+    if-eqz v1, :cond_mf554_anim_fast
+
+    const/4 v3, 0x2
+
+    if-eq v1, v3, :cond_mf554_anim_slow
+
+    const-string v2, "\u6a19\u6e96"
+
+    goto :goto_mf554_anim
+
+    :cond_mf554_anim_fast
+    const-string v2, "\u901f\u3044"
+
+    goto :goto_mf554_anim
+
+    :cond_mf554_anim_slow
+    const-string v2, "\u9045\u3044"
+
+    :goto_mf554_anim
+    const-string v1, "\u30a2\u30cb\u30e1\u30fc\u30b7\u30e7\u30f3\u901f\u5ea6"
+
+    const/16 v3, 0x16
 
     invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
@@ -79979,7 +80048,9 @@
 
     move-result-object v1
 
-    const-wide/16 v2, 0xc8
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->navAnimDuration()J
+
+    move-result-wide v2
 
     invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
@@ -81656,6 +81727,10 @@
 
     if-eq p1, v0, :cond_icon_v2
 
+    const/16 v0, 0x16
+
+    if-eq p1, v0, :cond_mf554_anim_speed
+
     return-void
 
     :cond_1
@@ -81886,6 +81961,34 @@
     :cond_icon_v2
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleIconV2()V
 
+    goto/16 :goto_1
+
+    :cond_mf554_anim_speed
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->animSpeed:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    rem-int/lit8 v0, v0, 0x3
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->animSpeed:I
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    if-eqz v1, :mf554_anim_saved
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "anim_speed"
+
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    :mf554_anim_saved
     goto/16 :goto_1
 
     :cond_19
@@ -85219,6 +85322,20 @@
     move-result p1
 
     sput-boolean p1, Ljp/melodyfiles/app/MainActivity;->iconV2:Z
+
+    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
+
+    const-string v1, "anim_speed"
+
+    const/4 v0, 0x1
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result p1
+
+    iput p1, p0, Ljp/melodyfiles/app/MainActivity;->animSpeed:I
+
+    const/4 v0, 0x0
 
     iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
