@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -1504,10 +1504,23 @@
 
     const-string v3, "drawable"
 
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-nez v3, :ab_icon_have
+
+    const-string v3, "drawable"
+
     invoke-virtual {v1, p1, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v3
 
+    :ab_icon_have
     if-eqz v3, :cond_0
 
     invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -6004,7 +6017,7 @@
 .end method
 
 .method private applyDrawerClearIcon(Landroid/widget/TextView;I)V
-    .locals 4
+    .locals 5
 
     :try_start_0
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
@@ -6019,10 +6032,23 @@
 
     const-string v3, "ic_sel_delete"
 
+    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-nez v2, :drawer_icon_have
+
+    const-string v2, "drawable"
+
     invoke-virtual {v0, v3, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v2
 
+    :drawer_icon_have
     if-eqz v2, :cond_0
 
     invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13192,6 +13218,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f020033
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13267,6 +13297,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f020034
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13342,6 +13376,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f02000d
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13417,6 +13455,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f020035
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13492,6 +13534,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f02002b
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13600,6 +13646,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f020033
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13675,6 +13725,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f02000c
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13750,6 +13804,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f02000d
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13825,6 +13883,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f02000f
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -13900,6 +13962,10 @@
     move-result v7
     invoke-virtual {v5, v7}, Landroid/view/View;->setMinimumHeight(I)V
     const v7, 0x7f02002b
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v8
     invoke-virtual {v8, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -42887,7 +42953,7 @@
 .end method
 
 .method private remotePanelHide()V
-    .locals 6
+    .locals 7
 
     :try_start_0
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->remotePanel:Landroid/widget/LinearLayout;
@@ -42942,10 +43008,25 @@
 
     move-result-object v5
 
+    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v2, v6, v4, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-nez v3, :remote_ov_have
+
+    const-string v3, "ic_ab_overflow"
+
+    const-string v4, "drawable"
+
     invoke-virtual {v2, v3, v4, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v3
 
+    :remote_ov_have
     if-eqz v3, :cond_0
 
     invoke-virtual {v2, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -48348,10 +48429,23 @@
 
     const-string v2, "drawable"
 
+    invoke-static {p2}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-nez v3, :sel_icon_have
+
+    const-string v2, "drawable"
+
     invoke-virtual {v0, p2, v2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v3
 
+    :sel_icon_have
     if-eqz v3, :cond_0
 
     invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -63248,6 +63342,195 @@
     return p0
 
     :icon_id_next_35
+    const v0, 0x7f020032
+
+    if-ne p0, v0, :icon_id_next_36
+
+    const p0, 0x7f020064
+
+    return p0
+
+    :icon_id_next_36
+    const v0, 0x7f020029
+
+    if-ne p0, v0, :icon_id_next_37
+
+    const p0, 0x7f020065
+
+    return p0
+
+    :icon_id_next_37
+    const v0, 0x7f02002b
+
+    if-ne p0, v0, :icon_id_next_38
+
+    const p0, 0x7f020066
+
+    return p0
+
+    :icon_id_next_38
+    const v0, 0x7f020028
+
+    if-ne p0, v0, :icon_id_next_39
+
+    const p0, 0x7f020067
+
+    return p0
+
+    :icon_id_next_39
+    const v0, 0x7f02002a
+
+    if-ne p0, v0, :icon_id_next_40
+
+    const p0, 0x7f020068
+
+    return p0
+
+    :icon_id_next_40
+    const v0, 0x7f02000b
+
+    if-ne p0, v0, :icon_id_next_41
+
+    const p0, 0x7f020069
+
+    return p0
+
+    :icon_id_next_41
+    const v0, 0x7f02003a
+
+    if-ne p0, v0, :icon_id_next_42
+
+    const p0, 0x7f02006a
+
+    return p0
+
+    :icon_id_next_42
+    const v0, 0x7f020039
+
+    if-ne p0, v0, :icon_id_next_43
+
+    const p0, 0x7f02006b
+
+    return p0
+
+    :icon_id_next_43
+    const v0, 0x7f02000c
+
+    if-ne p0, v0, :icon_id_next_44
+
+    const p0, 0x7f02006c
+
+    return p0
+
+    :icon_id_next_44
+    const v0, 0x7f02000d
+
+    if-ne p0, v0, :icon_id_next_45
+
+    const p0, 0x7f02006d
+
+    return p0
+
+    :icon_id_next_45
+    const v0, 0x7f02000e
+
+    if-ne p0, v0, :icon_id_next_46
+
+    const p0, 0x7f02006e
+
+    return p0
+
+    :icon_id_next_46
+    const v0, 0x7f02000f
+
+    if-ne p0, v0, :icon_id_next_47
+
+    const p0, 0x7f02006f
+
+    return p0
+
+    :icon_id_next_47
+    const v0, 0x7f020010
+
+    if-ne p0, v0, :icon_id_next_48
+
+    const p0, 0x7f020070
+
+    return p0
+
+    :icon_id_next_48
+    const v0, 0x7f020011
+
+    if-ne p0, v0, :icon_id_next_49
+
+    const p0, 0x7f020071
+
+    return p0
+
+    :icon_id_next_49
+    const v0, 0x7f020012
+
+    if-ne p0, v0, :icon_id_next_50
+
+    const p0, 0x7f020072
+
+    return p0
+
+    :icon_id_next_50
+    const v0, 0x7f020035
+
+    if-ne p0, v0, :icon_id_next_51
+
+    const p0, 0x7f020073
+
+    return p0
+
+    :icon_id_next_51
+    const v0, 0x7f020038
+
+    if-ne p0, v0, :icon_id_next_52
+
+    const p0, 0x7f020074
+
+    return p0
+
+    :icon_id_next_52
+    const v0, 0x7f020036
+
+    if-ne p0, v0, :icon_id_next_53
+
+    const p0, 0x7f020075
+
+    return p0
+
+    :icon_id_next_53
+    const v0, 0x7f020037
+
+    if-ne p0, v0, :icon_id_next_54
+
+    const p0, 0x7f020076
+
+    return p0
+
+    :icon_id_next_54
+    const v0, 0x7f020034
+
+    if-ne p0, v0, :icon_id_next_55
+
+    const p0, 0x7f020077
+
+    return p0
+
+    :icon_id_next_55
+    const v0, 0x7f020033
+
+    if-ne p0, v0, :icon_id_next_56
+
+    const p0, 0x7f020078
+
+    return p0
+
+    :icon_id_next_56
     :icon_id_done
     return p0
 .end method
@@ -63369,6 +63652,250 @@
     return-void
 .end method
 
+.method private refreshMonoIcons()V
+    .locals 14
+
+    :try_start_0
+    new-instance v0, Ljava/util/ArrayList;
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+    if-eqz v1, :mono_skip_abBar
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :mono_skip_abBar
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+    if-eqz v1, :mono_skip_selectionBar
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :mono_skip_selectionBar
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->pasteBar:Landroid/widget/LinearLayout;
+    if-eqz v1, :mono_skip_pasteBar
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :mono_skip_pasteBar
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+    if-eqz v1, :mono_skip_imagePanel
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :mono_skip_imagePanel
+    :mono_loop
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+    move-result v3
+    if-nez v3, :mono_done
+    invoke-interface {v0}, Ljava/util/List;->size()I
+    move-result v3
+    add-int/lit8 v3, v3, -0x1
+    invoke-interface {v0, v3}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+    move-result-object v1
+    check-cast v1, Landroid/view/View;
+    instance-of v3, v1, Landroid/view/ViewGroup;
+    if-eqz v3, :mono_not_group
+    check-cast v1, Landroid/view/ViewGroup;
+    invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
+    move-result v3
+    const/4 v11, 0x0
+    :mono_child_loop
+    if-ge v11, v3, :mono_children_done
+    invoke-virtual {v1, v11}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result-object v10
+    invoke-interface {v0, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    add-int/lit8 v11, v11, 0x1
+    goto :mono_child_loop
+    :mono_children_done
+    :mono_not_group
+    instance-of v3, v1, Landroid/widget/TextView;
+    if-eqz v3, :mono_loop
+    check-cast v1, Landroid/widget/TextView;
+    invoke-virtual {v1}, Landroid/widget/TextView;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
+    move-result-object v12
+    const/4 v3, 0x1
+    aget-object v5, v12, v3
+    const/4 v13, 0x1
+    if-nez v5, :mono_have_old
+    const/4 v3, 0x0
+    aget-object v5, v12, v3
+    const/4 v13, 0x0
+    if-eqz v5, :mono_loop
+    :mono_have_old
+    const/4 v2, 0x0
+    invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+    move-result-object v10
+    iget-object v11, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+    if-ne v10, v11, :mono_by_text
+    check-cast v10, Landroid/view/ViewGroup;
+    invoke-virtual {v10, v1}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
+    move-result v11
+    const/4 v3, 0
+    if-ne v11, v3, :mono_ab_next_0
+    const-string v2, "ic_ab_menu"
+    goto :mono_name_done
+    :mono_ab_next_0
+    const/4 v3, 2
+    if-ne v11, v3, :mono_ab_next_1
+    const-string v2, "ic_ab_search"
+    goto :mono_name_done
+    :mono_ab_next_1
+    const/4 v3, 3
+    if-ne v11, v3, :mono_ab_next_2
+    const-string v2, "ic_ab_sort"
+    goto :mono_name_done
+    :mono_ab_next_2
+    const/4 v3, 4
+    if-ne v11, v3, :mono_ab_next_3
+    const-string v2, "ic_ab_overflow"
+    goto :mono_name_done
+    :mono_ab_next_3
+    const/4 v3, 5
+    if-ne v11, v3, :mono_ab_next_4
+    const-string v2, "ic_sel_all"
+    goto :mono_name_done
+    :mono_ab_next_4
+    const/4 v3, 6
+    if-ne v11, v3, :mono_ab_next_5
+    const-string v2, "ic_sel_range"
+    goto :mono_name_done
+    :mono_ab_next_5
+    goto :mono_name_done
+    :mono_by_text
+    invoke-virtual {v1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+    move-result-object v11
+    if-eqz v11, :mono_name_done
+    invoke-interface {v11}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    move-result-object v11
+    const-string v3, "\u5171\u6709"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_0
+    const-string v2, "ic_view_share"
+    goto :mono_name_done
+    :mono_text_next_0
+    const-string v3, "\u56de\u8ee2"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_1
+    const-string v2, "ic_view_rotate"
+    goto :mono_name_done
+    :mono_text_next_1
+    const-string v3, "\u524a\u9664"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_2
+    const-string v2, "ic_sel_delete"
+    goto :mono_name_done
+    :mono_text_next_2
+    const-string v3, "\u60c5\u5831"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_3
+    const-string v2, "ic_view_info"
+    goto :mono_name_done
+    :mono_text_next_3
+    const-string v3, "\u305d\u306e\u4ed6"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_4
+    const-string v2, "ic_sel_more"
+    goto :mono_name_done
+    :mono_text_next_4
+    const-string v3, "\u30b3\u30d4\u30fc"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_5
+    const-string v2, "ic_sel_copy"
+    goto :mono_name_done
+    :mono_text_next_5
+    const-string v3, "\u79fb\u52d5"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_6
+    const-string v2, "ic_sel_move"
+    goto :mono_name_done
+    :mono_text_next_6
+    const-string v3, "\u540d\u524d\u306e\u5909\u66f4"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_7
+    const-string v2, "ic_sel_rename"
+    goto :mono_name_done
+    :mono_text_next_7
+    const-string v3, "\u8cbc\u308a\u4ed8\u3051"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_8
+    const-string v2, "ic_sel_copy"
+    goto :mono_name_done
+    :mono_text_next_8
+    const-string v3, "\u30ad\u30e3\u30f3\u30bb\u30eb"
+    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :mono_text_next_9
+    const-string v2, "ic_sel_close"
+    goto :mono_name_done
+    :mono_text_next_9
+    :mono_name_done
+    if-eqz v2, :mono_loop
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v7
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
+    move-result-object v8
+    invoke-static {v2}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+    const-string v9, "drawable"
+    invoke-virtual {v7, v3, v9, v8}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v9
+    if-nez v9, :mono_id_have
+    const-string v9, "drawable"
+    invoke-virtual {v7, v2, v9, v8}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v9
+    :mono_id_have
+    if-eqz v9, :mono_loop
+    invoke-virtual {v7, v9}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v4
+    if-eqz v4, :mono_loop
+    invoke-virtual {v5}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
+    move-result-object v6
+    iget v3, v6, Landroid/graphics/Rect;->right:I
+    iget v9, v6, Landroid/graphics/Rect;->left:I
+    sub-int v3, v3, v9
+    if-gtz v3, :mono_w_have
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
+    move-result v3
+    :mono_w_have
+    iget v9, v6, Landroid/graphics/Rect;->bottom:I
+    iget v11, v6, Landroid/graphics/Rect;->top:I
+    sub-int v9, v9, v11
+    if-gtz v9, :mono_h_have
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
+    move-result v9
+    :mono_h_have
+    const/4 v11, 0x0
+    invoke-virtual {v4, v11, v11, v3, v9}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+    sget-boolean v3, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+    if-eqz v3, :mono_tint_done
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+    move-result-object v4
+    const/4 v3, -0x1
+    invoke-virtual {v4, v3}, Landroid/graphics/drawable/Drawable;->setTint(I)V
+    :mono_tint_done
+    const/4 v3, 0x0
+    aget-object v3, v12, v3
+    const/4 v9, 0x1
+    aget-object v9, v12, v9
+    const/4 v11, 0x2
+    aget-object v11, v12, v11
+    const/4 v2, 0x3
+    aget-object v2, v12, v2
+    if-eqz v13, :mono_set_left
+    invoke-virtual {v1, v3, v4, v11, v2}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    goto :mono_loop
+    :mono_set_left
+    invoke-virtual {v1, v4, v9, v11, v2}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    goto :mono_loop
+    :mono_done
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :mono_catch
+    return-void
+    :mono_catch
+    move-exception v0
+    return-void
+.end method
+
 .method private toggleIconV2()V
     .locals 3
 
@@ -63402,6 +63929,10 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshBreadcrumbIcons()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshDrawer()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshMonoIcons()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSelAllIcon()V
 
     return-void
 .end method
@@ -67678,10 +68209,23 @@
 
     const-string v4, "drawable"
 
+    invoke-static {v1}, Ljp/melodyfiles/app/MainActivity;->iconNameV2(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v2, v5, v4, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v4
+
+    if-nez v4, :sel_all_have
+
+    const-string v4, "drawable"
+
     invoke-virtual {v2, v1, v4, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v4
 
+    :sel_all_have
     if-eqz v4, :cond_1
 
     invoke-virtual {v2, v4}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -75685,6 +76229,10 @@
     const/16 v7, 0x10
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020036
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v6
     invoke-virtual {v6, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -75714,6 +76262,10 @@
     const/16 v7, 0x10
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020037
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v6
     invoke-virtual {v6, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -75743,6 +76295,10 @@
     const/16 v7, 0x10
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setGravity(I)V
     const v7, 0x7f020038
+
+    invoke-static {v7}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v7
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v6
     invoke-virtual {v6, v7}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;

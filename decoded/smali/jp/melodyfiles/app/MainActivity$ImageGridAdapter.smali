@@ -1222,6 +1222,10 @@
 
     const v8, 0x7f02003a
 
+    invoke-static {v8}, Ljp/melodyfiles/app/MainActivity;->iconIdV2(I)I
+
+    move-result v8
+
     invoke-virtual {v4, v8}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {v4, v7}, Landroid/widget/ImageView;->setColorFilter(I)V
