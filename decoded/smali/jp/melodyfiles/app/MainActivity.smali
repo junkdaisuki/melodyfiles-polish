@@ -88715,12 +88715,12 @@
 
     if-eqz v3, :mf555_bc_light
 
-    const v3, 0x59ffffff
+    const v3, 0x8cffffff
 
     goto :mf555_bc_color
 
     :mf555_bc_light
-    const v3, 0x59000000
+    const v3, 0x8c000000
 
     :mf555_bc_color
     new-instance v11, Landroid/text/style/BackgroundColorSpan;
