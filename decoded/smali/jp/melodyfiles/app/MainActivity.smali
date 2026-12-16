@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7888,8 +7888,32 @@
 
     move-result-object v5
 
+    invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/io/File;
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->downloadRootOf(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v7
+
+    if-eqz v7, :bc_seg_folder
+
+    invoke-virtual {v4, v7}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :bc_seg_folder
+
+    const-string v2, "ic_bc_download"
+
+    goto :bc_seg_icon
+
+    :bc_seg_folder
     const-string v2, "ic_bc_folder"
 
+    :bc_seg_icon
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->bcIconSpan(Ljava/lang/String;)Landroid/text/style/ImageSpan;
 
     move-result-object v2
