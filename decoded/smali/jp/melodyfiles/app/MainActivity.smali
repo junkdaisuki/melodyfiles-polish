@@ -347,6 +347,8 @@
 
 .field private designSettingsDialog:Landroid/app/AlertDialog;
 
+.field private displaySettingsDialog:Landroid/app/AlertDialog;
+
 .field private dapShuffleButton:Landroid/widget/Button;
 
 .field private dapSignal:Landroid/widget/TextView;
@@ -55977,7 +55979,7 @@
     return-void
 .end method
 
-.method private showSettingsDialog()V
+.method private showDisplaySettingsDialog()V
     .locals 7
 
     new-instance v0, Landroid/widget/LinearLayout;
@@ -55990,7 +55992,7 @@
 
     sget-boolean v1, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :mf586_display_cond_0
 
     const/4 v1, -0x1
 
@@ -56004,14 +56006,15 @@
 
     const/4 v1, 0x0
 
-    goto :goto_0
+    goto :mf586_display_goto_0
 
-    :cond_0
+    :mf586_display_cond_0
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    :goto_0
+    :mf586_display_goto_0
+
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->showHidden:Z
 
     if-eqz v1, :cond_1
@@ -56027,28 +56030,6 @@
     const-string v1, "\u96a0\u3057\u30d5\u30a1\u30a4\u30eb\u8868\u793a"
 
     const/4 v3, 0x0
-
-    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->recursive:Z
-
-    if-eqz v1, :cond_2
-
-    const-string v2, "ON"
-
-    goto :goto_2
-
-    :cond_2
-    const-string v2, "OFF"
-
-    :goto_2
-    const-string v1, "\u30b5\u30d6\u30d5\u30a9\u30eb\u30c0\u3082\u691c\u7d22 (\u97f3\u697d)"
-
-    const/4 v3, 0x1
 
     invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
@@ -56148,32 +56129,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const-string v1, "info"
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_8
-
-    const-string v2, "ON"
-
-    goto :goto_6
-
-    :cond_8
-    const-string v2, "OFF"
-
-    :goto_6
-    const-string v1, "\u97f3\u6e90\u60c5\u5831\u8868\u793a"
-
-    const/16 v3, 0x12
-
-    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
     const-string v1, "catsize"
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
@@ -56193,6 +56148,171 @@
     const-string v1, "\u30ab\u30c6\u30b4\u30ea\u306e\u5bb9\u91cf\u8868\u793a"
 
     const/16 v3, 0x13
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-nez v1, :mf586_display_dark
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v1, :mf586_display_light
+
+    :mf586_display_dark
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    :mf586_display_light
+    new-instance v1, Landroid/widget/ScrollView;
+
+    invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    new-instance v2, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v3, "\u8868\u793a\u6a5f\u80fd"
+
+    invoke-virtual {v2, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    const-string v3, "\u9589\u3058\u308b"
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v2, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    if-eqz v3, :mf586_display_anim_done
+
+    const v4, 0x7f050002
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf586_display_anim_done
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->show()V
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->displaySettingsDialog:Landroid/app/AlertDialog;
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->displaySettingsDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->displaySettingsDialog:Landroid/app/AlertDialog;
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    return-void
+.end method
+
+.method private showSettingsDialog()V
+    .locals 7
+
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    sget-boolean v1, Ljp/melodyfiles/app/MainActivity;->matDesign:Z
+
+    if-eqz v1, :cond_0
+
+    const/4 v1, -0x1
+
+    const/high16 v2, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v1, v2}, Ljp/melodyfiles/app/Ui;->rounded(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, -0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    :goto_0
+    const-string v1, "\u8868\u793a\u6a5f\u80fd"
+
+    const-string v2, "\u203a"
+
+    const/16 v3, 0x18
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->recursive:Z
+
+    if-eqz v1, :cond_2
+
+    const-string v2, "ON"
+
+    goto :goto_2
+
+    :cond_2
+    const-string v2, "OFF"
+
+    :goto_2
+    const-string v1, "\u30b5\u30d6\u30d5\u30a9\u30eb\u30c0\u3082\u691c\u7d22 (\u97f3\u697d)"
+
+    const/4 v3, 0x1
+
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v1, "info"
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_8
+
+    const-string v2, "ON"
+
+    goto :goto_6
+
+    :cond_8
+    const-string v2, "OFF"
+
+    :goto_6
+    const-string v1, "\u97f3\u6e90\u60c5\u5831\u8868\u793a"
+
+    const/16 v3, 0x12
 
     invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
@@ -82910,7 +83030,7 @@
 
     invoke-virtual {p0, v1, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$16$jp-melodyfiles-app-MainActivity(Landroid/widget/CompoundButton;Z)V
 
-    goto/16 :goto_1
+    goto/16 :mf586_display_reshow
 
     :cond_0
     const/4 v0, 0x1
@@ -83001,6 +83121,10 @@
 
     if-eq p1, v0, :cond_mf585_design_open
 
+    const/16 v0, 0x18
+
+    if-eq p1, v0, :cond_mf586_display_open
+
     return-void
 
     :cond_1
@@ -83054,7 +83178,7 @@
 
     invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->lambda$buildBrowsePanel$18$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
 
-    goto/16 :goto_1
+    goto/16 :mf586_display_reshow
 
     :cond_8
     const/4 v0, 0x0
@@ -83226,7 +83350,15 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshCatCaptions()V
 
-    goto/16 :goto_1
+    const-string v1, "info"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :goto_1
+
+    goto/16 :mf586_display_reshow
 
     :cond_icon_v2
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->toggleIconV2()V
@@ -83263,6 +83395,43 @@
 
     :cond_mf585_design_open
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDesignSettingsDialog()V
+
+    return-void
+
+    :cond_mf586_display_open
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDisplaySettingsDialog()V
+
+    return-void
+
+    :mf586_display_reshow
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsScrollView:Landroid/widget/ScrollView;
+
+    if-eqz v1, :mf586_display_capture_done
+
+    invoke-virtual {v1}, Landroid/widget/ScrollView;->getScrollY()I
+
+    move-result v1
+
+    iput v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsScrollY:I
+
+    :mf586_display_capture_done
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->displaySettingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :mf586_display_reshow_settings
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :mf586_display_reshow_settings
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsDialog:Landroid/app/AlertDialog;
+
+    if-eqz v1, :mf586_display_reshow_show
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
+
+    :mf586_display_reshow_show
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSettingsDialog()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDisplaySettingsDialog()V
 
     return-void
 
