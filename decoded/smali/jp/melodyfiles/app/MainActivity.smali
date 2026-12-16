@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30946,7 +30946,7 @@
 
     and-int/lit16 v7, v7, 0xff
 
-    mul-int/lit8 v7, v7, 0x2
+    mul-int/lit8 v7, v7, 0x3
 
     const/16 v2, 0x99
 
@@ -31115,11 +31115,11 @@
 
     invoke-virtual {v4, v11, v10}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    const/16 v7, 0xc8
+    const/4 v7, 0x0
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    const/16 v7, 0xb4
+    const/16 v7, 0xfa
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 

@@ -62,6 +62,26 @@
 
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
 
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_mf548_invalidate
+
+    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_mf548_invalidate
+
+    const/4 v1, 0x0
+
+    new-array v1, v1, [I
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
     :cond_mf548_invalidate
     invoke-virtual {p1}, Landroid/view/View;->invalidate()V
 
@@ -446,6 +466,41 @@
     invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
 
     :cond_mf566_bounds_done
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_mf569_bg_done
+
+    invoke-static {v3}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_mf569_bg_done
+
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    invoke-virtual {v3, v4, v4, v1, v2}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+
+    const/4 v1, 0x1
+
+    new-array v1, v1, [I
+
+    const v2, 0x10100a7
+
+    aput v2, v1, v4
+
+    invoke-virtual {v3, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :cond_mf569_bg_done
     invoke-virtual {p1}, Landroid/view/View;->invalidate()V
 
     const/4 v0, 0x0
@@ -669,7 +724,46 @@
 
     move-result-object v5
 
+    if-eqz v5, :cond_mf569_bg_reshow
+
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v5, v4, v4, v2, v3}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+
+    const/4 v1, 0x1
+
+    new-array v1, v1, [I
+
+    const v2, 0x10100a7
+
+    aput v2, v1, v4
+
+    invoke-virtual {v5, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v5}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    invoke-virtual {v0}, Landroid/view/View;->invalidate()V
+
+    :cond_mf569_bg_reshow
+    invoke-virtual {v0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
     if-eqz v5, :cond_mf566_sched
+
+    invoke-static {v5}, Ljp/melodyfiles/app/MainActivity;->hasGlow(Landroid/graphics/drawable/Drawable;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_mf566_sched
 
     invoke-virtual {v0}, Landroid/view/View;->getWidth()I
 
