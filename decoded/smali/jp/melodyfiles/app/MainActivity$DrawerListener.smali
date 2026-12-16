@@ -387,6 +387,26 @@
 
     invoke-virtual {p1, v1, v2}, Landroid/view/View;->drawableHotspotChanged(FF)V
 
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_mf563_bg_done
+
+    invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :cond_mf563_bg_done
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_mf563_fg_done
+
+    invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :cond_mf563_fg_done
+    invoke-virtual {p1}, Landroid/view/View;->invalidate()V
+
     const/4 v0, 0x0
 
     return v0

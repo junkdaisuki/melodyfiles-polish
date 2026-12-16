@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v161.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -13393,6 +13393,10 @@
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     :mf562_viewer_glow_1
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
@@ -13477,6 +13481,10 @@
     const/4 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_viewer_glow_2
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
@@ -13633,6 +13641,10 @@
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     :mf562_viewer_glow_3
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
@@ -13720,6 +13732,10 @@
     const/4 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_viewer_glow_4
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
@@ -13809,6 +13825,10 @@
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     :mf562_viewer_glow_5
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
@@ -13897,6 +13917,10 @@
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     :mf562_viewer_glow_6
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
@@ -13984,6 +14008,10 @@
     const/4 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_viewer_glow_7
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
@@ -14106,6 +14134,10 @@
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     :mf562_viewer_glow_8
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
@@ -14193,6 +14225,10 @@
     const/4 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_viewer_glow_9
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
@@ -14282,6 +14318,10 @@
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     :mf562_viewer_glow_10
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
@@ -14370,6 +14410,10 @@
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
     :mf562_viewer_glow_11
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
@@ -14457,6 +14501,10 @@
     const/4 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_viewer_glow_12
     invoke-virtual {v5, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
@@ -25037,12 +25085,12 @@
 
     if-eqz v1, :mf540_flat_light
 
-    const v1, 0x33ffffff
+    const v1, 0x4dffffff
 
     goto :mf540_flat_color
 
     :mf540_flat_light
-    const v1, 0x33000000
+    const v1, 0x4d000000
 
     :mf540_flat_color
 
@@ -25079,6 +25127,10 @@
     const/4 v3, 0x0
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v3, 0x12c
+
+    invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_flat_bg
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
@@ -30796,7 +30848,7 @@
 
     mul-int/lit8 v7, v7, 0x2
 
-    const/16 v2, 0x66
+    const/16 v2, 0x99
 
     if-le v7, v2, :mf561_alpha_ok
 
@@ -50446,12 +50498,12 @@
 
     if-eqz v1, :mf540_sel_light
 
-    const v1, 0x33ffffff
+    const v1, 0x4dffffff
 
     goto :mf540_sel_color
 
     :mf540_sel_light
-    const v1, 0x33000000
+    const v1, 0x4d000000
 
     :mf540_sel_color
 
@@ -50488,6 +50540,10 @@
     const/4 v3, 0x0
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v3, 0x12c
+
+    invoke-virtual {v1, v3}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_sel_bg
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
@@ -78324,6 +78380,10 @@
     const/4 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v10, 0x12c
+
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf562_viewer_glow_13
     invoke-virtual {v8, v9}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
