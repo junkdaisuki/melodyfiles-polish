@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v157.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -54493,7 +54493,7 @@
 .end method
 
 .method private showViewerImage()V
-    .locals 12
+    .locals 15
     :try_start_nav_hide
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
     move-result-object v9
@@ -54793,6 +54793,27 @@
     iget-object v10, p0, Ljp/melodyfiles/app/MainActivity;->selection:Ljava/util/Set;
     invoke-interface {v10}, Ljava/util/Set;->size()I
     move-result v2
+    const/4 v12, 0x0
+    const/4 v13, 0x0
+    const/4 v14, 0x0
+    if-eqz v9, :cond_selanim_cap_done
+    iget-boolean v11, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsHidden:Z
+    if-nez v11, :cond_selanim_cap_done
+    iget-object v10, p0, Ljp/melodyfiles/app/MainActivity;->imagePanel:Landroid/widget/FrameLayout;
+    if-eqz v10, :cond_selanim_cap_done
+    invoke-virtual {v10}, Landroid/widget/FrameLayout;->getVisibility()I
+    move-result v11
+    if-nez v11, :cond_selanim_cap_done
+    invoke-virtual {v9}, Landroid/widget/LinearLayout;->getVisibility()I
+    move-result v11
+    if-nez v2, :cond_selanim_cap_on
+    if-nez v11, :cond_selanim_cap_done
+    goto :cond_selanim_cap_set
+    :cond_selanim_cap_on
+    if-eqz v11, :cond_selanim_cap_done
+    :cond_selanim_cap_set
+    const/4 v12, 0x1
+    :cond_selanim_cap_done
     if-nez v2, :cond_sel_on
     if-eqz v9, :cond_off1
     const/16 v4, 0x8
@@ -54943,6 +54964,58 @@
     invoke-virtual {v9, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :cond_bars_keep
+    if-eqz v12, :cond_selanim_done
+    if-eqz v7, :cond_selanim_bottom
+    const/4 v4, 0x0
+    int-to-float v4, v4
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setAlpha(F)V
+    const/16 v4, 96
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v4
+    int-to-float v4, v4
+    neg-float v4, v4
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setTranslationY(F)V
+    invoke-virtual {v7}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+    move-result-object v14
+    const/high16 v4, 0x3f800000
+    invoke-virtual {v14, v4}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+    move-result-object v14
+    const/4 v4, 0x0
+    int-to-float v4, v4
+    invoke-virtual {v14, v4}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+    move-result-object v14
+    const-wide/16 v10, 220
+    invoke-virtual {v14, v10, v11}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+    move-result-object v14
+    invoke-virtual {v14}, Landroid/view/ViewPropertyAnimator;->start()V
+    :cond_selanim_bottom
+    move-object v13, v8
+    if-eqz v2, :cond_selanim_have
+    move-object v13, v9
+    :cond_selanim_have
+    if-eqz v13, :cond_selanim_done
+    const/4 v4, 0x0
+    int-to-float v4, v4
+    invoke-virtual {v13, v4}, Landroid/widget/LinearLayout;->setAlpha(F)V
+    const/16 v4, 96
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v4
+    int-to-float v4, v4
+    invoke-virtual {v13, v4}, Landroid/widget/LinearLayout;->setTranslationY(F)V
+    invoke-virtual {v13}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
+    move-result-object v14
+    const/high16 v4, 0x3f800000
+    invoke-virtual {v14, v4}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+    move-result-object v14
+    const/4 v4, 0x0
+    int-to-float v4, v4
+    invoke-virtual {v14, v4}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+    move-result-object v14
+    const-wide/16 v10, 220
+    invoke-virtual {v14, v10, v11}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+    move-result-object v14
+    invoke-virtual {v14}, Landroid/view/ViewPropertyAnimator;->start()V
+    :cond_selanim_done
     new-instance v5, Ljava/lang/StringBuilder;
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
     if-eqz v2, :cond_count
