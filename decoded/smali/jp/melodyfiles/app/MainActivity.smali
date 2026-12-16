@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v163.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v163.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -3753,11 +3753,17 @@
 
     move-result-object v1
 
-    const/4 v1, 0x0
+    iget v1, v1, Landroid/util/DisplayMetrics;->widthPixels:I
 
     int-to-float v1, v1
 
+    const v2, -0x41800000    # -0.25f
+
+    mul-float v1, v1, v2
+
     invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationX(F)V
+
+    const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
@@ -3920,11 +3926,22 @@
 
     move-result-object v0
 
-    const/4 v0, 0x0
+    iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
 
     int-to-float v0, v0
 
+    const v1, 0x3e800000    # 0.25f
+
+    mul-float v0, v0, v1
+
+    if-gez p2, :mf592_forward
+
+    neg-float v0, v0
+
+    :mf592_forward
     invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationX(F)V
+
+    const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
