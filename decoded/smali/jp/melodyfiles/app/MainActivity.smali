@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -25716,6 +25716,16 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    const/16 v1, 0x10
+
+    invoke-direct {p0, p1, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
     :cond_0
     instance-of v0, p1, Landroid/view/ViewGroup;
 
@@ -36373,6 +36383,10 @@
 
     invoke-virtual {v1, v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
+    const/4 v5, 0x1
+
+    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
+
     const/16 v5, 0x14
 
     invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -36442,6 +36456,14 @@
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
     invoke-direct {p0, v5, v2}, Ljp/melodyfiles/app/MainActivity;->applyDrawerClearIcon(Landroid/widget/TextView;I)V
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v7, -0x2
+
+    invoke-direct {v6, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     const/16 v6, 0x8
 

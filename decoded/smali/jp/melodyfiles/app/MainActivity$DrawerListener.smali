@@ -377,8 +377,6 @@
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->moved:Z
 
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
-
     return v0
 
     :cond_3
@@ -467,8 +465,6 @@
     if-lez v3, :cond_6
 
     :cond_mf549_clear
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
-
     goto :cond_6
 
     :cond_5
@@ -528,7 +524,6 @@
     return v0
 
     :cond_mf549_up
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity$DrawerListener;->clearGlow(Landroid/view/View;)V
 
     :cond_9
     const/4 v0, 0x0
