@@ -458,6 +458,8 @@
 
 .field private gridScrolling:Z
 
+.field private bcGlowSpan:Ljava/lang/Object;
+
 .field private scrollPosMap:Ljava/util/HashMap;
 
 .field private listView:Landroid/widget/ListView;
@@ -87768,6 +87770,119 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
 
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-ne p1, v7, :mf547_bc_glow_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v7, v1}, Landroid/widget/TextView;->setHighlightColor(I)V
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getLayout()Landroid/text/Layout;
+
+    move-result-object v8
+
+    if-eqz v8, :mf547_bc_glow_done
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v2
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getTotalPaddingLeft()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    sub-float/2addr v2, v1
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getScrollX()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    add-float/2addr v2, v1
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v3
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getTotalPaddingTop()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    sub-float/2addr v3, v1
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getScrollY()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    add-float/2addr v3, v1
+
+    float-to-int v3, v3
+
+    invoke-virtual {v8, v3}, Landroid/text/Layout;->getLineForVertical(I)I
+
+    move-result v3
+
+    invoke-virtual {v8, v3, v2}, Landroid/text/Layout;->getOffsetForHorizontal(IF)I
+
+    move-result v3
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v9
+
+    instance-of v1, v9, Landroid/text/Spannable;
+
+    if-eqz v1, :mf547_bc_glow_done
+
+    check-cast v9, Landroid/text/Spannable;
+
+    const-class v10, Ljp/melodyfiles/app/MainActivity$BcSpan;
+
+    invoke-interface {v9, v3, v3, v10}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+
+    move-result-object v10
+
+    if-eqz v10, :mf547_bc_glow_done
+
+    array-length v1, v10
+
+    if-eqz v1, :mf547_bc_glow_done
+
+    const/4 v1, 0x0
+
+    aget-object v10, v10, v1
+
+    invoke-interface {v9, v10}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
+
+    move-result v1
+
+    invoke-interface {v9, v10}, Landroid/text/Spanned;->getSpanEnd(Ljava/lang/Object;)I
+
+    move-result v2
+
+    new-instance v11, Landroid/text/style/BackgroundColorSpan;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->materialStateColor()I
+
+    move-result v3
+
+    invoke-direct {v11, v3}, Landroid/text/style/BackgroundColorSpan;-><init>(I)V
+
+    const/16 v3, 0x21
+
+    invoke-interface {v9, v11, v1, v2, v3}, Landroid/text/Spannable;->setSpan(Ljava/lang/Object;III)V
+
+    iput-object v11, p0, Ljp/melodyfiles/app/MainActivity;->bcGlowSpan:Ljava/lang/Object;
+
+    :mf547_bc_glow_done
     const/4 v0, 0x0
 
     iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->imageGrid:Landroid/widget/GridView;
@@ -87847,6 +87962,49 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :cond_3
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->bcGlowSpan:Ljava/lang/Object;
+
+    if-eqz v7, :mf547_glow_keep
+
+    const/4 v0, 0x1
+
+    if-eq v6, v0, :mf547_glow_remove
+
+    const/4 v0, 0x3
+
+    if-eq v6, v0, :mf547_glow_remove
+
+    const/4 v0, 0x2
+
+    if-ne v6, v0, :mf547_glow_keep
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-eqz v0, :mf547_glow_keep
+
+    :mf547_glow_remove
+    iget-object v8, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v8, :mf547_glow_clear
+
+    invoke-virtual {v8}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v8
+
+    instance-of v0, v8, Landroid/text/Spannable;
+
+    if-eqz v0, :mf547_glow_clear
+
+    check-cast v8, Landroid/text/Spannable;
+
+    invoke-interface {v8, v7}, Landroid/text/Spannable;->removeSpan(Ljava/lang/Object;)V
+
+    :mf547_glow_clear
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->bcGlowSpan:Ljava/lang/Object;
+
+    :mf547_glow_keep
     const/4 v0, 0x5
 
     if-eq v6, v0, :mf547_mark_moved
