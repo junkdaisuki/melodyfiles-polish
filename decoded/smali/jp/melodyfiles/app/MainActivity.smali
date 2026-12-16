@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v162.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v163"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -87025,6 +87025,8 @@
 
     if-eqz v0, :cond_mf529_release
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
     sput-object p0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
 
     goto :cond_mf529_destroy_done
@@ -87191,6 +87193,22 @@
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textAutoSave()V
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
+
+    if-nez v0, :cond_mf585_pause_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v0, :cond_mf585_pause_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-eqz v0, :cond_mf585_pause_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    :cond_mf585_pause_done
 
     :try_start_0
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;

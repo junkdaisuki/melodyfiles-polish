@@ -1556,6 +1556,35 @@
     return-void
 .end method
 
+.method public onTaskRemoved(Landroid/content/Intent;)V
+    .locals 1
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
+
+    if-eqz v0, :cond_mf585_task_stop
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->activity()Ljp/melodyfiles/app/MainActivity;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_mf585_task_post
+
+    sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    :cond_mf585_task_post
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->postNotification()V
+
+    goto :cond_mf585_task_done
+
+    :cond_mf585_task_stop
+    invoke-virtual {p0}, Ljp/melodyfiles/app/PlaybackService;->stopSelf()V
+
+    :cond_mf585_task_done
+    invoke-super {p0, p1}, Landroid/app/Service;->onTaskRemoved(Landroid/content/Intent;)V
+
+    return-void
+.end method
+
 .method public onStartCommand(Landroid/content/Intent;II)I
     .locals 2
 
