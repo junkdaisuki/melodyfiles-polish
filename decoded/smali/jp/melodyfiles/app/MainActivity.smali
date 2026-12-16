@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v158.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -30129,7 +30129,7 @@
 .end method
 
 .method private materialRipple(Landroid/view/View;I)V
-    .locals 7
+    .locals 13
 
     :try_start_0
     if-eqz p1, :cond_1
@@ -30197,61 +30197,61 @@
 
     invoke-virtual {v2, v1}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
-    instance-of v0, p1, Landroid/widget/TextView;
+    instance-of v12, p1, Landroid/widget/TextView;
 
-    if-eqz v0, :mf543_glow_set
+    if-eqz v12, :mf543_glow_set
 
-    move-object v0, p1
+    move-object v6, p1
 
-    check-cast v0, Landroid/widget/TextView;
+    check-cast v6, Landroid/widget/TextView;
 
-    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+    invoke-virtual {v6}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
-    move-result-object v1
+    move-result-object v7
 
-    if-eqz v1, :mf543_glow_set
+    if-eqz v7, :mf543_glow_set
 
-    invoke-interface {v1}, Ljava/lang/CharSequence;->length()I
+    invoke-interface {v7}, Ljava/lang/CharSequence;->length()I
 
-    move-result v1
+    move-result v12
 
-    if-nez v1, :mf543_glow_set
+    if-nez v12, :mf543_glow_set
 
-    invoke-virtual {v0}, Landroid/widget/TextView;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
+    invoke-virtual {v6}, Landroid/widget/TextView;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
 
-    move-result-object v1
+    move-result-object v7
 
-    if-eqz v1, :mf543_glow_set
+    if-eqz v7, :mf543_glow_set
 
-    const/4 v3, 0x0
+    const/4 v12, 0x0
 
-    aget-object v1, v1, v3
+    aget-object v7, v7, v12
 
-    if-eqz v1, :mf543_glow_set
-
-    new-instance v0, Landroid/graphics/drawable/InsetDrawable;
-
-    move-object v1, v2
+    if-eqz v7, :mf543_glow_set
 
     invoke-virtual {p1}, Landroid/view/View;->getPaddingLeft()I
 
-    move-result v2
+    move-result v8
 
     invoke-virtual {p1}, Landroid/view/View;->getPaddingTop()I
 
-    move-result v3
+    move-result v9
 
     invoke-virtual {p1}, Landroid/view/View;->getPaddingRight()I
 
-    move-result v4
+    move-result v10
 
     invoke-virtual {p1}, Landroid/view/View;->getPaddingBottom()I
 
-    move-result v5
+    move-result v11
 
-    invoke-direct/range {v0 .. v5}, Landroid/graphics/drawable/InsetDrawable;-><init>(Landroid/graphics/drawable/Drawable;IIII)V
+    move-object v7, v2
 
-    move-object v2, v0
+    new-instance v6, Landroid/graphics/drawable/InsetDrawable;
+
+    invoke-direct/range {v6 .. v11}, Landroid/graphics/drawable/InsetDrawable;-><init>(Landroid/graphics/drawable/Drawable;IIII)V
+
+    move-object v2, v6
 
     :mf543_glow_set
     invoke-virtual {p1, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
