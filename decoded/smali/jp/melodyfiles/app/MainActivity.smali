@@ -84,7 +84,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v155.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v155.13"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -7208,9 +7208,26 @@
 
     move-result v1
 
+    move v3, v1
+
+    const-string v2, "ic_bc_cat_audio"
+
+    invoke-virtual {p1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :bc_icon_width_done
+
+    const/16 v2, 0x1b
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    :bc_icon_width_done
     const/4 v2, 0x0
 
-    invoke-virtual {v0, v2, v2, v1, v1}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+    invoke-virtual {v0, v2, v2, v3, v1}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
 
     new-instance v1, Landroid/text/style/ImageSpan;
 
@@ -7311,7 +7328,7 @@
 
     const-string v5, "ic_bc_cat_audio"
 
-    const-string p1, " \u30aa\u30fc\u30c7\u30a3\u30aa"
+    const-string p1, "\u30aa\u30fc\u30c7\u30a3\u30aa"
 
     goto :bc_cat_icon
 

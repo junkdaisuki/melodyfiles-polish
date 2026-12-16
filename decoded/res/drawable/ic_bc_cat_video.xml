@@ -3,7 +3,7 @@
     android:height="32dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
-    <group android:translateY="7.4">
+    <group android:translateY="8.4">
     <path
         android:pathData="M10,8 L38,8 A4,4 0 0 1 42,12 L42,36 A4,4 0 0 1 38,40 L10,40 A4,4 0 0 1 6,36 L6,12 A4,4 0 0 1 10,8 Z"
         android:fillColor="#E53935" />
