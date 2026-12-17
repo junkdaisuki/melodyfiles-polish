@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v164.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v165"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -919,6 +919,10 @@
     .end annotation
 .end field
 
+.field private final thumbRepCache:Ljava/util/Map;
+
+.field private thumbNotifyPending:Z
+
 .field private final ticker:Ljava/lang/Runnable;
 
 .field private final tileCaptions:Ljava/util/Map;
@@ -1339,6 +1343,12 @@
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
+
+    new-instance v1, Ljava/util/HashMap;
+
+    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbRepCache:Ljava/util/Map;
 
     new-instance v1, Ljp/melodyfiles/app/LruThumbCache;
 
@@ -65243,6 +65253,31 @@
 
     const/4 v7, 0x0
 
+    invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v8
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->thumbRepCache:Ljava/util/Map;
+
+    invoke-interface {v3, v8}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/io/File;
+
+    if-eqz v2, :thumb_rep_scan
+
+    invoke-virtual {v2}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-eqz v3, :thumb_rep_scan
+
+    move-object v7, v2
+
+    goto :thumb_rep_done
+
+    :thumb_rep_scan
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->allItems:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -65291,6 +65326,10 @@
 
     :thumb_rep_done
     if-eqz v7, :thumb_null
+
+    iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->thumbRepCache:Ljava/util/Map;
+
+    invoke-interface {v3, v8, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->categoryTitle:Ljava/lang/String;
 
@@ -65377,6 +65416,21 @@
     return-object v2
 
     :cond_2
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
+
+    invoke-interface {v1}, Ljava/util/Set;->size()I
+
+    move-result v1
+
+    const/4 v3, 0x4
+
+    if-lt v1, v3, :thumb_load_add
+
+    monitor-exit v0
+
+    return-object v2
+
+    :thumb_load_add
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
 
     invoke-interface {v1, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
@@ -84748,6 +84802,10 @@
 .method synthetic lambda$thumbFor$101$jp-melodyfiles-app-MainActivity()V
     .locals 1
 
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->thumbNotifyPending:Z
+
     .line 2951
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->imageGridAdapter:Ljp/melodyfiles/app/MainActivity$ImageGridAdapter;
 
@@ -84767,7 +84825,7 @@
 .end method
 
 .method synthetic lambda$thumbFor$102$jp-melodyfiles-app-MainActivity(Ljava/lang/String;)V
-    .locals 7
+    .locals 12
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
     if-eqz v0, :cond_fast_skip
@@ -84812,6 +84870,120 @@
     :cond_fast_done
     return-void
     :cond_fast_skip
+    const/4 v7, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    :try_start_disk_name
+    new-instance v8, Ljava/io/File;
+
+    invoke-direct {v8, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v10, "mfthumb_"
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
+
+    move-result v10
+
+    invoke-static {v10}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v10, "_"
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v8}, Ljava/io/File;->length()J
+
+    move-result-wide v10
+
+    invoke-virtual {v9, v10, v11}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v10, "_"
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v8}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v10
+
+    invoke-virtual {v9, v10, v11}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v10, ".webp"
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_disk_name_done
+
+    new-instance v7, Ljava/io/File;
+
+    invoke-direct {v7, v8, v9}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    :cond_disk_name_done
+    :try_end_disk_name
+    .catch Ljava/lang/Throwable; {:try_start_disk_name .. :try_end_disk_name} :catch_disk_name
+
+    goto :cond_disk_read
+
+    :catch_disk_name
+    move-exception v8
+
+    const/4 v7, 0x0
+
+    :cond_disk_read
+    if-eqz v7, :cond_disk_miss
+
+    invoke-virtual {v7}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_disk_miss
+
+    invoke-virtual {v7}, Ljava/io/File;->length()J
+
+    move-result-wide v10
+
+    if-nez v11, :cond_disk_len_ok
+
+    if-eqz v10, :cond_disk_miss
+
+    :cond_disk_len_ok
+
+    invoke-virtual {v7}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v4
+
+    const/16 v3, 0x100
+
+    invoke-direct {p0, v4, v3}, Ljp/melodyfiles/app/MainActivity;->decodeSampledFile(Ljava/lang/String;I)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_disk_miss
+
+    const/4 v7, 0x0
+
+    goto :thumb_frame_done
+
+    :cond_disk_miss
     .line 2946
     const/16 v0, 0x100
 
@@ -84880,6 +85052,36 @@
     move-exception v4
 
     :thumb_frame_done
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    if-eqz v0, :cond_disk_write_done
+
+    if-eqz v7, :cond_disk_write_done
+
+    :try_start_disk_write
+    new-instance v8, Ljava/io/FileOutputStream;
+
+    invoke-direct {v8, v7}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    sget-object v9, Landroid/graphics/Bitmap$CompressFormat;->WEBP:Landroid/graphics/Bitmap$CompressFormat;
+
+    const/16 v10, 0x50
+
+    invoke-virtual {v0, v9, v10, v8}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+
+    invoke-virtual {v8}, Ljava/io/FileOutputStream;->close()V
+
+    :try_end_disk_write
+    .catch Ljava/lang/Throwable; {:try_start_disk_write .. :try_end_disk_write} :catch_disk_write
+
+    goto :cond_disk_write_done
+
+    :catch_disk_write
+    move-exception v8
+
+    :cond_disk_write_done
     .line 2947
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
 
@@ -84903,11 +85105,53 @@
     invoke-interface {v1, p1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 2951
+    const/4 v2, 0x0
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
+
+    monitor-enter v1
+
+    :try_start_notify
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->thumbNotifyPending:Z
+
+    if-nez v3, :cond_notify_locked_done
+
+    const/4 v3, 0x1
+
+    iput-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->thumbNotifyPending:Z
+
+    const/4 v2, 0x1
+
+    :cond_notify_locked_done
+    monitor-exit v1
+
+    :try_end_notify
+    .catchall {:try_start_notify .. :try_end_notify} :catchall_notify
+
+    if-eqz v2, :cond_0
+
     new-instance p1, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda64;
 
     invoke-direct {p1, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda64;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
-    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    const-wide/16 v3, 0x78
+
+    invoke-virtual {v1, p1, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    goto :cond_0
+
+    :catchall_notify
+    move-exception v3
+
+    :try_start_notify2
+    monitor-exit v1
+
+    :try_end_notify2
+    .catchall {:try_start_notify2 .. :try_end_notify2} :catchall_notify
+
+    throw v3
 
     .line 2953
     :cond_0
