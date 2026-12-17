@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.5"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23058,19 +23058,15 @@
 
     check-cast v3, Landroid/widget/Button;
 
-    const/high16 v4, 0x41500000    # 13.0f
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setAutoSizeTextTypeWithDefaults(I)V
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    const/high16 v4, 0x41400000    # 12.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
-
-    const/16 v4, 0x8
-
-    const/16 v5, 0xd
-
-    const/4 v6, 0x1
-
-    const/4 v7, 0x2
-
-    invoke-virtual {v3, v4, v5, v6, v7}, Landroid/widget/TextView;->setAutoSizeTextTypeUniformWithConfiguration(IIII)V
 
     const/4 v4, 0x0
 
