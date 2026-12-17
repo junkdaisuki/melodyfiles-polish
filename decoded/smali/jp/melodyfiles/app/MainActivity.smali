@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -81594,16 +81594,6 @@
 
     move-result v0
 
-    if-eqz v0, :mf556_folder_items
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
-
-    const/4 v1, 0x1
-
-    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
-
-    goto :cond_0
-
     :mf556_folder_items
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
 
@@ -82142,14 +82132,6 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->navContentEmpty()Z
 
     move-result v0
-
-    if-eqz v0, :mf556_swap_items
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->browsePanel:Landroid/widget/LinearLayout;
-
-    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/MainActivity;->animateNavView(Landroid/view/View;I)V
-
-    goto :cond_0
 
     :mf556_swap_items
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->listView:Landroid/widget/ListView;
