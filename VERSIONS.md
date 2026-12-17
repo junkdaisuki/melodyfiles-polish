@@ -598,7 +598,19 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 | v163.8 | 実行593 | 2026-12-16 | 設定の中の画面が開くときと閉じるときのアニメーションを、真ん中で小さく現れて大きくなり、閉じるときは真ん中で小さくなって消える形にした | 確認あり |
 | v163.9 | 実行594 | 2026-12-16 | 設定の中の画面が閉じるときのアニメーションをもっと滑らかにした | 確認あり |
 | v163.10 | 実行595 | 2026-12-16 | 設定の中の画面が開くときのアニメーションをもっと滑らかにした | 確認あり |
-| v163.11 | 実行596 | 2026-12-17 | 設定の中の画面が開くときと閉じるとき、下の設定画面の文字が透けて重ならない形にした | 未確認 |
+| v163.11 | 実行596 | 2026-12-17 | 設定の中の画面が開くときと閉じるとき、下の設定画面の文字が透けて重ならない形にした | 確認あり |
+| v164 | 実行597 | 2026-12-17 | ポップアップ系の開閉アニメーションだけを、開く位置に合わせた起点、控えめな拡大、速い開きと短い閉じにそろえた | 確認あり |
+| v164.1 | 実行598 | 2026-12-17 | 設定画面の開閉アニメーションを、画像表示の「情報」シート等ポップアップ表示のアニメーションと同じ形にした | 確認あり |
+| v164.2 | 実行599 | 2026-12-17 | 設定画面とポップアップ項目のアニメーションを、下からではなく真ん中から開いて真ん中で閉じる形にした | 確認あり |
+| v165 | 実行600 | 2026-12-17 | 画像カテゴリを開くときのカクつきを軽くした | 報告あり（起動しない） |
+| v165.1 | 実行601 | 2026-12-17 | v165 が起動しない原因を直した | 確認あり |
+| v165.2 | 実行602 | 2026-12-17 | 下のバー（選択バー）の移動と削除が少し真ん中寄りに見える形を直し、5項目の間が均等になる形にした | 確認あり |
+| v165.3 | 実行603 | 2026-12-17 | 下のバー（選択バー）の移動と削除がまだ真ん中寄りに見える形を直し、5項目の間が均等になる形にした | 確認あり |
+| v165.4 | 実行604 | 2026-12-17 | 下のバー（選択バー）を前の形に戻した | 確認あり |
+| v165.5 | 実行605 | 2026-12-17 | 下のバー（選択バー）の文字の高さをそろえた | 確認あり |
+| v165.6 | 実行606 | 2026-12-17 | 貼り付け・キャンセルのバーと選択バーの大きさを合わせた | 確認あり |
+| v165.7 | 実行607 | 2026-12-17 | 選択バーの大きさを、貼り付け・キャンセルのバーに合わせた | 確認あり |
+| v165.8 | 実行608 | 2026-12-17 | 中身がないフォルダを開く時のアニメーションを、ほかのフォルダと同じ形にした | 確認あり |
 
 ### 新規 APK の無い実行
 
@@ -8578,5 +8590,162 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 新規追加ファイル: 無し
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v163.11.apk / サイズ 337,944 bytes / SHA-256 4dd069375f4052dc1d7ab90b4393c82ab846c59960f31855640ee9973d968ccc
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v163.10 の上に上書きインストールできる
-- 実機確認: 未確認。
+- 実機確認: 確認あり。
 - GitHubコミット: 未記録
+
+### v164（実行597、2026-12-17）
+
+- 変更内容: ポップアップ系の開閉アニメーションだけを、開く位置に合わせた起点、控えめな拡大、速い開きと短い閉じにそろえた
+- 差分・変更点:
+  - 版数: ポップアップ系アニメーションの統一のため整数で v164。POLISH_VERSION は恒常ルールに従い「v164」に更新した。versionCode は 7 のまま。
+  - 変更内容: ポップアップ系の開閉アニメーションだけを、開く位置に合わせた起点、控えめな拡大、速い開きと短い閉じにそろえた。右上オーバーフローポップアップと新規作成サブメニューは右上起点（pivotX 100%・pivotY 0%）、選択モード時の下部バー「その他」と画像表示画面の下部バー「その他」は右下起点（100%・100%）、表示オプションと並び替えは中央起点（50%・50%）、画像表示画面の「情報」シートは下中央起点（50%・100%）の専用アニメーションにした。開く時は0.92倍から等倍へ170ms拡大し、透明度は110msで戻す。閉じる時は等倍から0.94倍へ140ms縮小し、同じ時間で淡く消える。補間は減速にそろえた。設定画面が使う共通ダイアログアニメーション（mf_dialog_enter・mf_dialog_exit）は変えていない。画像表示本体、フォルダ遷移、左メニュー、プレイヤー、光る動作、ボタンの位置には触れていない。
+  - 原因の切り分け: 右上オーバーフローはアニメーションスタイル未指定だった。選択時「その他」は窓アニメーション未指定のままコード側の入場アニメーション（animatePopupIn、縦移動8dp・200ms）だけが走り、MorePopupWindow.dismiss() は表示中判定が逆でコード側の閉じるアニメーション（300ms）へ到達しなかった。表示オプションと並び替え、画像表示の「その他」と「情報」は設定画面と共通の中央起点ダイアログアニメーション（開く260ms・閉じる220ms）を使っており、開く位置と起点が合っていなかった。選択時「その他」のコード側入場呼び出しを外し、MorePopupWindow.dismiss() を通常の閉じる処理だけにして、窓アニメーション一経路にそろえた。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、showOverflowPopupとshowSelectionMoreへのアニメーションスタイル指定、animatePopupIn呼び出しの削除、showSortDialogとshowViewOptionsSheetへの中央起点指定、画像表示「情報」と「その他」への表示前・形整え後の起点別指定）、`decoded/smali/jp/melodyfiles/app/MorePopupWindow.smali`（dismissの一経路化）、新規 `decoded/res/anim/mf_popup_top_enter.xml`・`mf_popup_top_exit.xml`・`mf_popup_bottom_enter.xml`・`mf_popup_bottom_exit.xml`・`mf_popup_center_enter.xml`・`mf_popup_center_exit.xml`・`mf_popup_sheet_enter.xml`・`mf_popup_sheet_exit.xml`、`decoded/res/values/mf_styles.xml`（MF_PopupTopAnim・MF_PopupBottomAnim・MF_PopupCenterAnim・MF_PopupSheetAnim）、`decoded/res/values/public.xml`（anim 0x7f040005〜0x7f04000c、style 0x7f050003〜0x7f050006の追加登録）の13件。新規クラス・新規の欄・新規メソッドはない。再展開した v164 と v163.11 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記13件に対応する再展開形（valuesはpublic.xmlとstyles.xml）のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v164」と新規アニメーション・スタイルのIDを確認した。AndroidManifest.xml、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: `decoded/res/anim/mf_popup_top_enter.xml`、`mf_popup_top_exit.xml`、`mf_popup_bottom_enter.xml`、`mf_popup_bottom_exit.xml`、`mf_popup_center_enter.xml`、`mf_popup_center_exit.xml`、`mf_popup_sheet_enter.xml`、`mf_popup_sheet_exit.xml`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v164.apk / サイズ 342,668 bytes / SHA-256 d18f0f7257ef74fe02508930419fd94a45b7d6a1ebb306154ae52bc69652ee8b
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v163.11 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 8683e403f64bbaaf5d3d074243537092a4ef69fc
+
+### v164.1（実行598、2026-12-17）
+
+- 変更内容: 設定画面の開閉アニメーションを、画像表示の「情報」シート等ポップアップ表示のアニメーションと同じ形にした
+- 差分・変更点:
+  - 版数: 修正のみのため v164.1。POLISH_VERSION は恒常ルールに従い「v164.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: 設定画面の開閉アニメーションを、画像表示の「情報」シート等ポップアップ表示のアニメーションと同じ形にした。設定本体と子画面（表示機能・DAP機能・デザイン機能・拡張機能）の5画面は、共通のダイアログ形整え（applyDialogShape）で中央起点（pivotX 50%・pivotY 50%）・不透明のまま開く時は0.94倍から260ms、閉じる時は0.94倍へ220msの共通ダイアログアニメーション（MF_DialogAnim）が指定されていた。5画面とも、形整え（applyDialogShape・applyDarkDialogFrame）の後、表示（show）の前に、情報シートと同じ窓アニメーション（MF_PopupSheetAnim）を指定し直す形にした。開く時は下中央起点（pivotX 50%・pivotY 100%）で0.92倍から等倍へ170ms拡大し、透明度は0.0から1.0へ110msで戻す。閉じる時は等倍から0.94倍へ140ms縮小し、同じ時間で淡く消える。補間は開く・閉じるとも減速にそろえた。表示前に中身を作り形整えを済ませる形、背後の暗転（dimAmount 0.85）、設定のスクロール位置の保持、ボタンの位置、確定形は守った。他のダイアログが使う共通ダイアログアニメーション（mf_dialog_enter・mf_dialog_exit）は変えていない。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、showSettingsDialog・showDisplaySettingsDialog・showDesignSettingsDialog・showDapSettingsDialog・showExtensionsDialog の表示前アニメーション指定）の1件のみ。新規クラス・新規の欄・新規メソッドはない。呼び出しは AlertDialog.getWindow / Window.setWindowAnimations（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v164.1 と v164 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v164.1」と、設定5画面への MF_PopupSheetAnim（0x7f050006）指定を確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v164.1.apk / サイズ 342,668 bytes / SHA-256 450bd2c3c6b938dd17123eddb9f8fc0d531d8aab340c55a81b71100b161f9007
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v164 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: d02fca569a7aa560e8b904ef553c46e7a15703d2
+
+### v164.2（実行599、2026-12-17）
+
+- 変更内容: 設定画面とポップアップ項目のアニメーションを、下からではなく真ん中から開いて真ん中で閉じる形にした
+- 差分・変更点:
+  - 版数: 修正のみのため v164.2。POLISH_VERSION は恒常ルールに従い「v164.2」に更新した。versionCode は 7 のまま。
+  - 変更内容: 設定画面とポップアップ項目のアニメーションを、下からではなく真ん中から開いて真ん中で閉じる形にした。ポップアップ系アニメーションのうち右上起点（mf_popup_top_enter・mf_popup_top_exit、pivotX 100%・pivotY 0%）、右下起点（mf_popup_bottom_enter・mf_popup_bottom_exit、100%・100%）、下中央起点（mf_popup_sheet_enter・mf_popup_sheet_exit、50%・100%）の拡大起点をすべて中央（pivotX 50%・pivotY 50%）にそろえた。中央起点（mf_popup_center_enter・mf_popup_center_exit）はそのまま。設定本体と子画面（表示機能・DAP機能・デザイン機能・拡張機能）は情報シートと同じ指定（MF_PopupSheetAnim）のまま中央起点になる。右上オーバーフローと新規作成サブメニュー、選択時と画像表示の「その他」、画像表示の「情報」、表示オプションと並び替えもすべて中央起点になる。速さは今の形を守り、開く時は0.92倍から等倍へ170ms拡大し透明度は110msで戻す、閉じる時は等倍から0.94倍へ140ms縮小して淡く消える、補間は減速のまま。表示前に形整えを済ませる形、背後の暗転、設定のスクロール位置の保持、ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION）と `decoded/res/anim/mf_popup_top_enter.xml`・`mf_popup_top_exit.xml`・`mf_popup_bottom_enter.xml`・`mf_popup_bottom_exit.xml`・`mf_popup_sheet_enter.xml`・`mf_popup_sheet_exit.xml`（pivotのみ）の7件。新規クラス・新規の欄・新規メソッドはない。再展開した v164.2 と v164.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記7件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v164.2」と、ポップアップ系8件すべてが中央起点（pivotX 50%・pivotY 50%）で開く170ms・閉じる140msのままであることを確認した。AndroidManifest.xml、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v164.2.apk / サイズ 342,668 bytes / SHA-256 a771ca094777aed1682d0339e511a90226c7890c0f9a419f149a51a6d6ba1b70
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v164.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 5664964347bd8c9ca37f1e2ecc918c07364e4899
+
+### v165（実行600、2026-12-17）
+
+- 変更内容: 画像カテゴリを開くときのカクつきを軽くした
+- 差分・変更点:
+  - 版数: 画像カテゴリの代表画像キャッシュのため整数で v165。POLISH_VERSION は恒常ルールに従い「v165」に更新した。versionCode は 7 のまま。
+  - 変更内容: 画像カテゴリを開くときのカクつきを軽くした。代表画像は縮小版（読み込み目標256px、実際の最大寸法は約512px）を背景スレッドで読み込み、120件のメモリキャッシュ（thumbCache）に入れる形だったが、カテゴリ一覧の各行で代表ファイル探索（thumbFor）が全項目（allItems）を走査し、縮小版が1件完成するたびに一覧（FileAdapter）と格子（ImageGridAdapter）の両方へ再描画を通知し、読み込みスレッド数も無制限だった。代表ファイルの探索結果をフォルダのパスごとにキャッシュ（thumbRepCache）し、保存した代表ファイルが存在する間は走査を省く形にした。縮小版の完成通知は120ms単位にまとめ（thumbNotifyPending）、その間に完成した分を1回の再描画でまとめて表示する形にした。同時読み込みは4件までに制限し、残りは再描画時に続きを読み込む形にした。あわせて縮小版をアプリのキャッシュ領域（getCacheDir）へWebP（品質80）で保存し、メモリキャッシュから消えた後や再起動後も元の大きい画像を読み直さずに済む形にした。保存名（mfthumb_…）には元のパスのハッシュ・大きさ・更新時刻を含め、元が変われば作り直す。保存キャッシュの読み書きで例外が出た場合は元の画像の読み込みへ戻る形にした。画像表示の高速表示経路（viewerFastPath）は変えていない。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、新規の欄 thumbRepCache・thumbNotifyPending とコンストラクタ初期化、thumbFor の代表探索キャッシュと同時読み込み制限、lambda$thumbFor$101 の通知済み状態解除、lambda$thumbFor$102 の保存キャッシュ読み書きと完成通知の集約）の1件のみ。新規クラス・新規メソッドはない。呼び出しは Map.get/put・Set.size（invoke-interface）、File.exists/length/lastModified/getAbsolutePath・String.hashCode・Integer.toHexString・StringBuilder.append・Context.getCacheDir・Bitmap.compress・FileOutputStream.close・Handler.postDelayed（いずれも invoke-virtual、append(J) と postDelayed の64bit引数は連続レジスタ対）で、型と引数、invoke の種類を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v165 と v164.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165」と thumbRepCache・mfthumb_ 保存キャッシュを確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.apk / サイズ 342,668 bytes / SHA-256 88e11eda159a1fc7a8d9731f3254b97c3c22501fd742db6e8e8b53503bf6b5cf
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v164.2 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: 4afd9df6f381d72d36d08d482a65870e1eccddbb
+
+### v165.1（実行601、2026-12-17）
+
+- 変更内容: v165 が起動しない原因を直した
+- 差分・変更点:
+  - 版数: 修正のみのため v165.1。POLISH_VERSION は恒常ルールに従い「v165.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: v165 が起動しない原因を直した。原因は、保存キャッシュの大きさ判定（lambda$thumbFor$102）で64bit値（File.length の戻り値）の上位・下位半分のレジスタをそれぞれ32bit整数として分岐判定（if-nez・if-eqz）していた形で、64bit値の半分は32bit整数の型ではないためクラス検証に失敗し、起動しなかった。64bitのまま0と比較する形（const-wide/16 と cmp-long）に直した。あわせて合流点で型が混ざるレジスタを合流直後に0でそろえた（thumbFor の代表探索完了後と通常経路の入口、lambda$thumbFor$102 の保存キャッシュ読み込み前と読み書き完了後）。画像カテゴリの代表画像キャッシュ（代表ファイル探索結果のキャッシュ、縮小版の保存キャッシュ、完成通知の120ms集約、同時読み込み4件制限）はそのまま残した。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、thumbFor の合流点のレジスタ初期化、lambda$thumbFor$102 の64bit比較と合流点のレジスタ初期化）の1件のみ。新規クラス・新規メソッド・新規の欄はない。cmp-long の64bit引数は連続レジスタ対（v10・v5）で、型と引数を確認済み。例外ハンドラへの通常経路の合流はない。再展開した v165.1 と v165 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165.1」と cmp-long による64bit比較を確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.1.apk / サイズ 342,668 bytes / SHA-256 154ed52e0d7df4b9b577052d3ce239c0d9c57f4c50162f387404e13c7d4c4c34
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v164.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 未記録
+
+### v165.2（実行602、2026-12-17）
+
+- 変更内容: 下のバー（選択バー）の移動と削除が少し真ん中寄りに見える形を直し、5項目の間が均等になる形にした
+- 差分・変更点:
+  - 版数: 修正のみのため v165.2。POLISH_VERSION は恒常ルールに従い「v165.2」に更新した。versionCode は 7 のまま。
+  - 変更内容: 下のバー（選択バー）の移動と削除が少し真ん中寄りに見える形を直し、5項目の間が均等になる形にした。5項目は幅0・重み1で並べていたが、重みの合計と文字側の最小幅、項目内の中央寄せが明示されていなかったため、項目ごとの内容幅（名前の変更の文字幅など）に引かれて間が均等に見えない余地があった。バーの重み合計を項目数に固定し（setWeightSum）、各項目の最小幅を View 側（setMinimumWidth）と TextView 側（setMinWidth）の両方で0にし、項目内のアイコンと文字を中央（Gravity.CENTER）にそろえた。5項目が画面幅を5等分し、中心の間が均等になる。下のバーの大きさ（最小高さ54dp・余白0）、項目の順序、アイコンと文字の大きさ、ボタンの位置（今回の間以外）、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、equalizeSelectionBar への setWeightSum・setMinWidth・setGravity の追加）の1件のみ。新規クラス・新規メソッド・新規の欄はない。呼び出しは LinearLayout.setWeightSum、Button.setMinWidth、Button.setGravity（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。重み合計の float は専用レジスタ v4 で完結し、参照との使い回しはない。例外ハンドラへの通常経路の合流はない。再展開した v165.2 と v165.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165.2」と equalizeSelectionBar の setWeightSum・setMinWidth・setGravity を確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.2.apk / サイズ 342,668 bytes / SHA-256 675b4b98d728755297b2df728680b02597f3b0f413beda3e50e42d9a7ba0edd0
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: fef3e70dc846fdbfc74351011692cdc03fe052b9
+
+### v165.3（実行603、2026-12-17）
+
+- 変更内容: 下のバー（選択バー）の移動と削除がまだ真ん中寄りに見える形を直し、5項目の間が均等になる形にした
+- 差分・変更点:
+  - 版数: 修正のみのため v165.3。POLISH_VERSION は恒常ルールに従い「v165.3」に更新した。versionCode は 7 のまま。
+  - 変更内容: 下のバー（選択バー）の移動と削除がまだ真ん中寄りに見える形を直し、5項目の間が均等になる形にした。画面の実測では5項目の中心は画面幅の5等分位置（94・283・472・661・850px、幅945px）にそろっていたが、中央の「名前の変更」の文字幅が広いため、移動と名前の変更の文字同士の間隔（約71px）と名前の変更と削除の間隔（約70px）だけが、外側の間隔（約109〜110px）より狭く、移動と削除が真ん中寄りに見えていた。equalizeSelectionBar で、2番目の移動を左へ7dp、4番目の削除を右へ7dp、translationX でずらし、文字同士の間隔がそろう形にした。5等分の配置（幅0・重み1・重み合計固定・最小幅0・中央寄せ）、文字とアイコンの大きさ、下のバーの大きさ（最小高さ54dp・余白0）、項目の順序、ボタンの位置（今回の間以外）、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、equalizeSelectionBar への移動・削除の translationX 追加）の1件のみ。新規クラス・新規メソッド・新規の欄はない。呼び出しは MainActivity.dp（invoke-direct）と View.setTranslationX（invoke-virtual）で、型と引数、invoke の種類を確認済み。float は専用レジスタ v4 で完結し、合流前に0でそろえた。例外ハンドラへの通常経路の合流はない。再展開した v165.3 と v165.2 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165.3」と equalizeSelectionBar の setTranslationX を確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.3.apk / サイズ 342,668 bytes / SHA-256 8b48ec9461222af055fd4cd624cebd8d96c0a0fdeb6a3a2f8ec7eef66069c8f2
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 6704a446efe40b44ace4ff67b5980ead560c608a
+
+### v165.4（実行604、2026-12-17）
+
+- 変更内容: 下のバー（選択バー）を前の形に戻した
+- 差分・変更点:
+  - 版数: 修正のみのため v165.4。POLISH_VERSION は恒常ルールに従い「v165.4」に更新した。versionCode は 7 のまま。
+  - 変更内容: 下のバー（選択バー）を前の形に戻した。実行603で equalizeSelectionBar に入れた、2番目の移動を左へ7dp、4番目の削除を右へ7dpずらす translationX を外し、実行602の形（5項目が画面幅を5等分し、重み合計固定・最小幅0・項目内の中央寄せ）へ戻した。下のバーの大きさ（最小高さ54dp・余白0）、項目の順序、文字とアイコンの大きさ、ボタンの位置（今回戻す下のバー以外）、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、equalizeSelectionBar からの移動・削除の translationX 削除）の1件のみ。新規クラス・新規メソッド・新規の欄はない。削除した呼び出し以外に新規の呼び出しはない。例外ハンドラへの通常経路の合流はない。再展開した v165.4 と v165.3 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165.4」を確認し、equalizeSelectionBar の横ずらしが無いことを確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.4.apk / サイズ 342,668 bytes / SHA-256 bae2bfd4c775566f937c08d41acd5a216dbf35928d0144895d7a55030f4acb4f
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.3 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 3131d2ea8aade5d08d353ad2d2886bc534f7c280
+
+### v165.5（実行605、2026-12-17）
+
+- 変更内容: 下のバー（選択バー）の文字の高さをそろえた
+- 差分・変更点:
+  - 版数: 修正のみのため v165.5。POLISH_VERSION は恒常ルールに従い「v165.5」に更新した。versionCode は 7 のまま。
+  - 変更内容: 下のバー（選択バー）の文字の高さをそろえた。5項目は equalizeSelectionBar で文字サイズ13spを指定した後、項目ごとに自動縮小（setAutoSizeTextTypeUniformWithConfiguration、8〜13sp）が働くため、文字幅の広い「名前の変更」だけ小さくなり、アイコンと文字を中央にそろえた配置の中で文字の高さが項目ごとにずれていた。自動縮小を止め（setAutoSizeTextTypeWithDefaults 0）、フォント余白を含めない形（setIncludeFontPadding false）にし、5項目とも同じ文字サイズ12spに固定した。下のバーの大きさ（最小高さ54dp・余白0）、項目の順序、アイコンの大きさ（30dp）とアイコン下の余白（4dp）、ボタンの位置（今回の文字の高さ以外）、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、equalizeSelectionBar の文字サイズ指定）の1件のみ。新規クラス・新規メソッド・新規の欄はない。呼び出しは TextView.setAutoSizeTextTypeWithDefaults・setIncludeFontPadding・setTextSize（いずれも invoke-virtual）で、型と引数、invoke の種類を確認済み。float は専用レジスタ v4 で完結し、参照との使い回しはない。例外ハンドラへの通常経路の合流はない。再展開した v165.5 と v165.4 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165.5」と setAutoSizeTextTypeWithDefaults を確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.5.apk / サイズ 342,668 bytes / SHA-256 987d2feeefeec198c67605312d4d1fd10972e758f9f17ed509d04186b03ed6ae
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.4 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: f270a3783d2ca5299c32e26240a6ae15db720b47
+
+### v165.6（実行606、2026-12-17）
+
+- 変更内容: 貼り付け・キャンセルのバーと選択バーの大きさを合わせた
+- 差分・変更点:
+  - 版数: 修正のみのため v165.6。POLISH_VERSION は恒常ルールに従い「v165.6」に更新した。versionCode は 7 のまま。
+  - 変更内容: 貼り付け・キャンセルのバーと選択バーの大きさを合わせた。貼り付けバーは pasteBarSync でバー余白0・最小高さ54dp・項目の最小高さ54dp・項目余白0/2dpと選択バーにそろっていたが、項目の文字だけ13spでフォント余白も残っていたため、アイコン30dp＋アイコン下の余白4dp＋文字行＋上下余白の内容高さが最小高さ54dpを超え、文字12sp・フォント余白なしの選択バーより高くなっていた。pasteBarSync 内の文字サイズ指定3か所を13spから12spへ変え、最後の再適用で自動縮小を止め（setAutoSizeTextTypeWithDefaults 0）、フォント余白を含めない形（setIncludeFontPadding false）にし、一行に固定（setSingleLine true）して、内容高さの作り方を選択バーとそろえた。バーの大きさ以外のボタンの位置、項目の順序、アイコンの大きさ（30dp）とアイコン下の余白（4dp）、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、pasteBarSync の文字サイズと文字行の設定）の1件のみ。新規クラス・新規メソッド・新規の欄はない。追加した呼び出しは TextView.setAutoSizeTextTypeWithDefaults・setIncludeFontPadding・setSingleLine（いずれも invoke-virtual、Button への適用）で、型と引数、invoke の種類を確認済み。float と整数は同じ32bitレジスタ v3 の逐次上書きで、参照との使い回しはない。例外ハンドラへの通常経路の合流はない。再展開した v165.6 と v165.5 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165.6」と、pasteBarSync の文字12sp・フォント余白なしを確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.6.apk / サイズ 342,668 bytes / SHA-256 85c94c5eecc9537ce0cc978f115a53c0451317409249fe478e34c8da30ad4745
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.5 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: e07863eb38725b762688f2d779ced22b8b0254d7
+
+### v165.7（実行607、2026-12-17）
+
+- 変更内容: 選択バーの大きさを、貼り付け・キャンセルのバーに合わせた
+- 差分・変更点:
+  - 版数: 修正のみのため v165.7。POLISH_VERSION は恒常ルールに従い「v165.7」に更新した。versionCode は 7 のまま。
+  - 変更内容: 選択バーの大きさを、貼り付け・キャンセルのバーに合わせた。実行606では貼り付け・キャンセルの文字を13spから12spへ変えフォント余白を外して選択バー側へ合わせ、貼り付け・キャンセルのバーを小さくしてしまった。pasteBarSync 内の文字サイズ指定3か所を13spへ戻し、最後の再適用でフォント余白を含める形（setIncludeFontPadding true）へ戻して、貼り付け・キャンセルのバーを元の大きさに戻した。あわせて equalizeSelectionBar で選択バーの文字を12spから13spへ変え、フォント余白を含める形にして、選択バーの内容高さの作り方（アイコン30dp＋アイコン下の余白4dp＋文字行＋上下余白2dp、最小高さ54dp）を貼り付け・キャンセルのバーとそろえ、選択バーを貼り付け・キャンセルのバーと同じ大きさにした。自動縮小を止めて5項目の文字の高さをそろえる形、バーの最小高さ54dp・余白0、項目の順序、アイコンの大きさ、ボタンの位置（今回のバーの大きさ以外）、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、equalizeSelectionBar の文字サイズとフォント余白、pasteBarSync の文字サイズとフォント余白）の1件のみ。新規クラス・新規メソッド・新規の欄はない。追加した呼び出しはなく、既存の TextView.setIncludeFontPadding・setTextSize の引数変更のみで、型と引数、invoke の種類を確認済み。float と整数は同じ32bitレジスタの逐次上書きで、参照との使い回しはない。例外ハンドラへの通常経路の合流はない。再展開した v165.7 と v165.6 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165.7」と、equalizeSelectionBar・pasteBarSync とも文字13sp・フォント余白ありを確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.7.apk / サイズ 342,668 bytes / SHA-256 b9b806ef88679c77217823ddb5a1c7609fc8721b43b9672372ec1cbd24be24f7
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.6 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 555350bbcd867ff4d732cafd46695845023819e8
+
+### v165.8（実行608、2026-12-17）
+
+- 変更内容: 中身がないフォルダを開く時のアニメーションを、ほかのフォルダと同じ形にした
+- 差分・変更点:
+  - 版数: 修正のみのため v165.8。POLISH_VERSION は恒常ルールに従い「v165.8」に更新した。versionCode は 7 のまま。
+  - 変更内容: 中身がないフォルダを開く時のアニメーションを、ほかのフォルダと同じ形にした。空のフォルダでは lambda$folderAnimStart$228（フォルダを開く時）と lambda$navSwapAnimStart$229（戻る・入れ替え時）が navContentEmpty の結果で分岐し、browsePanel 全体（パス行・一覧・下のバーを含む）を animateNavView で横へ動かしていたのに対し、中身があるフォルダでは listView と imageGrid だけを動かしていた。空の場合の分岐（browsePanel を動かす経路）を両方から外し、空でも中身がある場合と同じく listView と imageGrid だけを同じ方向・同じ速度で動かす形にした。パス行と下のバーは動かさない。ボタンの位置、確定形は守った。
+  - 差分詳細: 変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、lambda$folderAnimStart$228 と lambda$navSwapAnimStart$229 の空分岐削除）の1件のみ。新規クラス・新規メソッド・新規の欄はない。追加した呼び出しはなく、既存の animateNavView 呼び出し経路の整理のみで、型と引数、invoke の種類を確認済み。float と参照の使い回しはない。例外ハンドラへの通常経路の合流はない。再展開した v165.8 と v165.7 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、上記1件のみで、クラス数は同じ182件。再展開形に POLISH_VERSION「v165.8」を確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v165.8.apk / サイズ 342,668 bytes / SHA-256 a8969ac5b08ceec6c06fd36805a0762368f188ff990c91da32640196094f7b51
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.7 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 1ea3f3f3c8f3eb3d910df29da2fa41fbd7a80d2d
