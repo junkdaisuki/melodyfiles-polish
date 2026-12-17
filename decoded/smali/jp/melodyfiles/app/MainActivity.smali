@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v166"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -16815,6 +16815,75 @@
     return-void
 .end method
 
+.method private callPluginOnOpen([Ljava/lang/String;)V
+    .locals 8
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->loadPluginClass([Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    if-eqz v0, :mf609_open_fail
+
+    :try_start_mf609_open
+    const-class v1, Landroid/app/Activity;
+
+    const/4 v2, 0x1
+
+    new-array v2, v2, [Ljava/lang/Class;
+
+    const/4 v3, 0x0
+
+    aput-object v1, v2, v3
+
+    const-string v1, "onOpen"
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    new-array v2, v2, [Ljava/lang/Object;
+
+    const/4 v3, 0x0
+
+    aput-object p0, v2, v3
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    return-void
+    :try_end_mf609_open
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_mf609_open .. :try_end_mf609_open} :catch_mf609_open_missing
+    .catch Ljava/lang/Throwable; {:try_start_mf609_open .. :try_end_mf609_open} :catch_mf609_open_fail
+
+    :catch_mf609_open_missing
+    move-exception v0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->callPluginOnEnabled([Ljava/lang/String;)V
+
+    return-void
+
+    :catch_mf609_open_fail
+    move-exception v0
+
+    :mf609_open_fail
+    const-string v0, "\u30d7\u30e9\u30b0\u30a4\u30f3\u306e\u8aad\u307f\u8fbc\u307f\u306b\u5931\u6557\u3057\u307e\u3057\u305f"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    return-void
+.end method
+
 .method private checkAbort()V
     .locals 2
     .annotation system Ldalvik/annotation/Throws;
@@ -23937,6 +24006,33 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    if-ltz p4, :mf609_ext_toggle_done
+
+    const v3, 0x186a0
+
+    add-int v3, p4, v3
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda218;
+
+    invoke-direct {v4, p0, v3}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda218;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
+
+    invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$DrawerListener;
+
+    const/4 v5, -0x3
+
+    const/4 v6, 0x0
+
+    invoke-direct {v4, p0, v5, v6}, Ljp/melodyfiles/app/MainActivity$DrawerListener;-><init>(Ljp/melodyfiles/app/MainActivity;II)V
+
+    invoke-virtual {v2, v4}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    const/4 v4, 0x0
+
+    invoke-direct {p0, v2, v4}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
+    :mf609_ext_toggle_done
     new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda218;
 
     invoke-direct {v2, p0, p4}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda218;-><init>(Ljp/melodyfiles/app/MainActivity;I)V
@@ -26909,11 +27005,68 @@
     :goto_1
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    const-string v0, "UTF-8"
-
-    invoke-virtual {v1, v0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v0
+
+    array-length v4, v0
+
+    const/4 v5, 0x4
+
+    if-lt v4, v5, :mf609_import_json
+
+    const/4 v4, 0x0
+
+    aget-byte v4, v0, v4
+
+    const/16 v5, 0x50
+
+    if-ne v4, v5, :mf609_import_json
+
+    const/4 v4, 0x1
+
+    aget-byte v4, v0, v4
+
+    const/16 v5, 0x4b
+
+    if-ne v4, v5, :mf609_import_json
+
+    const/4 v4, 0x2
+
+    aget-byte v4, v0, v4
+
+    const/4 v5, 0x3
+
+    if-ne v4, v5, :mf609_import_json
+
+    const/4 v4, 0x3
+
+    aget-byte v4, v0, v4
+
+    const/4 v5, 0x4
+
+    if-ne v4, v5, :mf609_import_json
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->pluginDir()Ljava/io/File;
+
+    move-result-object v1
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->pluginClasses:Ljava/util/Map;
+
+    invoke-static {p0, v0, v1, v2}, Ljp/melodyfiles/app/PluginPackageImporter;->importPackage(Landroid/content/Context;[BLjava/io/File;Ljava/util/Map;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :mf609_import_json
+    const-string v1, "UTF-8"
+
+    new-instance v2, Ljava/lang/String;
+
+    invoke-direct {v2, v0, v1}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
+
+    move-object v0, v2
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->importRepoJson(Ljava/lang/String;)Ljava/lang/String;
 
@@ -53953,7 +54106,7 @@
 
     const-string v4, "\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0"
 
-    const-string v5, "JSON\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u8ffd\u52a0\u3059\u308b"
+    const-string v5, "JSON\u30d5\u30a1\u30a4\u30eb\u3084\u30d7\u30e9\u30b0\u30a4\u30f3jar\u304b\u3089\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u8ffd\u52a0\u3059\u308b"
 
     const-string v6, "\u203a"
 
@@ -81139,86 +81292,128 @@
 .end method
 
 .method synthetic lambda$extRow$218$jp-melodyfiles-app-MainActivity(I)V
-    .locals 3
+    .locals 6
 
-    if-gez p1, :cond_2
+    if-gez p1, :mf609_ext_module
 
     const/4 v0, -0x1
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :mf609_ext_not_repo
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showRepoAddDialog()V
 
     return-void
 
-    :cond_0
+    :mf609_ext_not_repo
     const/4 v0, -0x2
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :mf609_ext_return
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->launchRepoFilePicker()V
 
-    :cond_1
+    :mf609_ext_return
     return-void
 
-    :cond_2
+    :mf609_ext_module
+    const v0, 0x186a0
+
+    const/4 v1, 0x0
+
+    if-lt p1, v0, :mf609_ext_index_ready
+
+    sub-int p1, p1, v0
+
+    const/4 v1, 0x1
+
+    :mf609_ext_index_ready
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->extModules:Ljava/util/List;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :mf609_ext_return
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
-    move-result v1
+    move-result v2
 
-    if-lt p1, v1, :cond_3
+    if-lt p1, v2, :mf609_ext_get
 
     return-void
 
-    :cond_3
+    :mf609_ext_get
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, [Ljava/lang/String;
 
-    const/4 v1, 0x0
+    const/4 v2, 0x0
 
-    aget-object v2, v0, v1
+    aget-object v2, v0, v2
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
 
-    move-result v1
+    move-result v3
 
-    xor-int/lit8 v1, v1, 0x1
+    const/4 v4, 0x3
 
-    invoke-direct {p0, v2, v1}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
+    aget-object v4, v0, v4
 
-    if-eqz v1, :cond_4
+    const-string v5, "plugin"
 
-    const/4 v1, 0x3
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    aget-object v1, v0, v1
+    move-result v5
 
-    const-string v2, "plugin"
+    if-nez v1, :mf609_ext_toggle
 
-    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-eqz v5, :mf609_ext_toggle
 
-    move-result v1
+    if-eqz v3, :mf609_ext_enable_plugin
 
-    if-eqz v1, :cond_4
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    if-eqz v2, :mf609_ext_open_call
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->dismiss()V
+
+    const/4 v2, 0x0
+
+    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
+
+    :mf609_ext_open_call
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->callPluginOnOpen([Ljava/lang/String;)V
+
+    return-void
+
+    :mf609_ext_enable_plugin
+    const/4 v3, 0x1
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->callPluginOnEnabled([Ljava/lang/String;)V
 
-    :cond_4
+    goto :mf609_ext_refresh
+
+    :mf609_ext_toggle
+    xor-int/lit8 v3, v3, 0x1
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
+
+    if-eqz v3, :mf609_ext_refresh
+
+    if-eqz v5, :mf609_ext_refresh
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->callPluginOnEnabled([Ljava/lang/String;)V
+
+    :mf609_ext_refresh
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshList()V
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :mf609_ext_show
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
 
-    :cond_5
+    :mf609_ext_show
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showExtensionsDialog()V
 
     return-void
