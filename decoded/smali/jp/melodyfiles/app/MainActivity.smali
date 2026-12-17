@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v164"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v164.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -53291,6 +53291,17 @@
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    if-eqz v3, :mf598_dap_anim_done
+
+    const v4, 0x7f050006
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf598_dap_anim_done
     invoke-virtual {v2}, Landroid/app/AlertDialog;->show()V
 
     return-void
@@ -53976,6 +53987,17 @@
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
+    invoke-virtual {v3}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v4
+
+    if-eqz v4, :mf598_ext_anim_done
+
+    const v5, 0x7f050006
+
+    invoke-virtual {v4, v5}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf598_ext_anim_done
     invoke-virtual {v3}, Landroid/app/AlertDialog;->show()V
 
     return-void
@@ -55998,7 +56020,7 @@
 
     if-eqz v3, :mf585_design_anim_done
 
-    const v4, 0x7f050002
+    const v4, 0x7f050006
 
     invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -56015,6 +56037,17 @@
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    if-eqz v3, :mf598_design_anim_done
+
+    const v4, 0x7f050006
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf598_design_anim_done
     invoke-virtual {v2}, Landroid/app/AlertDialog;->show()V
 
     return-void
@@ -56246,7 +56279,7 @@
 
     if-eqz v3, :mf586_display_anim_done
 
-    const v4, 0x7f050002
+    const v4, 0x7f050006
 
     invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -56263,6 +56296,17 @@
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    if-eqz v3, :mf598_display_anim_done
+
+    const v4, 0x7f050006
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf598_display_anim_done
     invoke-virtual {v2}, Landroid/app/AlertDialog;->show()V
 
     return-void
@@ -56495,7 +56539,7 @@
 
     if-eqz v3, :mf568_set_anim_done
 
-    const v4, 0x7f050002
+    const v4, 0x7f050006
 
     invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
 
@@ -56512,6 +56556,17 @@
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    if-eqz v3, :mf598_settings_anim_done
+
+    const v4, 0x7f050006
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf598_settings_anim_done
     invoke-virtual {v2}, Landroid/app/AlertDialog;->show()V
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->settingsScrollView:Landroid/widget/ScrollView;
