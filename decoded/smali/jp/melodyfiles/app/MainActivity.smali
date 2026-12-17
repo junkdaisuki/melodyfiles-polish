@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.6"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -35026,7 +35026,7 @@
 
     invoke-virtual {v5, v3}, Landroid/widget/Button;->setGravity(I)V
 
-    const/high16 v3, 0x41500000    # 13.0f
+    const/high16 v3, 0x41400000    # 12.0f
 
     invoke-virtual {v6, v3}, Landroid/widget/Button;->setTextSize(F)V
 
@@ -35199,7 +35199,7 @@
 
     check-cast v6, Landroid/widget/Button;
 
-    const/high16 v3, 0x41500000    # 13.0f
+    const/high16 v3, 0x41400000    # 12.0f
 
     invoke-virtual {v5, v3}, Landroid/widget/Button;->setTextSize(F)V
 
@@ -35367,11 +35367,27 @@
 
     invoke-virtual {v6, v3}, Landroid/widget/Button;->setGravity(I)V
 
-    const/high16 v3, 0x41500000    # 13.0f
+    const/high16 v3, 0x41400000    # 12.0f
 
     invoke-virtual {v5, v3}, Landroid/widget/Button;->setTextSize(F)V
 
     invoke-virtual {v6, v3}, Landroid/widget/Button;->setTextSize(F)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setAutoSizeTextTypeWithDefaults(I)V
+
+    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setAutoSizeTextTypeWithDefaults(I)V
+
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     const/16 v3, 0x36
 
