@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v165"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23027,6 +23027,10 @@
 
     move-result v1
 
+    int-to-float v4, v1
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setWeightSum(F)V
+
     const/4 v2, 0x0
 
     :goto_1
@@ -23071,6 +23075,12 @@
     const/4 v4, 0x0
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setMinimumWidth(I)V
+
+    invoke-virtual {v3, v4}, Landroid/widget/Button;->setMinWidth(I)V
+
+    const/16 v4, 0x11
+
+    invoke-virtual {v3, v4}, Landroid/widget/Button;->setGravity(I)V
 
     const/4 v4, 0x1
 
@@ -65327,6 +65337,14 @@
     :thumb_rep_done
     if-eqz v7, :thumb_null
 
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
     iget-object v3, p0, Ljp/melodyfiles/app/MainActivity;->thumbRepCache:Ljava/util/Map;
 
     invoke-interface {v3, v8, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -65362,6 +65380,22 @@
     return-object v3
 
     :thumb_normal
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
     const-string v0, "thumb"
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
@@ -84870,6 +84904,16 @@
     :cond_fast_done
     return-void
     :cond_fast_skip
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
     const/4 v7, 0x0
 
     const/4 v3, 0x0
@@ -84949,6 +84993,14 @@
     const/4 v7, 0x0
 
     :cond_disk_read
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
     if-eqz v7, :cond_disk_miss
 
     invoke-virtual {v7}, Ljava/io/File;->exists()Z
@@ -84961,11 +85013,11 @@
 
     move-result-wide v10
 
-    if-nez v11, :cond_disk_len_ok
+    const-wide/16 v5, 0x0
 
-    if-eqz v10, :cond_disk_miss
+    cmp-long v3, v10, v5
 
-    :cond_disk_len_ok
+    if-eqz v3, :cond_disk_miss
 
     invoke-virtual {v7}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -85052,9 +85104,21 @@
     move-exception v4
 
     :thumb_frame_done
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v8, 0x0
+
     const/4 v9, 0x0
 
     const/4 v10, 0x0
+
+    const/4 v11, 0x0
 
     if-eqz v0, :cond_disk_write_done
 
