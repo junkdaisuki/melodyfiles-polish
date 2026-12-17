@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v165.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -23107,43 +23107,6 @@
     move-result v4
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setMinimumHeight(I)V
-
-    const/4 v4, 0x1
-
-    if-ne v2, v4, :mf603_not_move
-
-    const/16 v4, 0x7
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    neg-int v4, v4
-
-    int-to-float v4, v4
-
-    invoke-virtual {v3, v4}, Landroid/view/View;->setTranslationX(F)V
-
-    const/4 v4, 0x0
-
-    goto :cond_1
-
-    :mf603_not_move
-    const/4 v4, 0x3
-
-    if-ne v2, v4, :cond_1
-
-    const/16 v4, 0x7
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    invoke-virtual {v3, v4}, Landroid/view/View;->setTranslationX(F)V
-
-    const/4 v4, 0x0
 
     :cond_1
     add-int/lit8 v2, v2, 0x1
