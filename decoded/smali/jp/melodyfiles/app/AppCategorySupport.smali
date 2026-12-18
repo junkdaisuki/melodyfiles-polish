@@ -650,6 +650,44 @@
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
     :cond_1
+    const-string v0, "breadcrumb"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/AppCategorySupport;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    if-eqz v0, :mf613_bc_line
+
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    if-eqz v0, :mf613_bc_line
+
+    check-cast v0, Landroid/view/View;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :mf613_bc_line
+    const-string v0, "breadcrumbLine"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/AppCategorySupport;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    if-eqz v0, :mf613_bc_done
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :mf613_bc_done
     invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->cancelSearchDebounce(Landroid/app/Activity;)V
 
     invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->hideSearchHistory(Landroid/app/Activity;)V

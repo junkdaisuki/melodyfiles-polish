@@ -22806,6 +22806,13 @@
     :sd_bc_hide_now
     const/4 v3, 0x4
 
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v2, :sd_bc_hide_apply
+
+    const/16 v3, 0x8
+
+    :sd_bc_hide_apply
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
     if-eqz v2, :sd_bc_hidden
@@ -97121,6 +97128,13 @@
 
     const/4 v1, 0x4
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v0, :sf_bc_hide_apply
+
+    const/16 v1, 0x8
+
+    :sf_bc_hide_apply
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
     if-eqz v0, :sf_bc_hide_line

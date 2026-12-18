@@ -66,6 +66,12 @@ public final class AppCategorySupport {
                     && searchBox.getText().length() > 0) {
                 searchBox.setText("");
             }
+            View breadcrumb = (View) getField(activity, "breadcrumb");
+            if (breadcrumb != null && breadcrumb.getParent() instanceof View) {
+                ((View) breadcrumb.getParent()).setVisibility(View.GONE);
+            }
+            View breadcrumbLine = (View) getField(activity, "breadcrumbLine");
+            if (breadcrumbLine != null) breadcrumbLine.setVisibility(View.GONE);
             cancelSearchDebounce(activity);
             hideSearchHistory(activity);
         } catch (Throwable ignored) {
