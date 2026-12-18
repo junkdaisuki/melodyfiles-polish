@@ -612,6 +612,13 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 | v165.7 | 実行607 | 2026-12-17 | 選択バーの大きさを、貼り付け・キャンセルのバーに合わせた | 確認あり |
 | v165.8 | 実行608 | 2026-12-17 | 中身がないフォルダを開く時のアニメーションを、ほかのフォルダと同じ形にした | 確認あり |
 
+| v166 | 実行609 | 2026-12-18 | プラグインjarの取り込みとAPK吸い出しプラグイン v1.0 を追加した | 確認あり |
+| v166.1 | 実行610 | 2026-12-18 | アプリカテゴリの長押しでAPK吸い出し確認を開く形にした | 確認あり |
+| v166.2 | 実行611 | 2026-12-18 | 「保存先フォルダを開く」の出し分けと、APK吸い出しプラグイン一覧が後ろ透ける形を直した | 確認あり |
+| v167 | 実行612 | 2026-12-18 | アプリカテゴリに検索・絞り込みを付け、拡張機能行をON/OFF切り替えだけにした | 確認あり |
+| v167.1 | 実行613 | 2026-12-18 | アプリカテゴリの並び替えと長押し触覚、検索履歴の保存を整え、アプリ検索の隙間を直した | 確認あり |
+| v167.2 | 実行614 | 2026-12-18 | ファイル検索でも検索欄の下にパンくず行分の隙間が残る形を直した | 未確認 |
+
 ### 新規 APK の無い実行
 
 - 実行10（2026-12-08）:  実行回 10（切り分け待ち・準備のみ）— 新規 APK なし
@@ -8749,3 +8756,92 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.7 の上に上書きインストールできる
 - 実機確認: 確認あり。
 - GitHubコミット: 1ea3f3f3c8f3eb3d910df29da2fa41fbd7a80d2d
+
+### v166（実行609、2026-12-18）
+
+- 変更内容: プラグインjarの取り込みとAPK吸い出しプラグイン v1.0 を追加した
+- 差分・変更点:
+  - 版数: 新機能のため MelodyFiles は v166、プラグインは v1.0。POLISH_VERSION は恒常ルールに従い「v166」に更新した。versionCode は 7 のまま。
+  - 変更内容（ホスト側）: 別jarプラグインを繰り返し使える形にした。拡張機能のプラグイン行は、OFFの行本体を押すとONにして onEnabled(Context) を呼び一覧を再表示し、ONの行本体を押すとONのまま拡張機能ダイアログを閉じて onOpen(Activity) を呼ぶ。onOpen が無いプラグインは onEnabled(Context) を再度呼び、戻り値文字列があればトースト表示する。右端のON/OFF表示そのものを押した時だけON/OFFを切り替え、OFF→ONでは onEnabled を呼び、ON→OFFではプラグインを呼ばない。ON/OFF表示には専用の押下判定と少しのスワイプ判定、押下光を付け、行本体と二重に反応しない形にした。長押し削除、リポジトリ追加、JSONファイルからの追加、同梱モジュールの挙動、ボタンの位置は守った。
+  - 変更内容（jar取り込み）: 「ファイルから追加」で、JSONファイルに加えてプラグインjar（ルートに classes.dex と plugin.json）も取り込める形にした。zip形式を判別し、plugin.json の id/name/desc/entry/version を読み、idを検証して、jarを pluginDir/<id>.jar へ一時名から確定して読み取り専用化し、定義を plugin="local" で ext_repo_defs へ登録する。同idの再追加は定義とjarを置き換え、読み込み済みクラスキャッシュを捨てる。予約id（thumb/size/info/sample）と不正なid、classes.dexやplugin.jsonが無い形式は取り込まない。
+  - 変更内容（権限）: インストール済みアプリを一覧できるよう、AndroidManifest.xml に QUERY_ALL_PACKAGES を追加した。既存権限とコンポーネントは守った。
+  - プラグイン内容: APK吸い出しプラグイン v1.0。entry は jp.melodyfiles.plugin.apkextractor.ApkExtractorPlugin。pluginName/pluginDesc/onEnabled(Context)/onOpen(Activity) を実装し、onOpen は既に開いている場合は二重に開かない。画面はインストール済みアプリ一覧で、アイコン、アプリ名、パッケージ名、バージョン、APK合計サイズを表示し、名前・パッケージ名で検索でき、システムアプリ表示の切り替え（初期値は表示しない）と読み込み中表示を持つ。行を押すと確認画面で保存先と本体/分割の内訳を示し、「吸い出す」で実行する。本体APKと分割APKを全部 Download/MelodyFiles/APK/ へコピーし、単体は <安全化したアプリ名>_<バージョン>.apk、分割ありは <安全化したアプリ名>_<バージョン>/ フォルダに base.apk と分割APK名で保存する。同名がある場合は上書きせず別名にし、作成中名から完成後に改名して、途中失敗・キャンセルで中途半端な完成品を残さない。進捗表示とキャンセルを持ち、完了時は保存先パス、失敗時は理由を表示する。
+  - 差分詳細: ホスト側の変更ファイルは `decoded/AndroidManifest.xml`（QUERY_ALL_PACKAGES の1行追加）、`decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、extRow のON/OFF表示への専用押下判定追加、lambda$extRow$218 の行本体/ON/OFF表示の分岐、callPluginOnOpen の追加、importRepoFile のzip判別と取り込み呼び出し、showExtensionsDialog の「ファイルから追加」説明文）、新規 `decoded/smali/jp/melodyfiles/app/PluginPackageImporter.smali`（host-src/jp/melodyfiles/app/PluginPackageImporter.java をコンパイルして生成）の3件。プラグイン側は新規 `plugins-src/apkextractor/jp/melodyfiles/plugin/apkextractor/ApkExtractorPlugin.java` と `plugins-src/apkextractor/plugin.json`。再展開した v166 と v165.8 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、AndroidManifest.xml、MainActivity.smali、新規 PluginPackageImporter.smali のみで、クラス数は182件から183件になった。リソースとアイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: `decoded/smali/jp/melodyfiles/app/PluginPackageImporter.smali`、`plugins-src/apkextractor/jp/melodyfiles/plugin/apkextractor/ApkExtractorPlugin.java`、`plugins-src/apkextractor/plugin.json`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v166.apk / サイズ 346,764 bytes / SHA-256 9d935325fb84aa40a1a7c9ebfee44ba47b8155398c329116dcf43a2ed2b3022b。プラグインは ApkExtractor-plugin-v1.0.jar / サイズ 13,216 bytes / SHA-256 6a2ccde6531ec90d3c04eea5a99bd9596de7c9776bb96ad52f0eaeb735cb0ac1
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v165.8 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 未記録
+
+### v166.1（実行610、2026-12-18）
+
+- 変更内容: アプリカテゴリの長押しでAPK吸い出し確認を開く形にした
+- 差分・変更点:
+  - 版数: v166の補完のため MelodyFiles は v166.1、プラグインは v1.1。POLISH_VERSION は恒常ルールに従い「v166.1」に更新した。versionCode は 7 のまま。
+  - 変更内容（ホスト側）: アプリカテゴリ一覧（appsListView）に長押し判定を付けた。通常タップは従来通りそのアプリのシステム設定画面を開き、長押しだけをAPK吸い出しに割り当てる。長押しは listGuardMoved（少しのスワイプ判定）が立っている場合は消費して開かず、長押しが成立した場合は判定を消費して返し、選択モードへ入ったり長押し後にタップ判定が続いたりしない。長押ししたアプリのパッケージ名を取り、buildExtModules で id が apkextractor で source が plugin のモジュールを探す。プラグインが追加済みでONの時は、読み込み済みクラスへ onExtract(Activity, String) をリフレクションで呼び、そのアプリの吸い出し確認画面を直接開く。OFFの時は拡張機能でONにする案内、未追加の時はjar追加の案内、onExtract が無い古いプラグインの時は更新する案内、読み込みや呼び出しに失敗した時はその旨の案内をトーストで出す。アプリカテゴリの案内文を「タップでシステム設定、長押しでAPK吸い出し」に更新した。ボタンの位置、確定形は守った。
+  - プラグイン内容: APK吸い出しプラグイン v1.1。public static void onExtract(Activity, String packageName) を追加し、パッケージ名から PackageInfo を引いて、一覧から選んだ時と同じ確認・進捗・キャンセル・保存・完了/失敗表示（showConfirm 経路）を使う。吸い出し中の場合はその旨を表示し、APKが見つからない場合や取得に失敗した場合は理由を表示する。一覧の項目生成は entryFrom へ共通化した。plugin.json の version は 1.1。同じid（apkextractor）で再追加すると v1.0 の定義とjarを置き換える。
+  - 差分詳細: ホスト側の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、buildBrowsePanel の appsListView への長押しリスナー登録、extractAppApk の追加、lambda$buildBrowsePanel$232 の追加、showApps の案内文）と新規 `decoded/smali/jp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda232.smali`（OnItemLongClickListener の合成クラス）の2件。プラグイン側は `plugins-src/apkextractor/jp/melodyfiles/plugin/apkextractor/ApkExtractorPlugin.java` と `plugins-src/apkextractor/plugin.json`。再展開した v166.1 と v166 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、新規 MainActivity$$ExternalSyntheticLambda232.smali のみで、クラス数は183件から184件になった。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは本ビルドにも入れていない。
+- 新規追加ファイル: `decoded/smali/jp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda232.smali`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v166.1.apk / サイズ 346,764 bytes / SHA-256 f992180c673f97126c1e086c94a4be4032d17acede81ccd264def2522f89b666。プラグインは ApkExtractor-plugin-v1.1.jar / サイズ 13,584 bytes / SHA-256 2bdf1d92c31791cdf03bcd611e31b98e37f33c48772fbbb4fb34665b6870601b
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v166 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 未記録
+
+### v166.2（実行611、2026-12-18）
+
+- 変更内容: 「保存先フォルダを開く」の出し分けと、APK吸い出しプラグイン一覧が後ろ透ける形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v166.2、APK吸い出しプラグインは v1.4。POLISH_VERSION は恒常ルールに従い「v166.2」に更新した。versionCode は 7 のまま。
+  - 変更内容（本体）: 選択モードの「その他」にある「保存先フォルダを開く」の出し分けを直した。showSelectionMore の追加条件を、選択ファイルの親フォルダと現在開いているフォルダを正規化したパス（getCanonicalPath、失敗時は getAbsolutePath）で比べる判定へ改めた。比べる相手はカテゴリから開いたフォルダ（audioGroupDir）、アーティスト表示（audioArtistDir）、通常フォルダ検索中は currentDir。同じフォルダの中にいる時は出さない。カテゴリ一覧、検索結果、プレイリストなど保存先とは別の場所で単一ファイルを選択した時は今まで通り出し、押すと openParentFolderOf で親フォルダを開いてそのファイルの位置まで寄る形を守った。リモートと複数選択では出さない。ボタンの位置、確定形は守った。カスタムアイコンは入れていない。
+  - 変更内容（プラグイン v1.4）: 一覧画面が後ろ透ける形を直した。Material では窓背景と decor の両方に角丸28dpの不透明な面（alpha 255）を持たせ、styleTree は decor 自体の背景を上書きせず、内側の容器と一覧だけ透明にした。一覧の cacheColorHint も不透明な背景色にそろえた。現行デザインでは四角い不透明な面を守った。全ポップアップが styleDialog を通る形、ダーク/ライトの色、検索欄、チェック、ボタン、一覧行、区切り線、押下の形、ボタンの位置、吸い出しの働きは変えていない。なおプラグイン v1.2 では全画面をカラーモード（ダーク/ライト）に合わせ、v1.3 では Material/現行デザインに合わせる形を入れた（ホストは無変更）。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` のみ（POLISH_VERSION、showSelectionMore の追加条件、新規メソッド sameFolder(File, File)）。新規クラス・新規の欄はない。再展開した v166.2 と v166.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ184件。AndroidManifest.xml、リソース、アイコンは無変更。プラグイン側は `plugins-src/apkextractor/jp/melodyfiles/plugin/apkextractor/ApkExtractorPlugin.java`（styleDialog の decor 背景、styleTree の根の扱い、roundedDrawable の alpha、一覧 cacheColorHint）と `plugins-src/apkextractor/plugin.json`（version 1.4）の2件。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v166.2.apk / サイズ 346,764 bytes / SHA-256 1b73956fbfac778b2977138f8ed0d13425f5d6e10dde2b1378b592150a08ebf8。プラグインは ApkExtractor-plugin-v1.4.jar / サイズ 16,938 bytes / SHA-256 c472a8c7cef4f000506077f36a02adb7e3ac4707b5274b02bb1602d86846cc30
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v166.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 92085fbf82fbc15a9949f166ca7bdcee1b1d9593
+
+### v167（実行612、2026-12-18）
+
+- 変更内容: アプリカテゴリに検索・絞り込みを付け、拡張機能行をON/OFF切り替えだけにした
+- 差分・変更点:
+  - 版数: アプリカテゴリの検索・絞り込みを含む新機能のため MelodyFiles は v167、APK吸い出しプラグインは v1.5。POLISH_VERSION は恒常ルールに従い「v167」に更新した。versionCode は 7 のまま。
+  - 変更内容（アプリカテゴリ）: アプリカテゴリでも、ほかのカテゴリと同じ位置に検索と絞り込みの印を出す形にした。ボタンの位置は変えていない。検索は既存の検索行を使い、アプリ名とパッケージ名の両方で入力に合わせて一覧を絞り込む。件数は案内行の先頭に出し、該当なしの時は「0件・該当するアプリがありません」と出す。検索文字がある時だけ消すボタンを出し、戻るボタンで閉じると検索前の並びへ戻る。検索中も通常タップでシステム設定、長押しでAPK吸い出しが効く。絞り込みではシステムアプリの表示・非表示を選べる。初期値は表示する形で、選んだ形は保存して次にアプリカテゴリを開いた時も保つ。検索文字とシステムアプリ表示の条件は重ねて効く。ファイル検索の履歴、種類・大きさ・日付・並び順の条件はアプリ一覧へ当てない。
+  - 変更内容（右端長押し）: アプリ行の左端から右端まで、アイコン、名前、パッケージ名、「›」の上でも長押しでAPK吸い出し確認を開く形にした。一覧の押下判定を受ける前に行全体の長押し判定を置き、子部品は押下を受けない形にし、スクロールバーは行の外側へ重ねる形にした。長押しが成立した後は通常タップ判定を消費してシステム設定を開かない。少しのスワイプ、スクロール、二本目の指では長押しを開かない。行の見た目と位置、押下光は守った。
+  - 変更内容（拡張機能）: 拡張機能行は、プラグインでも同梱モジュールでも、行本体と右端のON/OFF表示のどちらを押してもON/OFF切り替えだけにした。ONにした時に onEnabled を呼び、OFFにした時は呼ばない。長押し削除とファイルからjar追加は守った。アプリカテゴリ長押しからAPK吸い出しの onExtract を呼ぶ形は守った。PDF拡張機能は取りやめ、本体側に入口や案内を残していない。作業場所から MangaPDFプラグインのソースとjarを取り除いた。単体アプリ MangaPDF 本体は対象外で触っていない。
+  - プラグイン内容: APK吸い出しプラグイン v1.5。一覧画面を開く入口を取り除き、アプリカテゴリ長押しから開く確認・進捗・完了・失敗画面だけを残した。説明文は「ONにすると、アプリカテゴリでアプリを長押ししてAPKを吸い出せる」とし、plugin.json の version は 1.5。同じid（apkextractor）で再追加すると v1.4 を置き換える。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`、`decoded/smali/jp/melodyfiles/app/MainActivity$AppAdapter.smali`、新規 `host-src/jp/melodyfiles/app/AppCategorySupport.java` と、その生成smali `decoded/smali/jp/melodyfiles/app/AppCategorySupport.smali` ほか内部クラス4件。MainActivity には表示中アプリ一覧、検索中かどうか、システムアプリ表示、消すボタン、絞り込みダイアログ、長押し設置の欄を追加し、検索・絞り込み・履歴・保存・復元・終了の各経路へアプリ用分岐を入れ、拡張機能行の開く経路と callPluginOnOpen を取り除き、未追加・旧版案内のjar名を v1.5 に更新した。再展開形のクラス数は189件。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。プラグイン側は `plugins-src/apkextractor/jp/melodyfiles/plugin/apkextractor/ApkExtractorPlugin.java` と `plugins-src/apkextractor/plugin.json`。
+- 新規追加ファイル: `host-src/jp/melodyfiles/app/AppCategorySupport.java`、`decoded/smali/jp/melodyfiles/app/AppCategorySupport.smali` ほか内部クラス4件
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.apk / サイズ 350,860 bytes / SHA-256 0359661e9f66296916d3eb18a95c7dc47ed1afc586ec0c13c38de2976cef0960。プラグインは ApkExtractor-plugin-v1.5.jar / サイズ 12,127 bytes / SHA-256 29e6884ca76da8287b5e0728a0d2faf845ad1fb312dd60f8d8050fa86ab56bcd
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v166.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 10e5a260df56bec8a81806e018633980e7404ee0
+
+### v167.1（実行613、2026-12-18）
+
+- 変更内容: アプリカテゴリの並び替えと長押し触覚、検索履歴の保存を整え、アプリ検索の隙間を直した
+- 差分・変更点:
+  - 版数: アプリカテゴリの仕上げとして MelodyFiles は v167.1。v168は使わず、次に新機能を入れる時に使う。POLISH_VERSION は恒常ルールに従い「v167.1」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容（検索履歴）: ファイル検索の既存の遅延反映（入力後250msの debounceSearch）が applyFilter を実行した時点で、その検索語を saveSearchHistory で履歴へ保存し、その後に refreshSearchHistory で履歴欄を更新する形にした。saveSearchHistory では IME の未確定範囲（composing span）が残っている間は保存せず、確定後の反映で保存する。同じ検索語は重複させず先頭へ移し、上限20件、タップで再検索、✕で個別削除を守った。検索欄を空に戻すと保存済み履歴が並び、履歴が本当に無い時だけ「検索履歴はありません」を出す。アプリ検索語はファイル検索履歴へ混ざらない。
+  - 変更内容（アプリカテゴリ並び替え）: アプリカテゴリの絞り込み画面に「並び替え: 現在の並び順 ›」の行を追加した。選択肢は名前▲、名前▼、パッケージ名▲、パッケージ名▼、更新日▲、更新日▼、インストール日▲、インストール日▼、サイズ▲、サイズ▼で、現在の並び順に丸印を付ける。初期値は名前▲で、選択は app_sort_mode へ保存して次にアプリカテゴリを開いた時も保つ。リセットではシステムアプリ表示と並び順を初期値へ戻す。名前順は MainActivity.nameCompare を使い、パッケージ名は大文字小文字を区別せず比べ、更新日とインストール日は PackageInfo の lastUpdateTime と firstInstallTime、サイズは本体APKと分割APKの合計で比べる。同じ値の時は名前順、それでも同じ時はパッケージ名順で安定させる。検索文字、システムアプリ表示、並び替えは重ねて効く。ファイル側の並び替え設定と検索履歴へは影響させていない。
+  - 変更内容（長押し触覚）: アプリ行の長押し判定が成立した瞬間に、ListView へ Android標準の長押し触覚（HapticFeedbackConstants.LONG_PRESS）を一度だけ返す形にした。通常タップ、スクロール、少しのスワイプ、二本目の指、長押し不成立では触覚を返さない。端末側の触覚設定を無視する指定は付けていない。
+  - 変更内容（アプリ検索の隙間）: アプリカテゴリ検索を開く時に、パンくず行の容器と区切り線を場所を残さない形（GONE）で隠し、案内行とアプリ一覧を検索欄のすぐ下へ詰める形にした。ファイル検索では従来通り場所を残して履歴欄と暗転の形を守る。検索を閉じる既存経路でパンくず行と区切り線を表示へ戻す。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`、`host-src/jp/melodyfiles/app/AppCategorySupport.java`、その生成smali `decoded/smali/jp/melodyfiles/app/AppCategorySupport.smali` ほか内部クラス7件。MainActivity は POLISH_VERSION、debounceSearch のファイル検索経路への saveSearchHistory 追加、saveSearchHistory の未確定文字判定、アプリ検索中だけパンくず行と区切り線を場所を残さず隠す判定を変更した。AppCategorySupport は並び順の保存と選択画面、表示中一覧の並び替え、名前・日付・サイズの控えと先読み、長押し成立時の標準触覚、アプリ検索開始時にパンくず行と区切り線を場所を残さず隠す処理を追加し、新規内部クラスとして並び替え比較、情報先読み、AppMeta を持つ。再展開した v167.1 と v167 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali、AppCategorySupport の生成smali8件のみで、クラス数は189件から192件になった。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: AppCategorySupport の内部クラス（並び替え比較、情報先読み、AppMeta）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.1.apk / サイズ 354,956 bytes / SHA-256 8f2b73204a415c652ebf75aa7967431adbee7de219a8464d63be1b020b138ab0
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 5f9d1dbc21a809a1dbf8941162f590a568675aa2
+
+### v167.2（実行614、2026-12-18）
+
+- 変更内容: ファイル検索でも検索欄の下にパンくず行分の隙間が残る形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.2。POLISH_VERSION は恒常ルールに従い「v167.2」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: フォルダのファイル検索でも、検索欄の下にパンくず行分の黒い隙間が残る形を直した。検索開始時（enterSearchModeUi）にファイル検索とアプリ検索の区別なくパンくず行の容器と区切り線を GONE で隠し、遅れてパンくずを隠す既存経路（searchUiAction の action 14）でも同じく GONE にそろえた。履歴欄または結果一覧は検索欄のすぐ下へ詰まる。検索を閉じる既存経路（exitSearchMode）でパンくず行と区切り線を表示へ戻す。検索履歴の保存と表示、履歴タップと個別削除、履歴表示中の暗転、絞り込み、検索結果の強調と場所表示、押下光、少しのスワイプ判定、Material/現行、ダーク/ライトは変えていない。アプリ検索ではファイル検索履歴を出さない形を守った。ボタンの位置は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` のみ（POLISH_VERSION、enterSearchModeUi への検索開始時のパンくず行容器・区切り線の GONE 化追加、enterSearchModeUi と searchUiAction からアプリ検索かどうかで INVISIBLE/GONE を分ける判定の削除）。新規クラス・新規メソッド・新規の欄はない。再展開した v167.2 と v167.1 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ192件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.2.apk / サイズ 354,956 bytes / SHA-256 f56bfab990938e61c15c2ffcbc66323c8df8bd526342154c398353de1755c2eb
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.1 の上に上書きインストールできる
+- 実機確認: 未確認。
+- GitHubコミット: 未記録
