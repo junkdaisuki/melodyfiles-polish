@@ -11,7 +11,10 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.Outline;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Environment;
@@ -22,6 +25,7 @@ import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
 import android.widget.Button;
@@ -96,23 +100,31 @@ public class ApkExtractorPlugin {
     }
 
 
-    // ---- カラーモード ----
-    // ホスト Activity の darkMode を第一に読み、読めない場合は端末の夜間モード判定へ落とす。
-    private static boolean isDark(Activity act) {
-        if (act == null) return false;
+    // ---- カラー・デザイン ----
+    // ホスト Activity の darkMode / materialMode を第一に読む。
+    // darkMode が読めない場合は端末の夜間モード判定へ、materialMode が読めない場合は現行デザインへ落とす。
+    private static Boolean readBooleanField(Activity act, String name) {
+        if (act == null) return null;
         try {
             Class<?> cls = act.getClass();
             while (cls != null) {
                 try {
-                    Field f = cls.getDeclaredField("darkMode");
+                    Field f = cls.getDeclaredField(name);
                     f.setAccessible(true);
-                    return f.getBoolean(act);
+                    return Boolean.valueOf(f.getBoolean(act));
                 } catch (NoSuchFieldException e) {
                     cls = cls.getSuperclass();
                 }
             }
         } catch (Throwable ignored) {
         }
+        return null;
+    }
+
+    private static boolean isDark(Activity act) {
+        if (act == null) return false;
+        Boolean dark = readBooleanField(act, "darkMode");
+        if (dark != null) return dark.booleanValue();
         try {
             int night = act.getResources().getConfiguration().uiMode
                     & Configuration.UI_MODE_NIGHT_MASK;
@@ -122,17 +134,25 @@ public class ApkExtractorPlugin {
         }
     }
 
+    private static boolean isMaterial(Activity act) {
+        Boolean material = readBooleanField(act, "materialMode");
+        return material != null && material.booleanValue();
+    }
+
     private static class Palette {
         final boolean dark;
+        final boolean material;
         final int bg;
         final int text;
         final int sub;
         final int hint;
         final int divider;
         final int accent;
+        final int fieldBg;
 
-        Palette(boolean dark) {
+        Palette(boolean dark, boolean material) {
             this.dark = dark;
+            this.material = material;
             if (dark) {
                 bg = 0xFF1F1F1F;
                 text = 0xFFEEEEEE;
@@ -140,6 +160,7 @@ public class ApkExtractorPlugin {
                 hint = 0xFF9E9E9E;
                 divider = 0xFF3A3A3A;
                 accent = 0xFF4DB6AC;
+                fieldBg = 0xFF2B2B2B;
             } else {
                 bg = 0xFFFFFFFF;
                 text = 0xFF212121;
@@ -147,12 +168,27 @@ public class ApkExtractorPlugin {
                 hint = 0xFF757575;
                 divider = 0xFFDDDDDD;
                 accent = 0xFF00796B;
+                fieldBg = 0xFFF0F0F2;
             }
         }
     }
 
     private static Palette palette(Activity act) {
-        return new Palette(isDark(act));
+        return new Palette(isDark(act), isMaterial(act));
+    }
+
+    private static GradientDrawable roundedDrawable(int color, float radiusDp, float density) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setShape(GradientDrawable.RECTANGLE);
+        drawable.setColor(color);
+        drawable.setCornerRadius(radiusDp * density);
+        return drawable;
+    }
+
+    private static RippleDrawable rippleDrawable(Palette pal, float radiusDp, float density) {
+        int state = pal.dark ? 0x66FFFFFF : 0x66000000;
+        GradientDrawable mask = roundedDrawable(0xFFFFFFFF, radiusDp, density);
+        return new RippleDrawable(ColorStateList.valueOf(state), null, mask);
     }
 
     private static void styleProgressBar(ProgressBar bar, Palette pal) {
@@ -165,37 +201,116 @@ public class ApkExtractorPlugin {
         }
     }
 
-    // 表示済みダイアログ全体へ色を当てる。題名・本文・ボタン・内部の面まで含め、白い面を残さない。
-    private static void styleDialog(AlertDialog dlg, Activity act) {
-        if (dlg == null || act == null) return;
-        Palette pal = palette(act);
+    private static void styleSearchInput(EditText edit, Palette pal, float density) {
+        edit.setTextColor(pal.text);
+        edit.setHintTextColor(pal.hint);
+        edit.setHighlightColor(pal.dark ? 0xFF33524E : 0xFFB2DFDB);
         try {
-            if (dlg.getWindow() != null) {
-                dlg.getWindow().setBackgroundDrawable(new ColorDrawable(pal.bg));
-                View decor = dlg.getWindow().getDecorView();
-                if (decor != null) {
-                    decor.setBackgroundColor(pal.bg);
-                    styleTree(decor, pal);
-                }
+            if (pal.material) {
+                GradientDrawable bg = roundedDrawable(pal.fieldBg, 28f, density);
+                bg.setStroke(Math.max(1, dp(1, density)), pal.divider);
+                edit.setBackground(bg);
+                edit.setBackgroundTintList(null);
+                int side = dp(16, density);
+                int top = edit.getPaddingTop();
+                int bottom = edit.getPaddingBottom();
+                edit.setPadding(side, top, side, bottom);
+                edit.setMinHeight(dp(48, density));
+            } else {
+                edit.setBackgroundTintList(ColorStateList.valueOf(pal.accent));
             }
         } catch (Throwable ignored) {
         }
     }
 
-    private static void styleTree(View view, Palette pal) {
+    private static void styleMaterialTitleAndMessage(AlertDialog dlg, Activity act, Palette pal) {
+        if (!pal.material) return;
+        float density = act.getResources().getDisplayMetrics().density;
+        try {
+            int titleId = act.getResources().getIdentifier("alertTitle", "id", "android");
+            View titleView = titleId == 0 ? null : dlg.findViewById(titleId);
+            if (titleView instanceof TextView) {
+                TextView title = (TextView) titleView;
+                title.setTextSize(18f);
+                title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+                title.setPadding(dp(16, density), 0, dp(16, density), 0);
+                title.setHeight(dp(44, density));
+                title.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+                title.setIncludeFontPadding(false);
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            View messageView = dlg.findViewById(android.R.id.message);
+            if (messageView instanceof TextView) {
+                TextView message = (TextView) messageView;
+                message.setTextSize(14f);
+                message.setLineSpacing(0f, 1.25f);
+                message.setPadding(dp(20, density), 0, dp(20, density), dp(8, density));
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // 表示済みダイアログ全体へ色と形を当てる。
+    // Material では窓背景を角丸28dpにし、decor を同じ形で切り取り、内側の面は透明にして角からはみ出させない。
+    // 現行デザインでは四角い窓と面を守る。
+    private static void styleDialog(AlertDialog dlg, Activity act) {
+        if (dlg == null || act == null) return;
+        Palette pal = palette(act);
+        float density = act.getResources().getDisplayMetrics().density;
+        try {
+            if (dlg.getWindow() != null) {
+                if (pal.material) {
+                    dlg.getWindow().setBackgroundDrawable(roundedDrawable(pal.bg, 28f, density));
+                } else {
+                    dlg.getWindow().setBackgroundDrawable(new ColorDrawable(pal.bg));
+                }
+                View decor = dlg.getWindow().getDecorView();
+                if (decor != null) {
+                    if (pal.material) {
+                        final float radius = 28f * density;
+                        decor.setBackgroundColor(Color.TRANSPARENT);
+                        decor.setOutlineProvider(new ViewOutlineProvider() {
+                            @Override public void getOutline(View view, Outline outline) {
+                                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
+                            }
+                        });
+                        decor.setClipToOutline(true);
+                        decor.setElevation(dp(6, density));
+                        decor.invalidateOutline();
+                    } else {
+                        decor.setBackgroundColor(pal.bg);
+                        decor.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+                        decor.setClipToOutline(false);
+                        decor.setElevation(0f);
+                    }
+                    styleTree(decor, pal, density);
+                }
+            }
+            styleMaterialTitleAndMessage(dlg, act, pal);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void styleTree(View view, Palette pal, float density) {
         if (view == null) return;
         try {
             if (view instanceof ListView) {
                 ListView list = (ListView) view;
-                list.setBackgroundColor(pal.bg);
-                list.setCacheColorHint(pal.bg);
+                list.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
+                list.setCacheColorHint(pal.material ? 0 : pal.bg);
                 list.setDivider(new ColorDrawable(pal.divider));
+                list.setSelector(rippleDrawable(pal, pal.material ? 12f : 0f, density));
+                list.setDrawSelectorOnTop(true);
+                list.setClipToPadding(true);
                 // 行の文字色は getView で毎回当てるため、行の中へは降りない
                 return;
             }
             if (view instanceof CheckBox) {
                 CheckBox check = (CheckBox) view;
                 check.setTextColor(pal.text);
+                check.setBackground(rippleDrawable(pal, pal.material ? 12f : 0f, density));
                 try {
                     check.setButtonTintList(ColorStateList.valueOf(pal.accent));
                 } catch (Throwable ignored) {
@@ -205,18 +320,13 @@ public class ApkExtractorPlugin {
             if (view instanceof Button) {
                 Button button = (Button) view;
                 button.setTextColor(pal.accent);
-                button.setBackgroundColor(Color.TRANSPARENT);
+                button.setBackground(rippleDrawable(pal, pal.material ? 20f : 0f, density));
+                button.setAllCaps(!pal.material);
+                button.setClipToOutline(false);
                 return;
             }
             if (view instanceof EditText) {
-                EditText edit = (EditText) view;
-                edit.setTextColor(pal.text);
-                edit.setHintTextColor(pal.hint);
-                edit.setHighlightColor(pal.dark ? 0xFF33524E : 0xFFB2DFDB);
-                try {
-                    edit.setBackgroundTintList(ColorStateList.valueOf(pal.accent));
-                } catch (Throwable ignored) {
-                }
+                styleSearchInput((EditText) view, pal, density);
                 return;
             }
             if (view instanceof ProgressBar) {
@@ -229,9 +339,11 @@ public class ApkExtractorPlugin {
             }
             if (view instanceof ViewGroup) {
                 ViewGroup group = (ViewGroup) view;
-                group.setBackgroundColor(pal.bg);
+                group.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
+                group.setClipChildren(true);
+                group.setClipToPadding(true);
                 for (int i = 0; i < group.getChildCount(); i++) {
-                    styleTree(group.getChildAt(i), pal);
+                    styleTree(group.getChildAt(i), pal, density);
                 }
             }
         } catch (Throwable ignored) {
@@ -301,18 +413,12 @@ public class ApkExtractorPlugin {
         LinearLayout root = new LinearLayout(act);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(pad, small, pad, 0);
-        root.setBackgroundColor(pal.bg);
+        root.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
 
         searchInput = new EditText(act);
         searchInput.setHint("アプリ名・パッケージ名で検索");
         searchInput.setSingleLine(true);
-        searchInput.setTextColor(pal.text);
-        searchInput.setHintTextColor(pal.hint);
-        searchInput.setHighlightColor(pal.dark ? 0xFF33524E : 0xFFB2DFDB);
-        try {
-            searchInput.setBackgroundTintList(ColorStateList.valueOf(pal.accent));
-        } catch (Throwable ignored) {
-        }
+        styleSearchInput(searchInput, pal, density);
         root.addView(searchInput, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -345,8 +451,11 @@ public class ApkExtractorPlugin {
         listView.setAdapter(adapter);
         listView.setDividerHeight(Math.max(1, dp(1, density) / 2));
         listView.setDivider(new ColorDrawable(pal.divider));
-        listView.setBackgroundColor(pal.bg);
-        listView.setCacheColorHint(pal.bg);
+        listView.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
+        listView.setCacheColorHint(pal.material ? 0 : pal.bg);
+        listView.setSelector(rippleDrawable(pal, pal.material ? 12f : 0f, density));
+        listView.setDrawSelectorOnTop(true);
+        listView.setClipToPadding(true);
         root.addView(listView, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(430, density)));
 
@@ -379,6 +488,7 @@ public class ApkExtractorPlugin {
                 if (dialog == d) dialog = null;
             }
         });
+        styleDialog(dialog, act);
         dialog.show();
         styleDialog(dialog, act);
         statusText.setTextColor(pal.sub);
@@ -517,6 +627,7 @@ public class ApkExtractorPlugin {
                     }
                 })
                 .create();
+        styleDialog(confirm, activity);
         confirm.show();
         styleDialog(confirm, activity);
     }
@@ -556,7 +667,7 @@ public class ApkExtractorPlugin {
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(pad, dp(8, density), pad, 0);
-        root.setBackgroundColor(pal.bg);
+        root.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
         final TextView progressText = new TextView(activity);
         progressText.setText("準備中…");
         progressText.setTextColor(pal.text);
@@ -579,6 +690,7 @@ public class ApkExtractorPlugin {
                     }
                 })
                 .create();
+        styleDialog(progressDialog, activity);
         progressDialog.show();
         styleDialog(progressDialog, activity);
         progressText.setTextColor(pal.text);
@@ -619,6 +731,7 @@ public class ApkExtractorPlugin {
                                     .setMessage("保存先:\n" + doneFile.getAbsolutePath())
                                     .setPositiveButton("閉じる", null)
                                     .create();
+                            styleDialog(done, activity);
                             done.show();
                             styleDialog(done, activity);
                         } else {
@@ -631,6 +744,7 @@ public class ApkExtractorPlugin {
                                     .setMessage(reason)
                                     .setPositiveButton("閉じる", null)
                                     .create();
+                            styleDialog(failed, activity);
                             failed.show();
                             styleDialog(failed, activity);
                         }
