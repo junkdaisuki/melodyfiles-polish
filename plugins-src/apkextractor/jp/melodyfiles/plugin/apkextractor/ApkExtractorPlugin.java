@@ -7,7 +7,11 @@ import android.content.DialogInterface;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Environment;
@@ -20,6 +24,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
@@ -28,6 +33,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -35,6 +41,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -51,6 +58,8 @@ import java.util.Set;
  *   public static String pluginDesc()
  *   public static String onEnabled(Context)
  *   public static void onOpen(Activity)
+ *   public static void onExtract(Activity, String packageName)
+ *       … アプリカテゴリで長押しされたアプリの吸い出し確認を直接開く
  *
  * プラグインファイルは classes.dex と plugin.json をルートに含む jar。
  */
@@ -79,11 +88,204 @@ public class ApkExtractorPlugin {
     }
 
     public static String pluginDesc() {
-        return "インストール済みアプリのAPKを保存する。ONの行を押すと開く。右のON/OFFで切り替え";
+        return "インストール済みアプリのAPKを保存する。ONの行を押すと開く。アプリカテゴリの長押しでも吸い出せる。右のON/OFFで切り替え";
     }
 
     public static String onEnabled(Context ctx) {
-        return "APK吸い出しが有効になりました。ONの行を押すと開きます";
+        return "APK吸い出しが有効になりました。ONの行を押すか、アプリカテゴリでアプリを長押しすると使えます";
+    }
+
+
+    // ---- カラーモード ----
+    // ホスト Activity の darkMode を第一に読み、読めない場合は端末の夜間モード判定へ落とす。
+    private static boolean isDark(Activity act) {
+        if (act == null) return false;
+        try {
+            Class<?> cls = act.getClass();
+            while (cls != null) {
+                try {
+                    Field f = cls.getDeclaredField("darkMode");
+                    f.setAccessible(true);
+                    return f.getBoolean(act);
+                } catch (NoSuchFieldException e) {
+                    cls = cls.getSuperclass();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            int night = act.getResources().getConfiguration().uiMode
+                    & Configuration.UI_MODE_NIGHT_MASK;
+            return night == Configuration.UI_MODE_NIGHT_YES;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static class Palette {
+        final boolean dark;
+        final int bg;
+        final int text;
+        final int sub;
+        final int hint;
+        final int divider;
+        final int accent;
+
+        Palette(boolean dark) {
+            this.dark = dark;
+            if (dark) {
+                bg = 0xFF1F1F1F;
+                text = 0xFFEEEEEE;
+                sub = 0xFFB0B0B0;
+                hint = 0xFF9E9E9E;
+                divider = 0xFF3A3A3A;
+                accent = 0xFF4DB6AC;
+            } else {
+                bg = 0xFFFFFFFF;
+                text = 0xFF212121;
+                sub = 0xFF616161;
+                hint = 0xFF757575;
+                divider = 0xFFDDDDDD;
+                accent = 0xFF00796B;
+            }
+        }
+    }
+
+    private static Palette palette(Activity act) {
+        return new Palette(isDark(act));
+    }
+
+    private static void styleProgressBar(ProgressBar bar, Palette pal) {
+        try {
+            ColorStateList tint = ColorStateList.valueOf(pal.accent);
+            bar.setIndeterminateTintList(tint);
+            bar.setProgressTintList(tint);
+            bar.setProgressBackgroundTintList(ColorStateList.valueOf(pal.divider));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // 表示済みダイアログ全体へ色を当てる。題名・本文・ボタン・内部の面まで含め、白い面を残さない。
+    private static void styleDialog(AlertDialog dlg, Activity act) {
+        if (dlg == null || act == null) return;
+        Palette pal = palette(act);
+        try {
+            if (dlg.getWindow() != null) {
+                dlg.getWindow().setBackgroundDrawable(new ColorDrawable(pal.bg));
+                View decor = dlg.getWindow().getDecorView();
+                if (decor != null) {
+                    decor.setBackgroundColor(pal.bg);
+                    styleTree(decor, pal);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void styleTree(View view, Palette pal) {
+        if (view == null) return;
+        try {
+            if (view instanceof ListView) {
+                ListView list = (ListView) view;
+                list.setBackgroundColor(pal.bg);
+                list.setCacheColorHint(pal.bg);
+                list.setDivider(new ColorDrawable(pal.divider));
+                // 行の文字色は getView で毎回当てるため、行の中へは降りない
+                return;
+            }
+            if (view instanceof CheckBox) {
+                CheckBox check = (CheckBox) view;
+                check.setTextColor(pal.text);
+                try {
+                    check.setButtonTintList(ColorStateList.valueOf(pal.accent));
+                } catch (Throwable ignored) {
+                }
+                return;
+            }
+            if (view instanceof Button) {
+                Button button = (Button) view;
+                button.setTextColor(pal.accent);
+                button.setBackgroundColor(Color.TRANSPARENT);
+                return;
+            }
+            if (view instanceof EditText) {
+                EditText edit = (EditText) view;
+                edit.setTextColor(pal.text);
+                edit.setHintTextColor(pal.hint);
+                edit.setHighlightColor(pal.dark ? 0xFF33524E : 0xFFB2DFDB);
+                try {
+                    edit.setBackgroundTintList(ColorStateList.valueOf(pal.accent));
+                } catch (Throwable ignored) {
+                }
+                return;
+            }
+            if (view instanceof ProgressBar) {
+                styleProgressBar((ProgressBar) view, pal);
+                return;
+            }
+            if (view instanceof TextView) {
+                ((TextView) view).setTextColor(pal.text);
+                return;
+            }
+            if (view instanceof ViewGroup) {
+                ViewGroup group = (ViewGroup) view;
+                group.setBackgroundColor(pal.bg);
+                for (int i = 0; i < group.getChildCount(); i++) {
+                    styleTree(group.getChildAt(i), pal);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static void onExtract(Activity act, String packageName) {
+        if (act == null || packageName == null || packageName.length() == 0) return;
+        activity = act;
+        if (extracting) {
+            Toast.makeText(act, "吸い出し中です", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            PackageManager pm = act.getPackageManager();
+            PackageInfo info = pm.getPackageInfo(packageName, 0);
+            AppEntry entry = entryFrom(info, pm);
+            if (entry == null) {
+                Toast.makeText(act, "このアプリのAPKが見つかりません", Toast.LENGTH_LONG).show();
+                return;
+            }
+            showConfirm(entry);
+        } catch (Throwable t) {
+            Toast.makeText(act, "APK吸い出しを開けませんでした: " + messageOf(t),
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private static AppEntry entryFrom(PackageInfo info, PackageManager pm) {
+        if (info == null || info.applicationInfo == null) return null;
+        ApplicationInfo ai = info.applicationInfo;
+        if (ai.sourceDir == null || ai.sourceDir.length() == 0) return null;
+        AppEntry entry = new AppEntry();
+        CharSequence label = ai.loadLabel(pm);
+        entry.label = label == null ? info.packageName : label.toString();
+        entry.packageName = info.packageName == null ? "" : info.packageName;
+        entry.version = versionText(info);
+        entry.sourceDir = ai.sourceDir;
+        entry.splitDirs = new ArrayList<String>();
+        if (ai.splitSourceDirs != null) {
+            for (String split : ai.splitSourceDirs) {
+                if (split != null && split.length() > 0) entry.splitDirs.add(split);
+            }
+        }
+        entry.system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
+                || (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
+        entry.totalSize = fileLength(entry.sourceDir);
+        for (String split : entry.splitDirs) entry.totalSize += fileLength(split);
+        try {
+            entry.icon = ai.loadIcon(pm);
+        } catch (Throwable ignored) {
+            entry.icon = null;
+        }
+        return entry;
     }
 
     public static void onOpen(Activity act) {
@@ -95,30 +297,46 @@ public class ApkExtractorPlugin {
         int pad = dp(16, density);
         int small = dp(8, density);
 
+        Palette pal = palette(act);
         LinearLayout root = new LinearLayout(act);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(pad, small, pad, 0);
+        root.setBackgroundColor(pal.bg);
 
         searchInput = new EditText(act);
         searchInput.setHint("アプリ名・パッケージ名で検索");
         searchInput.setSingleLine(true);
+        searchInput.setTextColor(pal.text);
+        searchInput.setHintTextColor(pal.hint);
+        searchInput.setHighlightColor(pal.dark ? 0xFF33524E : 0xFFB2DFDB);
+        try {
+            searchInput.setBackgroundTintList(ColorStateList.valueOf(pal.accent));
+        } catch (Throwable ignored) {
+        }
         root.addView(searchInput, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         systemCheck = new CheckBox(act);
         systemCheck.setText("システムアプリも表示");
         systemCheck.setChecked(false);
+        systemCheck.setTextColor(pal.text);
+        try {
+            systemCheck.setButtonTintList(ColorStateList.valueOf(pal.accent));
+        } catch (Throwable ignored) {
+        }
         root.addView(systemCheck, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         statusText = new TextView(act);
         statusText.setTextSize(13);
+        statusText.setTextColor(pal.sub);
         statusText.setPadding(0, small / 2, 0, small / 2);
         root.addView(statusText, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         loadingBar = new ProgressBar(act, null, android.R.attr.progressBarStyleHorizontal);
         loadingBar.setIndeterminate(true);
+        styleProgressBar(loadingBar, pal);
         root.addView(loadingBar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -126,6 +344,9 @@ public class ApkExtractorPlugin {
         listView = new ListView(act);
         listView.setAdapter(adapter);
         listView.setDividerHeight(Math.max(1, dp(1, density) / 2));
+        listView.setDivider(new ColorDrawable(pal.divider));
+        listView.setBackgroundColor(pal.bg);
+        listView.setCacheColorHint(pal.bg);
         root.addView(listView, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(430, density)));
 
@@ -159,6 +380,8 @@ public class ApkExtractorPlugin {
             }
         });
         dialog.show();
+        styleDialog(dialog, act);
+        statusText.setTextColor(pal.sub);
 
         if (loaded) {
             loadingBar.setVisibility(View.GONE);
@@ -184,31 +407,8 @@ public class ApkExtractorPlugin {
                     PackageManager pm = act.getPackageManager();
                     List<PackageInfo> packages = pm.getInstalledPackages(0);
                     for (PackageInfo info : packages) {
-                        if (info == null || info.applicationInfo == null) continue;
-                        ApplicationInfo ai = info.applicationInfo;
-                        if (ai.sourceDir == null || ai.sourceDir.length() == 0) continue;
-                        AppEntry entry = new AppEntry();
-                        CharSequence label = ai.loadLabel(pm);
-                        entry.label = label == null ? info.packageName : label.toString();
-                        entry.packageName = info.packageName == null ? "" : info.packageName;
-                        entry.version = versionText(info);
-                        entry.sourceDir = ai.sourceDir;
-                        entry.splitDirs = new ArrayList<String>();
-                        if (ai.splitSourceDirs != null) {
-                            for (String split : ai.splitSourceDirs) {
-                                if (split != null && split.length() > 0) entry.splitDirs.add(split);
-                            }
-                        }
-                        entry.system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
-                                || (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
-                        entry.totalSize = fileLength(entry.sourceDir);
-                        for (String split : entry.splitDirs) entry.totalSize += fileLength(split);
-                        try {
-                            entry.icon = ai.loadIcon(pm);
-                        } catch (Throwable ignored) {
-                            entry.icon = null;
-                        }
-                        result.add(entry);
+                        AppEntry entry = entryFrom(info, pm);
+                        if (entry != null) result.add(entry);
                     }
                     Collections.sort(result, new Comparator<AppEntry>() {
                         @Override public int compare(AppEntry a, AppEntry b) {
@@ -307,7 +507,7 @@ public class ApkExtractorPlugin {
         }
         message.append("\n\n同名がある場合は上書きせず、(1) のように別名で保存します。");
 
-        new AlertDialog.Builder(activity)
+        AlertDialog confirm = new AlertDialog.Builder(activity)
                 .setTitle("APKを吸い出す")
                 .setMessage(message.toString())
                 .setNegativeButton("キャンセル", null)
@@ -316,7 +516,9 @@ public class ApkExtractorPlugin {
                         startExtract(entry);
                     }
                 })
-                .show();
+                .create();
+        confirm.show();
+        styleDialog(confirm, activity);
     }
 
     private static File destinationDir() {
@@ -350,15 +552,19 @@ public class ApkExtractorPlugin {
 
         float density = activity.getResources().getDisplayMetrics().density;
         int pad = dp(20, density);
+        Palette pal = palette(activity);
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(pad, dp(8, density), pad, 0);
+        root.setBackgroundColor(pal.bg);
         final TextView progressText = new TextView(activity);
         progressText.setText("準備中…");
+        progressText.setTextColor(pal.text);
         root.addView(progressText);
         final ProgressBar bar = new ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(1000);
         bar.setProgress(0);
+        styleProgressBar(bar, pal);
         root.addView(bar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -374,6 +580,8 @@ public class ApkExtractorPlugin {
                 })
                 .create();
         progressDialog.show();
+        styleDialog(progressDialog, activity);
+        progressText.setTextColor(pal.text);
 
         new Thread(new Runnable() {
             @Override public void run() {
@@ -406,21 +614,25 @@ public class ApkExtractorPlugin {
                         }
                         if (activity == null) return;
                         if (doneError == null && doneFile != null) {
-                            new AlertDialog.Builder(activity)
+                            AlertDialog done = new AlertDialog.Builder(activity)
                                     .setTitle("吸い出し完了")
                                     .setMessage("保存先:\n" + doneFile.getAbsolutePath())
                                     .setPositiveButton("閉じる", null)
-                                    .show();
+                                    .create();
+                            done.show();
+                            styleDialog(done, activity);
                         } else {
                             String reason = doneError == null ? "不明なエラー" : doneError;
                             if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
                                 reason += "\n\n保存先へ書けない場合は、MelodyFiles の全ファイルアクセス許可を確認してください。";
                             }
-                            new AlertDialog.Builder(activity)
+                            AlertDialog failed = new AlertDialog.Builder(activity)
                                     .setTitle(cancelled ? "キャンセルしました" : "吸い出しに失敗しました")
                                     .setMessage(reason)
                                     .setPositiveButton("閉じる", null)
-                                    .show();
+                                    .create();
+                            failed.show();
+                            styleDialog(failed, activity);
                         }
                     }
                 });
@@ -689,6 +901,10 @@ public class ApkExtractorPlugin {
                 row.setTag(holder);
             }
 
+            Palette pal = palette(act);
+            row.setBackgroundColor(Color.TRANSPARENT);
+            name.setTextColor(pal.text);
+            detail.setTextColor(pal.sub);
             AppEntry entry = shownApps.get(position);
             if (entry.icon != null) {
                 icon.setImageDrawable(entry.icon);

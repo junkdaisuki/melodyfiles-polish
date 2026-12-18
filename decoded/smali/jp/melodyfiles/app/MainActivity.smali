@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v166"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v166.1"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -10737,6 +10737,14 @@
     invoke-direct {v2, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda94;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/ListView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
+
+    iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->appsListView:Landroid/widget/ListView;
+
+    new-instance v2, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda232;
+
+    invoke-direct {v2, v0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda232;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/ListView;->setOnItemLongClickListener(Landroid/widget/AdapterView$OnItemLongClickListener;)V
 
     .line 971
     iget-object v1, v0, Ljp/melodyfiles/app/MainActivity;->appsListView:Landroid/widget/ListView;
@@ -33405,6 +33413,263 @@
     return-void
 .end method
 
+.method private extractAppApk(I)Z
+    .locals 12
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-ltz p1, :mf610_true
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-lt p1, v0, :mf610_pos_ok
+
+    goto :mf610_true
+
+    :mf610_pos_ok
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/content/pm/ApplicationInfo;
+
+    iget-object v2, v1, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
+
+    if-eqz v2, :mf610_true
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :mf610_true
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->buildExtModules()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    :mf610_loop
+    if-ge v5, v4, :mf610_loop_done
+
+    invoke-interface {v3, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, [Ljava/lang/String;
+
+    const/4 v8, 0x0
+
+    aget-object v8, v7, v8
+
+    const-string v9, "apkextractor"
+
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :mf610_next
+
+    const/4 v8, 0x3
+
+    aget-object v8, v7, v8
+
+    const-string v9, "plugin"
+
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :mf610_next
+
+    move-object v6, v7
+
+    goto :mf610_loop_done
+
+    :mf610_next
+    add-int/lit8 v5, v5, 0x1
+
+    goto :mf610_loop
+
+    :mf610_loop_done
+    if-nez v6, :mf610_found
+
+    goto :mf610_not_added
+
+    :mf610_found
+    const/4 v7, 0x0
+
+    aget-object v7, v6, v7
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->extOn(Ljava/lang/String;)Z
+
+    move-result v7
+
+    if-nez v7, :mf610_on
+
+    goto :mf610_off
+
+    :mf610_on
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->loadPluginClass([Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v7
+
+    if-nez v7, :mf610_loaded
+
+    goto :mf610_load_fail
+
+    :mf610_loaded
+    :try_start_mf610
+    const-class v8, Landroid/app/Activity;
+
+    const/4 v9, 0x2
+
+    new-array v9, v9, [Ljava/lang/Class;
+
+    const/4 v10, 0x0
+
+    aput-object v8, v9, v10
+
+    const-class v8, Ljava/lang/String;
+
+    const/4 v10, 0x1
+
+    aput-object v8, v9, v10
+
+    const-string v8, "onExtract"
+
+    invoke-virtual {v7, v8, v9}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v7
+
+    const/4 v8, 0x2
+
+    new-array v8, v8, [Ljava/lang/Object;
+
+    const/4 v9, 0x0
+
+    aput-object p0, v8, v9
+
+    const/4 v9, 0x1
+
+    aput-object v2, v8, v9
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v7, v9, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    goto :mf610_true
+    :try_end_mf610
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_mf610 .. :try_end_mf610} :catch_mf610_old
+    .catch Ljava/lang/Throwable; {:try_start_mf610 .. :try_end_mf610} :catch_mf610_fail
+
+    :catch_mf610_old
+    move-exception v0
+
+    goto :mf610_old
+
+    :catch_mf610_fail
+    move-exception v0
+
+    goto :mf610_call_fail
+
+    :mf610_not_added
+    const-string v10, "APK\u5438\u3044\u51fa\u3057\u30d7\u30e9\u30b0\u30a4\u30f3\u304c\u672a\u8ffd\u52a0\u3067\u3059\u3002\u8a2d\u5b9a\u2192\u62e1\u5f35\u6a5f\u80fd\u2192\u300c\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0\u300d\u3067 ApkExtractor-plugin-v1.1.jar \u3092\u8ffd\u52a0\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    const/4 v11, 0x1
+
+    invoke-static {p0, v10, v11}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Landroid/widget/Toast;->show()V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf610_off
+    const-string v10, "APK\u5438\u3044\u51fa\u3057\u30d7\u30e9\u30b0\u30a4\u30f3\u304cOFF\u3067\u3059\u3002\u8a2d\u5b9a\u2192\u62e1\u5f35\u6a5f\u80fd\u3067ON\u306b\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    const/4 v11, 0x1
+
+    invoke-static {p0, v10, v11}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Landroid/widget/Toast;->show()V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf610_load_fail
+    const-string v10, "APK\u5438\u3044\u51fa\u3057\u30d7\u30e9\u30b0\u30a4\u30f3\u3092\u8aad\u307f\u8fbc\u3081\u307e\u305b\u3093\u3002\u8a2d\u5b9a\u2192\u62e1\u5f35\u6a5f\u80fd\u2192\u300c\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0\u300d\u3067\u6700\u65b0\u306ejar\u3092\u8ffd\u52a0\u3057\u76f4\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    const/4 v11, 0x1
+
+    invoke-static {p0, v10, v11}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Landroid/widget/Toast;->show()V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf610_old
+    const-string v10, "APK\u5438\u3044\u51fa\u3057\u30d7\u30e9\u30b0\u30a4\u30f3\u304c\u53e4\u3044\u5f62\u3067\u3059\u3002\u8a2d\u5b9a\u2192\u62e1\u5f35\u6a5f\u80fd\u2192\u300c\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0\u300d\u3067 ApkExtractor-plugin-v1.1.jar \u3092\u8ffd\u52a0\u3057\u3066\u66f4\u65b0\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    const/4 v11, 0x1
+
+    invoke-static {p0, v10, v11}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Landroid/widget/Toast;->show()V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf610_call_fail
+    const-string v10, "APK\u5438\u3044\u51fa\u3057\u3092\u958b\u3051\u307e\u305b\u3093\u3067\u3057\u305f"
+
+    const/4 v11, 0x1
+
+    invoke-static {p0, v10, v11}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Landroid/widget/Toast;->show()V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf610_true
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
 .method private openAppSettings(I)V
     .locals 3
 
@@ -52465,7 +52730,7 @@
     .line 1551
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
 
-    const-string v1, "\u30bf\u30c3\u30d7\u3059\u308b\u3068\u3001\u305d\u306e\u30a2\u30d7\u30ea\u306e\u30b7\u30b9\u30c6\u30e0\u8a2d\u5b9a\u753b\u9762\u3092\u958b\u304d\u307e\u3059"
+    const-string v1, "\u30bf\u30c3\u30d7\u3067\u30b7\u30b9\u30c6\u30e0\u8a2d\u5b9a\u3001\u9577\u62bc\u3057\u3067APK\u5438\u3044\u51fa\u3057"
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -78553,6 +78818,29 @@
     invoke-direct {p0, p3}, Ljp/melodyfiles/app/MainActivity;->openAppSettings(I)V
 
     return-void
+.end method
+
+.method synthetic lambda$buildBrowsePanel$232$jp-melodyfiles-app-MainActivity(Landroid/widget/AdapterView;Landroid/view/View;IJ)Z
+    .locals 1
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    if-eqz v0, :mf610_long_ok
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardMoved:Z
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf610_long_ok
+    invoke-direct {p0, p3}, Ljp/melodyfiles/app/MainActivity;->extractAppApk(I)Z
+
+    move-result v0
+
+    return v0
 .end method
 
 .method synthetic lambda$buildBrowsePanel$9$jp-melodyfiles-app-MainActivity(Landroid/view/View;)V
