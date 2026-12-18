@@ -181,6 +181,7 @@ public class ApkExtractorPlugin {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setShape(GradientDrawable.RECTANGLE);
         drawable.setColor(color);
+        drawable.setAlpha(255);
         drawable.setCornerRadius(radiusDp * density);
         return drawable;
     }
@@ -253,7 +254,8 @@ public class ApkExtractorPlugin {
     }
 
     // 表示済みダイアログ全体へ色と形を当てる。
-    // Material では窓背景を角丸28dpにし、decor を同じ形で切り取り、内側の面は透明にして角からはみ出させない。
+    // Material では窓背景と decor の両方に角丸28dpの不透明な面を持たせ、内側の容器だけ透明にして角からはみ出させない。
+    // decor を透明にすると窓背景まで上書きされて後ろが透けるため、decor の面は透明にしない。
     // 現行デザインでは四角い窓と面を守る。
     private static void styleDialog(AlertDialog dlg, Activity act) {
         if (dlg == null || act == null) return;
@@ -270,7 +272,7 @@ public class ApkExtractorPlugin {
                 if (decor != null) {
                     if (pal.material) {
                         final float radius = 28f * density;
-                        decor.setBackgroundColor(Color.TRANSPARENT);
+                        decor.setBackground(roundedDrawable(pal.bg, 28f, density));
                         decor.setOutlineProvider(new ViewOutlineProvider() {
                             @Override public void getOutline(View view, Outline outline) {
                                 outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
@@ -285,7 +287,7 @@ public class ApkExtractorPlugin {
                         decor.setClipToOutline(false);
                         decor.setElevation(0f);
                     }
-                    styleTree(decor, pal, density);
+                    styleTree(decor, pal, density, true);
                 }
             }
             styleMaterialTitleAndMessage(dlg, act, pal);
@@ -293,13 +295,13 @@ public class ApkExtractorPlugin {
         }
     }
 
-    private static void styleTree(View view, Palette pal, float density) {
+    private static void styleTree(View view, Palette pal, float density, boolean isRoot) {
         if (view == null) return;
         try {
             if (view instanceof ListView) {
                 ListView list = (ListView) view;
                 list.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
-                list.setCacheColorHint(pal.material ? 0 : pal.bg);
+                list.setCacheColorHint(pal.bg);
                 list.setDivider(new ColorDrawable(pal.divider));
                 list.setSelector(rippleDrawable(pal, pal.material ? 12f : 0f, density));
                 list.setDrawSelectorOnTop(true);
@@ -339,11 +341,13 @@ public class ApkExtractorPlugin {
             }
             if (view instanceof ViewGroup) {
                 ViewGroup group = (ViewGroup) view;
-                group.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
+                if (!isRoot) {
+                    group.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
+                }
                 group.setClipChildren(true);
                 group.setClipToPadding(true);
                 for (int i = 0; i < group.getChildCount(); i++) {
-                    styleTree(group.getChildAt(i), pal, density);
+                    styleTree(group.getChildAt(i), pal, density, false);
                 }
             }
         } catch (Throwable ignored) {
@@ -452,7 +456,7 @@ public class ApkExtractorPlugin {
         listView.setDividerHeight(Math.max(1, dp(1, density) / 2));
         listView.setDivider(new ColorDrawable(pal.divider));
         listView.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
-        listView.setCacheColorHint(pal.material ? 0 : pal.bg);
+        listView.setCacheColorHint(pal.bg);
         listView.setSelector(rippleDrawable(pal, pal.material ? 12f : 0f, density));
         listView.setDrawSelectorOnTop(true);
         listView.setClipToPadding(true);

@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v166.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v166.2"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -35036,6 +35036,53 @@
     return-void
 .end method
 
+.method private sameFolder(Ljava/io/File;Ljava/io/File;)Z
+    .locals 3
+
+    if-eqz p1, :mf611_same_no
+
+    if-eqz p2, :mf611_same_no
+
+    :try_start_mf611_same
+    invoke-virtual {p1}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p2}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+    :try_end_mf611_same
+    .catch Ljava/lang/Exception; {:try_start_mf611_same .. :try_end_mf611_same} :catch_mf611_same
+
+    return v0
+
+    :catch_mf611_same
+    move-exception v2
+
+    invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    return v0
+
+    :mf611_same_no
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method private openParentFolderOf(Ljava/io/File;)V
     .locals 2
 
@@ -55968,12 +56015,54 @@
 
     iget v3, p0, Ljp/melodyfiles/app/MainActivity;->browseKind:I
 
-    if-eqz v3, :cond_2
-
     const/4 v4, 0x3
 
     if-eq v3, v4, :cond_2
 
+    const/4 v4, 0x4
+
+    if-eq v3, v4, :cond_2
+
+    if-nez v3, :mf611_elsewhere
+
+    iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    if-eqz v4, :cond_2
+
+    :mf611_elsewhere
+    invoke-virtual {v2}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_2
+
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->audioGroupDir:Ljava/io/File;
+
+    invoke-direct {p0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->sameFolder(Ljava/io/File;Ljava/io/File;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_2
+
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->audioArtistDir:Ljava/io/File;
+
+    invoke-direct {p0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->sameFolder(Ljava/io/File;Ljava/io/File;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_2
+
+    if-nez v3, :mf611_show_parent
+
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->currentDir:Ljava/io/File;
+
+    invoke-direct {p0, v5, v6}, Ljp/melodyfiles/app/MainActivity;->sameFolder(Ljava/io/File;Ljava/io/File;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_2
+
+    :mf611_show_parent
     const-string v3, "\u4fdd\u5b58\u5148\u30d5\u30a9\u30eb\u30c0\u3092\u958b\u304f"
 
     invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z

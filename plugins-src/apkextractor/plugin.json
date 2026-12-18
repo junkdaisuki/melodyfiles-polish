@@ -1,1 +1,1 @@
-{"desc": "インストール済みアプリのAPKを保存する。ONの行を押すと開く。アプリカテゴリの長押しでも吸い出せる。右のON/OFFで切り替え", "entry": "jp.melodyfiles.plugin.apkextractor.ApkExtractorPlugin", "id": "apkextractor", "name": "APK吸い出し", "version": "1.3"}
+{"desc": "インストール済みアプリのAPKを保存する。ONの行を押すと開く。アプリカテゴリの長押しでも吸い出せる。右のON/OFFで切り替え", "entry": "jp.melodyfiles.plugin.apkextractor.ApkExtractorPlugin", "id": "apkextractor", "name": "APK吸い出し", "version": "1.4"}
