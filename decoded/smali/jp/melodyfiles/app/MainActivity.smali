@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.3"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -22787,6 +22787,30 @@
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :sd_bar_hidden
+    const/16 v3, 0x8
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v2, :sd_bc_gone_line
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    if-eqz v2, :sd_bc_gone_line
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :sd_bc_gone_line
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v2, :sd_bc_gone_done
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :sd_bc_gone_done
     if-eqz v4, :sd_bc_hide_now
 
     new-instance v5, Ljp/melodyfiles/app/MainActivity$SearchUiListener;
@@ -22804,12 +22828,6 @@
     goto :sd_bcl_hidden
 
     :sd_bc_hide_now
-    const/4 v3, 0x4
-
-    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
-
-    if-eqz v2, :sd_bc_hide_apply
-
     const/16 v3, 0x8
 
     :sd_bc_hide_apply
@@ -23297,6 +23315,8 @@
     return-void
 
     :cond_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->clearSearchGlow()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->saveSearchHistory()V
 
     const/4 v0, 0x0
@@ -23536,6 +23556,8 @@
 
     :cond_3
     invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->finishExitAppSearch(Landroid/app/Activity;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->clearSearchGlow()V
 
     return-void
 .end method
@@ -49679,6 +49701,126 @@
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
     :cond_0
+    return-void
+.end method
+
+.method private clearViewGlow(Landroid/view/View;)V
+    .locals 5
+
+    if-nez p1, :mf615_view_ok
+
+    return-void
+
+    :mf615_view_ok
+    invoke-virtual {p1}, Landroid/view/View;->cancelPendingInputEvents()V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setPressed(Z)V
+
+    invoke-virtual {p1}, Landroid/view/View;->refreshDrawableState()V
+
+    const/4 v0, 0x0
+
+    new-array v0, v0, [I
+
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :mf615_bg_done
+
+    invoke-virtual {v1, v0}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :mf615_bg_done
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :mf615_fg_done
+
+    invoke-virtual {v1, v0}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :mf615_fg_done
+    instance-of v1, p1, Landroid/widget/AbsListView;
+
+    if-eqz v1, :mf615_selector_done
+
+    move-object v1, p1
+
+    check-cast v1, Landroid/widget/AbsListView;
+
+    invoke-virtual {v1}, Landroid/widget/AbsListView;->getSelector()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :mf615_selector_done
+
+    invoke-virtual {v1, v0}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :mf615_selector_done
+    instance-of v1, p1, Landroid/view/ViewGroup;
+
+    if-eqz v1, :mf615_done
+
+    move-object v1, p1
+
+    check-cast v1, Landroid/view/ViewGroup;
+
+    invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :mf615_loop
+    if-ge v3, v2, :mf615_done
+
+    invoke-virtual {v1, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->clearViewGlow(Landroid/view/View;)V
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :mf615_loop
+
+    :mf615_done
+    return-void
+.end method
+
+.method private clearSearchGlow()V
+    .locals 1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->abBar:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->clearViewGlow(Landroid/view/View;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchRow:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->clearViewGlow(Landroid/view/View;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->clearViewGlow(Landroid/view/View;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->clearViewGlow(Landroid/view/View;)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appsListView:Landroid/widget/ListView;
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->clearViewGlow(Landroid/view/View;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->clearListGlow()V
+
     return-void
 .end method
 
@@ -97126,12 +97268,6 @@
 
     if-eqz v0, :sf_bc_hide_done
 
-    const/4 v1, 0x4
-
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
-
-    if-eqz v0, :sf_bc_hide_apply
-
     const/16 v1, 0x8
 
     :sf_bc_hide_apply
@@ -97173,6 +97309,13 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
 
     :sf_anim_clear_done
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
+
+    if-nez v0, :sf_anim_clear_glow_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->clearSearchGlow()V
+
+    :sf_anim_clear_glow_done
     return-void
 
     :sf_not_anim_clear
