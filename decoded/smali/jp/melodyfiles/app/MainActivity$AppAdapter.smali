@@ -358,6 +358,8 @@
 
     invoke-virtual {p3, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    invoke-static {p3}, Ljp/melodyfiles/app/AppCategorySupport;->prepareAppRow(Landroid/view/View;)V
+
     .line 3223
     return-object p3
 .end method

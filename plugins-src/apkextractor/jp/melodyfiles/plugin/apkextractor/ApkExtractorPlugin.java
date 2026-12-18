@@ -15,26 +15,16 @@ import android.graphics.Outline;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
-import android.widget.AdapterView;
-import android.widget.BaseAdapter;
 import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.CompoundButton;
-import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -47,8 +37,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -61,7 +49,6 @@ import java.util.Set;
  *   public static String pluginName()
  *   public static String pluginDesc()
  *   public static String onEnabled(Context)
- *   public static void onOpen(Activity)
  *   public static void onExtract(Activity, String packageName)
  *       … アプリカテゴリで長押しされたアプリの吸い出し確認を直接開く
  *
@@ -72,18 +59,7 @@ public class ApkExtractorPlugin {
     private static final Handler UI = new Handler(Looper.getMainLooper());
 
     private static Activity activity;
-    private static AlertDialog dialog;
     private static AlertDialog progressDialog;
-    private static EditText searchInput;
-    private static CheckBox systemCheck;
-    private static TextView statusText;
-    private static ProgressBar loadingBar;
-    private static ListView listView;
-    private static AppAdapter adapter;
-    private static final List<AppEntry> allApps = new ArrayList<AppEntry>();
-    private static final List<AppEntry> shownApps = new ArrayList<AppEntry>();
-    private static boolean loaded = false;
-    private static boolean loading = false;
     private static volatile boolean cancelled = false;
     private static volatile boolean extracting = false;
 
@@ -92,11 +68,11 @@ public class ApkExtractorPlugin {
     }
 
     public static String pluginDesc() {
-        return "インストール済みアプリのAPKを保存する。ONの行を押すと開く。アプリカテゴリの長押しでも吸い出せる。右のON/OFFで切り替え";
+        return "ONにすると、アプリカテゴリでアプリを長押ししてAPKを吸い出せる";
     }
 
     public static String onEnabled(Context ctx) {
-        return "APK吸い出しが有効になりました。ONの行を押すか、アプリカテゴリでアプリを長押しすると使えます";
+        return "APK吸い出しが有効になりました。アプリカテゴリでアプリを長押しすると使えます";
     }
 
 
@@ -202,28 +178,6 @@ public class ApkExtractorPlugin {
         }
     }
 
-    private static void styleSearchInput(EditText edit, Palette pal, float density) {
-        edit.setTextColor(pal.text);
-        edit.setHintTextColor(pal.hint);
-        edit.setHighlightColor(pal.dark ? 0xFF33524E : 0xFFB2DFDB);
-        try {
-            if (pal.material) {
-                GradientDrawable bg = roundedDrawable(pal.fieldBg, 28f, density);
-                bg.setStroke(Math.max(1, dp(1, density)), pal.divider);
-                edit.setBackground(bg);
-                edit.setBackgroundTintList(null);
-                int side = dp(16, density);
-                int top = edit.getPaddingTop();
-                int bottom = edit.getPaddingBottom();
-                edit.setPadding(side, top, side, bottom);
-                edit.setMinHeight(dp(48, density));
-            } else {
-                edit.setBackgroundTintList(ColorStateList.valueOf(pal.accent));
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
     private static void styleMaterialTitleAndMessage(AlertDialog dlg, Activity act, Palette pal) {
         if (!pal.material) return;
         float density = act.getResources().getDisplayMetrics().density;
@@ -298,37 +252,12 @@ public class ApkExtractorPlugin {
     private static void styleTree(View view, Palette pal, float density, boolean isRoot) {
         if (view == null) return;
         try {
-            if (view instanceof ListView) {
-                ListView list = (ListView) view;
-                list.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
-                list.setCacheColorHint(pal.bg);
-                list.setDivider(new ColorDrawable(pal.divider));
-                list.setSelector(rippleDrawable(pal, pal.material ? 12f : 0f, density));
-                list.setDrawSelectorOnTop(true);
-                list.setClipToPadding(true);
-                // 行の文字色は getView で毎回当てるため、行の中へは降りない
-                return;
-            }
-            if (view instanceof CheckBox) {
-                CheckBox check = (CheckBox) view;
-                check.setTextColor(pal.text);
-                check.setBackground(rippleDrawable(pal, pal.material ? 12f : 0f, density));
-                try {
-                    check.setButtonTintList(ColorStateList.valueOf(pal.accent));
-                } catch (Throwable ignored) {
-                }
-                return;
-            }
             if (view instanceof Button) {
                 Button button = (Button) view;
                 button.setTextColor(pal.accent);
                 button.setBackground(rippleDrawable(pal, pal.material ? 20f : 0f, density));
                 button.setAllCaps(!pal.material);
                 button.setClipToOutline(false);
-                return;
-            }
-            if (view instanceof EditText) {
-                styleSearchInput((EditText) view, pal, density);
                 return;
             }
             if (view instanceof ProgressBar) {
@@ -392,167 +321,13 @@ public class ApkExtractorPlugin {
                 if (split != null && split.length() > 0) entry.splitDirs.add(split);
             }
         }
-        entry.system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
-                || (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
         entry.totalSize = fileLength(entry.sourceDir);
         for (String split : entry.splitDirs) entry.totalSize += fileLength(split);
-        try {
-            entry.icon = ai.loadIcon(pm);
-        } catch (Throwable ignored) {
-            entry.icon = null;
-        }
         return entry;
-    }
-
-    public static void onOpen(Activity act) {
-        if (act == null) return;
-        activity = act;
-        if (dialog != null && dialog.isShowing()) return;
-
-        float density = act.getResources().getDisplayMetrics().density;
-        int pad = dp(16, density);
-        int small = dp(8, density);
-
-        Palette pal = palette(act);
-        LinearLayout root = new LinearLayout(act);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(pad, small, pad, 0);
-        root.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
-
-        searchInput = new EditText(act);
-        searchInput.setHint("アプリ名・パッケージ名で検索");
-        searchInput.setSingleLine(true);
-        styleSearchInput(searchInput, pal, density);
-        root.addView(searchInput, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        systemCheck = new CheckBox(act);
-        systemCheck.setText("システムアプリも表示");
-        systemCheck.setChecked(false);
-        systemCheck.setTextColor(pal.text);
-        try {
-            systemCheck.setButtonTintList(ColorStateList.valueOf(pal.accent));
-        } catch (Throwable ignored) {
-        }
-        root.addView(systemCheck, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        statusText = new TextView(act);
-        statusText.setTextSize(13);
-        statusText.setTextColor(pal.sub);
-        statusText.setPadding(0, small / 2, 0, small / 2);
-        root.addView(statusText, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        loadingBar = new ProgressBar(act, null, android.R.attr.progressBarStyleHorizontal);
-        loadingBar.setIndeterminate(true);
-        styleProgressBar(loadingBar, pal);
-        root.addView(loadingBar, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        adapter = new AppAdapter(act);
-        listView = new ListView(act);
-        listView.setAdapter(adapter);
-        listView.setDividerHeight(Math.max(1, dp(1, density) / 2));
-        listView.setDivider(new ColorDrawable(pal.divider));
-        listView.setBackgroundColor(pal.material ? Color.TRANSPARENT : pal.bg);
-        listView.setCacheColorHint(pal.bg);
-        listView.setSelector(rippleDrawable(pal, pal.material ? 12f : 0f, density));
-        listView.setDrawSelectorOnTop(true);
-        listView.setClipToPadding(true);
-        root.addView(listView, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(430, density)));
-
-        searchInput.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                applyFilter();
-            }
-            @Override public void afterTextChanged(Editable s) { }
-        });
-        systemCheck.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                applyFilter();
-            }
-        });
-        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                if (position < 0 || position >= shownApps.size()) return;
-                showConfirm(shownApps.get(position));
-            }
-        });
-
-        dialog = new AlertDialog.Builder(act)
-                .setTitle("APK吸い出し")
-                .setView(root)
-                .setNegativeButton("閉じる", null)
-                .create();
-        dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
-            @Override public void onDismiss(DialogInterface d) {
-                if (dialog == d) dialog = null;
-            }
-        });
-        styleDialog(dialog, act);
-        dialog.show();
-        styleDialog(dialog, act);
-        statusText.setTextColor(pal.sub);
-
-        if (loaded) {
-            loadingBar.setVisibility(View.GONE);
-            applyFilter();
-        } else {
-            statusText.setText("読み込み中…");
-            loadApps(act);
-        }
     }
 
     private static int dp(int value, float density) {
         return Math.round(value * density);
-    }
-
-    private static void loadApps(final Activity act) {
-        if (loading) return;
-        loading = true;
-        new Thread(new Runnable() {
-            @Override public void run() {
-                final List<AppEntry> result = new ArrayList<AppEntry>();
-                String error = null;
-                try {
-                    PackageManager pm = act.getPackageManager();
-                    List<PackageInfo> packages = pm.getInstalledPackages(0);
-                    for (PackageInfo info : packages) {
-                        AppEntry entry = entryFrom(info, pm);
-                        if (entry != null) result.add(entry);
-                    }
-                    Collections.sort(result, new Comparator<AppEntry>() {
-                        @Override public int compare(AppEntry a, AppEntry b) {
-                            int byLabel = String.CASE_INSENSITIVE_ORDER.compare(a.label, b.label);
-                            if (byLabel != 0) return byLabel;
-                            return a.packageName.compareTo(b.packageName);
-                        }
-                    });
-                } catch (Throwable t) {
-                    error = messageOf(t);
-                }
-                final String loadError = error;
-                UI.post(new Runnable() {
-                    @Override public void run() {
-                        loading = false;
-                        if (loadError != null) {
-                            loaded = false;
-                            if (loadingBar != null) loadingBar.setVisibility(View.GONE);
-                            if (statusText != null) statusText.setText("読み込みに失敗しました: " + loadError);
-                            return;
-                        }
-                        allApps.clear();
-                        allApps.addAll(result);
-                        loaded = true;
-                        if (loadingBar != null) loadingBar.setVisibility(View.GONE);
-                        applyFilter();
-                    }
-                });
-            }
-        }, "apk-extractor-load").start();
     }
 
     private static String versionText(PackageInfo info) {
@@ -572,30 +347,6 @@ public class ApkExtractorPlugin {
             return f.isFile() ? f.length() : 0L;
         } catch (Throwable ignored) {
             return 0L;
-        }
-    }
-
-    private static void applyFilter() {
-        if (adapter == null || statusText == null) return;
-        String query = searchInput == null ? "" : searchInput.getText().toString().trim().toLowerCase(Locale.ROOT);
-        boolean showSystem = systemCheck != null && systemCheck.isChecked();
-        shownApps.clear();
-        for (AppEntry entry : allApps) {
-            if (!showSystem && entry.system) continue;
-            if (query.length() > 0
-                    && !entry.label.toLowerCase(Locale.ROOT).contains(query)
-                    && !entry.packageName.toLowerCase(Locale.ROOT).contains(query)) {
-                continue;
-            }
-            shownApps.add(entry);
-        }
-        adapter.notifyDataSetChanged();
-        if (!loaded) {
-            statusText.setText("読み込み中…");
-        } else if (shownApps.isEmpty()) {
-            statusText.setText("該当するアプリがありません");
-        } else {
-            statusText.setText(shownApps.size() + "件");
         }
     }
 
@@ -955,94 +706,6 @@ public class ApkExtractorPlugin {
         String sourceDir;
         List<String> splitDirs;
         long totalSize;
-        boolean system;
-        Drawable icon;
     }
 
-    private static class AppAdapter extends BaseAdapter {
-        private final Activity act;
-        private final float density;
-
-        AppAdapter(Activity act) {
-            this.act = act;
-            this.density = act.getResources().getDisplayMetrics().density;
-        }
-
-        @Override public int getCount() { return shownApps.size(); }
-        @Override public Object getItem(int position) { return shownApps.get(position); }
-        @Override public long getItemId(int position) { return position; }
-
-        @Override public View getView(int position, View convertView, ViewGroup parent) {
-            LinearLayout row;
-            ImageView icon;
-            TextView name;
-            TextView detail;
-            if (convertView instanceof LinearLayout && convertView.getTag() instanceof Holder) {
-                row = (LinearLayout) convertView;
-                Holder holder = (Holder) convertView.getTag();
-                icon = holder.icon;
-                name = holder.name;
-                detail = holder.detail;
-            } else {
-                row = new LinearLayout(act);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                int pad = dp(8, density);
-                row.setPadding(pad, pad, pad, pad);
-
-                icon = new ImageView(act);
-                int iconSize = dp(42, density);
-                row.addView(icon, new LinearLayout.LayoutParams(iconSize, iconSize));
-
-                LinearLayout texts = new LinearLayout(act);
-                texts.setOrientation(LinearLayout.VERTICAL);
-                texts.setPadding(dp(10, density), 0, 0, 0);
-                name = new TextView(act);
-                name.setTextSize(16);
-                name.setTypeface(Typeface.DEFAULT_BOLD);
-                name.setSingleLine(true);
-                name.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                detail = new TextView(act);
-                detail.setTextSize(12);
-                detail.setSingleLine(false);
-                texts.addView(name, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                texts.addView(detail, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                row.addView(texts, new LinearLayout.LayoutParams(
-                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-                Holder holder = new Holder();
-                holder.icon = icon;
-                holder.name = name;
-                holder.detail = detail;
-                row.setTag(holder);
-            }
-
-            Palette pal = palette(act);
-            row.setBackgroundColor(Color.TRANSPARENT);
-            name.setTextColor(pal.text);
-            detail.setTextColor(pal.sub);
-            AppEntry entry = shownApps.get(position);
-            if (entry.icon != null) {
-                icon.setImageDrawable(entry.icon);
-            } else {
-                icon.setImageDrawable(null);
-            }
-            name.setText(entry.label);
-            String kind = entry.splitDirs.isEmpty()
-                    ? "本体のみ"
-                    : "本体＋分割" + entry.splitDirs.size() + "件";
-            detail.setText(entry.packageName + "\n"
-                    + "バージョン " + entry.version + "  •  " + formatSize(entry.totalSize)
-                    + "  •  " + kind + (entry.system ? "  •  システム" : ""));
-            return row;
-        }
-
-        private class Holder {
-            ImageView icon;
-            TextView name;
-            TextView detail;
-        }
-    }
 }

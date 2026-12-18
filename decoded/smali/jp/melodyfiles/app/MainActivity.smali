@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v166.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -199,6 +199,26 @@
         }
     .end annotation
 .end field
+
+.field private final appShownInfos:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Landroid/content/pm/ApplicationInfo;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private appSearchActive:Z
+
+.field private appShowSystem:Z
+
+.field private appSearchClearBtn:Landroid/widget/TextView;
+
+.field private appFilterDialog:Landroid/app/AlertDialog;
+
+.field private appLongPressInstalled:Z
 
 .field private appsListView:Landroid/widget/ListView;
 
@@ -1401,6 +1421,16 @@
 
     iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
 
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->appShownInfos:Ljava/util/List;
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->appShowSystem:Z
+
     .line 201
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->silentDap:Z
 
@@ -1998,7 +2028,7 @@
     .locals 0
 
     .line 84
-    iget-object p0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
+    iget-object p0, p0, Ljp/melodyfiles/app/MainActivity;->appShownInfos:Ljava/util/List;
 
     return-object p0
 .end method
@@ -16823,74 +16853,6 @@
     return-void
 .end method
 
-.method private callPluginOnOpen([Ljava/lang/String;)V
-    .locals 8
-
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->loadPluginClass([Ljava/lang/String;)Ljava/lang/Class;
-
-    move-result-object v0
-
-    if-eqz v0, :mf609_open_fail
-
-    :try_start_mf609_open
-    const-class v1, Landroid/app/Activity;
-
-    const/4 v2, 0x1
-
-    new-array v2, v2, [Ljava/lang/Class;
-
-    const/4 v3, 0x0
-
-    aput-object v1, v2, v3
-
-    const-string v1, "onOpen"
-
-    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v1
-
-    const/4 v2, 0x1
-
-    new-array v2, v2, [Ljava/lang/Object;
-
-    const/4 v3, 0x0
-
-    aput-object p0, v2, v3
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    return-void
-    :try_end_mf609_open
-    .catch Ljava/lang/NoSuchMethodException; {:try_start_mf609_open .. :try_end_mf609_open} :catch_mf609_open_missing
-    .catch Ljava/lang/Throwable; {:try_start_mf609_open .. :try_end_mf609_open} :catch_mf609_open_fail
-
-    :catch_mf609_open_missing
-    move-exception v0
-
-    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->callPluginOnEnabled([Ljava/lang/String;)V
-
-    return-void
-
-    :catch_mf609_open_fail
-    move-exception v0
-
-    :mf609_open_fail
-    const-string v0, "\u30d7\u30e9\u30b0\u30a4\u30f3\u306e\u8aad\u307f\u8fbc\u307f\u306b\u5931\u6557\u3057\u307e\u3057\u305f"
-
-    const/4 v1, 0x0
-
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    return-void
-.end method
 
 .method private checkAbort()V
     .locals 2
@@ -20984,7 +20946,7 @@
 
     if-le v10, v14, :sd_existing_done
 
-    const/4 v10, 0x2
+    add-int/lit8 v10, v10, -0x1
 
     invoke-virtual {v11, v10}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -22569,6 +22531,8 @@
     :try_start_0
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->ensureSearchUi()V
 
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->ensureClearButton(Landroid/app/Activity;)V
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchRow:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_0
@@ -23564,6 +23528,8 @@
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
 
     :cond_3
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->finishExitAppSearch(Landroid/app/Activity;)V
+
     return-void
 .end method
 
@@ -27515,7 +27481,7 @@
 
     if-eqz v0, :mf547_apps_guard_done
 
-    invoke-virtual {v0, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->installAppLongPress(Landroid/app/Activity;)V
 
     :mf547_apps_guard_done
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
@@ -33422,7 +33388,7 @@
 
     if-ltz p1, :mf610_true
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appShownInfos:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -33433,7 +33399,7 @@
     goto :mf610_true
 
     :mf610_pos_ok
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appShownInfos:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -33590,7 +33556,7 @@
     goto :mf610_call_fail
 
     :mf610_not_added
-    const-string v10, "APK\u5438\u3044\u51fa\u3057\u30d7\u30e9\u30b0\u30a4\u30f3\u304c\u672a\u8ffd\u52a0\u3067\u3059\u3002\u8a2d\u5b9a\u2192\u62e1\u5f35\u6a5f\u80fd\u2192\u300c\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0\u300d\u3067 ApkExtractor-plugin-v1.1.jar \u3092\u8ffd\u52a0\u3057\u3066\u304f\u3060\u3055\u3044"
+    const-string v10, "APK\u5438\u3044\u51fa\u3057\u30d7\u30e9\u30b0\u30a4\u30f3\u304c\u672a\u8ffd\u52a0\u3067\u3059\u3002\u8a2d\u5b9a\u2192\u62e1\u5f35\u6a5f\u80fd\u2192\u300c\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0\u300d\u3067 ApkExtractor-plugin-v1.5.jar \u3092\u8ffd\u52a0\u3057\u3066\u304f\u3060\u3055\u3044"
 
     const/4 v11, 0x1
 
@@ -33635,7 +33601,7 @@
     return v0
 
     :mf610_old
-    const-string v10, "APK\u5438\u3044\u51fa\u3057\u30d7\u30e9\u30b0\u30a4\u30f3\u304c\u53e4\u3044\u5f62\u3067\u3059\u3002\u8a2d\u5b9a\u2192\u62e1\u5f35\u6a5f\u80fd\u2192\u300c\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0\u300d\u3067 ApkExtractor-plugin-v1.1.jar \u3092\u8ffd\u52a0\u3057\u3066\u66f4\u65b0\u3057\u3066\u304f\u3060\u3055\u3044"
+    const-string v10, "APK\u5438\u3044\u51fa\u3057\u30d7\u30e9\u30b0\u30a4\u30f3\u304c\u53e4\u3044\u5f62\u3067\u3059\u3002\u8a2d\u5b9a\u2192\u62e1\u5f35\u6a5f\u80fd\u2192\u300c\u30d5\u30a1\u30a4\u30eb\u304b\u3089\u8ffd\u52a0\u300d\u3067 ApkExtractor-plugin-v1.5.jar \u3092\u8ffd\u52a0\u3057\u3066\u66f4\u65b0\u3057\u3066\u304f\u3060\u3055\u3044"
 
     const/4 v11, 0x1
 
@@ -33687,7 +33653,7 @@
     :cond_0
     if-ltz p1, :cond_2
 
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appShownInfos:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -33699,7 +33665,7 @@
 
     .line 1568
     :cond_1
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appInfos:Ljava/util/List;
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->appShownInfos:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -38731,6 +38697,15 @@
     .locals 15
 
     :try_start_0
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v0, :mf612_refresh_file
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->hideSearchHistory(Landroid/app/Activity;)V
+
+    return-void
+
+    :mf612_refresh_file
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->searchMode:Z
 
     if-nez v0, :cond_0
@@ -50066,6 +50041,15 @@
 
     if-eq v0, v1, :cond_1
 
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :mf612_restore_no
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-nez v0, :cond_1
+
+    :mf612_restore_no
     return-void
 
     :cond_1
@@ -50797,6 +50781,13 @@
 .method private saveSearchHistory()V
     .locals 10
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v0, :mf612_save_file
+
+    return-void
+
+    :mf612_save_file
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
     if-nez v0, :cond_0
@@ -52787,6 +52778,10 @@
 
     .line 1552
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyBrowseTheme()V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->installAppLongPress(Landroid/app/Activity;)V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->applyAppFilter(Landroid/app/Activity;)V
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->suppressNavAnim:Z
 
@@ -67613,6 +67608,21 @@
     :cond_0
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
 
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :mf612_toggle_file
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->beginAppSearch(Landroid/app/Activity;)V
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->enterSearchModeUi(Z)V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->applyAppFilter(Landroid/app/Activity;)V
+
+    return-void
+
+    :mf612_toggle_file
     const/4 v1, 0x1
 
     if-ne v0, v1, :cond_1
@@ -71596,8 +71606,13 @@
 
     const/4 v1, 0x1
 
+    if-eq v3, v1, :mf612_icons_visible
+
+    const/4 v1, 0x2
+
     if-ne v3, v1, :cond_4
 
+    :mf612_icons_visible
     const/4 v3, 0x0
 
     goto :goto_0
@@ -78415,7 +78430,17 @@
     invoke-virtual {p1}, Landroid/app/AlertDialog;->dismiss()V
 
     :cond_mf482_sheet_done
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
 
+    const/4 p1, 0x2
+
+    if-ne v0, p1, :mf612_view_options
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->showAppFilterDialog(Landroid/app/Activity;)V
+
+    return-void
+
+    :mf612_view_options
     .line 805
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showViewOptionsSheet()V
 
@@ -80717,8 +80742,19 @@
 .end method
 
 .method synthetic lambda$debounceSearch$206$jp-melodyfiles-app-MainActivity()V
-    .locals 0
+    .locals 1
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v0, :mf612_debounce_file
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->applyAppFilter(Landroid/app/Activity;)V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->hideSearchHistory(Landroid/app/Activity;)V
+
+    return-void
+
+    :mf612_debounce_file
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyFilter()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSearchHistory()V
@@ -81740,35 +81776,7 @@
 
     move-result v5
 
-    if-nez v1, :mf609_ext_toggle
-
-    if-eqz v5, :mf609_ext_toggle
-
-    if-eqz v3, :mf609_ext_enable_plugin
-
-    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
-
-    if-eqz v2, :mf609_ext_open_call
-
-    invoke-virtual {v2}, Landroid/app/AlertDialog;->dismiss()V
-
-    const/4 v2, 0x0
-
-    iput-object v2, p0, Ljp/melodyfiles/app/MainActivity;->extDialog:Landroid/app/AlertDialog;
-
-    :mf609_ext_open_call
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->callPluginOnOpen([Ljava/lang/String;)V
-
-    return-void
-
-    :mf609_ext_enable_plugin
-    const/4 v3, 0x1
-
-    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->extSet(Ljava/lang/String;Z)V
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->callPluginOnEnabled([Ljava/lang/String;)V
-
-    goto :mf609_ext_refresh
+    goto :mf609_ext_toggle
 
     :mf609_ext_toggle
     xor-int/lit8 v3, v3, 0x1
@@ -84502,9 +84510,7 @@
     invoke-interface {v0, p1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
     .line 1561
-    iget-object p1, p0, Ljp/melodyfiles/app/MainActivity;->appAdapter:Ljp/melodyfiles/app/MainActivity$AppAdapter;
-
-    invoke-virtual {p1}, Ljp/melodyfiles/app/MainActivity$AppAdapter;->notifyDataSetChanged()V
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->applyAppFilter(Landroid/app/Activity;)V
 
     .line 1562
     return-void
@@ -97059,9 +97065,24 @@
 
     if-nez v0, :sf_enter_done
 
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewMode:I
+
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :mf612_enter_file
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->beginAppSearch(Landroid/app/Activity;)V
+
+    :mf612_enter_file
     const/4 v0, 0x1
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->enterSearchModeUi(Z)V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v0, :sf_enter_done
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->applyAppFilter(Landroid/app/Activity;)V
 
     :sf_enter_done
 
@@ -97333,6 +97354,15 @@
     return-void
 
     :sf_show
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v0, :mf612_sf_file
+
+    invoke-static {p0}, Ljp/melodyfiles/app/AppCategorySupport;->showAppFilterDialog(Landroid/app/Activity;)V
+
+    return-void
+
+    :mf612_sf_file
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchFilterDialog:Landroid/app/AlertDialog;
 
     if-eqz v0, :sf_show_dismiss_done
