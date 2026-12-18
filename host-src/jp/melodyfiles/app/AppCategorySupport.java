@@ -4,9 +4,11 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Handler;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -21,7 +23,11 @@ import android.widget.TextView;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
+import java.io.File;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -36,7 +42,17 @@ import java.util.Map;
 public final class AppCategorySupport {
 
     private static final String PREF_SHOW_SYSTEM = "app_show_system";
+    private static final String PREF_SORT = "app_sort_mode";
+    private static final String[] SORT_LABELS = {
+            "名前▲", "名前▼",
+            "パッケージ名▲", "パッケージ名▼",
+            "更新日▲", "更新日▼",
+            "インストール日▲", "インストール日▼",
+            "サイズ▲", "サイズ▼"
+    };
     private static final Map<String, String> LABEL_CACHE = new HashMap<String, String>();
+    private static final Map<String, AppMeta> META_CACHE = new HashMap<String, AppMeta>();
+    private static boolean metadataPreloadStarted = false;
 
     private AppCategorySupport() {
     }
@@ -105,6 +121,7 @@ public final class AppCategorySupport {
             }
 
             PackageManager pm = activity.getPackageManager();
+            ensureMetadataPreload(activity, all);
             shown.clear();
             for (ApplicationInfo info : all) {
                 if (info == null) continue;
@@ -121,6 +138,7 @@ public final class AppCategorySupport {
                 }
                 shown.add(info);
             }
+            sortShown(activity, shown, sortMode(activity), pm);
 
             BaseAdapter adapter = (BaseAdapter) getField(activity, "appAdapter");
             if (adapter != null) adapter.notifyDataSetChanged();
@@ -230,6 +248,7 @@ public final class AppCategorySupport {
             dismissAppFilterDialog(activity);
             boolean showSystem = prefs(activity).getBoolean(PREF_SHOW_SYSTEM, true);
             setBooleanField(activity, "appShowSystem", showSystem);
+            int sortMode = sortMode(activity);
 
             LinearLayout root = new LinearLayout(activity);
             root.setOrientation(LinearLayout.VERTICAL);
@@ -238,6 +257,12 @@ public final class AppCategorySupport {
                     "システムアプリ: " + (showSystem ? "表示する" : "表示しない") + "  ›");
             row.setOnClickListener(new DialogClick(activity, DialogClick.CHOICE, false));
             root.addView(row);
+
+            TextView sortRow = dialogRow(activity,
+                    "並び替え: " + SORT_LABELS[sortMode] + "  ›");
+            sortRow.setOnClickListener(
+                    new DialogClick(activity, DialogClick.SORT_CHOICE, false));
+            root.addView(sortRow);
 
             root.addView(divider(activity));
 
@@ -290,6 +315,149 @@ public final class AppCategorySupport {
         }
     }
 
+    private static void showSortChoiceDialog(Activity activity) {
+        try {
+            dismissAppFilterDialog(activity);
+            int sortMode = sortMode(activity);
+
+            LinearLayout root = new LinearLayout(activity);
+            root.setOrientation(LinearLayout.VERTICAL);
+            for (int i = 0; i < SORT_LABELS.length; i++) {
+                root.addView(sortChoiceRow(activity, SORT_LABELS[i], i == sortMode, i));
+            }
+            root.addView(divider(activity));
+
+            LinearLayout bar = new LinearLayout(activity);
+            bar.setOrientation(LinearLayout.HORIZONTAL);
+            View spacer = new View(activity);
+            bar.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
+            TextView back = dialogRow(activity, "戻る");
+            back.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
+            back.setOnClickListener(new DialogClick(activity, DialogClick.BACK, false));
+            bar.addView(back);
+            root.addView(bar, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            showDialog(activity, "並び替え", root);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static int sortMode(Activity activity) {
+        int mode = prefs(activity).getInt(PREF_SORT, 0);
+        return mode >= 0 && mode < SORT_LABELS.length ? mode : 0;
+    }
+
+    private static void sortShown(final Activity activity,
+                                  List<ApplicationInfo> shown,
+                                  final int sortMode,
+                                  final PackageManager pm) {
+        Collections.sort(shown, new Comparator<ApplicationInfo>() {
+            @Override public int compare(ApplicationInfo a, ApplicationInfo b) {
+                int primary;
+                if (sortMode <= 1) {
+                    primary = compareName(a, b, pm);
+                } else if (sortMode <= 3) {
+                    primary = packageName(a).compareToIgnoreCase(packageName(b));
+                } else if (sortMode <= 5) {
+                    primary = Long.compare(metaOf(activity, a, pm).lastUpdateTime,
+                            metaOf(activity, b, pm).lastUpdateTime);
+                } else if (sortMode <= 7) {
+                    primary = Long.compare(metaOf(activity, a, pm).firstInstallTime,
+                            metaOf(activity, b, pm).firstInstallTime);
+                } else {
+                    primary = Long.compare(metaOf(activity, a, pm).size,
+                            metaOf(activity, b, pm).size);
+                }
+                if (primary != 0) {
+                    int sign = primary < 0 ? -1 : 1;
+                    return (sortMode & 1) != 0 ? -sign : sign;
+                }
+                int byName = compareName(a, b, pm);
+                if (byName != 0) return byName;
+                return packageName(a).compareToIgnoreCase(packageName(b));
+            }
+        });
+    }
+
+    private static int compareName(ApplicationInfo a, ApplicationInfo b,
+                                   PackageManager pm) {
+        return MainActivity.nameCompare(labelOf(a, pm), labelOf(b, pm));
+    }
+
+    private static String packageName(ApplicationInfo info) {
+        return info == null || info.packageName == null ? "" : info.packageName;
+    }
+
+    private static void ensureMetadataPreload(final Activity activity,
+                                              List<ApplicationInfo> all) {
+        if (all == null || all.isEmpty()) return;
+        synchronized (META_CACHE) {
+            if (metadataPreloadStarted) return;
+            metadataPreloadStarted = true;
+        }
+        final List<ApplicationInfo> copy = new ArrayList<ApplicationInfo>(all);
+        Thread thread = new Thread(new Runnable() {
+            @Override public void run() {
+                PackageManager pm = activity.getPackageManager();
+                for (ApplicationInfo info : copy) {
+                    if (info == null) continue;
+                    labelOf(info, pm);
+                    metaOf(activity, info, pm);
+                }
+            }
+        });
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private static AppMeta metaOf(Activity activity, ApplicationInfo info,
+                                  PackageManager pm) {
+        String pkg = packageName(info);
+        synchronized (META_CACHE) {
+            AppMeta cached = META_CACHE.get(pkg);
+            if (cached != null) return cached;
+        }
+        AppMeta meta = new AppMeta();
+        try {
+            PackageInfo packageInfo = pm.getPackageInfo(pkg, 0);
+            if (packageInfo != null) {
+                meta.firstInstallTime = packageInfo.firstInstallTime;
+                meta.lastUpdateTime = packageInfo.lastUpdateTime;
+            }
+        } catch (Throwable ignored) {
+        }
+        meta.size = fileLength(info == null ? null : info.sourceDir);
+        if (info != null && info.splitSourceDirs != null) {
+            for (String split : info.splitSourceDirs) {
+                meta.size += fileLength(split);
+            }
+        }
+        synchronized (META_CACHE) {
+            AppMeta cached = META_CACHE.get(pkg);
+            if (cached != null) return cached;
+            META_CACHE.put(pkg, meta);
+        }
+        return meta;
+    }
+
+    private static long fileLength(String path) {
+        if (path == null || path.length() == 0) return 0L;
+        try {
+            File file = new File(path);
+            return file.isFile() ? Math.max(0L, file.length()) : 0L;
+        } catch (Throwable ignored) {
+            return 0L;
+        }
+    }
+
+    private static final class AppMeta {
+        long firstInstallTime;
+        long lastUpdateTime;
+        long size;
+    }
+
     private static TextView choiceRow(Activity activity, String text,
                                       boolean checked, boolean value) {
         TextView row = dialogRow(activity, text);
@@ -306,6 +474,26 @@ public final class AppCategorySupport {
         } catch (Throwable ignored) {
         }
         row.setOnClickListener(new DialogClick(activity, DialogClick.SET, value));
+        return row;
+    }
+
+    private static TextView sortChoiceRow(Activity activity, String text,
+                                          boolean checked, int value) {
+        TextView row = dialogRow(activity, text);
+        try {
+            boolean dark = isDark(activity);
+            RadioMarkDrawable mark = new RadioMarkDrawable(
+                    0xFF009688,
+                    dark ? 0xFFBDBDBD : 0xFF757575,
+                    dp(activity, 24), dp(activity, 24));
+            mark.setStateDriven(false);
+            mark.setChecked(checked);
+            row.setCompoundDrawablesWithIntrinsicBounds(mark, null, null, null);
+            row.setCompoundDrawablePadding(dp(activity, 12));
+        } catch (Throwable ignored) {
+        }
+        row.setOnClickListener(new DialogClick(
+                activity, DialogClick.SET_SORT, false, value));
         return row;
     }
 
@@ -385,23 +573,36 @@ public final class AppCategorySupport {
         static final int CLOSE = 3;
         static final int BACK = 4;
         static final int SET = 5;
+        static final int SORT_CHOICE = 6;
+        static final int SET_SORT = 7;
 
         private final Activity activity;
         private final int action;
         private final boolean value;
+        private final int intValue;
 
         DialogClick(Activity activity, int action, boolean value) {
+            this(activity, action, value, 0);
+        }
+
+        DialogClick(Activity activity, int action, boolean value, int intValue) {
             this.activity = activity;
             this.action = action;
             this.value = value;
+            this.intValue = intValue;
         }
 
         @Override public void onClick(View view) {
             try {
                 if (action == CHOICE) {
                     showSystemChoiceDialog(activity);
+                } else if (action == SORT_CHOICE) {
+                    showSortChoiceDialog(activity);
                 } else if (action == RESET) {
-                    prefs(activity).edit().putBoolean(PREF_SHOW_SYSTEM, true).apply();
+                    prefs(activity).edit()
+                            .putBoolean(PREF_SHOW_SYSTEM, true)
+                            .putInt(PREF_SORT, 0)
+                            .apply();
                     applyAppFilter(activity);
                     showAppFilterDialog(activity);
                 } else if (action == CLOSE) {
@@ -410,6 +611,12 @@ public final class AppCategorySupport {
                     showAppFilterDialog(activity);
                 } else if (action == SET) {
                     prefs(activity).edit().putBoolean(PREF_SHOW_SYSTEM, value).apply();
+                    applyAppFilter(activity);
+                    showAppFilterDialog(activity);
+                } else if (action == SET_SORT) {
+                    int mode = intValue >= 0 && intValue < SORT_LABELS.length
+                            ? intValue : 0;
+                    prefs(activity).edit().putInt(PREF_SORT, mode).apply();
                     applyAppFilter(activity);
                     showAppFilterDialog(activity);
                 }
@@ -473,9 +680,10 @@ public final class AppCategorySupport {
         private final Runnable longPress = new Runnable() {
             @Override public void run() {
                 try {
-                    if (position < 0) return;
+                    if (position < 0 || fired) return;
                     if (getBooleanField(activity, "listGuardMoved", false)) return;
                     fired = true;
+                    list.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                     list.cancelPendingInputEvents();
                     list.setPressed(false);
                     View row = list.getChildAt(position - list.getFirstVisiblePosition());

@@ -1,6 +1,5 @@
 .class Ljp/melodyfiles/app/AppCategorySupport$1;
 .super Ljava/lang/Object;
-.source "AppCategorySupport.java"
 
 # interfaces
 .implements Landroid/view/View$OnClickListener;

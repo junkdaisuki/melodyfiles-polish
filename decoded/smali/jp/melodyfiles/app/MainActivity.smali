@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v168"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -50806,6 +50806,26 @@
 
     move-result-object v2
 
+    if-eqz v2, :mf613_save_empty
+
+    invoke-static {v2}, Landroid/view/inputmethod/BaseInputConnection;->getComposingSpanStart(Landroid/text/Spannable;)I
+
+    move-result v3
+
+    if-ltz v3, :mf613_save_committed
+
+    invoke-static {v2}, Landroid/view/inputmethod/BaseInputConnection;->getComposingSpanEnd(Landroid/text/Spannable;)I
+
+    move-result v4
+
+    if-le v4, v3, :mf613_save_committed
+
+    return-void
+
+    :mf613_save_empty
+    return-void
+
+    :mf613_save_committed
     invoke-virtual {v2}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object v2
@@ -80756,6 +80776,8 @@
 
     :mf612_debounce_file
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->applyFilter()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->saveSearchHistory()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->refreshSearchHistory()V
 

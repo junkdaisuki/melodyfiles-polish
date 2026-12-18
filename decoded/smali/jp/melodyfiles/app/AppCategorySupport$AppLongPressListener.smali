@@ -1,6 +1,5 @@
 .class final Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;
 .super Ljava/lang/Object;
-.source "AppCategorySupport.java"
 
 # interfaces
 .implements Landroid/view/View$OnTouchListener;
@@ -69,7 +68,7 @@
     return-void
 .end method
 
-.method static synthetic access$400(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;)I
+.method static synthetic access$1100(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;)I
     .locals 0
 
     iget p0, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->position:I
@@ -77,15 +76,15 @@
     return p0
 .end method
 
-.method static synthetic access$500(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;)Landroid/app/Activity;
+.method static synthetic access$1200(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;)Z
     .locals 0
 
-    iget-object p0, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->activity:Landroid/app/Activity;
+    iget-boolean p0, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->fired:Z
 
-    return-object p0
+    return p0
 .end method
 
-.method static synthetic access$702(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;Z)Z
+.method static synthetic access$1202(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;Z)Z
     .locals 0
 
     iput-boolean p1, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->fired:Z
@@ -93,7 +92,15 @@
     return p1
 .end method
 
-.method static synthetic access$800(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;)Landroid/widget/ListView;
+.method static synthetic access$1300(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;)Landroid/app/Activity;
+    .locals 0
+
+    iget-object p0, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->activity:Landroid/app/Activity;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1500(Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;)Landroid/widget/ListView;
     .locals 0
 
     iget-object p0, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->list:Landroid/widget/ListView;
@@ -135,8 +142,6 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 7
 
-    nop
-
     const/4 v0, 0x2
 
     const/4 v1, 0x1
@@ -164,7 +169,7 @@
 
     aput-object p2, v6, v1
 
-    invoke-static {v3, v4, v5, v6}, Ljp/melodyfiles/app/AppCategorySupport;->access$900(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {v3, v4, v5, v6}, Ljp/melodyfiles/app/AppCategorySupport;->access$1600(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p1
 
@@ -186,18 +191,13 @@
 
     goto :goto_0
 
+    :catchall_0
+    move-exception p1
+
     :cond_0
     move p1, v2
 
     :goto_0
-    goto :goto_1
-
-    :catchall_0
-    move-exception p1
-
-    move p1, v2
-
-    :goto_1
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v3
@@ -244,9 +244,9 @@
 
     iput p2, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->position:I
 
-    if-nez p1, :cond_7
+    if-nez p1, :cond_6
 
-    if-ltz p2, :cond_7
+    if-ltz p2, :cond_6
 
     iget-object p2, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->handler:Landroid/os/Handler;
 
@@ -263,13 +263,13 @@
     goto :goto_3
 
     :cond_1
-    if-ne v3, v0, :cond_4
+    if-ne v3, v0, :cond_2
 
     iget-object v0, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->activity:Landroid/app/Activity;
 
     const/4 v1, 0x4
 
-    invoke-static {v0, v1}, Ljp/melodyfiles/app/AppCategorySupport;->access$1100(Landroid/app/Activity;I)I
+    invoke-static {v0, v1}, Ljp/melodyfiles/app/AppCategorySupport;->access$1800(Landroid/app/Activity;I)I
 
     move-result v0
 
@@ -289,7 +289,7 @@
 
     cmpl-float v1, v1, v0
 
-    if-gtz v1, :cond_2
+    if-gtz v1, :cond_4
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
@@ -305,46 +305,44 @@
 
     cmpl-float p2, p2, v0
 
-    if-lez p2, :cond_3
+    if-lez p2, :cond_6
+
+    goto :goto_1
 
     :cond_2
-    invoke-direct {p0}, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->cancel()V
-
-    :cond_3
-    goto :goto_3
-
-    :cond_4
-    if-eq v3, v1, :cond_6
+    if-eq v3, v1, :cond_5
 
     const/4 p2, 0x3
 
-    if-ne v3, p2, :cond_5
+    if-ne v3, p2, :cond_3
 
     goto :goto_2
 
-    :cond_5
+    :cond_3
     const/4 p2, 0x5
 
-    if-ne v3, p2, :cond_7
+    if-ne v3, p2, :cond_6
 
+    :cond_4
+    :goto_1
     invoke-direct {p0}, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->cancel()V
 
     goto :goto_3
 
-    :cond_6
+    :cond_5
     :goto_2
     invoke-direct {p0}, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->cancel()V
 
     iget-boolean p2, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->fired:Z
 
-    if-eqz p2, :cond_7
+    if-eqz p2, :cond_6
 
     :try_start_1
     iget-object p2, p0, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->activity:Landroid/app/Activity;
 
     const-string v0, "listGuardMoved"
 
-    invoke-static {p2, v0, v1}, Ljp/melodyfiles/app/AppCategorySupport;->access$1000(Ljava/lang/Object;Ljava/lang/String;Z)V
+    invoke-static {p2, v0, v1}, Ljp/melodyfiles/app/AppCategorySupport;->access$1700(Ljava/lang/Object;Ljava/lang/String;Z)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
@@ -353,12 +351,12 @@
     :catchall_1
     move-exception p2
 
-    :cond_7
+    :cond_6
     :goto_3
-    if-eqz p1, :cond_8
+    if-eqz p1, :cond_7
 
     invoke-direct {p0}, Ljp/melodyfiles/app/AppCategorySupport$AppLongPressListener;->cancel()V
 
-    :cond_8
+    :cond_7
     return p1
 .end method
