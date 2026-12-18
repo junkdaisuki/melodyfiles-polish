@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.4"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -32424,6 +32424,8 @@
 
     move-result-wide v3
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
+
     invoke-direct {p0, v1, v3, v4}, Ljp/melodyfiles/app/MainActivity;->remoteDownloadPath(Ljava/lang/String;J)V
 
     return-void
@@ -32438,6 +32440,8 @@
     move-result v1
 
     if-ltz v1, :cond_3
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
 
     const/16 v0, 0x72
 
@@ -32492,6 +32496,8 @@
 
     .line 1709
     :cond_7
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isAudioCategory()Z
 
     move-result v0
@@ -33701,6 +33707,8 @@
     move-result-object p1
 
     check-cast p1, Landroid/content/pm/ApplicationInfo;
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->exitSearchMode()V
 
     .line 1570
     :try_start_0
