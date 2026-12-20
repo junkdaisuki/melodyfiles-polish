@@ -86,11 +86,15 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.28"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.29"
 
 .field private notificationPermissionRequested:Z
 
 .field private batteryOptimizationRequested:Z
+
+.field private playbackRetryUsed:Z
+
+.field private playbackRetryArmed:Z
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -36922,7 +36926,7 @@
 .end method
 
 .method private playAt(I)V
-    .locals 3
+    .locals 5
 
     .line 2243
     if-ltz p1, :cond_4
@@ -36945,8 +36949,28 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->requestBatteryOptimizationExemptionForPlayback()V
 
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryArmed:Z
+
+    if-eqz v2, :cond_mf641_fresh
+
+    const/4 v2, 0x0
+
+    iput-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryArmed:Z
+
+    const-string v0, "PLAY_RETRY_START"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    goto :cond_mf641_diag_done
+
+    :cond_mf641_fresh
+    const/4 v2, 0x0
+
+    iput-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryUsed:Z
+
     invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->diagClear(Landroid/content/Context;)V
 
+    :cond_mf641_diag_done
     const-string v0, "PLAY_AT"
 
     invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
@@ -37074,6 +37098,49 @@
     .line 2290
     :catch_0
     move-exception p1
+
+    const-string v0, "PLAY_PREPARE_FAIL"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryUsed:Z
+
+    if-nez v0, :cond_mf641_catch_no_retry
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryUsed:Z
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryArmed:Z
+
+    const-string v0, "PLAY_RETRY_SCHEDULED"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
+
+    new-instance v3, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v4
+
+    invoke-direct {v3, v4}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda202;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda202;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    const-wide/16 v0, 0x190
+
+    invoke-virtual {v3, v4, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+
+    :cond_mf641_catch_no_retry
+    const-string v0, "PLAY_RETRY_FAIL"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
 
     const/4 v0, 0x0
 
@@ -68609,7 +68676,7 @@
 .end method
 
 .method private startPlayerAfterForeground()Z
-    .locals 3
+    .locals 5
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
@@ -68662,6 +68729,15 @@
 
     invoke-static {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
 
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryUsed:Z
+
+    if-eqz v2, :cond_mf641_start_ok
+
+    const-string v2, "PLAY_RETRY_OK"
+
+    invoke-static {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    :cond_mf641_start_ok
     const/4 v0, 0x1
 
     return v0
@@ -68672,6 +68748,47 @@
     move-exception v0
 
     const-string v2, "PLAY_START_FAIL"
+
+    invoke-static {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryUsed:Z
+
+    if-nez v2, :cond_mf641_start_no_retry
+
+    const/4 v2, 0x1
+
+    iput-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryUsed:Z
+
+    iput-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryArmed:Z
+
+    const-string v2, "PLAY_RETRY_SCHEDULED"
+
+    invoke-static {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
+
+    new-instance v3, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v4
+
+    invoke-direct {v3, v4}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda202;
+
+    invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda202;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    const-wide/16 v0, 0x190
+
+    invoke-virtual {v3, v4, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf641_start_no_retry
+    const-string v2, "PLAY_RETRY_FAIL"
 
     invoke-static {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
 
@@ -77627,6 +77744,24 @@
 .method synthetic delayedPlayErrorToast()V
     .locals 2
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryArmed:Z
+
+    if-eqz v0, :cond_mf641_toast
+
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->queueIndex:I
+
+    if-ltz v0, :cond_mf641_retry_cancel
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->playAt(I)V
+
+    return-void
+
+    :cond_mf641_retry_cancel
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryArmed:Z
+
+    :cond_mf641_toast
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
     if-eqz v0, :cond_0
@@ -84659,6 +84794,14 @@
 
     .line 2280
     :cond_0
+    const-string v0, "PLAY_ERROR_WHAT"
+
+    invoke-static {p0, v0, p3}, Ljp/melodyfiles/app/PlaybackService;->diagEventInt(Landroid/content/Context;Ljava/lang/String;I)V
+
+    const-string v0, "PLAY_ERROR_EXTRA"
+
+    invoke-static {p0, v0, p4}, Ljp/melodyfiles/app/PlaybackService;->diagEventInt(Landroid/content/Context;Ljava/lang/String;I)V
+
     iget-object p1, p1, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
 
     invoke-static {p1}, Ljp/melodyfiles/app/AudioUtil;->extOf(Ljava/io/File;)Ljava/lang/String;
@@ -84688,6 +84831,30 @@
 
     .line 2284
     :cond_1
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryUsed:Z
+
+    if-nez v0, :cond_mf641_err_no_retry
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryUsed:Z
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->playbackRetryArmed:Z
+
+    const-string v0, "PLAY_RETRY_SCHEDULED"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
+
+    goto :cond_mf641_err_schedule
+
+    :cond_mf641_err_no_retry
+    const-string v0, "PLAY_RETRY_FAIL"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    :cond_mf641_err_schedule
     new-instance p1, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -84700,7 +84867,7 @@
 
     invoke-direct {p2, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda202;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
-    const-wide/16 v0, 0x7d0
+    const-wide/16 v0, 0x190
 
     invoke-virtual {p1, p2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
