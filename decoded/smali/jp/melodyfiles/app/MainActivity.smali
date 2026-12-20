@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.13"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -90096,7 +90096,9 @@
 
     const/high16 v1, -0x41000000
 
-    if-ne v0, v1, :mf624_pan_go_delta
+    cmpg-float v1, v0, v1
+
+    if-nez v1, :mf624_pan_go_delta
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
