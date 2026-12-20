@@ -65,6 +65,8 @@
 
 .field public static sPlaying:Z
 
+.field public static sActivityResumed:Z
+
 .field public static sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
 
 .field public static sPositionMs:I
@@ -108,6 +110,8 @@
 .field private guardStallCount:I
 
 .field private foregroundActive:Z
+
+.field private guardKeepAliveCount:I
 
 
 # direct methods
@@ -1505,6 +1509,35 @@
     iget-boolean v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " route="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardPlayer()Landroid/media/MediaPlayer;
+
+    move-result-object v2
+
+    const/4 v3, -0x1
+
+    if-eqz v2, :cond_mf636_tick_route_done
+
+    invoke-virtual {v2}, Landroid/media/MediaPlayer;->getRoutedDevice()Landroid/media/AudioDeviceInfo;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_mf636_tick_route_done
+
+    invoke-virtual {v2}, Landroid/media/AudioDeviceInfo;->getType()I
+
+    move-result v3
+
+    :cond_mf636_tick_route_done
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -3333,6 +3366,94 @@
     return-void
 .end method
 
+.method private maybeKeepAliveOutput(Landroid/media/MediaPlayer;II)V
+    .locals 4
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sActivityResumed:Z
+
+    if-eqz v0, :cond_mf636_keep_background
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardKeepAliveCount:I
+
+    return-void
+
+    :cond_mf636_keep_background
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    if-eqz v0, :cond_mf636_keep_not_ducked
+
+    return-void
+
+    :cond_mf636_keep_not_ducked
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardActivity()Ljp/melodyfiles/app/MainActivity;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_mf636_keep_activity_done
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->isPlaybackTransition()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mf636_keep_activity_done
+
+    return-void
+
+    :cond_mf636_keep_activity_done
+    if-lez p3, :cond_mf636_keep_done
+
+    if-ltz p2, :cond_mf636_keep_done
+
+    add-int/lit16 v0, p3, -0x1388
+
+    if-lt p2, v0, :cond_mf636_keep_count
+
+    :cond_mf636_keep_done
+    return-void
+
+    :cond_mf636_keep_count
+    iget v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardKeepAliveCount:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardKeepAliveCount:I
+
+    const/4 v1, 0x2
+
+    if-ge v0, v1, :cond_mf636_keep_run
+
+    return-void
+
+    :cond_mf636_keep_run
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardKeepAliveCount:I
+
+    :try_start_mf636_keep
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->requestGuardFocus()Z
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->applyGuardVolume(F)V
+
+    invoke-virtual {p1, p2}, Landroid/media/MediaPlayer;->seekTo(I)V
+
+    const-string v3, "KEEPALIVE pos="
+
+    invoke-direct {p0, v3, p2}, Ljp/melodyfiles/app/PlaybackService;->diagInt(Ljava/lang/String;I)V
+    :try_end_mf636_keep
+    .catch Ljava/lang/Exception; {:try_start_mf636_keep .. :try_end_mf636_keep} :catch_mf636_keep
+
+    return-void
+
+    :catch_mf636_keep
+    move-exception v0
+
+    return-void
+.end method
+
 .method public guardTick()V
     .locals 9
 
@@ -3470,6 +3591,8 @@
 
     :cond_mf631_tick_store_position
     iput v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
+
+    invoke-direct {p0, v7, v1, v2}, Ljp/melodyfiles/app/PlaybackService;->maybeKeepAliveOutput(Landroid/media/MediaPlayer;II)V
 
     goto :cond_mf631_tick_schedule
 

@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.23"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.24"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -87437,6 +87437,14 @@
     return-object v0
 .end method
 
+.method public isPlaybackTransition()Z
+    .locals 1
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
+    return v0
+.end method
+
 .method public onServicePlaybackStateChanged(Z)V
     .locals 0
 
@@ -89806,6 +89814,10 @@
 .method protected onPause()V
     .locals 2
 
+    const/4 v0, 0x0
+
+    sput-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sActivityResumed:Z
+
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textAutoSave()V
@@ -89932,6 +89944,10 @@
 
 .method protected onResume()V
     .locals 4
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sActivityResumed:Z
 
     .line 1307
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
