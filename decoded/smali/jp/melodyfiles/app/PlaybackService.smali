@@ -2,6 +2,9 @@
 .super Landroid/app/Service;
 .source "PlaybackService.java"
 
+# interfaces
+.implements Landroid/media/AudioManager$OnAudioFocusChangeListener;
+
 
 # static fields
 .field public static final ACTION_DISMISSED:Ljava/lang/String; = "jp.melodyfiles.app.action.NOTIFICATION_DISMISSED"
@@ -81,6 +84,28 @@
 .field private mediaSession:Landroid/media/session/MediaSession;
 
 .field private noisyReceiver:Landroid/content/BroadcastReceiver;
+
+.field private guardWakeLock:Landroid/os/PowerManager$WakeLock;
+
+.field private guardHandler:Landroid/os/Handler;
+
+.field private guardRunnable:Ljava/lang/Runnable;
+
+.field private guardFocusRequest:Landroid/media/AudioFocusRequest;
+
+.field private guardFocusHeld:Z
+
+.field private guardDucked:Z
+
+.field private guardDuckedSince:J
+
+.field private guardResume:Z
+
+.field private guardLastPlayer:Landroid/media/MediaPlayer;
+
+.field private guardLastPosition:I
+
+.field private guardStallCount:I
 
 
 # direct methods
@@ -1751,6 +1776,884 @@
 .end method
 
 
+.method private ensureGuardHandler()V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardHandler:Landroid/os/Handler;
+
+    if-nez v0, :cond_mf631_handler_done
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/os/Handler;
+
+    invoke-direct {v1, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardHandler:Landroid/os/Handler;
+
+    new-instance v0, Ljp/melodyfiles/app/PlaybackService$4;
+
+    invoke-direct {v0, p0}, Ljp/melodyfiles/app/PlaybackService$4;-><init>(Ljp/melodyfiles/app/PlaybackService;)V
+
+    iput-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardRunnable:Ljava/lang/Runnable;
+
+    :cond_mf631_handler_done
+    return-void
+.end method
+
+.method private guardPlayer()Landroid/media/MediaPlayer;
+    .locals 1
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->activity()Ljp/melodyfiles/app/MainActivity;
+
+    move-result-object v0
+
+    if-nez v0, :cond_mf631_player_activity
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    :cond_mf631_player_activity
+    if-nez v0, :cond_mf631_player_have
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :cond_mf631_player_have
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->getPlaybackPlayer()Landroid/media/MediaPlayer;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private guardActivity()Ljp/melodyfiles/app/MainActivity;
+    .locals 1
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->activity()Ljp/melodyfiles/app/MainActivity;
+
+    move-result-object v0
+
+    if-nez v0, :cond_mf631_activity_done
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    :cond_mf631_activity_done
+    return-object v0
+.end method
+
+.method private applyGuardVolume(F)V
+    .locals 1
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardPlayer()Landroid/media/MediaPlayer;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_mf631_volume_done
+
+    :try_start_mf631_volume
+    invoke-virtual {v0, p1, p1}, Landroid/media/MediaPlayer;->setVolume(FF)V
+    :try_end_mf631_volume
+    .catch Ljava/lang/Exception; {:try_start_mf631_volume .. :try_end_mf631_volume} :catch_mf631_volume
+
+    goto :cond_mf631_volume_done
+
+    :catch_mf631_volume
+    move-exception v0
+
+    :cond_mf631_volume_done
+    return-void
+.end method
+
+.method private acquireGuardWakeLock()V
+    .locals 5
+
+    :try_start_mf631_wake
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    if-nez v0, :cond_mf631_wake_have
+
+    const-string v0, "power"
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/os/PowerManager;
+
+    if-eqz v0, :cond_mf631_wake_done
+
+    const/4 v1, 0x1
+
+    const-string v2, "MelodyFiles:playback"
+
+    invoke-virtual {v0, v1, v2}, Landroid/os/PowerManager;->newWakeLock(ILjava/lang/String;)Landroid/os/PowerManager$WakeLock;
+
+    move-result-object v0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/os/PowerManager$WakeLock;->setReferenceCounted(Z)V
+
+    :cond_mf631_wake_have
+    invoke-virtual {v0}, Landroid/os/PowerManager$WakeLock;->isHeld()Z
+
+    move-result v1
+
+    if-nez v1, :cond_mf631_wake_done
+
+    const-wide/32 v3, 0x1499700
+
+    invoke-virtual {v0, v3, v4}, Landroid/os/PowerManager$WakeLock;->acquire(J)V
+    :try_end_mf631_wake
+    .catch Ljava/lang/Exception; {:try_start_mf631_wake .. :try_end_mf631_wake} :catch_mf631_wake
+
+    goto :cond_mf631_wake_done
+
+    :catch_mf631_wake
+    move-exception v0
+
+    :cond_mf631_wake_done
+    return-void
+.end method
+
+.method private releaseGuardWakeLock()V
+    .locals 2
+
+    :try_start_mf631_wake_release
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    if-eqz v0, :cond_mf631_wake_release_done
+
+    invoke-virtual {v0}, Landroid/os/PowerManager$WakeLock;->isHeld()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_mf631_wake_release_done
+
+    invoke-virtual {v0}, Landroid/os/PowerManager$WakeLock;->release()V
+    :try_end_mf631_wake_release
+    .catch Ljava/lang/Exception; {:try_start_mf631_wake_release .. :try_end_mf631_wake_release} :catch_mf631_wake_release
+
+    goto :cond_mf631_wake_release_done
+
+    :catch_mf631_wake_release
+    move-exception v0
+
+    :cond_mf631_wake_release_done
+    return-void
+.end method
+
+.method private requestGuardFocus()Z
+    .locals 7
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureGuardHandler()V
+
+    :try_start_mf631_focus_req
+    const-string v0, "audio"
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/media/AudioManager;
+
+    if-nez v0, :cond_mf631_focus_manager
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf631_focus_manager
+    iget-object v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusRequest:Landroid/media/AudioFocusRequest;
+
+    if-nez v1, :cond_mf631_focus_have
+
+    new-instance v2, Landroid/media/AudioAttributes$Builder;
+
+    invoke-direct {v2}, Landroid/media/AudioAttributes$Builder;-><init>()V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroid/media/AudioAttributes$Builder;->setUsage(I)Landroid/media/AudioAttributes$Builder;
+
+    move-result-object v2
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v2, v3}, Landroid/media/AudioAttributes$Builder;->setContentType(I)Landroid/media/AudioAttributes$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/media/AudioAttributes$Builder;->build()Landroid/media/AudioAttributes;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/media/AudioFocusRequest$Builder;
+
+    const/4 v4, 0x1
+
+    invoke-direct {v3, v4}, Landroid/media/AudioFocusRequest$Builder;-><init>(I)V
+
+    invoke-virtual {v3, v2}, Landroid/media/AudioFocusRequest$Builder;->setAudioAttributes(Landroid/media/AudioAttributes;)Landroid/media/AudioFocusRequest$Builder;
+
+    move-result-object v3
+
+    iget-object v4, p0, Ljp/melodyfiles/app/PlaybackService;->guardHandler:Landroid/os/Handler;
+
+    invoke-virtual {v3, p0, v4}, Landroid/media/AudioFocusRequest$Builder;->setOnAudioFocusChangeListener(Landroid/media/AudioManager$OnAudioFocusChangeListener;Landroid/os/Handler;)Landroid/media/AudioFocusRequest$Builder;
+
+    move-result-object v3
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/media/AudioFocusRequest$Builder;->setWillPauseWhenDucked(Z)Landroid/media/AudioFocusRequest$Builder;
+
+    move-result-object v3
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Landroid/media/AudioFocusRequest$Builder;->setAcceptsDelayedFocusGain(Z)Landroid/media/AudioFocusRequest$Builder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/media/AudioFocusRequest$Builder;->build()Landroid/media/AudioFocusRequest;
+
+    move-result-object v1
+
+    iput-object v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusRequest:Landroid/media/AudioFocusRequest;
+
+    :cond_mf631_focus_have
+    invoke-virtual {v0, v1}, Landroid/media/AudioManager;->requestAudioFocus(Landroid/media/AudioFocusRequest;)I
+
+    move-result v4
+
+    const/4 v5, 0x1
+
+    if-ne v4, v5, :cond_mf631_focus_not_granted
+
+    iput-boolean v5, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    const/4 v4, 0x0
+
+    iput-boolean v4, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/PlaybackService;->applyGuardVolume(F)V
+
+    return v5
+
+    :cond_mf631_focus_not_granted
+    const/4 v5, 0x2
+
+    if-ne v4, v5, :cond_mf631_focus_denied
+
+    const/4 v4, 0x1
+
+    iput-boolean v4, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    const/4 v4, 0x0
+
+    iput-boolean v4, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    return v4
+
+    :cond_mf631_focus_denied
+    const/4 v4, 0x0
+
+    iput-boolean v4, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    return v4
+    :try_end_mf631_focus_req
+    .catch Ljava/lang/Exception; {:try_start_mf631_focus_req .. :try_end_mf631_focus_req} :catch_mf631_focus_req
+
+    :catch_mf631_focus_req
+    move-exception v0
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method private abandonGuardFocus()V
+    .locals 3
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    :try_start_mf631_focus_abandon
+    iget-object v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusRequest:Landroid/media/AudioFocusRequest;
+
+    if-eqz v1, :cond_mf631_focus_abandon_done
+
+    const-string v0, "audio"
+
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/media/AudioManager;
+
+    if-eqz v0, :cond_mf631_focus_abandon_done
+
+    invoke-virtual {v0, v1}, Landroid/media/AudioManager;->abandonAudioFocusRequest(Landroid/media/AudioFocusRequest;)I
+    :try_end_mf631_focus_abandon
+    .catch Ljava/lang/Exception; {:try_start_mf631_focus_abandon .. :try_end_mf631_focus_abandon} :catch_mf631_focus_abandon
+
+    goto :cond_mf631_focus_abandon_done
+
+    :catch_mf631_focus_abandon
+    move-exception v0
+
+    :cond_mf631_focus_abandon_done
+    return-void
+.end method
+
+.method private scheduleGuardWatchdog()V
+    .locals 4
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureGuardHandler()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardHandler:Landroid/os/Handler;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardRunnable:Ljava/lang/Runnable;
+
+    if-eqz v0, :cond_mf631_schedule_done
+
+    if-eqz v1, :cond_mf631_schedule_done
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    const-wide/16 v2, 0x7d0
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :cond_mf631_schedule_done
+    return-void
+.end method
+
+.method private cancelGuardWatchdog()V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardHandler:Landroid/os/Handler;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardRunnable:Ljava/lang/Runnable;
+
+    if-eqz v0, :cond_mf631_cancel_done
+
+    if-eqz v1, :cond_mf631_cancel_done
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    :cond_mf631_cancel_done
+    return-void
+.end method
+
+.method private syncGuard()Z
+    .locals 2
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    if-eqz v0, :cond_mf631_sync_paused
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->acquireGuardWakeLock()V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    if-eqz v0, :cond_mf631_sync_request
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->scheduleGuardWatchdog()V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf631_sync_request
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->requestGuardFocus()Z
+
+    move-result v0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->scheduleGuardWatchdog()V
+
+    return v0
+
+    :cond_mf631_sync_paused
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->releaseGuardWakeLock()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->cancelGuardWatchdog()V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    if-nez v0, :cond_mf631_sync_keep_focus
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->abandonGuardFocus()V
+
+    :cond_mf631_sync_keep_focus
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private releaseGuard()V
+    .locals 1
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->releaseGuardWakeLock()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->cancelGuardWatchdog()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->abandonGuardFocus()V
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
+
+    return-void
+.end method
+
+.method public static syncPlaybackGuard()Z
+    .locals 1
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    if-nez v0, :cond_mf631_sync_instance
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf631_sync_instance
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    if-nez v0, :cond_mf631_sync_have
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf631_sync_have
+    invoke-direct {v0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public static releasePlaybackGuard()V
+    .locals 1
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    if-nez v0, :cond_mf631_release_instance
+
+    return-void
+
+    :cond_mf631_release_instance
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    if-eqz v0, :cond_mf631_release_done
+
+    invoke-direct {v0}, Ljp/melodyfiles/app/PlaybackService;->releaseGuard()V
+
+    :cond_mf631_release_done
+    return-void
+.end method
+
+.method public guardTick()V
+    .locals 9
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    if-nez v0, :cond_mf631_tick_playing
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->releaseGuardWakeLock()V
+
+    return-void
+
+    :cond_mf631_tick_playing
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->acquireGuardWakeLock()V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    if-eqz v0, :cond_mf631_tick_not_ducked
+
+    iget-wide v4, p0, Ljp/melodyfiles/app/PlaybackService;->guardDuckedSince:J
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v6
+
+    sub-long v4, v6, v4
+
+    const-wide/16 v6, 0xfa0
+
+    cmp-long v0, v4, v6
+
+    if-lez v0, :cond_mf631_tick_player
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/PlaybackService;->applyGuardVolume(F)V
+
+    goto :cond_mf631_tick_player
+
+    :cond_mf631_tick_not_ducked
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    invoke-direct {p0, v8}, Ljp/melodyfiles/app/PlaybackService;->applyGuardVolume(F)V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    if-nez v0, :cond_mf631_tick_player
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->requestGuardFocus()Z
+
+    :cond_mf631_tick_player
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardPlayer()Landroid/media/MediaPlayer;
+
+    move-result-object v7
+
+    if-nez v7, :cond_mf631_tick_have_player
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->scheduleGuardWatchdog()V
+
+    return-void
+
+    :cond_mf631_tick_have_player
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPlayer:Landroid/media/MediaPlayer;
+
+    if-eq v0, v7, :cond_mf631_tick_same_player
+
+    iput-object v7, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPlayer:Landroid/media/MediaPlayer;
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    :cond_mf631_tick_same_player
+    :try_start_mf631_tick
+    invoke-virtual {v7}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v0
+
+    invoke-virtual {v7}, Landroid/media/MediaPlayer;->getCurrentPosition()I
+
+    move-result v1
+
+    invoke-virtual {v7}, Landroid/media/MediaPlayer;->getDuration()I
+
+    move-result v2
+
+    sput v1, Ljp/melodyfiles/app/PlaybackService;->sPositionMs:I
+
+    if-eqz v0, :cond_mf631_tick_not_playing
+
+    iget v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
+
+    if-ltz v0, :cond_mf631_tick_advancing
+
+    add-int/lit16 v3, v0, 0xfa
+
+    if-gt v1, v3, :cond_mf631_tick_advancing
+
+    if-lez v2, :cond_mf631_tick_stall
+
+    add-int/lit16 v3, v2, -0x5dc
+
+    if-ge v1, v3, :cond_mf631_tick_advancing
+
+    :cond_mf631_tick_stall
+    iget v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    const/4 v3, 0x2
+
+    if-lt v0, v3, :cond_mf631_tick_store_position
+
+    goto :cond_mf631_tick_recover
+
+    :cond_mf631_tick_advancing
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    :cond_mf631_tick_store_position
+    iput v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
+
+    goto :cond_mf631_tick_schedule
+
+    :cond_mf631_tick_not_playing
+    if-lez v2, :cond_mf631_tick_stopped_stall
+
+    add-int/lit16 v3, v2, -0x3e8
+
+    if-lt v1, v3, :cond_mf631_tick_stopped_stall
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    iput v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
+
+    goto :cond_mf631_tick_schedule
+
+    :cond_mf631_tick_stopped_stall
+    iget v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    iput v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
+
+    const/4 v3, 0x2
+
+    if-lt v0, v3, :cond_mf631_tick_schedule
+
+    :cond_mf631_tick_recover
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->acquireGuardWakeLock()V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    if-nez v0, :cond_mf631_tick_recover_seek
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->requestGuardFocus()Z
+
+    :cond_mf631_tick_recover_seek
+    if-ltz v1, :cond_mf631_tick_recover_start
+
+    invoke-virtual {v7, v1}, Landroid/media/MediaPlayer;->seekTo(I)V
+
+    :cond_mf631_tick_recover_start
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    invoke-virtual {v7, v8, v8}, Landroid/media/MediaPlayer;->setVolume(FF)V
+
+    invoke-virtual {v7}, Landroid/media/MediaPlayer;->start()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->updatePlaybackStateOnly()V
+    :try_end_mf631_tick
+    .catch Ljava/lang/Exception; {:try_start_mf631_tick .. :try_end_mf631_tick} :catch_mf631_tick
+
+    goto :cond_mf631_tick_schedule
+
+    :catch_mf631_tick
+    move-exception v0
+
+    :cond_mf631_tick_schedule
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->scheduleGuardWatchdog()V
+
+    return-void
+.end method
+
+.method public onAudioFocusChange(I)V
+    .locals 5
+
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :cond_mf631_focus_not_gain
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/PlaybackService;->applyGuardVolume(F)V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    if-eqz v0, :cond_mf631_focus_gain_sync
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardPlayer()Landroid/media/MediaPlayer;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_mf631_focus_gain_sync
+
+    :try_start_mf631_focus_resume
+    invoke-virtual {v1}, Landroid/media/MediaPlayer;->start()V
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+    :try_end_mf631_focus_resume
+    .catch Ljava/lang/Exception; {:try_start_mf631_focus_resume .. :try_end_mf631_focus_resume} :catch_mf631_focus_resume
+
+    goto :cond_mf631_focus_gain_sync
+
+    :catch_mf631_focus_resume
+    move-exception v0
+
+    :cond_mf631_focus_gain_sync
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->postNotification()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardActivity()Ljp/melodyfiles/app/MainActivity;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_mf631_focus_gain_done
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    invoke-virtual {v1, v0}, Ljp/melodyfiles/app/MainActivity;->onServicePlaybackStateChanged(Z)V
+
+    :cond_mf631_focus_gain_done
+    return-void
+
+    :cond_mf631_focus_not_gain
+    const/4 v0, -0x3
+
+    if-ne p1, v0, :cond_mf631_focus_not_duck
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    iput-wide v2, p0, Ljp/melodyfiles/app/PlaybackService;->guardDuckedSince:J
+
+    const v4, 0x3e4ccccd    # 0.2f
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/PlaybackService;->applyGuardVolume(F)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->scheduleGuardWatchdog()V
+
+    return-void
+
+    :cond_mf631_focus_not_duck
+    const/4 v0, -0x2
+
+    if-ne p1, v0, :cond_mf631_focus_loss
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    goto :cond_mf631_focus_pause
+
+    :cond_mf631_focus_loss
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    :cond_mf631_focus_pause
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardPlayer()Landroid/media/MediaPlayer;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_mf631_focus_pause_state
+
+    :try_start_mf631_focus_pause
+    invoke-virtual {v1}, Landroid/media/MediaPlayer;->getCurrentPosition()I
+
+    move-result v0
+
+    sput v0, Ljp/melodyfiles/app/PlaybackService;->sPositionMs:I
+
+    invoke-virtual {v1}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mf631_focus_pause_state
+
+    invoke-virtual {v1}, Landroid/media/MediaPlayer;->pause()V
+    :try_end_mf631_focus_pause
+    .catch Ljava/lang/Exception; {:try_start_mf631_focus_pause .. :try_end_mf631_focus_pause} :catch_mf631_focus_pause
+
+    goto :cond_mf631_focus_pause_state
+
+    :catch_mf631_focus_pause
+    move-exception v0
+
+    :cond_mf631_focus_pause_state
+    const/4 v0, 0x0
+
+    sput-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->releaseGuardWakeLock()V
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    if-nez v0, :cond_mf631_focus_pause_notify
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->cancelGuardWatchdog()V
+
+    :cond_mf631_focus_pause_notify
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->postNotification()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardActivity()Ljp/melodyfiles/app/MainActivity;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_mf631_focus_pause_done
+
+    const/4 v0, 0x0
+
+    invoke-virtual {v1, v0}, Ljp/melodyfiles/app/MainActivity;->onServicePlaybackStateChanged(Z)V
+
+    :cond_mf631_focus_pause_done
+    return-void
+.end method
+
+
 # virtual methods
 .method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
     .locals 0
@@ -1774,6 +2677,10 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureChannel()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureGuardHandler()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
 
     :try_start_mf628_noisy_reg
     new-instance v0, Ljp/melodyfiles/app/PlaybackService$2;
@@ -1803,6 +2710,8 @@
 
 .method public onDestroy()V
     .locals 3
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->releaseGuard()V
 
     iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->noisyReceiver:Landroid/content/BroadcastReceiver;
 
@@ -1899,6 +2808,8 @@
     invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->ensureAudioFocusDuckWatchdog()V
 
     :cond_mf585_task_post
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
+
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->postNotification()V
 
     goto :cond_mf585_task_done
@@ -1918,6 +2829,8 @@
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureChannel()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
 
     if-nez p1, :cond_0
 

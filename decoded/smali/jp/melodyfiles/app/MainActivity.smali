@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.18"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.19"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -36794,7 +36794,7 @@
 .end method
 
 .method private playAt(I)V
-    .locals 2
+    .locals 3
 
     .line 2243
     if-ltz p1, :cond_4
@@ -36886,7 +36886,11 @@
 
     const/4 v1, 0x1
 
-    invoke-virtual {v0, p0, v1}, Landroid/media/MediaPlayer;->setWakeMode(Landroid/content/Context;I)V
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2, v1}, Landroid/media/MediaPlayer;->setWakeMode(Landroid/content/Context;I)V
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyPlaybackAudioAttributes(Landroid/media/MediaPlayer;)V
 
@@ -64379,6 +64383,27 @@
     :try_start_0
     invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->registerActivity(Ljp/melodyfiles/app/MainActivity;)V
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v0, :cond_mf631_keepalive_wake_done
+
+    :try_start_mf631_keepalive_wake
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v1, v2}, Landroid/media/MediaPlayer;->setWakeMode(Landroid/content/Context;I)V
+    :try_end_mf631_keepalive_wake
+    .catch Ljava/lang/Exception; {:try_start_mf631_keepalive_wake .. :try_end_mf631_keepalive_wake} :catch_mf631_keepalive_wake
+
+    goto :cond_mf631_keepalive_wake_done
+
+    :catch_mf631_keepalive_wake
+    move-exception v0
+
+    :cond_mf631_keepalive_wake_done
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
@@ -64512,6 +64537,19 @@
     invoke-virtual {p0, v7}, Landroid/content/Context;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
 
     :cond_4
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
+
+    if-nez v6, :cond_mf631_keepalive_guard_done
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->syncPlaybackGuard()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_mf631_keepalive_guard_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->abandonAudioFocusForPlayback()V
+
+    :cond_mf631_keepalive_guard_done
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -64705,6 +64743,8 @@
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
 
     sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->releasePlaybackGuard()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->abandonAudioFocusForPlayback()V
 
@@ -68527,6 +68567,8 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
 
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->releasePlaybackGuard()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->abandonAudioFocusForPlayback()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
@@ -68591,6 +68633,8 @@
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->pause()V
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->releasePlaybackGuard()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->abandonAudioFocusForPlayback()V
 
@@ -87350,6 +87394,22 @@
 
     :catch_0
     move-exception v0
+
+    return-void
+.end method
+
+.method public getPlaybackPlayer()Landroid/media/MediaPlayer;
+    .locals 1
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    return-object v0
+.end method
+
+.method public onServicePlaybackStateChanged(Z)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
 
     return-void
 .end method
