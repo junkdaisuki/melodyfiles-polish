@@ -660,6 +660,10 @@
 
     if-eqz v0, :mf613_bc_line
 
+    const/16 v1, 0x4
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -668,7 +672,7 @@
 
     check-cast v0, Landroid/view/View;
 
-    const/16 v1, 0x8
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
@@ -683,7 +687,7 @@
 
     if-eqz v0, :mf613_bc_done
 
-    const/16 v1, 0x8
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 

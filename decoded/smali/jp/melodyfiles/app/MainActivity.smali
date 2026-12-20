@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -18548,6 +18548,65 @@
     return-object p1
 .end method
 
+.method private decodeViewerFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
+    .locals 5
+
+    invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Runtime;->maxMemory()J
+
+    move-result-wide v0
+
+    const-wide v2, 0x20000000
+
+    cmp-long v4, v0, v2
+
+    if-ltz v4, :cond_viewer_mem_mid
+
+    const/16 v0, 0x800
+
+    goto :goto_viewer_try
+
+    :cond_viewer_mem_mid
+    const-wide v2, 0x10000000
+
+    cmp-long v4, v0, v2
+
+    if-ltz v4, :cond_viewer_mem_low
+
+    const/16 v0, 0x600
+
+    goto :goto_viewer_try
+
+    :cond_viewer_mem_low
+    const/16 v0, 0x4b0
+
+    :goto_viewer_try
+    invoke-direct {p0, p1, v0}, Ljp/melodyfiles/app/MainActivity;->decodeSampledFile(Ljava/lang/String;I)Landroid/graphics/Bitmap;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_viewer_retry
+
+    return-object v1
+
+    :cond_viewer_retry
+    const/16 v2, 0x280
+
+    if-le v0, v2, :cond_viewer_fail
+
+    div-int/lit8 v0, v0, 0x2
+
+    goto :goto_viewer_try
+
+    :cond_viewer_fail
+    const/4 v1, 0x0
+
+    return-object v1
+.end method
+
 .method private deleteRecursive(Ljava/io/File;)Z
     .locals 4
 
@@ -22564,6 +22623,14 @@
 
     invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
 
+    const/4 v6, 0x2
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v6, 0x3
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
     const/4 v6, 0x4
 
     invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
@@ -22787,11 +22854,109 @@
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :sd_bar_hidden
-    const/16 v3, 0x8
+    const/4 v6, 0x0
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
+
+    if-eqz v2, :mf618_reserve_line
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    if-eqz v2, :mf618_reserve_line
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2}, Landroid/view/View;->getHeight()I
+
+    move-result v3
+
+    add-int/2addr v6, v3
+
+    :mf618_reserve_line
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v2, :mf618_reserve_hist
+
+    invoke-virtual {v2}, Landroid/view/View;->getHeight()I
+
+    move-result v3
+
+    add-int/2addr v6, v3
+
+    :mf618_reserve_hist
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v5, :mf618_reserve_app
+
+    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+
+    :mf618_reserve_app
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v2, :mf618_reserve_done
+
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
+
+    if-eqz v5, :mf618_reserve_done
+
+    invoke-virtual {v5}, Landroid/widget/TextView;->getHeight()I
+
+    move-result v3
+
+    add-int/2addr v3, v6
+
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setMinimumHeight(I)V
+
+    const/16 v3, 0x13
+
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setGravity(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v2
+
+    if-eqz v2, :mf618_guide_light
+
+    const v2, -0xf5f5f6
+
+    goto :mf618_guide_bg
+
+    :mf618_guide_light
+    const/4 v2, -0x1
+
+    :mf618_guide_bg
+    invoke-virtual {v5, v2}, Landroid/widget/TextView;->setBackgroundColor(I)V
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v2, :mf618_reserve_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v3
+
+    if-eqz v3, :mf618_line_light
+
+    const v3, -0xf5f5f6
+
+    goto :mf618_line_bg
+
+    :mf618_line_light
+    const/4 v3, -0x1
+
+    :mf618_line_bg
+    invoke-virtual {v2, v3}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :mf618_reserve_done
+    const/16 v3, 0x4
 
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
     if-eqz v2, :sd_bc_gone_line
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
     invoke-virtual {v2}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
@@ -22801,6 +22966,18 @@
 
     check-cast v2, Landroid/view/View;
 
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v3, :mf619_bc_parent_visible
+
+    const/16 v3, 0x8
+
+    goto :mf619_bc_parent_apply
+
+    :mf619_bc_parent_visible
+    const/4 v3, 0x0
+
+    :mf619_bc_parent_apply
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
     :sd_bc_gone_line
@@ -22808,6 +22985,18 @@
 
     if-eqz v2, :sd_bc_gone_done
 
+    iget-boolean v3, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v3, :mf619_bc_line_visible
+
+    const/16 v3, 0x8
+
+    goto :mf619_bc_line_apply
+
+    :mf619_bc_line_visible
+    const/4 v3, 0x0
+
+    :mf619_bc_line_apply
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
     :sd_bc_gone_done
@@ -22828,12 +23017,14 @@
     goto :sd_bcl_hidden
 
     :sd_bc_hide_now
-    const/16 v3, 0x8
+    const/16 v3, 0x4
 
     :sd_bc_hide_apply
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
     if-eqz v2, :sd_bc_hidden
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
     invoke-virtual {v2}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
@@ -22843,12 +23034,16 @@
 
     check-cast v2, Landroid/view/View;
 
+    const/4 v3, 0x0
+
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
     :sd_bc_hidden
     iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
 
     if-eqz v2, :sd_bcl_hidden
+
+    const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
@@ -23343,6 +23538,14 @@
 
     invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
 
+    const/4 v6, 0x2
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v6, 0x3
+
+    invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
     const/4 v6, 0x4
 
     invoke-virtual {v5, v6}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
@@ -23518,6 +23721,8 @@
 
     if-eqz v0, :sd_bc_restored
 
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+
     invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -23536,6 +23741,51 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     :sd_bcl_restored
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
+
+    if-eqz v0, :mf618_exit_hist
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundColor(I)V
+
+    const/16 v1, 0x13
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v1, 0x0
+
+    :mf618_exit_hist
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :mf618_exit_line
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+
+    :mf618_exit_line
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumbLine:Landroid/view/View;
+
+    if-eqz v0, :mf618_exit_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :mf618_exit_line_light
+
+    const v1, -0xb2b2b3
+
+    goto :mf618_exit_line_bg
+
+    :mf618_exit_line_light
+    const v1, -0x575758
+
+    :mf618_exit_line_bg
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/4 v1, 0x0
+
+    :mf618_exit_done
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
@@ -38780,13 +39030,59 @@
 
     if-nez v3, :cond_3
 
-    const/16 v3, 0x8
-
-    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
-
     const/high16 v3, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v3
+
+    if-eqz v3, :mf618_status_light
+
+    const v4, -0x888889
+
+    const v5, -0xe4e4e5
+
+    goto :mf618_status_colors
+
+    :mf618_status_light
+    const v4, -0x616162
+
+    const v5, -0xf0f0e
+
+    :mf618_status_colors
+    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
+    const-string v11, "\u691c\u7d22\u7d50\u679c"
+
+    const/high16 v12, 0x41600000    # 14.0f
+
+    invoke-direct {p0, v11, v12, v4}, Ljp/melodyfiles/app/MainActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v11
+
+    const/16 v12, 0xc
+
+    invoke-direct {p0, v12}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v12
+
+    const/16 v13, 0xa
+
+    invoke-direct {p0, v13}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v13
+
+    invoke-virtual {v11, v12, v13, v12, v13}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {v0, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     return-void
 
@@ -51324,6 +51620,8 @@
 
     if-eqz v0, :sd_fb_bc_restored
 
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+
     invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -51342,6 +51640,22 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     :sd_fb_bcl_restored
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->modeLabel:Landroid/widget/TextView;
+
+    if-eqz v0, :mf618_fb_hist
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundColor(I)V
+
+    :mf618_fb_hist
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->searchHistBox:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :mf618_fb_done
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+
+    :mf618_fb_done
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setSearchAlpha(F)V
@@ -57171,18 +57485,6 @@
     const-string v2, "\u203a"
 
     const/4 v3, 0x7
-
-    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const-string v1, "\u30b9\u30c8\u30ec\u30fc\u30b8\u8a3a\u65ad"
-
-    const-string v2, "\u203a"
-
-    const/16 v3, 0x14
 
     invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
@@ -79560,11 +79862,26 @@
     :act_rotate
     iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
     if-eqz v6, :goto_done
+    invoke-virtual {v6}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
+    move-result-object v7
+    invoke-virtual {v7}, Landroid/view/ViewPropertyAnimator;->cancel()V
     invoke-virtual {v6}, Landroid/widget/ImageView;->getRotation()F
     move-result v7
     const/high16 v8, 0x42b40000
     add-float/2addr v7, v8
+    const v8, 0x43b40000
+    rem-float/2addr v7, v8
     invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setRotation(F)V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->viewerFitScale()F
+    move-result v7
+    invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setScaleX(F)V
+    invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setScaleY(F)V
+    const/4 v7, 0x0
+    int-to-float v7, v7
+    invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setTranslationX(F)V
+    invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setTranslationY(F)V
+    const/4 v7, 0x0
+    iput v7, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
     goto :goto_done
     :act_delete
     if-eqz v1, :goto_done
@@ -85621,8 +85938,7 @@
     if-eqz v0, :cond_fast_skip
     const/4 v0, 0x0
     iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerFastPath:Ljava/lang/String;
-    const/16 v0, 0x280
-    invoke-direct {p0, p1, v0}, Ljp/melodyfiles/app/MainActivity;->decodeSampledFile(Ljava/lang/String;I)Landroid/graphics/Bitmap;
+    invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->decodeViewerFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
     move-result-object v0
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->thumbLoading:Ljava/util/Set;
     monitor-enter v1
@@ -88901,6 +89217,471 @@
     return-void
 .end method
 
+
+.method private viewerRotX(FF)F
+    .locals 3
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    if-eqz v2, :mf620_rx_q0
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getRotation()F
+
+    move-result v0
+
+    const v1, 0x43b40000
+
+    rem-float/2addr v0, v1
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    cmpg-float v1, v0, v1
+
+    if-gez v1, :mf620_rx_norm
+
+    const v1, 0x43b40000
+
+    add-float/2addr v0, v1
+
+    :mf620_rx_norm
+    const v1, 0x42340000
+
+    cmpg-float v1, v0, v1
+
+    if-ltz v1, :mf620_rx_q0
+
+    const v1, 0x43070000
+
+    cmpg-float v1, v0, v1
+
+    if-ltz v1, :mf620_rx_q1
+
+    const v1, 0x43610000
+
+    cmpg-float v1, v0, v1
+
+    if-ltz v1, :mf620_rx_q2
+
+    const v1, 0x439d0000
+
+    cmpg-float v1, v0, v1
+
+    if-ltz v1, :mf620_rx_q3
+
+    :mf620_rx_q0
+    return p1
+
+    :mf620_rx_q1
+    neg-float v0, p2
+
+    return v0
+
+    :mf620_rx_q2
+    neg-float v0, p1
+
+    return v0
+
+    :mf620_rx_q3
+    return p2
+.end method
+
+.method private viewerRotY(FF)F
+    .locals 3
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    if-eqz v2, :mf620_ry_q0
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getRotation()F
+
+    move-result v0
+
+    const v1, 0x43b40000
+
+    rem-float/2addr v0, v1
+
+    const/4 v1, 0x0
+
+    int-to-float v1, v1
+
+    cmpg-float v1, v0, v1
+
+    if-gez v1, :mf620_ry_norm
+
+    const v1, 0x43b40000
+
+    add-float/2addr v0, v1
+
+    :mf620_ry_norm
+    const v1, 0x42340000
+
+    cmpg-float v1, v0, v1
+
+    if-ltz v1, :mf620_ry_q0
+
+    const v1, 0x43070000
+
+    cmpg-float v1, v0, v1
+
+    if-ltz v1, :mf620_ry_q1
+
+    const v1, 0x43610000
+
+    cmpg-float v1, v0, v1
+
+    if-ltz v1, :mf620_ry_q2
+
+    const v1, 0x439d0000
+
+    cmpg-float v1, v0, v1
+
+    if-ltz v1, :mf620_ry_q3
+
+    :mf620_ry_q0
+    return p2
+
+    :mf620_ry_q1
+    return p1
+
+    :mf620_ry_q2
+    neg-float v0, p2
+
+    return v0
+
+    :mf620_ry_q3
+    neg-float v0, p1
+
+    return v0
+.end method
+
+.method private viewerTransBound(FZ)F
+    .locals 10
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    if-nez v2, :mf620_tb_go
+
+    const/4 v0, 0x0
+
+    int-to-float v0, v0
+
+    return v0
+
+    :mf620_tb_go
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getWidth()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getHeight()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    move v7, v0
+
+    move v8, v1
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    if-eqz v2, :mf620_tb_rot
+
+    invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
+
+    move-result v3
+
+    if-lez v3, :mf620_tb_rot
+
+    invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
+
+    move-result v4
+
+    if-lez v4, :mf620_tb_rot
+
+    int-to-float v3, v3
+
+    int-to-float v4, v4
+
+    mul-float v5, v0, v4
+
+    mul-float v6, v1, v3
+
+    cmpg-float v5, v5, v6
+
+    if-gtz v5, :mf620_tb_hfit
+
+    move v7, v0
+
+    mul-float v8, v0, v4
+
+    div-float/2addr v8, v3
+
+    goto :mf620_tb_rot
+
+    :mf620_tb_hfit
+    move v8, v1
+
+    mul-float v7, v1, v3
+
+    div-float/2addr v7, v4
+
+    :mf620_tb_rot
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getRotation()F
+
+    move-result v9
+
+    const v5, 0x43b40000
+
+    rem-float/2addr v9, v5
+
+    const/4 v5, 0x0
+
+    int-to-float v5, v5
+
+    cmpg-float v5, v9, v5
+
+    if-gez v5, :mf620_tb_norm
+
+    const v5, 0x43b40000
+
+    add-float/2addr v9, v5
+
+    :mf620_tb_norm
+    const v5, 0x42340000
+
+    cmpg-float v5, v9, v5
+
+    if-ltz v5, :mf620_tb_axis
+
+    const v5, 0x43070000
+
+    cmpg-float v5, v9, v5
+
+    if-ltz v5, :mf620_tb_odd
+
+    const v5, 0x43610000
+
+    cmpg-float v5, v9, v5
+
+    if-ltz v5, :mf620_tb_axis
+
+    const v5, 0x439d0000
+
+    cmpg-float v5, v9, v5
+
+    if-gez v5, :mf620_tb_axis
+
+    :mf620_tb_odd
+    move v5, v7
+
+    move v7, v8
+
+    move v8, v5
+
+    :mf620_tb_axis
+    if-nez p2, :mf620_tb_y
+
+    move v5, v7
+
+    move v6, v0
+
+    goto :mf620_tb_calc
+
+    :mf620_tb_y
+    move v5, v8
+
+    move v6, v1
+
+    :mf620_tb_calc
+    mul-float/2addr v5, p1
+
+    sub-float/2addr v5, v6
+
+    const v6, 0x3f000000
+
+    mul-float/2addr v5, v6
+
+    const/4 v6, 0x0
+
+    int-to-float v6, v6
+
+    cmpg-float v6, v5, v6
+
+    if-gez v6, :mf620_tb_ret
+
+    const/4 v5, 0x0
+
+    int-to-float v5, v5
+
+    :mf620_tb_ret
+    return v5
+.end method
+
+.method private viewerFitScale()F
+    .locals 10
+
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    if-nez v2, :mf621_fs_go
+
+    const/high16 v0, 0x3f800000
+
+    return v0
+
+    :mf621_fs_go
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getWidth()I
+
+    move-result v0
+
+    if-gtz v0, :mf621_fs_w
+
+    const/high16 v0, 0x3f800000
+
+    return v0
+
+    :mf621_fs_w
+    int-to-float v0, v0
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getHeight()I
+
+    move-result v1
+
+    if-gtz v1, :mf621_fs_h
+
+    const/high16 v0, 0x3f800000
+
+    return v0
+
+    :mf621_fs_h
+    int-to-float v1, v1
+
+    move v7, v0
+
+    move v8, v1
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    if-eqz v2, :mf621_fs_rot
+
+    invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
+
+    move-result v3
+
+    if-lez v3, :mf621_fs_rot
+
+    invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
+
+    move-result v4
+
+    if-lez v4, :mf621_fs_rot
+
+    int-to-float v3, v3
+
+    int-to-float v4, v4
+
+    mul-float v5, v0, v4
+
+    mul-float v6, v1, v3
+
+    cmpg-float v5, v5, v6
+
+    if-gtz v5, :mf621_fs_hfit
+
+    move v7, v0
+
+    mul-float v8, v0, v4
+
+    div-float/2addr v8, v3
+
+    goto :mf621_fs_rot
+
+    :mf621_fs_hfit
+    move v8, v1
+
+    mul-float v7, v1, v3
+
+    div-float/2addr v7, v4
+
+    :mf621_fs_rot
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    invoke-virtual {v2}, Landroid/widget/ImageView;->getRotation()F
+
+    move-result v9
+
+    const v5, 0x43b40000
+
+    rem-float/2addr v9, v5
+
+    const/4 v5, 0x0
+
+    int-to-float v5, v5
+
+    cmpg-float v5, v9, v5
+
+    if-gez v5, :mf621_fs_norm
+
+    const v5, 0x43b40000
+
+    add-float/2addr v9, v5
+
+    :mf621_fs_norm
+    const v5, 0x42340000
+
+    cmpg-float v5, v9, v5
+
+    if-ltz v5, :mf621_fs_calc
+
+    const v5, 0x43070000
+
+    cmpg-float v5, v9, v5
+
+    if-ltz v5, :mf621_fs_odd
+
+    const v5, 0x43610000
+
+    cmpg-float v5, v9, v5
+
+    if-ltz v5, :mf621_fs_calc
+
+    const v5, 0x439d0000
+
+    cmpg-float v5, v9, v5
+
+    if-gez v5, :mf621_fs_calc
+
+    :mf621_fs_odd
+    move v5, v7
+
+    move v7, v8
+
+    move v8, v5
+
+    :mf621_fs_calc
+    div-float v0, v0, v7
+
+    div-float v1, v1, v8
+
+    cmpg-float v5, v0, v1
+
+    if-lez v5, :mf621_fs_ret
+
+    move v0, v1
+
+    :mf621_fs_ret
+    return v0
+.end method
+
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 13
 
@@ -89175,7 +89956,13 @@
 
     move-result v0
 
-    const v1, 0x3f8147ae
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->viewerFitScale()F
+
+    move-result v1
+
+    const v2, 0x3f8147ae
+
+    mul-float/2addr v1, v2
 
     cmpg-float v2, v0, v1
 
@@ -89280,6 +90067,18 @@
 
     sub-float v3, v0, v1
 
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->viewerRotX(FF)F
+
+    move-result v4
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->viewerRotY(FF)F
+
+    move-result v5
+
+    move v2, v4
+
+    move v3, v5
+
     const/high16 v4, 0x3f800000
 
     mul-float/2addr v2, v4
@@ -89308,25 +90107,15 @@
 
     add-float v1, v1, v2
 
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getWidth()I
-
-    move-result v4
-
-    int-to-float v4, v4
-
     invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
 
     move-result v5
 
-    const/high16 v2, 0x3f800000
+    const/4 v4, 0x0
 
-    sub-float v5, v5, v2
+    invoke-direct {p0, v5, v4}, Ljp/melodyfiles/app/MainActivity;->viewerTransBound(FZ)F
 
-    mul-float v4, v4, v5
-
-    const v2, 0x3f000000
-
-    mul-float v4, v4, v2
+    move-result v4
 
     cmpg-float v5, v1, v4
 
@@ -89352,25 +90141,15 @@
 
     add-float v1, v1, v3
 
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getHeight()I
-
-    move-result v4
-
-    int-to-float v4, v4
-
     invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
 
     move-result v5
 
-    const/high16 v2, 0x3f800000
+    const/4 v4, 0x1
 
-    sub-float v5, v5, v2
+    invoke-direct {p0, v5, v4}, Ljp/melodyfiles/app/MainActivity;->viewerTransBound(FZ)F
 
-    mul-float v4, v4, v5
-
-    const v2, 0x3f000000
-
-    mul-float v4, v4, v2
+    move-result v4
 
     cmpg-float v5, v1, v4
 
@@ -89497,7 +90276,9 @@
 
     mul-float v2, v1, v10
 
-    const/high16 v10, 0x3f800000
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->viewerFitScale()F
+
+    move-result v10
 
     cmpg-float v3, v2, v10
 
@@ -89506,7 +90287,9 @@
     move v2, v10
 
     :cond_viewer_zoom_max
-    const/high16 v10, 0x40800000
+    const/high16 v3, 0x40800000
+
+    mul-float/2addr v10, v3
 
     cmpg-float v3, v2, v10
 
@@ -89573,19 +90356,29 @@
 
     mul-float v3, v3, v10
 
-    add-float v9, v9, v7
-
-    add-float v9, v9, v3
+    add-float/2addr v7, v3
 
     mul-float v8, v8, v6
 
     mul-float v4, v4, v10
 
-    add-float v1, v1, v8
+    add-float/2addr v8, v4
 
-    add-float v1, v1, v4
+    invoke-direct {p0, v7, v8}, Ljp/melodyfiles/app/MainActivity;->viewerRotX(FF)F
 
-    const/high16 v5, 0x3f800000
+    move-result v3
+
+    invoke-direct {p0, v7, v8}, Ljp/melodyfiles/app/MainActivity;->viewerRotY(FF)F
+
+    move-result v4
+
+    add-float/2addr v9, v3
+
+    add-float/2addr v1, v4
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->viewerFitScale()F
+
+    move-result v5
 
     cmpg-float v3, v2, v5
 
@@ -89600,21 +90393,11 @@
     int-to-float v1, v1
 
     :cond_viewer_zoom_clamp
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getWidth()I
+    const/4 v3, 0x0
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->viewerTransBound(FZ)F
 
     move-result v11
-
-    int-to-float v11, v11
-
-    const/high16 v3, 0x3f800000
-
-    sub-float v3, v2, v3
-
-    mul-float v11, v11, v3
-
-    const v3, 0x3f000000
-
-    mul-float v11, v11, v3
 
     cmpg-float v3, v9, v11
 
@@ -89632,21 +90415,11 @@
     move v9, v11
 
     :cond_viewer_zoom_x_ok
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getHeight()I
+    const/4 v3, 0x1
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->viewerTransBound(FZ)F
 
     move-result v11
-
-    int-to-float v11, v11
-
-    const/high16 v3, 0x3f800000
-
-    sub-float v3, v2, v3
-
-    mul-float v11, v11, v3
-
-    const v3, 0x3f000000
-
-    mul-float v11, v11, v3
 
     cmpg-float v3, v1, v11
 
@@ -89877,18 +90650,28 @@
 
     move-result v1
 
-    const v2, 0x3f8147ae
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->viewerFitScale()F
 
-    cmpg-float v3, v1, v2
+    move-result v2
+
+    const v3, 0x3f8147ae
+
+    mul-float v3, v2, v3
+
+    cmpg-float v3, v1, v3
 
     if-gtz v3, :cond_dt_out
 
-    const v2, 0x40200000
+    const v3, 0x40200000
+
+    mul-float/2addr v2, v3
 
     goto :cond_dt_target
 
     :cond_dt_out
-    const/high16 v2, 0x3f800000
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->viewerFitScale()F
+
+    move-result v2
 
     :cond_dt_target
     invoke-virtual {v0}, Landroid/widget/ImageView;->getTranslationX()F
@@ -89921,8 +90704,6 @@
 
     mul-float v6, v6, v3
 
-    add-float v4, v4, v6
-
     const v7, 0x3f000000
 
     mul-float v7, v9, v7
@@ -89931,17 +90712,23 @@
 
     mul-float v7, v7, v3
 
-    add-float v5, v5, v7
+    invoke-direct {p0, v6, v7}, Ljp/melodyfiles/app/MainActivity;->viewerRotX(FF)F
 
-    const/high16 v6, 0x3f800000
+    move-result v3
 
-    sub-float v6, v2, v6
+    invoke-direct {p0, v6, v7}, Ljp/melodyfiles/app/MainActivity;->viewerRotY(FF)F
 
-    mul-float v6, v8, v6
+    move-result v8
 
-    const v7, 0x3f000000
+    add-float/2addr v4, v3
 
-    mul-float v6, v6, v7
+    add-float/2addr v5, v8
+
+    const/4 v3, 0x0
+
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->viewerTransBound(FZ)F
+
+    move-result v6
 
     cmpg-float v3, v4, v6
 
@@ -89959,15 +90746,11 @@
     move v4, v6
 
     :cond_dt_x_ok
-    const/high16 v6, 0x3f800000
+    const/4 v3, 0x1
 
-    sub-float v6, v2, v6
+    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->viewerTransBound(FZ)F
 
-    mul-float v6, v9, v6
-
-    const v7, 0x3f000000
-
-    mul-float v6, v6, v7
+    move-result v6
 
     cmpg-float v3, v5, v6
 
@@ -90628,7 +91411,13 @@
 
     move-result v0
 
-    const v1, 0x3f8147ae
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->viewerFitScale()F
+
+    move-result v1
+
+    const v2, 0x3f8147ae
+
+    mul-float/2addr v1, v2
 
     cmpg-float v2, v0, v1
 
@@ -97274,12 +98063,14 @@
 
     if-eqz v0, :sf_bc_hide_done
 
-    const/16 v1, 0x8
+    const/16 v1, 0x4
 
     :sf_bc_hide_apply
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->breadcrumb:Landroid/widget/TextView;
 
     if-eqz v0, :sf_bc_hide_line
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
@@ -97289,6 +98080,18 @@
 
     check-cast v0, Landroid/view/View;
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v1, :mf619_sf_parent_visible
+
+    const/16 v1, 0x8
+
+    goto :mf619_sf_parent_apply
+
+    :mf619_sf_parent_visible
+    const/4 v1, 0x0
+
+    :mf619_sf_parent_apply
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     :sf_bc_hide_line
@@ -97296,6 +98099,18 @@
 
     if-eqz v0, :sf_bc_hide_done
 
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->appSearchActive:Z
+
+    if-eqz v1, :mf619_sf_line_visible
+
+    const/16 v1, 0x8
+
+    goto :mf619_sf_line_apply
+
+    :mf619_sf_line_visible
+    const/4 v1, 0x0
+
+    :mf619_sf_line_apply
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     :sf_bc_hide_done
