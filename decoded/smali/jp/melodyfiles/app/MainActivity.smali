@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.12"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -983,6 +983,10 @@
 .field private viewerPinchFocusX:F
 
 .field private viewerPinchFocusY:F
+
+.field private viewerPanLastX:F
+
+.field private viewerPanLastY:F
 
 .field private viewerBarsHidden:Z
 
@@ -89707,6 +89711,18 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
 
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastX:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastY:F
+
     const/4 v0, 0x0
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
@@ -89983,19 +89999,19 @@
 
     if-ltz v2, :cond_viewer_pan_go
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v0
 
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastX:F
 
     sub-float v0, v0, v1
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v2
 
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastY:F
 
     sub-float v2, v2, v1
 
@@ -90034,66 +90050,94 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v0
 
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastX:F
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v0
 
-    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastY:F
 
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsPending:Z
+
+    if-eqz v0, :mf624_pan_start_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    invoke-virtual {v0, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerBarsPending:Z
+
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerLastTapTime:J
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
+
+    if-eqz v0, :mf624_pan_start_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
+
+    :mf624_pan_start_done
     const/4 v0, 0x1
 
     return v0
 
     :cond_viewer_pan_go
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    const/high16 v1, -0x41000000
+
+    if-ne v0, v1, :mf624_pan_go_delta
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v0
 
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastX:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
+
+    move-result v0
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastY:F
+
+    const/high16 v0, -0x40800000
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :mf624_pan_go_delta
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
+
+    move-result v0
+
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastX:F
 
     sub-float v2, v0, v1
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastX:F
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v0
 
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastY:F
 
     sub-float v3, v0, v1
 
-    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->viewerRotX(FF)F
-
-    move-result v4
-
-    invoke-direct {p0, v2, v3}, Ljp/melodyfiles/app/MainActivity;->viewerRotY(FF)F
-
-    move-result v5
-
-    move v2, v4
-
-    move v3, v5
-
-    const/high16 v4, 0x3f800000
-
-    mul-float/2addr v2, v4
-
-    mul-float/2addr v3, v4
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerImage:Landroid/widget/ImageView;
-
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getScaleX()F
-
-    move-result v4
-
-    mul-float/2addr v2, v4
-
-    mul-float/2addr v3, v4
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastY:F
 
     const/high16 v4, -0x40800000
 
@@ -90450,7 +90494,7 @@
     return v0
 
     :cond_viewer_pup
-    const/high16 v0, -0x40800000
+    const/high16 v0, -0x41000000
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPinchDist:F
 
