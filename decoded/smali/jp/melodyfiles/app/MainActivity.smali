@@ -57805,65 +57805,15 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    new-instance v1, Landroid/widget/TextView;
+    const-string v1, "\u518d\u751f\u8a3a\u65ad"
 
-    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v2, "\u203a"
 
-    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->diagText(Landroid/content/Context;)Ljava/lang/String;
+    const/16 v3, 0x19
 
-    move-result-object v2
+    invoke-direct {p0, v1, v2, v3}, Ljp/melodyfiles/app/MainActivity;->settingsRow(Ljava/lang/String;Ljava/lang/String;I)Landroid/view/View;
 
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "\u518d\u751f\u8a3a\u65ad\n"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    const v2, -0xdededf
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const/high16 v2, 0x41200000    # 10.0f
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
-
-    sget-object v2, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    const/16 v2, 0x10
-
-    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v2
-
-    const/16 v3, 0x8
-
-    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v3
-
-    const/16 v4, 0xc
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    invoke-virtual {v1, v2, v3, v2, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -65369,6 +65319,134 @@
 
     :catch_0
     move-exception v0
+
+    return-void
+.end method
+
+.method private showPlaybackDiagDialog()V
+    .locals 6
+
+    iget-object v5, p0, Ljp/melodyfiles/app/MainActivity;->settingsScrollView:Landroid/widget/ScrollView;
+
+    if-eqz v5, :cond_mf640_diag_scroll_done
+
+    invoke-virtual {v5}, Landroid/widget/ScrollView;->getScrollY()I
+
+    move-result v5
+
+    iput v5, p0, Ljp/melodyfiles/app/MainActivity;->settingsScrollY:I
+
+    :cond_mf640_diag_scroll_done
+    new-instance v0, Landroid/widget/TextView;
+
+    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->diagText(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const v1, -0xdededf
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v1, 0x41200000    # 10.0f
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    sget-object v1, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    const/16 v1, 0x10
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v1
+
+    const/16 v2, 0x8
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/16 v3, 0xc
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v0, v1, v2, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
+
+    if-eqz v1, :cond_mf640_diag_light
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkTree(Landroid/view/View;)V
+
+    :cond_mf640_diag_light
+    new-instance v1, Landroid/widget/ScrollView;
+
+    invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    new-instance v2, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v3, "再生診断"
+
+    invoke-virtual {v2, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    const-string v3, "閉じる"
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v2, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_mf640_diag_anim_done
+
+    const v4, 0x7f050006
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :cond_mf640_diag_anim_done
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->create()V
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_mf640_diag_anim2_done
+
+    const v4, 0x7f050006
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :cond_mf640_diag_anim2_done
+    invoke-virtual {v2}, Landroid/app/AlertDialog;->show()V
 
     return-void
 .end method
@@ -85295,6 +85373,10 @@
 
     if-eq p1, v0, :cond_mf586_display_open
 
+    const/16 v0, 0x19
+
+    if-eq p1, v0, :cond_mf640_diag_open
+
     return-void
 
     :cond_1
@@ -85570,6 +85652,11 @@
 
     :cond_mf586_display_open
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showDisplaySettingsDialog()V
+
+    return-void
+
+    :cond_mf640_diag_open
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showPlaybackDiagDialog()V
 
     return-void
 
