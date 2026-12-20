@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.14"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -987,6 +987,10 @@
 .field private viewerPanLastX:F
 
 .field private viewerPanLastY:F
+
+.field private viewerSwipeDownX:F
+
+.field private viewerSwipeDownY:F
 
 .field private viewerBarsHidden:Z
 
@@ -79871,6 +79875,15 @@
     invoke-virtual {v7}, Landroid/view/ViewPropertyAnimator;->cancel()V
     invoke-virtual {v6}, Landroid/widget/ImageView;->getRotation()F
     move-result v7
+    const v8, 0x43b40000
+    rem-float/2addr v7, v8
+    const/4 v8, 0x0
+    int-to-float v8, v8
+    cmpg-float v8, v7, v8
+    if-gez v8, :mf626_rot_norm
+    const v8, 0x43b40000
+    add-float/2addr v7, v8
+    :mf626_rot_norm
     const/high16 v8, 0x42b40000
     add-float/2addr v7, v8
     const v8, 0x43b40000
@@ -89717,11 +89730,15 @@
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastX:F
 
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownX:F
+
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v0
 
     iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerPanLastY:F
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownY:F
 
     const/4 v0, 0x0
 
@@ -89904,11 +89921,11 @@
 
     if-eqz v3, :cond_viewer_move_go
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v3
 
-    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownX:F
 
     sub-float v3, v3, v4
 
@@ -89928,11 +89945,11 @@
 
     if-gtz v6, :cond_viewer_move_cancel
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v3
 
-    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownY:F
 
     sub-float v3, v3, v4
 
@@ -90559,19 +90576,19 @@
     goto :cond_viewer_up
 
     :cond_viewer_up
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v0
 
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownX:F
 
     sub-float v0, v0, v1
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v2
 
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownY:F
 
     sub-float v2, v2, v1
 
@@ -91474,7 +91491,7 @@
     return v0
 
     :cond_viewer_swipe_go
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownX:F
 
     const/16 v1, 0x38
 
@@ -91503,11 +91520,11 @@
     goto :cond_viewer_inner
 
     :cond_viewer_edge
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v3
 
-    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+    iget v4, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownX:F
 
     sub-float v3, v3, v4
 
@@ -91537,11 +91554,11 @@
     if-lez v2, :cond_viewer_edge_done
 
     :cond_viewer_edge_back
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v2
 
-    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownY:F
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownY:F
 
     sub-float v2, v2, v0
 
@@ -91567,11 +91584,11 @@
     return v0
 
     :cond_viewer_inner
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v0
 
-    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->listGuardDownX:F
+    iget v1, p0, Ljp/melodyfiles/app/MainActivity;->viewerSwipeDownX:F
 
     sub-float v0, v0, v1
 
