@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.20"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.21"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -578,6 +578,14 @@
 .field private audioFocusDuckedSince:J
 
 .field private audioFocusDuckWatchdog:Ljava/lang/Runnable;
+
+.field private pendingPlaybackStart:Z
+
+.field private pendingPlaybackPlayer:Landroid/media/MediaPlayer;
+
+.field private pendingPlaybackRetries:I
+
+.field private pendingPlaybackRunnable:Ljava/lang/Runnable;
 
 .field private playerArt:Landroid/widget/ImageView;
 
@@ -36858,15 +36866,8 @@
 
     .line 2252
     :cond_2
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->cancelPendingPlaybackStart()V
 
-    if-nez v0, :cond_mf627_playat_update
-
-    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
-
-    if-eqz v0, :cond_3
-
-    :cond_mf627_playat_update
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
@@ -64738,6 +64739,8 @@
     .locals 5
 
     .line 2321
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->cancelPendingPlaybackStart()V
+
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
@@ -68109,6 +68112,274 @@
     return-void
 .end method
 
+
+.method private cancelPendingPlaybackStart()V
+    .locals 2
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackStart:Z
+
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackPlayer:Landroid/media/MediaPlayer;
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackRetries:I
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackRunnable:Ljava/lang/Runnable;
+
+    if-eqz v1, :cond_mf633_cancel_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_mf633_cancel_done
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    :cond_mf633_cancel_done
+    return-void
+.end method
+
+.method private ensureForegroundBeforePlayback()Z
+    .locals 1
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->isForegroundActive()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mf633_ensure_start
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf633_ensure_start
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->foregroundReady()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method private schedulePendingPlaybackStart()V
+    .locals 4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-nez v0, :cond_mf633_sched_have
+
+    return-void
+
+    :cond_mf633_sched_have
+    iput-object v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackPlayer:Landroid/media/MediaPlayer;
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackStart:Z
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackRunnable:Ljava/lang/Runnable;
+
+    if-nez v1, :cond_mf633_sched_runnable
+
+    new-instance v1, Ljp/melodyfiles/app/PlaybackService$5;
+
+    invoke-direct {v1, p0}, Ljp/melodyfiles/app/PlaybackService$5;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackRunnable:Ljava/lang/Runnable;
+
+    :cond_mf633_sched_runnable
+    iget-object v2, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-nez v2, :cond_mf633_sched_handler
+
+    return-void
+
+    :cond_mf633_sched_handler
+    invoke-virtual {v2, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    const-wide/16 v2, 0x64
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+.end method
+
+.method public retryPendingPlaybackStart()V
+    .locals 3
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackStart:Z
+
+    if-nez v0, :cond_mf633_retry_pending
+
+    return-void
+
+    :cond_mf633_retry_pending
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackPlayer:Landroid/media/MediaPlayer;
+
+    if-eq v0, v1, :cond_mf633_retry_same
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->cancelPendingPlaybackStart()V
+
+    return-void
+
+    :cond_mf633_retry_same
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-nez v0, :cond_mf633_retry_info
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->cancelPendingPlaybackStart()V
+
+    return-void
+
+    :cond_mf633_retry_info
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startPlayerAfterForeground()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mf633_retry_wait
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->cancelPendingPlaybackStart()V
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    return-void
+
+    :cond_mf633_retry_wait
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackStart:Z
+
+    if-nez v0, :cond_mf633_retry_count
+
+    return-void
+
+    :cond_mf633_retry_count
+    iget v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackRetries:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackRetries:I
+
+    const/16 v1, 0x32
+
+    if-ge v0, v1, :cond_mf633_retry_giveup
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->schedulePendingPlaybackStart()V
+
+    return-void
+
+    :cond_mf633_retry_giveup
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->cancelPendingPlaybackStart()V
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    return-void
+.end method
+
+.method private startPlayerAfterForeground()Z
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-nez v0, :cond_mf633_start_player
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf633_start_player
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-nez v1, :cond_mf633_start_info
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf633_start_info
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->ensureForegroundBeforePlayback()Z
+
+    move-result v1
+
+    if-nez v1, :cond_mf633_start_fg
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->schedulePendingPlaybackStart()V
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf633_start_fg
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->requestAudioFocusForPlayback()Z
+
+    move-result v1
+
+    if-nez v1, :cond_mf633_start_focus
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf633_start_focus
+    :try_start_mf633_start
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->start()V
+
+    const/4 v0, 0x1
+
+    return v0
+    :try_end_mf633_start
+    .catch Ljava/lang/Exception; {:try_start_mf633_start .. :try_end_mf633_start} :catch_mf633_start
+
+    :catch_mf633_start
+    move-exception v0
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public seekPlayerTo(I)V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-nez v0, :cond_mf633_seek_have
+
+    return-void
+
+    :cond_mf633_seek_have
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->ensureForegroundBeforePlayback()Z
+
+    :try_start_mf633_seek
+    if-gez p1, :cond_mf633_seek_pos
+
+    const/4 p1, 0x0
+
+    :cond_mf633_seek_pos
+    invoke-virtual {v0, p1}, Landroid/media/MediaPlayer;->seekTo(I)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+    :try_end_mf633_seek
+    .catch Ljava/lang/Exception; {:try_start_mf633_seek .. :try_end_mf633_seek} :catch_mf633_seek
+
+    return-void
+
+    :catch_mf633_seek
+    move-exception v0
+
+    return-void
+.end method
+
 .method private requestAudioFocusForPlayback()Z
     .locals 7
 
@@ -68458,21 +68729,9 @@
 
     if-eqz v1, :cond_mf628_focus_gain_done
 
-    :try_start_mf628_focus_start
-    invoke-virtual {v0}, Landroid/media/MediaPlayer;->start()V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startPlayerAfterForeground()Z
 
-    const/4 v0, 0x1
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
-    :try_end_mf628_focus_start
-    .catch Ljava/lang/Exception; {:try_start_mf628_focus_start .. :try_end_mf628_focus_start} :catch_mf628_focus_start
-
-    goto :cond_mf628_focus_sync
-
-    :catch_mf628_focus_start
-    move-exception v0
-
-    const/4 v0, 0x0
+    move-result v0
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
 
@@ -68646,17 +68905,25 @@
 
     .line 2364
     :cond_2
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->requestAudioFocusForPlayback()Z
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->pendingPlaybackStart:Z
+
+    if-eqz v0, :cond_mf633_toggle_start
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->cancelPendingPlaybackStart()V
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    goto :goto_1
+
+    :cond_mf633_toggle_start
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startPlayerAfterForeground()Z
 
     move-result v0
 
-    if-eqz v0, :cond_mf628_toggle_no_focus
-
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
-
-    invoke-virtual {v1}, Landroid/media/MediaPlayer;->start()V
-
-    :cond_mf628_toggle_no_focus
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
@@ -84348,15 +84615,10 @@
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 2264
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->requestAudioFocusForPlayback()Z
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startPlayerAfterForeground()Z
 
     move-result v0
 
-    if-eqz v0, :cond_mf628_prepared_no_focus
-
-    invoke-virtual {p2}, Landroid/media/MediaPlayer;->start()V
-
-    :cond_mf628_prepared_no_focus
     .line 2265
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
 
@@ -87456,24 +87718,9 @@
     return-void
 
     :cond_0
-    :try_start_0
     long-to-int v1, p1
 
-    if-gez v1, :cond_1
-
-    const/4 v1, 0x0
-
-    :cond_1
-    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->seekTo(I)V
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-void
-
-    :catch_0
-    move-exception v0
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->seekPlayerTo(I)V
 
     return-void
 .end method

@@ -154,6 +154,8 @@
 .method private buildNotification()Landroid/app/Notification;
     .locals 13
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncActualPosition()V
+
     sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
 
     const-string v1, "\u518d\u751f\u4e2d"
@@ -1228,6 +1230,144 @@
     return v0
 .end method
 
+
+.method private syncActualPosition()V
+    .locals 3
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->guardPlayer()Landroid/media/MediaPlayer;
+
+    move-result-object v0
+
+    if-nez v0, :cond_mf633_sync_have
+
+    return-void
+
+    :cond_mf633_sync_have
+    :try_start_mf633_sync
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v1
+
+    if-nez v1, :cond_mf633_sync_playing
+
+    return-void
+
+    :cond_mf633_sync_playing
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->getCurrentPosition()I
+
+    move-result v1
+
+    if-ltz v1, :cond_mf633_sync_pos_done
+
+    sput v1, Ljp/melodyfiles/app/PlaybackService;->sPositionMs:I
+
+    :cond_mf633_sync_pos_done
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->getDuration()I
+
+    move-result v2
+
+    if-lez v2, :cond_mf633_sync_dur_done
+
+    sput v2, Ljp/melodyfiles/app/PlaybackService;->sDurationMs:I
+
+    :cond_mf633_sync_dur_done
+    const/4 v1, 0x1
+
+    sput-boolean v1, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+    :try_end_mf633_sync
+    .catch Ljava/lang/Exception; {:try_start_mf633_sync .. :try_end_mf633_sync} :catch_mf633_sync
+
+    return-void
+
+    :catch_mf633_sync
+    move-exception v0
+
+    return-void
+.end method
+
+.method private ensureForegroundIfNeeded()Z
+    .locals 1
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
+
+    if-eqz v0, :cond_mf633_fg_needed
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf633_fg_needed
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncActualPosition()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public static isForegroundActive()Z
+    .locals 1
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    if-nez v0, :cond_mf633_fg_instance
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf633_fg_instance
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    if-nez v0, :cond_mf633_fg_have
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf633_fg_have
+    iget-boolean v0, v0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
+
+    return v0
+.end method
+
+.method public static foregroundReady()Z
+    .locals 1
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    if-nez v0, :cond_mf633_ready_instance
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf633_ready_instance
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    if-nez v0, :cond_mf633_ready_have
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf633_ready_have
+    invoke-direct {v0}, Ljp/melodyfiles/app/PlaybackService;->ensureForegroundIfNeeded()Z
+
+    move-result v0
+
+    return v0
+.end method
+
 .method private postNotification()V
     .locals 1
 
@@ -1481,6 +1621,8 @@
     .locals 11
 
     :try_start_mf630_state_only
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncActualPosition()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
 
     iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
@@ -1688,6 +1830,21 @@
     return-void
 
     :cond_0
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncActualPosition()V
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    if-eqz v0, :cond_mf633_session_pos_done
+
+    sget p4, Ljp/melodyfiles/app/PlaybackService;->sPositionMs:I
+
+    sget v0, Ljp/melodyfiles/app/PlaybackService;->sDurationMs:I
+
+    if-lez v0, :cond_mf633_session_pos_done
+
+    move p5, v0
+
+    :cond_mf633_session_pos_done
     :try_start_0
     new-instance v0, Landroid/media/MediaMetadata$Builder;
 
@@ -2341,7 +2498,7 @@
 
     if-eqz v0, :cond_mf631_sync_paused
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForegroundIfNeeded()Z
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->acquireGuardWakeLock()V
 
@@ -2469,7 +2626,7 @@
     return-void
 
     :cond_mf631_tick_playing
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForegroundIfNeeded()Z
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->acquireGuardWakeLock()V
 
@@ -2581,7 +2738,11 @@
 
     if-lt v0, v3, :cond_mf631_tick_store_position
 
-    goto :cond_mf631_tick_recover
+    const/4 v0, 0x0
+
+    iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardStallCount:I
+
+    goto :cond_mf631_tick_store_position
 
     :cond_mf631_tick_advancing
     const/4 v0, 0x0
@@ -2630,25 +2791,39 @@
 
     iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardLastPosition:I
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForegroundIfNeeded()Z
+
+    move-result v0
+
+    if-nez v0, :cond_mf633_tick_recover_fg
+
+    goto :cond_mf631_tick_schedule
+
+    :cond_mf633_tick_recover_fg
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->acquireGuardWakeLock()V
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
 
-    if-nez v0, :cond_mf631_tick_recover_seek
+    if-nez v0, :cond_mf633_tick_recover_start
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->requestGuardFocus()Z
 
-    :cond_mf631_tick_recover_seek
-    if-ltz v1, :cond_mf631_tick_recover_start
+    move-result v0
 
-    invoke-virtual {v7, v1}, Landroid/media/MediaPlayer;->seekTo(I)V
+    if-nez v0, :cond_mf633_tick_recover_start
 
-    :cond_mf631_tick_recover_start
+    goto :cond_mf631_tick_schedule
+
+    :cond_mf633_tick_recover_start
     const/high16 v8, 0x3f800000    # 1.0f
 
     invoke-virtual {v7, v8, v8}, Landroid/media/MediaPlayer;->setVolume(FF)V
 
     invoke-virtual {v7}, Landroid/media/MediaPlayer;->start()V
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->updatePlaybackStateOnly()V
     :try_end_mf631_tick
@@ -2660,6 +2835,8 @@
     move-exception v0
 
     :cond_mf631_tick_schedule
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->updatePlaybackStateOnly()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->scheduleGuardWatchdog()V
 
     return-void
@@ -2696,6 +2873,19 @@
 
     if-eqz v1, :cond_mf631_focus_gain_sync
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForegroundIfNeeded()Z
+
+    move-result v0
+
+    if-nez v0, :cond_mf633_focus_fg
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardResume:Z
+
+    goto :cond_mf631_focus_gain_sync
+
+    :cond_mf633_focus_fg
     :try_start_mf631_focus_resume
     invoke-virtual {v1}, Landroid/media/MediaPlayer;->start()V
 
@@ -3039,7 +3229,7 @@
     return v2
 
     :cond_mf632_not_dismissed
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForegroundIfNeeded()Z
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
 
@@ -3149,7 +3339,7 @@
 
     :cond_mf632_finish
     :goto_mf632_finish
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForegroundIfNeeded()Z
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
 

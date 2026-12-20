@@ -143,15 +143,11 @@
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity$3;->this$0:Ljp/melodyfiles/app/MainActivity;
 
-    invoke-static {v0}, Ljp/melodyfiles/app/MainActivity;->access$000(Ljp/melodyfiles/app/MainActivity;)Landroid/media/MediaPlayer;
-
-    move-result-object v0
-
     invoke-virtual {p1}, Landroid/widget/SeekBar;->getProgress()I
 
     move-result p1
 
-    invoke-virtual {v0, p1}, Landroid/media/MediaPlayer;->seekTo(I)V
+    invoke-virtual {v0, p1}, Ljp/melodyfiles/app/MainActivity;->seekPlayerTo(I)V
 
     .line 1048
     :cond_0
