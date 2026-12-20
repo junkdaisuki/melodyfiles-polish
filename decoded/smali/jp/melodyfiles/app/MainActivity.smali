@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.17"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.18"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -576,6 +576,8 @@
 .field private audioFocusDucked:Z
 
 .field private audioFocusDuckedSince:J
+
+.field private audioFocusDuckWatchdog:Ljava/lang/Runnable;
 
 .field private playerArt:Landroid/widget/ImageView;
 
@@ -32102,7 +32104,110 @@
     return-void
 
     :cond_4
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePlaybackStateOnly()V
+
+    return-void
+.end method
+
+.method private updatePlaybackStateOnly()V
+    .locals 8
+
+    :try_start_mf630_state
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->registerActivity(Ljp/melodyfiles/app/MainActivity;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-nez v0, :cond_mf630_state_info
+
+    return-void
+
+    :cond_mf630_state_info
+    iget-wide v4, v0, Ljp/melodyfiles/app/AudioInfo;->durationMs:J
+
+    long-to-int v3, v4
+
+    if-gtz v3, :cond_mf630_state_duration
+
+    const/4 v3, 0x0
+
+    :cond_mf630_state_duration
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-nez v0, :cond_mf630_state_player
+
+    return-void
+
+    :cond_mf630_state_player
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v1
+
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->getCurrentPosition()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->getDuration()I
+
+    move-result v6
+
+    if-lez v6, :cond_mf630_state_position
+
+    move v3, v6
+
+    :cond_mf630_state_position
+    if-gez v2, :cond_mf630_state_position_low_done
+
+    const/4 v2, 0x0
+
+    :cond_mf630_state_position_low_done
+    if-lez v3, :cond_mf630_state_position_done
+
+    if-le v2, v3, :cond_mf630_state_position_done
+
+    move v2, v3
+
+    :cond_mf630_state_position_done
+    sput-boolean v1, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    sput v2, Ljp/melodyfiles/app/PlaybackService;->sPositionMs:I
+
+    sput v3, Ljp/melodyfiles/app/PlaybackService;->sDurationMs:I
+
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->refreshPlaybackStateOnly()Z
+
+    move-result v6
+
+    if-nez v6, :cond_mf630_state_timestamp
+
+    new-instance v7, Landroid/content/Intent;
+
+    const-class v6, Ljp/melodyfiles/app/PlaybackService;
+
+    invoke-direct {v7, p0, v6}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const-string v6, "jp.melodyfiles.app.action.UPDATE_PLAYBACK"
+
+    invoke-virtual {v7, v6}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v7
+
+    invoke-virtual {p0, v7}, Landroid/content/Context;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
+
+    :cond_mf630_state_timestamp
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    iput-wide v4, p0, Ljp/melodyfiles/app/MainActivity;->lastLiveNotificationUpdate:J
+    :try_end_mf630_state
+    .catch Ljava/lang/Throwable; {:try_start_mf630_state .. :try_end_mf630_state} :catch_mf630_state
+
+    return-void
+
+    :catch_mf630_state
+    move-exception v0
 
     return-void
 .end method
@@ -68183,6 +68288,66 @@
     return-void
 .end method
 
+.method private scheduleAudioFocusDuckWatchdog()V
+    .locals 5
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
+
+    if-nez v0, :cond_mf630_watchdog_ducked
+
+    return-void
+
+    :cond_mf630_watchdog_ducked
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
+
+    if-nez v0, :cond_mf630_watchdog_handler
+
+    return-void
+
+    :cond_mf630_watchdog_handler
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckWatchdog:Ljava/lang/Runnable;
+
+    if-nez v1, :cond_mf630_watchdog_have
+
+    new-instance v1, Ljp/melodyfiles/app/PlaybackService$3;
+
+    invoke-direct {v1, p0}, Ljp/melodyfiles/app/PlaybackService$3;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckWatchdog:Ljava/lang/Runnable;
+
+    :cond_mf630_watchdog_have
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    const-wide/16 v2, 0xfa1
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+.end method
+
+.method public ensureAudioFocusDuckWatchdog()V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleAudioFocusDuckWatchdog()V
+
+    return-void
+.end method
+
+.method public restorePlaybackVolumeAfterDuck()V
+    .locals 1
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
+
+    if-nez v0, :cond_mf630_duck_recovery_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updatePlaybackStateOnly()V
+
+    :cond_mf630_duck_recovery_done
+    return-void
+.end method
+
 .method private pauseForAudioFocus(Z)V
     .locals 2
 
@@ -68291,6 +68456,8 @@
     move-result-wide v0
 
     iput-wide v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckedSince:J
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleAudioFocusDuckWatchdog()V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
@@ -89383,6 +89550,8 @@
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->ticker:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleAudioFocusDuckWatchdog()V
 
     .line 2727
     const/4 v0, 0x0

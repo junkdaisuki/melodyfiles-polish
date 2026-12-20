@@ -20,7 +20,7 @@
 
 .field public static final ACTION_UPDATE:Ljava/lang/String; = "jp.melodyfiles.app.action.UPDATE_PLAYBACK"
 
-.field private static final CHANNEL_ID:Ljava/lang/String; = "playback"
+.field private static final CHANNEL_ID:Ljava/lang/String; = "playback_silent"
 
 .field public static final EXTRA_OPEN_DAP:Ljava/lang/String; = "jp.melodyfiles.app.extra.OPEN_DAP"
 
@@ -318,7 +318,7 @@
     :cond_no_session_activity
     new-instance v3, Landroid/app/Notification$Builder;
 
-    const-string v5, "playback"
+    const-string v5, "playback_silent"
 
     invoke-direct {v3, p0, v5}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
@@ -402,6 +402,20 @@
     move-result-object v0
 
     invoke-virtual {v0, v4}, Landroid/app/Notification$Builder;->setOnlyAlertOnce(Z)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v10}, Landroid/app/Notification$Builder;->setDefaults(I)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/app/Notification$Builder;->setSound(Landroid/net/Uri;)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/app/Notification$Builder;->setVibrate([J)Landroid/app/Notification$Builder;
 
     move-result-object v0
 
@@ -699,7 +713,7 @@
 
     const/4 v2, 0x2
 
-    const-string v3, "playback"
+    const-string v3, "playback_silent"
 
     const-string v4, "\u518d\u751f"
 
@@ -716,6 +730,16 @@
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Landroid/app/NotificationChannel;->setLockscreenVisibility(I)V
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v1, v3, v4}, Landroid/app/NotificationChannel;->setSound(Landroid/net/Uri;Landroid/media/AudioAttributes;)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/app/NotificationChannel;->enableVibration(Z)V
 
     invoke-virtual {v0, v1}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
 
@@ -1045,6 +1069,39 @@
     return v0
 .end method
 
+.method public static refreshPlaybackStateOnly()Z
+    .locals 1
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    if-nez v0, :cond_mf630_state_instance
+
+    const/4 v0, 0x0
+
+    goto :goto_mf630_state_instance
+
+    :cond_mf630_state_instance
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    :goto_mf630_state_instance
+    if-nez v0, :cond_mf630_state_have
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf630_state_have
+    invoke-direct {v0}, Ljp/melodyfiles/app/PlaybackService;->updatePlaybackStateOnly()V
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
 .method public static registerActivity(Ljp/melodyfiles/app/MainActivity;)V
     .locals 1
 
@@ -1217,6 +1274,207 @@
     sput-object p0, Ljp/melodyfiles/app/PlaybackService;->sActivityRef:Ljava/lang/ref/WeakReference;
 
     :cond_0
+    return-void
+.end method
+
+.method private updatePlaybackStateOnly()V
+    .locals 11
+
+    :try_start_mf630_state_only
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    if-nez v0, :cond_mf630_state_only_session
+
+    return-void
+
+    :cond_mf630_state_only_session
+    const-wide/32 v1, 0x2c0137
+
+    new-instance v0, Landroid/media/session/PlaybackState$Builder;
+
+    invoke-direct {v0}, Landroid/media/session/PlaybackState$Builder;-><init>()V
+
+    invoke-virtual {v0, v1, v2}, Landroid/media/session/PlaybackState$Builder;->setActions(J)Landroid/media/session/PlaybackState$Builder;
+
+    move-result-object v0
+
+    sget-boolean v1, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    if-eqz v1, :cond_mf630_state_only_paused
+
+    const/4 v1, 0x3
+
+    goto :goto_mf630_state_only_state
+
+    :cond_mf630_state_only_paused
+    const/4 v1, 0x2
+
+    :goto_mf630_state_only_state
+    sget v2, Ljp/melodyfiles/app/PlaybackService;->sPositionMs:I
+
+    if-gez v2, :cond_mf630_state_only_position_low_done
+
+    const/4 v2, 0x0
+
+    :cond_mf630_state_only_position_low_done
+    sget v9, Ljp/melodyfiles/app/PlaybackService;->sDurationMs:I
+
+    if-lez v9, :cond_mf630_state_only_position_done
+
+    if-le v2, v9, :cond_mf630_state_only_position_done
+
+    move v2, v9
+
+    :cond_mf630_state_only_position_done
+    int-to-long v2, v2
+
+    sget-boolean v4, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    if-eqz v4, :cond_mf630_state_only_speed_zero
+
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    goto :goto_mf630_state_only_speed
+
+    :cond_mf630_state_only_speed_zero
+    const/4 v4, 0x0
+
+    :goto_mf630_state_only_speed
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/media/session/PlaybackState$Builder;->setState(IJF)Landroid/media/session/PlaybackState$Builder;
+
+    move-result-object v0
+
+    new-instance v5, Landroid/media/session/PlaybackState$CustomAction$Builder;
+
+    const-string v6, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
+
+    sget-boolean v8, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
+
+    if-eqz v8, :cond_mf630_state_only_shuffle_off
+
+    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb ON"
+
+    const v8, 0x7f02002d
+
+    goto :goto_mf630_state_only_shuffle
+
+    :cond_mf630_state_only_shuffle_off
+    const-string v7, "\u30b7\u30e3\u30c3\u30d5\u30eb OFF"
+
+    const v8, 0x7f02002e
+
+    :goto_mf630_state_only_shuffle
+    invoke-direct {v5, v6, v7, v8}, Landroid/media/session/PlaybackState$CustomAction$Builder;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    invoke-virtual {v5}, Landroid/media/session/PlaybackState$CustomAction$Builder;->build()Landroid/media/session/PlaybackState$CustomAction;
+
+    move-result-object v5
+
+    invoke-virtual {v0, v5}, Landroid/media/session/PlaybackState$Builder;->addCustomAction(Landroid/media/session/PlaybackState$CustomAction;)Landroid/media/session/PlaybackState$Builder;
+
+    move-result-object v0
+
+    new-instance v5, Landroid/media/session/PlaybackState$CustomAction$Builder;
+
+    const-string v6, "jp.melodyfiles.app.action.REPEAT_TRACK"
+
+    sget v8, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
+
+    const/4 v9, 0x1
+
+    if-ne v8, v9, :cond_mf630_state_only_repeat_not_all
+
+    const-string v7, "\u30eb\u30fc\u30d7 \u5168\u3066"
+
+    const v8, 0x7f020030
+
+    goto :goto_mf630_state_only_repeat
+
+    :cond_mf630_state_only_repeat_not_all
+    const/4 v9, 0x2
+
+    if-ne v8, v9, :cond_mf630_state_only_repeat_off
+
+    const-string v7, "\u30eb\u30fc\u30d7 1\u66f2"
+
+    const v8, 0x7f020031
+
+    goto :goto_mf630_state_only_repeat
+
+    :cond_mf630_state_only_repeat_off
+    const-string v7, "\u30eb\u30fc\u30d7 OFF"
+
+    const v8, 0x7f02002f
+
+    :goto_mf630_state_only_repeat
+    invoke-direct {v5, v6, v7, v8}, Landroid/media/session/PlaybackState$CustomAction$Builder;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    invoke-virtual {v5}, Landroid/media/session/PlaybackState$CustomAction$Builder;->build()Landroid/media/session/PlaybackState$CustomAction;
+
+    move-result-object v5
+
+    invoke-virtual {v0, v5}, Landroid/media/session/PlaybackState$Builder;->addCustomAction(Landroid/media/session/PlaybackState$CustomAction;)Landroid/media/session/PlaybackState$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/media/session/PlaybackState$Builder;->build()Landroid/media/session/PlaybackState;
+
+    move-result-object v10
+
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    invoke-virtual {v0, v10}, Landroid/media/session/MediaSession;->setPlaybackState(Landroid/media/session/PlaybackState;)V
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1c
+
+    if-lt v0, v1, :cond_mf630_state_only_modes_done
+
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    sget-boolean v1, Ljp/melodyfiles/app/PlaybackService;->sShuffle:Z
+
+    invoke-virtual {v0, v1}, Landroid/media/session/MediaSession;->setShuffleMode(I)V
+
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
+
+    sget v1, Ljp/melodyfiles/app/PlaybackService;->sRepeat:I
+
+    const/4 v9, 0x1
+
+    if-ne v1, v9, :cond_mf630_state_only_repeat_mode_not_all
+
+    const/4 v1, 0x2
+
+    goto :goto_mf630_state_only_repeat_mode
+
+    :cond_mf630_state_only_repeat_mode_not_all
+    const/4 v9, 0x2
+
+    if-ne v1, v9, :cond_mf630_state_only_repeat_mode_none
+
+    const/4 v1, 0x1
+
+    goto :goto_mf630_state_only_repeat_mode
+
+    :cond_mf630_state_only_repeat_mode_none
+    const/4 v1, 0x0
+
+    :goto_mf630_state_only_repeat_mode
+    invoke-virtual {v0, v1}, Landroid/media/session/MediaSession;->setRepeatMode(I)V
+
+    :cond_mf630_state_only_modes_done
+    :try_end_mf630_state_only
+    .catch Ljava/lang/Throwable; {:try_start_mf630_state_only .. :try_end_mf630_state_only} :catch_mf630_state_only
+
+    return-void
+
+    :catch_mf630_state_only
+    move-exception v0
+
     return-void
 .end method
 
@@ -1637,6 +1895,8 @@
     if-eqz v0, :cond_mf585_task_post
 
     sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sRetainedActivity:Ljp/melodyfiles/app/MainActivity;
+
+    invoke-virtual {v0}, Ljp/melodyfiles/app/MainActivity;->ensureAudioFocusDuckWatchdog()V
 
     :cond_mf585_task_post
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->postNotification()V
