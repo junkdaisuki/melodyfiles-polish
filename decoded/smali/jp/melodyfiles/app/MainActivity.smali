@@ -86,9 +86,11 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.26"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.27"
 
 .field private notificationPermissionRequested:Z
+
+.field private batteryOptimizationRequested:Z
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -36850,6 +36852,75 @@
     return-void
 .end method
 
+.method private requestBatteryOptimizationExemptionForPlayback()V
+    .locals 5
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->batteryOptimizationRequested:Z
+
+    if-eqz v0, :cond_mf639_batt_first
+
+    return-void
+
+    :cond_mf639_batt_first
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->batteryOptimizationRequested:Z
+
+    :try_start_mf639_batt
+    const-string v1, "power"
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/os/PowerManager;
+
+    if-nez v1, :cond_mf639_batt_pm
+
+    return-void
+
+    :cond_mf639_batt_pm
+    invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/os/PowerManager;->isIgnoringBatteryOptimizations(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mf639_batt_ask
+
+    return-void
+
+    :cond_mf639_batt_ask
+    new-instance v1, Landroid/content/Intent;
+
+    const-string v3, "android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+
+    invoke-direct {v1, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v3, "package"
+
+    const/4 v4, 0x0
+
+    invoke-static {v3, v2, v4}, Landroid/net/Uri;->fromParts(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->startActivity(Landroid/content/Intent;)V
+    :try_end_mf639_batt
+    .catch Ljava/lang/Exception; {:try_start_mf639_batt .. :try_end_mf639_batt} :catch_mf639_batt
+
+    return-void
+
+    :catch_mf639_batt
+    move-exception v0
+
+    return-void
+.end method
+
 .method private playAt(I)V
     .locals 3
 
@@ -36871,6 +36942,8 @@
     iput p1, p0, Ljp/melodyfiles/app/MainActivity;->queueIndex:I
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->requestNotificationPermissionForPlayback()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->requestBatteryOptimizationExemptionForPlayback()V
 
     invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->diagClear(Landroid/content/Context;)V
 
