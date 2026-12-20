@@ -23,7 +23,7 @@
 
 .field public static final ACTION_UPDATE:Ljava/lang/String; = "jp.melodyfiles.app.action.UPDATE_PLAYBACK"
 
-.field private static final CHANNEL_ID:Ljava/lang/String; = "playback_silent"
+.field private static final CHANNEL_ID:Ljava/lang/String; = "playback_live"
 
 .field public static final EXTRA_OPEN_DAP:Ljava/lang/String; = "jp.melodyfiles.app.extra.OPEN_DAP"
 
@@ -106,6 +106,8 @@
 .field private guardLastPosition:I
 
 .field private guardStallCount:I
+
+.field private foregroundActive:Z
 
 
 # direct methods
@@ -343,7 +345,7 @@
     :cond_no_session_activity
     new-instance v3, Landroid/app/Notification$Builder;
 
-    const-string v5, "playback_silent"
+    const-string v5, "playback_live"
 
     invoke-direct {v3, p0, v5}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
@@ -431,6 +433,10 @@
     move-result-object v0
 
     invoke-virtual {v0, v10}, Landroid/app/Notification$Builder;->setDefaults(I)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v10}, Landroid/app/Notification$Builder;->setPriority(I)Landroid/app/Notification$Builder;
 
     move-result-object v0
 
@@ -709,6 +715,8 @@
 
     move-result-object v0
 
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->applyPromotedOngoing(Landroid/app/Notification$Builder;)V
+
     invoke-virtual {v0}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
     move-result-object v0
@@ -736,9 +744,9 @@
     :cond_0
     new-instance v1, Landroid/app/NotificationChannel;
 
-    const/4 v2, 0x2
+    const/4 v2, 0x3
 
-    const-string v3, "playback_silent"
+    const-string v3, "playback_live"
 
     const-string v4, "\u518d\u751f"
 
@@ -990,10 +998,66 @@
     return-object v0
 .end method
 
-.method private postNotification()V
+.method private applyPromotedOngoing(Landroid/app/Notification$Builder;)V
     .locals 4
 
-    :try_start_0
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x24
+
+    if-ge v0, v1, :cond_mf632_promoted_try
+
+    return-void
+
+    :cond_mf632_promoted_try
+    :try_start_mf632_promoted
+    const-class v0, Landroid/app/Notification$Builder;
+
+    const-string v1, "setRequestPromotedOngoing"
+
+    const/4 v2, 0x1
+
+    new-array v2, v2, [Ljava/lang/Class;
+
+    sget-object v3, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    const/4 v1, 0x0
+
+    aput-object v3, v2, v1
+
+    const-string v1, "setRequestPromotedOngoing"
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    const/4 v3, 0x0
+
+    aput-object v2, v1, v3
+
+    invoke-virtual {v0, p1, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_mf632_promoted
+    .catch Ljava/lang/Throwable; {:try_start_mf632_promoted .. :try_end_mf632_promoted} :catch_mf632_promoted
+
+    goto :goto_mf632_promoted_done
+
+    :catch_mf632_promoted
+    move-exception v0
+
+    :goto_mf632_promoted_done
+    return-void
+.end method
+
+.method private ensureForeground()Z
+    .locals 5
+
+    :try_start_mf632_fg
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureChannel()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
@@ -1002,62 +1066,173 @@
 
     move-result-object v0
 
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1d
 
-    if-lt v1, v3, :cond_legacy
+    if-lt v2, v3, :cond_mf632_fg_legacy
 
-    const/4 v3, 0x2
+    const/4 v2, 0x2
 
-    invoke-virtual {p0, v2, v0, v3}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;I)V
+    invoke-virtual {p0, v1, v0, v2}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;I)V
 
-    goto :cond_mf627_notify_update
+    goto :goto_mf632_fg_ok
 
-    :cond_legacy
-    invoke-virtual {p0, v2, v0}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
+    :cond_mf632_fg_legacy
+    invoke-virtual {p0, v1, v0}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
 
-    :cond_mf627_notify_update
-    goto :goto_done
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    :goto_mf632_fg_ok
+    iput-boolean v1, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
 
-    goto :goto_done
+    return v1
+    :try_end_mf632_fg
+    .catch Ljava/lang/Throwable; {:try_start_mf632_fg .. :try_end_mf632_fg} :catch_mf632_fg
 
-    :catch_0
-    move-exception v1
+    goto :goto_mf632_fg_retry
 
-    :try_start_1
-    const-string v1, "notification"
+    :catch_mf632_fg
+    move-exception v0
 
-    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    :goto_mf632_fg_retry
+    const/4 v0, 0x0
 
-    move-result-object v1
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
 
-    check-cast v1, Landroid/app/NotificationManager;
+    :try_start_mf632_fg_retry
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureChannel()V
 
-    if-eqz v1, :cond_fallback_done
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->buildNotification()Landroid/app/Notification;
+    new-instance v0, Landroid/app/Notification$Builder;
+
+    const-string v1, "playback_live"
+
+    invoke-direct {v0, p0, v1}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+
+    const v1, 0x1080024
+
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
 
     move-result-object v0
 
-    const/4 v2, 0x1
+    sget-object v1, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
 
-    invoke-virtual {v1, v2, v0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+    const-string v2, "MelodyFiles"
 
-    :cond_fallback_done
-    :try_end_1
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_1
+    invoke-static {v1, v2}, Ljp/melodyfiles/app/PlaybackService;->nonEmpty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    goto :goto_done
+    move-result-object v1
 
-    :catch_1
-    move-exception v1
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
-    :goto_done
+    move-result-object v0
+
+    sget-boolean v1, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    if-eqz v1, :cond_mf632_fg_retry_paused
+
+    const-string v1, "再生中"
+
+    goto :goto_mf632_fg_retry_text
+
+    :cond_mf632_fg_retry_paused
+    const-string v1, "一時停止中"
+
+    :goto_mf632_fg_retry_text
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setOngoing(Z)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setOnlyAlertOnce(Z)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/app/Notification$Builder;->setDefaults(I)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/app/Notification$Builder;->setPriority(I)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/app/Notification$Builder;->setSound(Landroid/net/Uri;)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/app/Notification$Builder;->setVibrate([J)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/app/Notification$Builder;->setShowWhen(Z)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    const-string v2, "transport"
+
+    invoke-virtual {v0, v2}, Landroid/app/Notification$Builder;->setCategory(Ljava/lang/String;)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setVisibility(I)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->applyPromotedOngoing(Landroid/app/Notification$Builder;)V
+
+    invoke-virtual {v0}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
+
+    move-result-object v0
+
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1d
+
+    if-lt v2, v3, :cond_mf632_fg_retry_legacy
+
+    const/4 v2, 0x2
+
+    invoke-virtual {p0, v1, v0, v2}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;I)V
+
+    goto :goto_mf632_fg_retry_ok
+
+    :cond_mf632_fg_retry_legacy
+    invoke-virtual {p0, v1, v0}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
+
+    :goto_mf632_fg_retry_ok
+    iput-boolean v1, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
+
+    return v1
+    :try_end_mf632_fg_retry
+    .catch Ljava/lang/Throwable; {:try_start_mf632_fg_retry .. :try_end_mf632_fg_retry} :catch_mf632_fg_retry
+
+    goto :goto_mf632_fg_fail
+
+    :catch_mf632_fg_retry
+    move-exception v0
+
+    :goto_mf632_fg_fail
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
+
+    return v0
+.end method
+
+.method private postNotification()V
+    .locals 1
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+
     return-void
 .end method
 
@@ -1087,9 +1262,9 @@
     return v0
 
     :cond_1
-    invoke-direct {v0}, Ljp/melodyfiles/app/PlaybackService;->postNotification()V
+    invoke-direct {v0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
 
-    const/4 v0, 0x1
+    move-result v0
 
     return v0
 .end method
@@ -2166,6 +2341,8 @@
 
     if-eqz v0, :cond_mf631_sync_paused
 
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->acquireGuardWakeLock()V
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
@@ -2292,6 +2469,8 @@
     return-void
 
     :cond_mf631_tick_playing
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->acquireGuardWakeLock()V
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
@@ -2781,6 +2960,10 @@
     iput-object v1, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
 
     :cond_1
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
+
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->stopForeground(Z)V
@@ -2824,207 +3007,152 @@
 .end method
 
 .method public onStartCommand(Landroid/content/Intent;II)I
-    .locals 2
+    .locals 3
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureChannel()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
+    const/4 v0, 0x0
 
-    if-nez p1, :cond_0
+    if-eqz p1, :cond_mf632_action_done
 
-    const/4 p1, 0x0
-
-    goto :goto_0
-
-    :cond_0
     invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v0
 
-    :goto_0
+    :cond_mf632_action_done
+    const-string v1, "jp.melodyfiles.app.action.NOTIFICATION_DISMISSED"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    if-eqz v1, :cond_mf632_not_dismissed
+
+    const/4 v1, 0x1
+
+    sput-boolean v1, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
+
+    return v2
+
+    :cond_mf632_not_dismissed
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
+
     invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->activity()Ljp/melodyfiles/app/MainActivity;
 
-    move-result-object p2
+    move-result-object v1
 
-    const-string p3, "jp.melodyfiles.app.action.NOTIFICATION_DISMISSED"
+    const-string p1, "jp.melodyfiles.app.action.STOP_PLAYBACK"
 
-    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p3
+    move-result p1
 
-    const/4 v0, 0x1
+    if-eqz p1, :cond_mf632_not_stop
 
-    if-eqz p3, :cond_1
+    if-eqz v1, :cond_mf632_stop_self
 
-    sput-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
+    invoke-virtual {v1}, Ljp/melodyfiles/app/MainActivity;->notificationStop()V
 
-    const/4 v0, 0x2
+    goto :goto_mf632_stop_done
 
-    return v0
-
-    :cond_1
-    const-string p3, "jp.melodyfiles.app.action.STOP_PLAYBACK"
-
-    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    const/4 v1, 0x2
-
-    if-eqz p3, :cond_3
-
-    if-eqz p2, :cond_2
-
-    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationStop()V
-
-    goto :goto_1
-
-    :cond_2
+    :cond_mf632_stop_self
     invoke-virtual {p0}, Ljp/melodyfiles/app/PlaybackService;->stopSelf()V
 
-    :goto_1
-    return v1
+    :goto_mf632_stop_done
+    return v2
 
-    :cond_3
-    if-nez p2, :cond_activity
+    :cond_mf632_not_stop
+    if-nez v1, :cond_mf632_have_activity
 
-    if-eqz p1, :cond_6
+    if-eqz v0, :cond_mf632_finish
 
-    const-string p3, "jp.melodyfiles.app.action.UPDATE_PLAYBACK"
+    const-string p1, "jp.melodyfiles.app.action.UPDATE_PLAYBACK"
 
-    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p3
+    move-result p1
 
-    if-nez p3, :cond_6
+    if-nez p1, :cond_mf632_finish
 
     invoke-virtual {p0}, Ljp/melodyfiles/app/PlaybackService;->stopSelf()V
 
-    return v1
+    return v2
 
-    :cond_activity
-    const-string p3, "jp.melodyfiles.app.action.TOGGLE_PLAYBACK"
+    :cond_mf632_have_activity
+    const-string p1, "jp.melodyfiles.app.action.TOGGLE_PLAYBACK"
 
-    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p3
+    move-result p1
 
-    if-eqz p3, :cond_4
+    if-eqz p1, :cond_mf632_not_toggle
 
-    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationTogglePlay()V
+    invoke-virtual {v1}, Ljp/melodyfiles/app/MainActivity;->notificationTogglePlay()V
 
-    return v1
+    goto :goto_mf632_finish
 
-    :cond_4
-    const-string p3, "jp.melodyfiles.app.action.NEXT_TRACK"
+    :cond_mf632_not_toggle
+    const-string p1, "jp.melodyfiles.app.action.NEXT_TRACK"
 
-    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p3
+    move-result p1
 
-    if-eqz p3, :cond_5
+    if-eqz p1, :cond_mf632_not_next
 
-    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationNext()V
+    invoke-virtual {v1}, Ljp/melodyfiles/app/MainActivity;->notificationNext()V
 
-    return v1
+    goto :goto_mf632_finish
 
-    :cond_5
-    const-string p3, "jp.melodyfiles.app.action.PREVIOUS_TRACK"
+    :cond_mf632_not_next
+    const-string p1, "jp.melodyfiles.app.action.PREVIOUS_TRACK"
 
-    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p3
+    move-result p1
 
-    if-eqz p3, :cond_shuffle_check
+    if-eqz p1, :cond_mf632_not_previous
 
-    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationPrevious()V
+    invoke-virtual {v1}, Ljp/melodyfiles/app/MainActivity;->notificationPrevious()V
 
-    return v1
+    goto :goto_mf632_finish
 
-    :cond_shuffle_check
-    const-string p3, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
+    :cond_mf632_not_previous
+    const-string p1, "jp.melodyfiles.app.action.SHUFFLE_TRACK"
 
-    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p3
+    move-result p1
 
-    if-eqz p3, :cond_repeat_check
+    if-eqz p1, :cond_mf632_not_shuffle
 
-    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationToggleShuffle()V
+    invoke-virtual {v1}, Ljp/melodyfiles/app/MainActivity;->notificationToggleShuffle()V
 
-    return v1
+    goto :goto_mf632_finish
 
-    :cond_repeat_check
-    const-string p3, "jp.melodyfiles.app.action.REPEAT_TRACK"
+    :cond_mf632_not_shuffle
+    const-string p1, "jp.melodyfiles.app.action.REPEAT_TRACK"
 
-    invoke-virtual {p3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p3
+    move-result p1
 
-    if-eqz p3, :cond_6
+    if-eqz p1, :cond_mf632_finish
 
-    invoke-virtual {p2}, Ljp/melodyfiles/app/MainActivity;->notificationCycleRepeat()V
+    invoke-virtual {v1}, Ljp/melodyfiles/app/MainActivity;->notificationCycleRepeat()V
 
-    return v1
+    :cond_mf632_finish
+    :goto_mf632_finish
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureForeground()Z
 
-    :cond_6
-    :try_start_fg
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->buildNotification()Landroid/app/Notification;
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->syncGuard()Z
 
-    move-result-object p1
-
-    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 p3, 0x1d
-
-    if-lt p2, p3, :cond_7
-
-    invoke-virtual {p0, v0, p1, v1}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;I)V
-
-    goto :cond_mf627_start_notify_update
-
-    :cond_7
-    invoke-virtual {p0, v0, p1}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
-
-    :cond_mf627_start_notify_update
-    goto :goto_2
-    :try_end_fg
-    .catch Ljava/lang/Throwable; {:try_start_fg .. :try_end_fg} :catch_fg
-
-    goto :goto_2
-
-    :catch_fg
-    move-exception p1
-
-    :try_start_notify
-    const-string p1, "notification"
-
-    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/app/NotificationManager;
-
-    if-eqz p1, :cond_notify_done
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->buildNotification()Landroid/app/Notification;
-
-    move-result-object p2
-
-    invoke-virtual {p1, v0, p2}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
-
-    :cond_notify_done
-    :try_end_notify
-    .catch Ljava/lang/Throwable; {:try_start_notify .. :try_end_notify} :catch_notify
-
-    goto :goto_2
-
-    :catch_notify
-    move-exception p1
-
-    :goto_2
-    return v1
+    return v2
 .end method
 
