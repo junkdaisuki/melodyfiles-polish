@@ -80,6 +80,8 @@
 # instance fields
 .field private mediaSession:Landroid/media/session/MediaSession;
 
+.field private noisyReceiver:Landroid/content/BroadcastReceiver;
+
 
 # direct methods
 .method public constructor <init>()V
@@ -1525,7 +1527,7 @@
 .end method
 
 .method public onCreate()V
-    .locals 1
+    .locals 3
 
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
 
@@ -1539,12 +1541,55 @@
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
 
+    :try_start_mf628_noisy_reg
+    new-instance v0, Ljp/melodyfiles/app/PlaybackService$2;
+
+    invoke-direct {v0, p0}, Ljp/melodyfiles/app/PlaybackService$2;-><init>(Ljp/melodyfiles/app/PlaybackService;)V
+
+    iput-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->noisyReceiver:Landroid/content/BroadcastReceiver;
+
+    new-instance v1, Landroid/content/IntentFilter;
+
+    const-string v2, "android.media.AUDIO_BECOMING_NOISY"
+
+    invoke-direct {v1, v2}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0, v0, v1}, Ljp/melodyfiles/app/PlaybackService;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+    :try_end_mf628_noisy_reg
+    .catch Ljava/lang/Exception; {:try_start_mf628_noisy_reg .. :try_end_mf628_noisy_reg} :catch_mf628_noisy_reg
+
+    goto :cond_mf628_noisy_reg_done
+
+    :catch_mf628_noisy_reg
+    move-exception v0
+
+    :cond_mf628_noisy_reg_done
     return-void
 .end method
 
 .method public onDestroy()V
     .locals 3
 
+    iget-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->noisyReceiver:Landroid/content/BroadcastReceiver;
+
+    if-eqz v0, :cond_mf628_noisy_unreg_done
+
+    :try_start_mf628_noisy_unreg
+    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+    :try_end_mf628_noisy_unreg
+    .catch Ljava/lang/Exception; {:try_start_mf628_noisy_unreg .. :try_end_mf628_noisy_unreg} :catch_mf628_noisy_unreg
+
+    goto :cond_mf628_noisy_unreg_clear
+
+    :catch_mf628_noisy_unreg
+    move-exception v0
+
+    :cond_mf628_noisy_unreg_clear
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Ljp/melodyfiles/app/PlaybackService;->noisyReceiver:Landroid/content/BroadcastReceiver;
+
+    :cond_mf628_noisy_unreg_done
     sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
 
     const/4 v1, 0x0
