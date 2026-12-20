@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.22"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.23"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -36811,6 +36811,12 @@
     :cond_0
     iput p1, p0, Ljp/melodyfiles/app/MainActivity;->queueIndex:I
 
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->diagClear(Landroid/content/Context;)V
+
+    const-string v0, "PLAY_AT"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
     .line 2245
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->queue:Ljava/util/List;
 
@@ -57665,6 +57671,68 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    new-instance v1, Landroid/widget/TextView;
+
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->diagText(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "\u518d\u751f\u8a3a\u65ad\n"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const v2, -0xdededf
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v2, 0x41200000    # 10.0f
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+
+    sget-object v2, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    const/16 v2, 0x10
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    const/16 v3, 0x8
+
+    invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v3
+
+    const/16 v4, 0xc
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    invoke-virtual {v1, v2, v3, v2, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
     if-nez v1, :cond_d
@@ -68329,7 +68397,7 @@
 .end method
 
 .method private startPlayerAfterForeground()Z
-    .locals 2
+    .locals 3
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
@@ -68373,8 +68441,14 @@
     return v0
 
     :cond_mf633_start_focus
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->normalizeAudioOutput(Landroid/content/Context;)V
+
     :try_start_mf633_start
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->start()V
+
+    const-string v2, "PLAY_START"
+
+    invoke-static {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
 
     const/4 v0, 0x1
 
@@ -68384,6 +68458,10 @@
 
     :catch_mf633_start
     move-exception v0
+
+    const-string v2, "PLAY_START_FAIL"
+
+    invoke-static {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
 
     const/4 v0, 0x0
 
@@ -68497,6 +68575,10 @@
     if-eqz v1, :cond_mf628_noisy_done
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->pause()V
+
+    const-string v1, "PAUSE_NOISY"
+
+    invoke-static {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_mf628_noisy
     .catch Ljava/lang/Exception; {:try_start_mf628_noisy .. :try_end_mf628_noisy} :catch_mf628_noisy
 
@@ -68575,6 +68657,10 @@
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->pause()V
+
+    const-string v0, "PAUSE"
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
 

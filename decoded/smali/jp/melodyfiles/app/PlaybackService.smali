@@ -1056,8 +1056,605 @@
     return-void
 .end method
 
+
+.method public static diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+    .locals 10
+
+    if-nez p0, :cond_mf635_diag_ctx
+
+    return-void
+
+    :cond_mf635_diag_ctx
+    if-nez p1, :cond_mf635_diag_msg
+
+    return-void
+
+    :cond_mf635_diag_msg
+    :try_start_mf635_diag
+    const-string v0, "mf_diag"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "log"
+
+    const-string v2, ""
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/text/SimpleDateFormat;
+
+    const-string v4, "HH:mm:ss"
+
+    sget-object v5, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-direct {v3, v4, v5}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+
+    new-instance v4, Ljava/util/Date;
+
+    invoke-direct {v4}, Ljava/util/Date;-><init>()V
+
+    invoke-virtual {v3, v4}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v3, " "
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    if-nez v4, :cond_mf635_diag_append
+
+    move-object v2, v3
+
+    goto :goto_mf635_diag_trim
+
+    :cond_mf635_diag_append
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v2, "\n"
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    :goto_mf635_diag_trim
+    const-string v3, "\n"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v3
+
+    array-length v4, v3
+
+    const/16 v5, 0x28
+
+    if-le v4, v5, :cond_mf635_diag_save
+
+    sub-int v6, v4, v5
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    :goto_mf635_diag_loop
+    if-ge v6, v4, :cond_mf635_diag_loop_done
+
+    aget-object v8, v3, v6
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    add-int/lit8 v6, v6, 0x1
+
+    if-ge v6, v4, :cond_mf635_diag_loop
+
+    const-string v8, "\n"
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    :cond_mf635_diag_loop
+    goto :goto_mf635_diag_loop
+
+    :cond_mf635_diag_loop_done
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    :cond_mf635_diag_save
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v3, "log"
+
+    invoke-interface {v0, v3, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :try_end_mf635_diag
+    .catch Ljava/lang/Exception; {:try_start_mf635_diag .. :try_end_mf635_diag} :catch_mf635_diag
+
+    return-void
+
+    :catch_mf635_diag
+    move-exception v0
+
+    return-void
+.end method
+
+.method public static diagClear(Landroid/content/Context;)V
+    .locals 3
+
+    if-nez p0, :cond_mf635_clear_ctx
+
+    return-void
+
+    :cond_mf635_clear_ctx
+    :try_start_mf635_clear
+    const-string v0, "mf_diag"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "log"
+
+    const-string v2, ""
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :try_end_mf635_clear
+    .catch Ljava/lang/Exception; {:try_start_mf635_clear .. :try_end_mf635_clear} :catch_mf635_clear
+
+    return-void
+
+    :catch_mf635_clear
+    move-exception v0
+
+    return-void
+.end method
+
+.method public static diagText(Landroid/content/Context;)Ljava/lang/String;
+    .locals 3
+
+    const-string v2, "\u8a18\u9332\u306a\u3057"
+
+    if-nez p0, :cond_mf635_text_ctx
+
+    return-object v2
+
+    :cond_mf635_text_ctx
+    :try_start_mf635_text
+    const-string v0, "mf_diag"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "log"
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_mf635_text_have
+
+    return-object v2
+
+    :cond_mf635_text_have
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_mf635_text_ok
+
+    return-object v2
+
+    :cond_mf635_text_ok
+    return-object v0
+    :try_end_mf635_text
+    .catch Ljava/lang/Exception; {:try_start_mf635_text .. :try_end_mf635_text} :catch_mf635_text
+
+    :catch_mf635_text
+    move-exception v0
+
+    return-object v2
+.end method
+
+.method private diag(Ljava/lang/String;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method private diagInt(Ljava/lang/String;I)V
+    .locals 2
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public static normalizeAudioOutput(Landroid/content/Context;)V
+    .locals 4
+
+    if-nez p0, :cond_mf635_norm_ctx
+
+    return-void
+
+    :cond_mf635_norm_ctx
+    :try_start_mf635_norm
+    const-string v0, "audio"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/media/AudioManager;
+
+    if-nez v0, :cond_mf635_norm_have
+
+    return-void
+
+    :cond_mf635_norm_have
+    invoke-virtual {v0}, Landroid/media/AudioManager;->getMode()I
+
+    move-result v1
+
+    if-eqz v1, :cond_mf635_norm_mode_done
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/media/AudioManager;->setMode(I)V
+
+    const-string v2, "MODE_RESET from="
+
+    invoke-static {p0, v2, v1}, Ljp/melodyfiles/app/PlaybackService;->diagEventInt(Landroid/content/Context;Ljava/lang/String;I)V
+
+    :cond_mf635_norm_mode_done
+    const/4 v1, 0x3
+
+    invoke-virtual {v0, v1}, Landroid/media/AudioManager;->isStreamMute(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_mf635_norm_done
+
+    const/16 v2, 0x64
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/media/AudioManager;->adjustStreamVolume(III)V
+
+    const-string v1, "UNMUTE_MUSIC"
+
+    invoke-static {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    :cond_mf635_norm_done
+    :try_end_mf635_norm
+    .catch Ljava/lang/Exception; {:try_start_mf635_norm .. :try_end_mf635_norm} :catch_mf635_norm
+
+    return-void
+
+    :catch_mf635_norm
+    move-exception v0
+
+    return-void
+.end method
+
+.method public static diagEventInt(Landroid/content/Context;Ljava/lang/String;I)V
+    .locals 2
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->diagEvent(Landroid/content/Context;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method private diagTick()V
+    .locals 8
+
+    :try_start_mf635_tick
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "TICK pos="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget v1, Ljp/melodyfiles/app/PlaybackService;->sPositionMs:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " playing="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget-boolean v1, Ljp/melodyfiles/app/PlaybackService;->sPlaying:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " fg="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " focus="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " duck="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "audio"
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/media/AudioManager;
+
+    if-nez v1, :cond_mf635_tick_am
+
+    goto :goto_mf635_tick_save
+
+    :cond_mf635_tick_am
+    const-string v2, " vol="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-virtual {v1, v2}, Landroid/media/AudioManager;->getStreamVolume(I)I
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, "/"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-virtual {v1, v2}, Landroid/media/AudioManager;->getStreamMaxVolume(I)I
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " mute="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-virtual {v1, v2}, Landroid/media/AudioManager;->isStreamMute(I)Z
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " mode="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v1}, Landroid/media/AudioManager;->getMode()I
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " dev="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v2}, Landroid/media/AudioManager;->getDevices(I)[Landroid/media/AudioDeviceInfo;
+
+    move-result-object v2
+
+    if-nez v2, :cond_mf635_tick_devs
+
+    goto :goto_mf635_tick_save
+
+    :cond_mf635_tick_devs
+    array-length v3, v2
+
+    const/4 v4, 0x0
+
+    :goto_mf635_tick_dev_loop
+    if-ge v4, v3, :goto_mf635_tick_save
+
+    aget-object v5, v2, v4
+
+    invoke-virtual {v5}, Landroid/media/AudioDeviceInfo;->isSink()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_mf635_tick_dev_next
+
+    invoke-virtual {v5}, Landroid/media/AudioDeviceInfo;->getType()I
+
+    move-result v6
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v6, ","
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    :cond_mf635_tick_dev_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_mf635_tick_dev_loop
+
+    :goto_mf635_tick_save
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+    :try_end_mf635_tick
+    .catch Ljava/lang/Exception; {:try_start_mf635_tick .. :try_end_mf635_tick} :catch_mf635_tick
+
+    return-void
+
+    :catch_mf635_tick
+    move-exception v0
+
+    return-void
+.end method
+
 .method private ensureForeground()Z
-    .locals 5
+    .locals 6
+
+    iget-boolean v4, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
 
     :try_start_mf632_fg
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureChannel()V
@@ -1088,6 +1685,13 @@
     :goto_mf632_fg_ok
     iput-boolean v1, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
 
+    if-nez v4, :cond_mf635_fg_logged
+
+    const-string v5, "FG_OK"
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+
+    :cond_mf635_fg_logged
     return v1
     :try_end_mf632_fg
     .catch Ljava/lang/Throwable; {:try_start_mf632_fg .. :try_end_mf632_fg} :catch_mf632_fg
@@ -1213,6 +1817,10 @@
     :goto_mf632_fg_retry_ok
     iput-boolean v1, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
 
+    const-string v5, "FG_OK_RETRY"
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+
     return v1
     :try_end_mf632_fg_retry
     .catch Ljava/lang/Throwable; {:try_start_mf632_fg_retry .. :try_end_mf632_fg_retry} :catch_mf632_fg_retry
@@ -1226,6 +1834,10 @@
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->foregroundActive:Z
+
+    const-string v5, "FG_FAIL"
+
+    invoke-direct {p0, v5}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
 
     return v0
 .end method
@@ -2364,6 +2976,10 @@
 
     move-result v4
 
+    const-string v5, "FOCUS_REQ="
+
+    invoke-direct {p0, v5, v4}, Ljp/melodyfiles/app/PlaybackService;->diagInt(Ljava/lang/String;I)V
+
     const/4 v5, 0x1
 
     if-ne v4, v5, :cond_mf631_focus_not_granted
@@ -2918,6 +3534,8 @@
     goto :cond_mf631_tick_schedule
 
     :cond_mf633_tick_recover_start
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->normalizeAudioOutput(Landroid/content/Context;)V
+
     const/high16 v8, 0x3f800000    # 1.0f
 
     invoke-virtual {v7, v8, v8}, Landroid/media/MediaPlayer;->setVolume(FF)V
@@ -2938,6 +3556,8 @@
     move-exception v0
 
     :cond_mf631_tick_schedule
+    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->diagTick()V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->updatePlaybackStateOnly()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->scheduleGuardWatchdog()V
@@ -2948,6 +3568,55 @@
 .method public onAudioFocusChange(I)V
     .locals 5
 
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :cond_mf635_fc_not_gain
+
+    const-string v0, "FOCUS_GAIN"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+
+    goto :goto_mf635_fc_orig
+
+    :cond_mf635_fc_not_gain
+    const/4 v0, -0x3
+
+    if-ne p1, v0, :cond_mf635_fc_not_duck
+
+    const-string v0, "FOCUS_DUCK"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+
+    goto :goto_mf635_fc_orig
+
+    :cond_mf635_fc_not_duck
+    const/4 v0, -0x2
+
+    if-ne p1, v0, :cond_mf635_fc_not_transient
+
+    const-string v0, "FOCUS_LOSS_TRANSIENT"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+
+    goto :goto_mf635_fc_orig
+
+    :cond_mf635_fc_not_transient
+    const/4 v0, -0x1
+
+    if-ne p1, v0, :cond_mf635_fc_other
+
+    const-string v0, "FOCUS_LOSS"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+
+    goto :goto_mf635_fc_orig
+
+    :cond_mf635_fc_other
+    const-string v0, "FOCUS_OTHER="
+
+    invoke-direct {p0, v0, p1}, Ljp/melodyfiles/app/PlaybackService;->diagInt(Ljava/lang/String;I)V
+
+    :goto_mf635_fc_orig
     const/4 v0, 0x1
 
     if-ne p1, v0, :cond_mf631_focus_not_gain
@@ -2989,6 +3658,8 @@
     goto :cond_mf631_focus_gain_sync
 
     :cond_mf633_focus_fg
+    invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->normalizeAudioOutput(Landroid/content/Context;)V
+
     :try_start_mf631_focus_resume
     invoke-virtual {v1}, Landroid/media/MediaPlayer;->start()V
 
@@ -3146,6 +3817,10 @@
 
     sput-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
 
+    const-string v0, "SVC_CREATE"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
+
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureChannel()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->ensureMediaSession()V
@@ -3182,6 +3857,10 @@
 
 .method public onDestroy()V
     .locals 3
+
+    const-string v0, "SVC_DESTROY"
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->diag(Ljava/lang/String;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->releaseGuard()V
 
