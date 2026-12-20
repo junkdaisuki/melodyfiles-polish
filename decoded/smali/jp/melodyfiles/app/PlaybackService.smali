@@ -2558,6 +2558,109 @@
     return-void
 .end method
 
+.method public static requestPlaybackFocus()Z
+    .locals 1
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    if-nez v0, :cond_mf634_focus_instance
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf634_focus_instance
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    if-nez v0, :cond_mf634_focus_have
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf634_focus_have
+    invoke-direct {v0}, Ljp/melodyfiles/app/PlaybackService;->ensureForegroundIfNeeded()Z
+
+    move-result v0
+
+    if-nez v0, :cond_mf634_focus_fg
+
+    return v0
+
+    :cond_mf634_focus_fg
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    if-nez v0, :cond_mf634_focus_service
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf634_focus_service
+    iget-boolean v0, v0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
+
+    if-eqz v0, :cond_mf634_focus_request
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_mf634_focus_request
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    invoke-direct {v0}, Ljp/melodyfiles/app/PlaybackService;->requestGuardFocus()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public static isPlaybackDucked()Z
+    .locals 1
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sInstanceRef:Ljava/lang/ref/WeakReference;
+
+    if-nez v0, :cond_mf634_duck_instance
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf634_duck_instance
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljp/melodyfiles/app/PlaybackService;
+
+    if-nez v0, :cond_mf634_duck_have
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mf634_duck_have
+    iget-boolean v0, v0, Ljp/melodyfiles/app/PlaybackService;->guardDucked:Z
+
+    return v0
+.end method
+
 .method public static syncPlaybackGuard()Z
     .locals 1
 

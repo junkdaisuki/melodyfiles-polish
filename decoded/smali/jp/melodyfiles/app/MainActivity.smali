@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.21"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.22"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -568,16 +568,6 @@
 .field private playButton:Landroid/widget/Button;
 
 .field private player:Landroid/media/MediaPlayer;
-
-.field private audioFocusRequest:Landroid/media/AudioFocusRequest;
-
-.field private audioFocusResume:Z
-
-.field private audioFocusDucked:Z
-
-.field private audioFocusDuckedSince:J
-
-.field private audioFocusDuckWatchdog:Ljava/lang/Runnable;
 
 .field private pendingPlaybackStart:Z
 
@@ -52738,6 +52728,54 @@
     return-object v0
 .end method
 
+.method private releaseAudioEffects()V
+    .locals 2
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->equalizer:Landroid/media/audiofx/Equalizer;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_mf634_eq_done
+
+    :try_start_mf634_eq
+    invoke-virtual {v0, v1}, Landroid/media/audiofx/Equalizer;->setEnabled(Z)I
+
+    invoke-virtual {v0}, Landroid/media/audiofx/Equalizer;->release()V
+    :try_end_mf634_eq
+    .catch Ljava/lang/Exception; {:try_start_mf634_eq .. :try_end_mf634_eq} :catch_mf634_eq
+
+    goto :goto_mf634_eq_done
+
+    :catch_mf634_eq
+    move-exception v0
+
+    :goto_mf634_eq_done
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->equalizer:Landroid/media/audiofx/Equalizer;
+
+    :cond_mf634_eq_done
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->bassBoost:Landroid/media/audiofx/BassBoost;
+
+    if-eqz v0, :cond_mf634_bass_done
+
+    :try_start_mf634_bass
+    invoke-virtual {v0, v1}, Landroid/media/audiofx/BassBoost;->setEnabled(Z)I
+
+    invoke-virtual {v0}, Landroid/media/audiofx/BassBoost;->release()V
+    :try_end_mf634_bass
+    .catch Ljava/lang/Exception; {:try_start_mf634_bass .. :try_end_mf634_bass} :catch_mf634_bass
+
+    goto :goto_mf634_bass_done
+
+    :catch_mf634_bass
+    move-exception v0
+
+    :goto_mf634_bass_done
+    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->bassBoost:Landroid/media/audiofx/BassBoost;
+
+    :cond_mf634_bass_done
+    return-void
+.end method
+
 .method private setupEqualizer()V
     .locals 4
 
@@ -54538,6 +54576,12 @@
     const/4 v1, 0x0
 
     if-eqz v0, :cond_4
+
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->equalizer:Landroid/media/audiofx/Equalizer;
+
+    if-nez v0, :cond_0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->setupEqualizer()V
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->equalizer:Landroid/media/audiofx/Equalizer;
 
@@ -64548,7 +64592,6 @@
 
     if-eqz v6, :cond_mf631_keepalive_guard_done
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->abandonAudioFocusForPlayback()V
 
     :cond_mf631_keepalive_guard_done
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -64749,7 +64792,6 @@
 
     invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->releasePlaybackGuard()V
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->abandonAudioFocusForPlayback()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releasePlayer()V
 
@@ -68320,7 +68362,7 @@
     return v0
 
     :cond_mf633_start_fg
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->requestAudioFocusForPlayback()Z
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->requestPlaybackFocus()Z
 
     move-result v1
 
@@ -68380,266 +68422,40 @@
     return-void
 .end method
 
-.method private requestAudioFocusForPlayback()Z
-    .locals 7
 
-    :try_start_mf628_req
-    const-string v0, "audio"
-
-    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/media/AudioManager;
-
-    if-nez v0, :cond_mf628_req_manager
-
-    const/4 v0, 0x1
-
-    return v0
-
-    :cond_mf628_req_manager
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusRequest:Landroid/media/AudioFocusRequest;
-
-    if-nez v1, :cond_mf628_req_have
-
-    new-instance v2, Landroid/media/AudioAttributes$Builder;
-
-    invoke-direct {v2}, Landroid/media/AudioAttributes$Builder;-><init>()V
-
-    const/4 v3, 0x1
-
-    invoke-virtual {v2, v3}, Landroid/media/AudioAttributes$Builder;->setUsage(I)Landroid/media/AudioAttributes$Builder;
-
-    move-result-object v2
-
-    const/4 v3, 0x2
-
-    invoke-virtual {v2, v3}, Landroid/media/AudioAttributes$Builder;->setContentType(I)Landroid/media/AudioAttributes$Builder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/media/AudioAttributes$Builder;->build()Landroid/media/AudioAttributes;
-
-    move-result-object v2
-
-    new-instance v3, Landroid/media/AudioFocusRequest$Builder;
-
-    const/4 v4, 0x1
-
-    invoke-direct {v3, v4}, Landroid/media/AudioFocusRequest$Builder;-><init>(I)V
-
-    invoke-virtual {v3, v2}, Landroid/media/AudioFocusRequest$Builder;->setAudioAttributes(Landroid/media/AudioAttributes;)Landroid/media/AudioFocusRequest$Builder;
-
-    move-result-object v3
-
-    iget-object v4, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
-
-    invoke-virtual {v3, p0, v4}, Landroid/media/AudioFocusRequest$Builder;->setOnAudioFocusChangeListener(Landroid/media/AudioManager$OnAudioFocusChangeListener;Landroid/os/Handler;)Landroid/media/AudioFocusRequest$Builder;
-
-    move-result-object v3
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v3, v4}, Landroid/media/AudioFocusRequest$Builder;->setWillPauseWhenDucked(Z)Landroid/media/AudioFocusRequest$Builder;
-
-    move-result-object v3
-
-    const/4 v4, 0x1
-
-    invoke-virtual {v3, v4}, Landroid/media/AudioFocusRequest$Builder;->setAcceptsDelayedFocusGain(Z)Landroid/media/AudioFocusRequest$Builder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Landroid/media/AudioFocusRequest$Builder;->build()Landroid/media/AudioFocusRequest;
-
-    move-result-object v1
-
-    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusRequest:Landroid/media/AudioFocusRequest;
-
-    :cond_mf628_req_have
-    invoke-virtual {v0, v1}, Landroid/media/AudioManager;->requestAudioFocus(Landroid/media/AudioFocusRequest;)I
-
-    move-result v4
-
-    const/4 v5, 0x1
-
-    if-ne v4, v5, :cond_mf628_req_not_granted
-
-    const/4 v4, 0x0
-
-    iput-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
-
-    return v5
-
-    :cond_mf628_req_not_granted
-    const/4 v5, 0x2
-
-    if-ne v4, v5, :cond_mf628_req_denied
-
-    const/4 v4, 0x1
-
-    iput-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusResume:Z
-
-    const/4 v4, 0x0
-
-    return v4
-
-    :cond_mf628_req_denied
-    const/4 v4, 0x0
-
-    iput-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusResume:Z
-
-    return v4
-    :try_end_mf628_req
-    .catch Ljava/lang/Exception; {:try_start_mf628_req .. :try_end_mf628_req} :catch_mf628_req
-
-    :catch_mf628_req
-    move-exception v0
-
-    const/4 v0, 0x1
-
-    return v0
-.end method
-
-.method private abandonAudioFocusForPlayback()V
-    .locals 3
-
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusResume:Z
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
-
-    :try_start_mf628_abandon
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusRequest:Landroid/media/AudioFocusRequest;
-
-    if-eqz v1, :cond_mf628_abandon_done
-
-    const-string v0, "audio"
-
-    invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/media/AudioManager;
-
-    if-eqz v0, :cond_mf628_abandon_done
-
-    invoke-virtual {v0, v1}, Landroid/media/AudioManager;->abandonAudioFocusRequest(Landroid/media/AudioFocusRequest;)I
-    :try_end_mf628_abandon
-    .catch Ljava/lang/Exception; {:try_start_mf628_abandon .. :try_end_mf628_abandon} :catch_mf628_abandon
-
-    goto :cond_mf628_abandon_done
-
-    :catch_mf628_abandon
-    move-exception v0
-
-    :cond_mf628_abandon_done
-    return-void
-.end method
 
 .method private restorePlaybackVolume()V
-    .locals 6
+    .locals 2
 
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
+    invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->isPlaybackDucked()Z
 
-    if-eqz v0, :cond_mf629_vol_restore
+    move-result v0
 
-    iget-wide v4, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckedSince:J
-
-    const-wide/16 v2, 0x0
-
-    cmp-long v0, v4, v2
-
-    if-lez v0, :cond_mf629_vol_unduck
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v2
-
-    sub-long v2, v2, v4
-
-    const-wide/16 v4, 0xfa0
-
-    cmp-long v0, v2, v4
-
-    if-lez v0, :cond_mf628_vol_done
-
-    :cond_mf629_vol_unduck
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
-
-    const-wide/16 v2, 0x0
-
-    iput-wide v2, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckedSince:J
-
-    :cond_mf629_vol_restore
+    if-nez v0, :cond_mf634_vol_done
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
-    if-eqz v0, :cond_mf628_vol_done
+    if-eqz v0, :cond_mf634_vol_done
 
-    :try_start_mf628_vol
+    :try_start_mf634_vol
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v1, v1}, Landroid/media/MediaPlayer;->setVolume(FF)V
-    :try_end_mf628_vol
-    .catch Ljava/lang/Exception; {:try_start_mf628_vol .. :try_end_mf628_vol} :catch_mf628_vol
+    :try_end_mf634_vol
+    .catch Ljava/lang/Exception; {:try_start_mf634_vol .. :try_end_mf634_vol} :catch_mf634_vol
 
-    goto :cond_mf628_vol_done
+    goto :cond_mf634_vol_done
 
-    :catch_mf628_vol
+    :catch_mf634_vol
     move-exception v0
 
-    :cond_mf628_vol_done
+    :cond_mf634_vol_done
     return-void
 .end method
 
-.method private scheduleAudioFocusDuckWatchdog()V
-    .locals 5
-
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
-
-    if-nez v0, :cond_mf630_watchdog_ducked
-
-    return-void
-
-    :cond_mf630_watchdog_ducked
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->handler:Landroid/os/Handler;
-
-    if-nez v0, :cond_mf630_watchdog_handler
-
-    return-void
-
-    :cond_mf630_watchdog_handler
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckWatchdog:Ljava/lang/Runnable;
-
-    if-nez v1, :cond_mf630_watchdog_have
-
-    new-instance v1, Ljp/melodyfiles/app/PlaybackService$3;
-
-    invoke-direct {v1, p0}, Ljp/melodyfiles/app/PlaybackService$3;-><init>(Ljp/melodyfiles/app/MainActivity;)V
-
-    iput-object v1, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckWatchdog:Ljava/lang/Runnable;
-
-    :cond_mf630_watchdog_have
-    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
-
-    const-wide/16 v2, 0xfa1
-
-    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    return-void
-.end method
 
 .method public ensureAudioFocusDuckWatchdog()V
     .locals 0
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleAudioFocusDuckWatchdog()V
 
     return-void
 .end method
@@ -68659,139 +68475,9 @@
     return-void
 .end method
 
-.method private pauseForAudioFocus(Z)V
-    .locals 2
-
-    iput-boolean p1, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusResume:Z
-
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
-
-    if-eqz v0, :cond_mf628_pause_ui
-
-    :try_start_mf628_pause
-    invoke-virtual {v0}, Landroid/media/MediaPlayer;->isPlaying()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_mf628_pause_ui
-
-    invoke-virtual {v0}, Landroid/media/MediaPlayer;->pause()V
-    :try_end_mf628_pause
-    .catch Ljava/lang/Exception; {:try_start_mf628_pause .. :try_end_mf628_pause} :catch_mf628_pause
-
-    goto :cond_mf628_pause_ui
-
-    :catch_mf628_pause
-    move-exception v0
-
-    :cond_mf628_pause_ui
-    const/4 v0, 0x0
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
-
-    return-void
-.end method
 
 .method public onAudioFocusChange(I)V
-    .locals 3
-
-    const/4 v0, 0x1
-
-    if-ne p1, v0, :cond_mf628_focus_not_gain
-
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
-
-    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusResume:Z
-
-    if-eqz v0, :cond_mf628_focus_gain_done
-
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusResume:Z
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
-
-    if-eqz v0, :cond_mf628_focus_gain_done
-
-    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
-
-    if-eqz v1, :cond_mf628_focus_gain_done
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startPlayerAfterForeground()Z
-
-    move-result v0
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
-
-    :cond_mf628_focus_sync
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
-
-    :cond_mf628_focus_gain_done
-    return-void
-
-    :cond_mf628_focus_not_gain
-    const/4 v0, -0x3
-
-    if-ne p1, v0, :cond_mf628_focus_not_duck
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckedSince:J
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleAudioFocusDuckWatchdog()V
-
-    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
-
-    if-eqz v0, :cond_mf628_focus_duck_done
-
-    :try_start_mf628_duck
-    const v1, 0x3e4ccccd    # 0.2f
-
-    invoke-virtual {v0, v1, v1}, Landroid/media/MediaPlayer;->setVolume(FF)V
-    :try_end_mf628_duck
-    .catch Ljava/lang/Exception; {:try_start_mf628_duck .. :try_end_mf628_duck} :catch_mf628_duck
-
-    goto :cond_mf628_focus_duck_done
-
-    :catch_mf628_duck
-    move-exception v0
-
-    :cond_mf628_focus_duck_done
-    return-void
-
-    :cond_mf628_focus_not_duck
-    const/4 v0, -0x2
-
-    if-ne p1, v0, :cond_mf628_focus_loss
-
-    const/4 v0, 0x1
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->pauseForAudioFocus(Z)V
-
-    return-void
-
-    :cond_mf628_focus_loss
-    const/4 v0, 0x0
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->pauseForAudioFocus(Z)V
+    .locals 0
 
     return-void
 .end method
@@ -68828,7 +68514,6 @@
 
     invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->releasePlaybackGuard()V
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->abandonAudioFocusForPlayback()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
 
@@ -68895,7 +68580,6 @@
 
     invoke-static {}, Ljp/melodyfiles/app/PlaybackService;->releasePlaybackGuard()V
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->abandonAudioFocusForPlayback()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->restorePlaybackVolume()V
 
@@ -84623,7 +84307,6 @@
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->setPlayUi(Z)V
 
     .line 2266
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->setupEqualizer()V
 
     .line 2267
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateSignalPath()V
@@ -89858,7 +89541,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->scheduleAudioFocusDuckWatchdog()V
 
     .line 2727
     const/4 v0, 0x0
@@ -90041,6 +89723,8 @@
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->textAutoSave()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->releaseAudioEffects()V
 
     sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
 
