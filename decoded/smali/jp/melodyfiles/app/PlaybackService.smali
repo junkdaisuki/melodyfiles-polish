@@ -723,6 +723,8 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->applyPromotedOngoing(Landroid/app/Notification$Builder;)V
 
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->applyForegroundServiceBehaviorImmediate(Landroid/app/Notification$Builder;)V
+
     invoke-virtual {v0}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
     move-result-object v0
@@ -1057,6 +1059,62 @@
     move-exception v0
 
     :goto_mf632_promoted_done
+    return-void
+.end method
+
+
+.method private applyForegroundServiceBehaviorImmediate(Landroid/app/Notification$Builder;)V
+    .locals 4
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1f
+
+    if-ge v0, v1, :cond_mf637_fgs_try
+
+    return-void
+
+    :cond_mf637_fgs_try
+    :try_start_mf637_fgs
+    const-class v0, Landroid/app/Notification$Builder;
+
+    const/4 v2, 0x1
+
+    new-array v2, v2, [Ljava/lang/Class;
+
+    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    const/4 v1, 0x0
+
+    aput-object v3, v2, v1
+
+    const-string v1, "setForegroundServiceBehavior"
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    aput-object v2, v1, v3
+
+    invoke-virtual {v0, p1, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_mf637_fgs
+    .catch Ljava/lang/Throwable; {:try_start_mf637_fgs .. :try_end_mf637_fgs} :catch_mf637_fgs
+
+    return-void
+
+    :catch_mf637_fgs
+    move-exception v0
+
     return-void
 .end method
 
@@ -1668,6 +1726,112 @@
     goto :goto_mf635_tick_dev_loop
 
     :goto_mf635_tick_save
+    const-string v1, " notif="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "notification"
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/app/NotificationManager;
+
+    if-nez v1, :cond_mf637_tick_nm
+
+    const-string v2, "null"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    goto :goto_mf637_tick_notif_done
+
+    :cond_mf637_tick_nm
+    invoke-virtual {v1}, Landroid/app/NotificationManager;->areNotificationsEnabled()Z
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " chan="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, "playback_live"
+
+    invoke-virtual {v1, v2}, Landroid/app/NotificationManager;->getNotificationChannel(Ljava/lang/String;)Landroid/app/NotificationChannel;
+
+    move-result-object v2
+
+    const/4 v3, -0x1
+
+    if-eqz v2, :cond_mf637_tick_chan_done
+
+    invoke-virtual {v2}, Landroid/app/NotificationChannel;->getImportance()I
+
+    move-result v3
+
+    :cond_mf637_tick_chan_done
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " fgnotif="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v1}, Landroid/app/NotificationManager;->getActiveNotifications()[Landroid/service/notification/StatusBarNotification;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_mf637_tick_fg_done
+
+    array-length v7, v2
+
+    const/4 v4, 0x0
+
+    :goto_mf637_tick_fg_loop
+    if-ge v4, v7, :cond_mf637_tick_fg_done
+
+    aget-object v6, v2, v4
+
+    if-eqz v6, :cond_mf637_tick_fg_next
+
+    invoke-virtual {v6}, Landroid/service/notification/StatusBarNotification;->getId()I
+
+    move-result v5
+
+    const/4 v6, 0x1
+
+    if-ne v5, v6, :cond_mf637_tick_fg_next
+
+    const/4 v3, 0x1
+
+    goto :cond_mf637_tick_fg_done
+
+    :cond_mf637_tick_fg_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_mf637_tick_fg_loop
+
+    :cond_mf637_tick_fg_done
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    :goto_mf637_tick_notif_done
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -1827,6 +1991,8 @@
     move-result-object v0
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->applyPromotedOngoing(Landroid/app/Notification$Builder;)V
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/PlaybackService;->applyForegroundServiceBehaviorImmediate(Landroid/app/Notification$Builder;)V
 
     invoke-virtual {v0}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
@@ -3432,8 +3598,6 @@
     iput v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardKeepAliveCount:I
 
     :try_start_mf636_keep
-    invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->requestGuardFocus()Z
-
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/PlaybackService;->applyGuardVolume(F)V
@@ -3506,6 +3670,10 @@
     iget-boolean v0, p0, Ljp/melodyfiles/app/PlaybackService;->guardFocusHeld:Z
 
     if-nez v0, :cond_mf631_tick_player
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sActivityResumed:Z
+
+    if-eqz v0, :cond_mf631_tick_player
 
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->requestGuardFocus()Z
 

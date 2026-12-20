@@ -86,7 +86,9 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.24"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.25"
+
+.field private notificationPermissionRequested:Z
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -36791,6 +36793,63 @@
     return-void
 .end method
 
+.method private requestNotificationPermissionForPlayback()V
+    .locals 3
+
+    iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->notificationPermissionRequested:Z
+
+    if-eqz v0, :cond_mf637_notif_first
+
+    return-void
+
+    :cond_mf637_notif_first
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->notificationPermissionRequested:Z
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    if-ge v0, v1, :cond_mf637_notif_sdk
+
+    return-void
+
+    :cond_mf637_notif_sdk
+    :try_start_mf637_notif
+    const-string v1, "android.permission.POST_NOTIFICATIONS"
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/MainActivity;->checkSelfPermission(Ljava/lang/String;)I
+
+    move-result v0
+
+    if-nez v0, :cond_mf637_notif_ask
+
+    return-void
+
+    :cond_mf637_notif_ask
+    const/4 v0, 0x1
+
+    new-array v2, v0, [Ljava/lang/String;
+
+    const/4 v0, 0x0
+
+    aput-object v1, v2, v0
+
+    const/16 v0, 0x65
+
+    invoke-virtual {p0, v2, v0}, Ljp/melodyfiles/app/MainActivity;->requestPermissions([Ljava/lang/String;I)V
+    :try_end_mf637_notif
+    .catch Ljava/lang/Exception; {:try_start_mf637_notif .. :try_end_mf637_notif} :catch_mf637_notif
+
+    return-void
+
+    :catch_mf637_notif
+    move-exception v0
+
+    return-void
+.end method
+
 .method private playAt(I)V
     .locals 3
 
@@ -36810,6 +36869,8 @@
     .line 2244
     :cond_0
     iput p1, p0, Ljp/melodyfiles/app/MainActivity;->queueIndex:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->requestNotificationPermissionForPlayback()V
 
     invoke-static {p0}, Ljp/melodyfiles/app/PlaybackService;->diagClear(Landroid/content/Context;)V
 
