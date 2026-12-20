@@ -46,6 +46,8 @@
 
 .field public static sDurationMs:I
 
+.field public static sMediaId:Ljava/lang/String;
+
 .field private static sInstanceRef:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -402,6 +404,14 @@
     move-result-object v0
 
     invoke-virtual {v0, v10}, Landroid/app/Notification$Builder;->setShowWhen(Z)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    invoke-virtual {v0, v2, v3}, Landroid/app/Notification$Builder;->setWhen(J)Landroid/app/Notification$Builder;
 
     move-result-object v0
 
@@ -961,10 +971,23 @@
 
     invoke-virtual {p0, v2, v0, v3}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;I)V
 
-    goto :goto_done
+    goto :cond_mf627_notify_update
 
     :cond_legacy
     invoke-virtual {p0, v2, v0}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
+
+    :cond_mf627_notify_update
+    const-string v1, "notification"
+
+    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/app/NotificationManager;
+
+    if-eqz v1, :goto_done
+
+    invoke-virtual {v1, v2, v0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -1246,6 +1269,12 @@
 
     move-result-object p1
 
+    const-string v0, "android.media.metadata.DISPLAY_SUBTITLE"
+
+    invoke-virtual {p1, v0, p2}, Landroid/media/MediaMetadata$Builder;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/media/MediaMetadata$Builder;
+
+    move-result-object p1
+
     const-string v0, "android.media.metadata.ALBUM_ARTIST"
 
     invoke-virtual {p1, v0, p2}, Landroid/media/MediaMetadata$Builder;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/media/MediaMetadata$Builder;
@@ -1266,6 +1295,23 @@
 
     move-result-object p1
 
+    const-string p2, "android.media.metadata.DISPLAY_DESCRIPTION"
+
+    invoke-virtual {p1, p2, p3}, Landroid/media/MediaMetadata$Builder;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/media/MediaMetadata$Builder;
+
+    move-result-object p1
+
+    sget-object p2, Ljp/melodyfiles/app/PlaybackService;->sMediaId:Ljava/lang/String;
+
+    if-eqz p2, :cond_mf627_media_id_done
+
+    const-string p3, "android.media.metadata.MEDIA_ID"
+
+    invoke-virtual {p1, p3, p2}, Landroid/media/MediaMetadata$Builder;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/media/MediaMetadata$Builder;
+
+    move-result-object p1
+
+    :cond_mf627_media_id_done
     invoke-direct {p0}, Ljp/melodyfiles/app/PlaybackService;->scaledArtwork()Landroid/graphics/Bitmap;
 
     move-result-object p2
@@ -1743,10 +1789,23 @@
 
     invoke-virtual {p0, v0, p1, v1}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;I)V
 
-    goto :goto_2
+    goto :cond_mf627_start_notify_update
 
     :cond_7
     invoke-virtual {p0, v0, p1}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
+
+    :cond_mf627_start_notify_update
+    const-string p2, "notification"
+
+    invoke-virtual {p0, p2}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Landroid/app/NotificationManager;
+
+    if-eqz p2, :goto_2
+
+    invoke-virtual {p2, v0, p1}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
     :try_end_fg
     .catch Ljava/lang/Throwable; {:try_start_fg .. :try_end_fg} :catch_fg
 

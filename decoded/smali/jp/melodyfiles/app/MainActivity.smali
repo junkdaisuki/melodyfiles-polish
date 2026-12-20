@@ -85,7 +85,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.14"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.15"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -32076,23 +32076,6 @@
     return-void
 
     :cond_2
-    :try_start_0
-    invoke-virtual {v0}, Landroid/media/MediaPlayer;->isPlaying()Z
-
-    move-result v0
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    if-nez v0, :cond_3
-
-    return-void
-
-    :catch_0
-    move-exception v0
-
-    return-void
-
-    :cond_3
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -36763,8 +36746,13 @@
     :cond_2
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
+    if-nez v0, :cond_mf627_playat_update
+
+    sget-object v0, Ljp/melodyfiles/app/PlaybackService;->sTitle:Ljava/lang/String;
+
     if-eqz v0, :cond_3
 
+    :cond_mf627_playat_update
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->keepAliveTransition:Z
@@ -64306,6 +64294,8 @@
 
     const/4 v2, 0x0
 
+    sput-object v2, Ljp/melodyfiles/app/PlaybackService;->sMediaId:Ljava/lang/String;
+
     iget-object v1, v0, Ljp/melodyfiles/app/AudioInfo;->file:Ljava/io/File;
 
     if-eqz v1, :cond_1
@@ -64313,6 +64303,8 @@
     invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v2
+
+    sput-object v2, Ljp/melodyfiles/app/PlaybackService;->sMediaId:Ljava/lang/String;
 
     invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->artworkFor(Ljava/io/File;Ljava/lang/String;)Landroid/graphics/Bitmap;
 
@@ -78801,6 +78793,21 @@
 
     .line 2492
     :cond_0
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->currentInfo:Ljp/melodyfiles/app/AudioInfo;
+
+    if-eqz v1, :cond_mf627_art_done
+
+    iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
+
+    if-eqz v1, :cond_mf627_art_done
+
+    sget-boolean v0, Ljp/melodyfiles/app/PlaybackService;->sDismissed:Z
+
+    if-nez v0, :cond_mf627_art_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
+
+    :cond_mf627_art_done
     return-void
 .end method
 
@@ -83671,6 +83678,8 @@
 
     .line 2268
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->updateDapInfo()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->startKeepAlive()V
 
     .line 2269
     new-instance p2, Ljava/lang/Thread;
