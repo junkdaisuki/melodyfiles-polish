@@ -409,14 +409,6 @@
 
     move-result-object v0
 
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v2
-
-    invoke-virtual {v0, v2, v3}, Landroid/app/Notification$Builder;->setWhen(J)Landroid/app/Notification$Builder;
-
-    move-result-object v0
-
     const-string v1, "transport"
 
     invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setCategory(Ljava/lang/String;)Landroid/app/Notification$Builder;
@@ -979,17 +971,7 @@
     invoke-virtual {p0, v2, v0}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
 
     :cond_mf627_notify_update
-    const-string v1, "notification"
-
-    invoke-virtual {p0, v1}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/app/NotificationManager;
-
-    if-eqz v1, :goto_done
-
-    invoke-virtual {v1, v2, v0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+    goto :goto_done
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -1458,12 +1440,6 @@
 
     invoke-virtual {p2, p1}, Landroid/media/session/MediaSession;->setPlaybackState(Landroid/media/session/PlaybackState;)V
 
-    iget-object p1, p0, Ljp/melodyfiles/app/PlaybackService;->mediaSession:Landroid/media/session/MediaSession;
-
-    const/4 p2, 0x1
-
-    invoke-virtual {p1, p2}, Landroid/media/session/MediaSession;->setActive(Z)V
-
     sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 p3, 0x1c
@@ -1840,17 +1816,7 @@
     invoke-virtual {p0, v0, p1}, Ljp/melodyfiles/app/PlaybackService;->startForeground(ILandroid/app/Notification;)V
 
     :cond_mf627_start_notify_update
-    const-string p2, "notification"
-
-    invoke-virtual {p0, p2}, Ljp/melodyfiles/app/PlaybackService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Landroid/app/NotificationManager;
-
-    if-eqz p2, :goto_2
-
-    invoke-virtual {p2, v0, p1}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+    goto :goto_2
     :try_end_fg
     .catch Ljava/lang/Throwable; {:try_start_fg .. :try_end_fg} :catch_fg
 

@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.16"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v167.17"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -574,6 +574,8 @@
 .field private audioFocusResume:Z
 
 .field private audioFocusDucked:Z
+
+.field private audioFocusDuckedSince:J
 
 .field private playerArt:Landroid/widget/ImageView;
 
@@ -68124,11 +68126,42 @@
 .end method
 
 .method private restorePlaybackVolume()V
-    .locals 3
+    .locals 6
 
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
 
-    if-nez v0, :cond_mf628_vol_done
+    if-eqz v0, :cond_mf629_vol_restore
+
+    iget-wide v4, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckedSince:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v4, v2
+
+    if-lez v0, :cond_mf629_vol_unduck
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    sub-long v2, v2, v4
+
+    const-wide/16 v4, 0xfa0
+
+    cmp-long v0, v2, v4
+
+    if-lez v0, :cond_mf628_vol_done
+
+    :cond_mf629_vol_unduck
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
+
+    const-wide/16 v2, 0x0
+
+    iput-wide v2, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckedSince:J
+
+    :cond_mf629_vol_restore
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
@@ -68252,6 +68285,12 @@
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDucked:Z
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Ljp/melodyfiles/app/MainActivity;->audioFocusDuckedSince:J
 
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->player:Landroid/media/MediaPlayer;
 
