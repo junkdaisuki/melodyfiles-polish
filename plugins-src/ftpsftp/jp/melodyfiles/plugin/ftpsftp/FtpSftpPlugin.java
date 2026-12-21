@@ -14,6 +14,7 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
 import android.os.Environment;
 import android.os.Handler;
@@ -23,6 +24,7 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -143,6 +145,40 @@ public class FtpSftpPlugin {
         return new RippleDrawable(ColorStateList.valueOf(state), null,
                 shape(0xFFFFFFFF, radiusDp, a));
     }
+    // Pressed-only glow without ripple expansion: the ripple hotspot
+    // kept a grey band over the auth rows after switching. A plain
+    // pressed-state shape shows only while pressed and clears at once
+    // on release.
+    private static StateListDrawable pressedGlow(Activity a, Pal p, float radiusDp) {
+        StateListDrawable d = new StateListDrawable();
+        d.addState(new int[]{android.R.attr.state_pressed},
+                shape(p.dark ? 0x33FFFFFF : 0x22000000, radiusDp, a));
+        d.addState(new int[]{}, shape(0x00000000, radiusDp, a));
+        return d;
+    }
+    private static void clearGlow(View v) {
+        try {
+            v.setPressed(false);
+            if (v.getBackground() != null) {
+                v.getBackground().setState(new int[]{});
+            }
+            v.jumpDrawablesToCurrentState();
+            v.invalidate();
+        } catch (Throwable ignored) {}
+    }
+    // No layout-change animation anywhere inside a dialog: switching
+    // auth fields must land in one frame, never morph or double-draw.
+    private static void noLayoutAnim(View v) {
+        try {
+            if (v instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) v;
+                g.setLayoutTransition(null);
+                for (int i = 0; i < g.getChildCount(); i++) {
+                    noLayoutAnim(g.getChildAt(i));
+                }
+            }
+        } catch (Throwable ignored) {}
+    }
     private static GradientDrawable fieldShape(Activity a, Pal p) {
         GradientDrawable g = shape(p.fieldBg, 8f, a);
         g.setStroke(Math.max(1, dp(a, 1)), p.fieldStroke);
@@ -257,18 +293,15 @@ public class FtpSftpPlugin {
                         if (Math.abs(e.getX() - down[0]) > slop
                                 || Math.abs(e.getY() - down[1]) > slop) {
                             moved[0] = true;
-                            view.setPressed(false);
-                            view.jumpDrawablesToCurrentState();
+                            clearGlow(view);
                         }
                         break;
                     case MotionEvent.ACTION_UP:
-                        view.setPressed(false);
-                        view.jumpDrawablesToCurrentState();
+                        clearGlow(view);
                         if (!moved[0]) action.run();
                         return true;
                     case MotionEvent.ACTION_CANCEL:
-                        view.setPressed(false);
-                        view.jumpDrawablesToCurrentState();
+                        clearGlow(view);
                         return true;
                 }
                 return false;
@@ -531,14 +564,14 @@ public class FtpSftpPlugin {
             marks[i].setChecked(i == checked);
             r.setCompoundDrawablesWithIntrinsicBounds(marks[i], null, null, null);
             r.setCompoundDrawablePadding(dp(a, 12));
-            r.setBackground(ripple(a, p, 8f));
+            r.setBackground(pressedGlow(a, p, 8f));
             rows[i] = r;
             guardClick(r, new Runnable() { public void run() {
                 if (selected[0] == idx) return;
                 selected[0] = idx;
                 for (int j = 0; j < marks.length; j++) {
                     marks[j].setChecked(j == idx);
-                    rows[j].invalidate();
+                    clearGlow(rows[j]);
                 }
                 if (onChange != null) onChange.run();
             }});
@@ -630,39 +663,44 @@ public class FtpSftpPlugin {
         final ScrollView[] scrollRef = new ScrollView[1];
         final Runnable refresh = new Runnable() {
             public void run() {
+                // One-frame switch: visibility, glow clearing and the
+                // height fit all land together, with no layout
+                // animation, so text never doubles or overlaps and
+                // the dialog does not stretch or shrink on screen.
+                noLayoutAnim(root);
+                if (scrollRef[0] != null) noLayoutAnim(scrollRef[0]);
                 String au = authValues[authSel[0]];
                 userBox.setVisibility("anon".equals(au) ? View.GONE : View.VISIBLE);
                 passBox.setVisibility("pass".equals(au) ? View.VISIBLE : View.GONE);
                 keyBox.setVisibility("key".equals(au) ? View.VISIBLE : View.GONE);
                 phraseBox.setVisibility("key".equals(au) ? View.VISIBLE : View.GONE);
-                // Refit the dialog height to the visible content so no
-                // large blank remains (for example FTP anonymous).
+                for (int i = 0; i < root.getChildCount(); i++) {
+                    clearGlow(root.getChildAt(i));
+                }
                 if (dlgRef[0] != null) {
-                    root.post(new Runnable() { public void run() {
+                    try {
+                        Method m = a.getClass().getDeclaredMethod(
+                                "materialDialogFit", AlertDialog.class);
+                        m.setAccessible(true);
+                        m.invoke(a, dlgRef[0]);
+                    } catch (Throwable ignored) {
                         try {
-                            Method m = a.getClass().getDeclaredMethod(
-                                    "materialDialogFit", AlertDialog.class);
-                            m.setAccessible(true);
-                            m.invoke(a, dlgRef[0]);
-                        } catch (Throwable ignored) {
-                            try {
-                                if (scrollRef[0] != null) {
-                                    android.view.ViewGroup.LayoutParams lp =
-                                            scrollRef[0].getLayoutParams();
-                                    lp.height = android.view.ViewGroup
-                                            .LayoutParams.WRAP_CONTENT;
-                                    scrollRef[0].setLayoutParams(lp);
-                                }
-                                if (dlgRef[0].getWindow() != null) {
-                                    dlgRef[0].getWindow().setLayout(
-                                            android.view.ViewGroup.LayoutParams
-                                                    .MATCH_PARENT,
-                                            android.view.ViewGroup.LayoutParams
-                                                    .WRAP_CONTENT);
-                                }
-                            } catch (Throwable ignored2) {}
-                        }
-                    }});
+                            if (scrollRef[0] != null) {
+                                ViewGroup.LayoutParams lp =
+                                        scrollRef[0].getLayoutParams();
+                                lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                                scrollRef[0].setLayoutParams(lp);
+                            }
+                            if (dlgRef[0].getWindow() != null) {
+                                dlgRef[0].getWindow().setLayout(
+                                        ViewGroup.LayoutParams.MATCH_PARENT,
+                                        ViewGroup.LayoutParams.WRAP_CONTENT);
+                            }
+                        } catch (Throwable ignored2) {}
+                    }
+                    noLayoutAnim(root);
+                    root.requestLayout();
+                    root.invalidate();
                 }
             }
         };
@@ -684,6 +722,14 @@ public class FtpSftpPlugin {
         b.setNegativeButton("キャンセル", null);
         final AlertDialog dlg = showStyled(b, a, p);
         dlgRef[0] = dlg;
+        noLayoutAnim(root);
+        if (scrollRef[0] != null) noLayoutAnim(scrollRef[0]);
+        try {
+            if (dlg.getWindow() != null) {
+                noLayoutAnim(dlg.getWindow().getDecorView());
+            }
+        } catch (Throwable ignored) {}
+        refresh.run();
         dlg.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(
                 new View.OnClickListener() {
             public void onClick(View v) {

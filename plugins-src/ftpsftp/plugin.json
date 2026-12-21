@@ -1,1 +1,1 @@
-{"desc": "リモートロケーションの追加からFTPとSFTPの接続先を作れる", "entry": "jp.melodyfiles.plugin.ftpsftp.FtpSftpPlugin", "id": "ftpsftp", "name": "FTP/SFTP", "version": "1.3"}
+{"desc": "リモートロケーションの追加からFTPとSFTPの接続先を作れる", "entry": "jp.melodyfiles.plugin.ftpsftp.FtpSftpPlugin", "id": "ftpsftp", "name": "FTP/SFTP", "version": "1.4"}
