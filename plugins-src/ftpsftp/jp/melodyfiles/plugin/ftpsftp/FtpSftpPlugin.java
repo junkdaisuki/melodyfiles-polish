@@ -258,14 +258,17 @@ public class FtpSftpPlugin {
                                 || Math.abs(e.getY() - down[1]) > slop) {
                             moved[0] = true;
                             view.setPressed(false);
+                            view.jumpDrawablesToCurrentState();
                         }
                         break;
                     case MotionEvent.ACTION_UP:
-                        if (!moved[0]) action.run();
                         view.setPressed(false);
+                        view.jumpDrawablesToCurrentState();
+                        if (!moved[0]) action.run();
                         return true;
                     case MotionEvent.ACTION_CANCEL:
                         view.setPressed(false);
+                        view.jumpDrawablesToCurrentState();
                         return true;
                 }
                 return false;
@@ -523,7 +526,7 @@ public class FtpSftpPlugin {
             final int idx = i;
             TextView r = label(a, p, items[i], 15f, p.text);
             r.setSingleLine(true);
-            r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
+            r.setPadding(0, dp(a, 12), 0, dp(a, 12));
             marks[i] = new RadioMark(p.accent, p.radioOff, dp(a, 24));
             marks[i].setChecked(i == checked);
             r.setCompoundDrawablesWithIntrinsicBounds(marks[i], null, null, null);
@@ -539,9 +542,13 @@ public class FtpSftpPlugin {
                 }
                 if (onChange != null) onChange.run();
             }});
-            parent.addView(r, new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT));
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            if (p.material) {
+                rlp.leftMargin = dp(a, 16); rlp.rightMargin = dp(a, 16);
+            }
+            parent.addView(r, rlp);
         }
         return selected;
     }
@@ -619,6 +626,8 @@ public class FtpSftpPlugin {
                 cur == null ? "必要な場合だけ" : "保存済みは空欄で維持",
                 "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
 
+        final AlertDialog[] dlgRef = new AlertDialog[1];
+        final ScrollView[] scrollRef = new ScrollView[1];
         final Runnable refresh = new Runnable() {
             public void run() {
                 String au = authValues[authSel[0]];
@@ -626,6 +635,35 @@ public class FtpSftpPlugin {
                 passBox.setVisibility("pass".equals(au) ? View.VISIBLE : View.GONE);
                 keyBox.setVisibility("key".equals(au) ? View.VISIBLE : View.GONE);
                 phraseBox.setVisibility("key".equals(au) ? View.VISIBLE : View.GONE);
+                // Refit the dialog height to the visible content so no
+                // large blank remains (for example FTP anonymous).
+                if (dlgRef[0] != null) {
+                    root.post(new Runnable() { public void run() {
+                        try {
+                            Method m = a.getClass().getDeclaredMethod(
+                                    "materialDialogFit", AlertDialog.class);
+                            m.setAccessible(true);
+                            m.invoke(a, dlgRef[0]);
+                        } catch (Throwable ignored) {
+                            try {
+                                if (scrollRef[0] != null) {
+                                    android.view.ViewGroup.LayoutParams lp =
+                                            scrollRef[0].getLayoutParams();
+                                    lp.height = android.view.ViewGroup
+                                            .LayoutParams.WRAP_CONTENT;
+                                    scrollRef[0].setLayoutParams(lp);
+                                }
+                                if (dlgRef[0].getWindow() != null) {
+                                    dlgRef[0].getWindow().setLayout(
+                                            android.view.ViewGroup.LayoutParams
+                                                    .MATCH_PARENT,
+                                            android.view.ViewGroup.LayoutParams
+                                                    .WRAP_CONTENT);
+                                }
+                            } catch (Throwable ignored2) {}
+                        }
+                    }});
+                }
             }
         };
         refreshRef[0] = refresh;
@@ -640,10 +678,12 @@ public class FtpSftpPlugin {
 
         AlertDialog.Builder b = new AlertDialog.Builder(a);
         b.setTitle((sftp ? "SFTP" : "FTP") + "接続先を" + (index >= 0 ? "編集" : "追加"));
-        b.setView(scroll(a, root));
+        scrollRef[0] = scroll(a, root);
+        b.setView(scrollRef[0]);
         b.setPositiveButton("保存", null);
         b.setNegativeButton("キャンセル", null);
         final AlertDialog dlg = showStyled(b, a, p);
+        dlgRef[0] = dlg;
         dlg.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(
                 new View.OnClickListener() {
             public void onClick(View v) {
