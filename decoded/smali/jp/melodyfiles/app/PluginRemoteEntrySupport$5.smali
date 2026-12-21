@@ -32,7 +32,6 @@
         }
     .end annotation
 
-    .line 228
     iput-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$5;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$5;->val$module:[Ljava/lang/String;
@@ -47,7 +46,6 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 229
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$5;->val$a:Landroid/app/Activity;
 
     iget-object v0, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$5;->val$module:[Ljava/lang/String;

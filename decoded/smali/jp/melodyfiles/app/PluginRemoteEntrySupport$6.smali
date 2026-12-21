@@ -42,7 +42,6 @@
         }
     .end annotation
 
-    .line 271
     iput-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$down:[F
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$moved:[Z
@@ -67,7 +66,6 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 4
 
-    .line 273
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -90,14 +88,11 @@
 
     goto/16 :goto_1
 
-    .line 297
     :cond_0
     invoke-virtual {p1, v2}, Landroid/view/View;->setPressed(Z)V
 
-    .line 298
     return v1
 
-    .line 278
     :cond_1
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
@@ -121,7 +116,6 @@
 
     if-gtz v0, :cond_2
 
-    .line 279
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result p2
@@ -144,41 +138,34 @@
 
     if-lez p2, :cond_7
 
-    .line 280
     :cond_2
     iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$moved:[Z
 
     aput-boolean v1, p2, v2
 
-    .line 281
     invoke-virtual {p1, v2}, Landroid/view/View;->setPressed(Z)V
 
     goto :goto_1
 
-    .line 285
     :cond_3
     invoke-virtual {p1, v2}, Landroid/view/View;->setPressed(Z)V
 
-    .line 286
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$moved:[Z
 
     aget-boolean p1, p1, v2
 
     if-nez p1, :cond_5
 
-    .line 287
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$dlg:Landroid/app/AlertDialog;
 
     invoke-virtual {p1}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 288
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$kind:[Ljava/lang/String;
 
     aget-object p2, p1, v1
 
     if-nez p2, :cond_4
 
-    .line 289
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$a:Landroid/app/Activity;
 
     new-array p2, v1, [Ljava/lang/Class;
@@ -191,21 +178,18 @@
 
     const/4 v3, -0x1
 
-    .line 290
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
     aput-object v3, v0, v2
 
-    .line 289
     const-string v2, "remoteConnAction"
 
     invoke-static {p1, v2, p2, v0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$200(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
     goto :goto_0
 
-    .line 292
     :cond_4
     iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$a:Landroid/app/Activity;
 
@@ -215,12 +199,10 @@
 
     invoke-static {p2, v0, p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$300(Landroid/app/Activity;[Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 295
     :cond_5
     :goto_0
     return v1
 
-    .line 275
     :cond_6
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$down:[F
 
@@ -242,10 +224,8 @@
 
     aput-boolean v2, p1, v2
 
-    .line 276
     nop
 
-    .line 300
     :cond_7
     :goto_1
     return v2

@@ -8,6 +8,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
@@ -22,8 +26,6 @@ import android.view.ViewConfiguration;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -107,7 +109,7 @@ public class FtpSftpPlugin {
     }
     private static class Pal {
         final boolean dark, material;
-        final int bg, text, sub, hint, divider, accent, fieldBg;
+        final int bg, text, sub, hint, divider, accent, fieldBg, fieldStroke, radioOff;
         Pal(Activity a) {
             Boolean d = readBool(a, "darkMode");
             if (d != null) dark = d.booleanValue();
@@ -116,11 +118,13 @@ public class FtpSftpPlugin {
             Boolean m = readBool(a, "materialMode");
             material = m != null && m.booleanValue();
             if (dark) {
-                bg = 0xFF1F1F1F; text = 0xFFEEEEEE; sub = 0xFFB0B0B0; hint = 0xFF9E9E9E;
-                divider = 0xFF3A3A3A; accent = 0xFF4DB6AC; fieldBg = 0xFF2B2B2B;
+                bg = 0xFF1F1F1F; text = 0xFFEEEEEE; sub = 0xFFBDBDBD; hint = 0xFF9E9E9E;
+                divider = 0xFF4D4D4D; accent = 0xFF009688; fieldBg = 0xFF2A2A2A;
+                fieldStroke = 0xFF4D4D4D; radioOff = 0xFFBDBDBD;
             } else {
-                bg = 0xFFFFFFFF; text = 0xFF212121; sub = 0xFF616161; hint = 0xFF757575;
-                divider = 0xFFDDDDDD; accent = 0xFF00796B; fieldBg = 0xFFF0F0F2;
+                bg = 0xFFFFFFFF; text = 0xFF212121; sub = 0xFF757575; hint = 0xFF9E9E9E;
+                divider = 0xFFE0E0E0; accent = 0xFF009688; fieldBg = 0xFFFFFFFF;
+                fieldStroke = 0xFFD0D0D0; radioOff = 0xFF757575;
             }
         }
     }
@@ -138,6 +142,46 @@ public class FtpSftpPlugin {
         int state = p.dark ? 0x66FFFFFF : 0x66000000;
         return new RippleDrawable(ColorStateList.valueOf(state), null,
                 shape(0xFFFFFFFF, radiusDp, a));
+    }
+    private static GradientDrawable fieldShape(Activity a, Pal p) {
+        GradientDrawable g = shape(p.fieldBg, 8f, a);
+        g.setStroke(Math.max(1, dp(a, 1)), p.fieldStroke);
+        return g;
+    }
+    // Same round mark as the host choice screens (RadioMarkDrawable):
+    // 24dp, outer ring radius 9/24, inner dot radius 5/24, stroke 2/24.
+    private static class RadioMark extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final int onColor, offColor, size;
+        private boolean checked;
+        RadioMark(int onColor, int offColor, int size) {
+            this.onColor = onColor; this.offColor = offColor; this.size = size;
+        }
+        void setChecked(boolean c) { checked = c; invalidateSelf(); }
+        public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            int w = Math.min(b.width(), b.height());
+            if (w <= 0) return;
+            float cx = (b.left + b.right) / 2f;
+            float cy = (b.top + b.bottom) / 2f;
+            float unit = w / 24f;
+            paint.setStrokeWidth(2f * unit);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setColor(checked ? onColor : offColor);
+            canvas.drawCircle(cx, cy, 9f * unit, paint);
+            if (checked) {
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(onColor);
+                canvas.drawCircle(cx, cy, 5f * unit, paint);
+            }
+        }
+        public void setAlpha(int alpha) { paint.setAlpha(alpha); invalidateSelf(); }
+        public void setColorFilter(android.graphics.ColorFilter cf) {
+            paint.setColorFilter(cf); invalidateSelf();
+        }
+        public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+        public int getIntrinsicWidth() { return size; }
+        public int getIntrinsicHeight() { return size; }
     }
     private static void styleDialog(AlertDialog dlg, Activity a, Pal p) {
         try {
@@ -174,6 +218,15 @@ public class FtpSftpPlugin {
         applyCenterAnim(d, a);
         d.show();
         styleDialog(d, a, p);
+        // Host dialog refinement (title, buttons, fit, glow) so plugin
+        // dialogs match the other host dialogs; restore center anim.
+        try {
+            Method m = a.getClass().getDeclaredMethod("materialDialog", AlertDialog.class);
+            m.setAccessible(true);
+            m.invoke(a, d);
+            applyCenterAnim(d, a);
+            return d;
+        } catch (Throwable ignored) {}
         try {
             int[] ids = {DialogInterface.BUTTON_POSITIVE, DialogInterface.BUTTON_NEGATIVE,
                     DialogInterface.BUTTON_NEUTRAL};
@@ -250,15 +303,15 @@ public class FtpSftpPlugin {
         View v = new View(a);
         v.setBackgroundColor(p.divider);
         v.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(a, 1) / 2)));
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(a, 1)));
         return v;
     }
     private static LinearLayout row(Activity a, Pal p, String main, String sub) {
         LinearLayout r = new LinearLayout(a);
         r.setOrientation(LinearLayout.VERTICAL);
-        r.setPadding(dp(a, 16), dp(a, 10), dp(a, 16), dp(a, 10));
-        r.setBackground(ripple(a, p, p.material ? 12f : 0f));
-        TextView t = label(a, p, main, 16f, p.text);
+        r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
+        r.setBackground(ripple(a, p, 8f));
+        TextView t = label(a, p, main, 15f, p.text);
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         r.addView(t);
@@ -349,7 +402,7 @@ public class FtpSftpPlugin {
         b.setTitle("FTP/SFTP 接続先");
         b.setView(scroll(a, root));
         b.setPositiveButton("追加", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface d, int w) { showEdit(a, -1); }
+            public void onClick(DialogInterface d, int w) { showKindChoice(a); }
         });
         b.setNegativeButton("閉じる", null);
         showStyled(b, a, p);
@@ -383,61 +436,114 @@ public class FtpSftpPlugin {
     }
 
     // ---------- connection edit ----------
+    // Same form as the host SMB connection edit (remoteField): label
+    // 13sp (15sp in material), top margin 12dp (8dp material), bottom
+    // 4dp, side margins 16dp in material; field 15sp, corner 8dp,
+    // 1dp stroke, material height 34dp with 16/0 padding and no font
+    // padding, otherwise 0/8 padding inside the 20dp root padding.
+    private static LinearLayout.LayoutParams labelParams(Activity a, Pal p) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        if (p.material) {
+            lp.leftMargin = dp(a, 16); lp.rightMargin = dp(a, 16);
+            lp.topMargin = dp(a, 8); lp.bottomMargin = dp(a, 4);
+        } else {
+            lp.topMargin = dp(a, 12); lp.bottomMargin = dp(a, 4);
+        }
+        return lp;
+    }
+    private static TextView fieldLabel(Activity a, Pal p, LinearLayout parent,
+                                       String labelText) {
+        TextView t = label(a, p, labelText, p.material ? 15f : 13f, p.sub);
+        parent.addView(t, labelParams(a, p));
+        return t;
+    }
     private static EditText field(Activity a, Pal p, LinearLayout parent, String labelText,
                                   String hint, String value, int inputType) {
-        TextView t = label(a, p, labelText, 13f, p.sub);
-        t.setPadding(0, dp(a, 12), 0, dp(a, 4));
-        parent.addView(t);
+        fieldLabel(a, p, parent, labelText);
         EditText e = new EditText(a);
         e.setText(value == null ? "" : value);
         e.setHint(hint);
         e.setHintTextColor(p.hint);
         e.setTextColor(p.text);
-        e.setTextSize(16f);
+        e.setTextSize(15f);
         e.setSingleLine(true);
         e.setInputType(inputType);
-        e.setPadding(dp(a, 12), dp(a, 10), dp(a, 12), dp(a, 10));
-        e.setBackground(shape(p.fieldBg, p.material ? 12f : 4f, a));
-        parent.addView(e, new LinearLayout.LayoutParams(
+        e.setBackground(fieldShape(a, p));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        if (p.material) {
+            lp.leftMargin = dp(a, 16); lp.rightMargin = dp(a, 16);
+            lp.height = dp(a, 34);
+            e.setHeight(dp(a, 34));
+            e.setMinimumHeight(dp(a, 34));
+            e.setPadding(dp(a, 16), 0, dp(a, 16), 0);
+            e.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+            e.setIncludeFontPadding(false);
+            e.setForeground(ripple(a, p, 8f));
+        } else {
+            e.setPadding(0, dp(a, 8), 0, dp(a, 8));
+        }
+        // Slight-swipe guard: moving past touch slop clears the pressed
+        // glow; the field itself keeps normal focus and cursor handling.
+        final int slop = ViewConfiguration.get(a).getScaledTouchSlop();
+        final float[] down = new float[2];
+        e.setOnTouchListener(new View.OnTouchListener() {
+            public boolean onTouch(View v, MotionEvent ev) {
+                switch (ev.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        down[0] = ev.getX(); down[1] = ev.getY();
+                        break;
+                    case MotionEvent.ACTION_MOVE:
+                        if (Math.abs(ev.getX() - down[0]) > slop
+                                || Math.abs(ev.getY() - down[1]) > slop) {
+                            v.setPressed(false);
+                        }
+                        break;
+                }
+                return false;
+            }
+        });
+        parent.addView(e, lp);
         return e;
     }
-    private static RadioGroup radioGroup(Activity a, Pal p, LinearLayout parent,
-                                         String labelText, String[] items, int checked) {
-        TextView t = label(a, p, labelText, 13f, p.sub);
-        t.setPadding(0, dp(a, 12), 0, dp(a, 4));
-        parent.addView(t);
-        RadioGroup g = new RadioGroup(a);
-        g.setOrientation(LinearLayout.VERTICAL);
+    // Host choice rows: 15sp label, 16/12dp padding, 24dp round mark,
+    // 12dp compound padding, ripple radius 8, slight-swipe guard.
+    // Returns a one-element holder with the selected index.
+    private static int[] choiceGroup(final Activity a, final Pal p, LinearLayout parent,
+                                     String labelText, String[] items, int checked,
+                                     final Runnable onChange) {
+        fieldLabel(a, p, parent, labelText);
+        final int[] selected = new int[]{checked};
+        final TextView[] rows = new TextView[items.length];
+        final RadioMark[] marks = new RadioMark[items.length];
         for (int i = 0; i < items.length; i++) {
-            RadioButton rb = new RadioButton(a);
-            rb.setText(items[i]);
-            rb.setTextSize(16f);
-            rb.setTextColor(p.text);
-            rb.setSingleLine(true);
-            rb.setId(0x6d6600 + i);
-            rb.setPadding(dp(a, 4), dp(a, 8), dp(a, 4), dp(a, 8));
-            rb.setBackground(ripple(a, p, p.material ? 12f : 0f));
-            try { rb.setButtonTintList(ColorStateList.valueOf(p.accent)); }
-            catch (Throwable ignored) {}
-            g.addView(rb, new LinearLayout.LayoutParams(
+            final int idx = i;
+            TextView r = label(a, p, items[i], 15f, p.text);
+            r.setSingleLine(true);
+            r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
+            marks[i] = new RadioMark(p.accent, p.radioOff, dp(a, 24));
+            marks[i].setChecked(i == checked);
+            r.setCompoundDrawablesWithIntrinsicBounds(marks[i], null, null, null);
+            r.setCompoundDrawablePadding(dp(a, 12));
+            r.setBackground(ripple(a, p, 8f));
+            rows[i] = r;
+            guardClick(r, new Runnable() { public void run() {
+                if (selected[0] == idx) return;
+                selected[0] = idx;
+                for (int j = 0; j < marks.length; j++) {
+                    marks[j].setChecked(j == idx);
+                    rows[j].invalidate();
+                }
+                if (onChange != null) onChange.run();
+            }});
+            parent.addView(r, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT));
         }
-        g.check(0x6d6600 + checked);
-        parent.addView(g, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
-        return g;
-    }
-    private static int checkedIndex(RadioGroup g) {
-        int id = g.getCheckedRadioButtonId();
-        return id < 0 ? 0 : id - 0x6d6600;
-    }
-    private static void setRadioEnabled(RadioGroup g, int i, boolean enabled) {
-        View v = g.findViewById(0x6d6600 + i);
-        if (v != null) { v.setEnabled(enabled); v.setAlpha(enabled ? 1f : 0.35f); }
+        return selected;
     }
     private static LinearLayout box(Activity a, LinearLayout parent) {
         LinearLayout b = new LinearLayout(a);
@@ -452,74 +558,88 @@ public class FtpSftpPlugin {
     public static void showEdit(final Activity a, final int index) {
         showEdit(a, index, null);
     }
+    // The kind is chosen before this screen (host add chooser, or the
+    // plugin kind choice from the connection list); there is no kind
+    // switch inside. Editing keeps the saved kind.
     public static void showEdit(final Activity a, final int index,
                                 final String presetProto) {
         final Pal p = new Pal(a);
         JSONArray arr = loadConns(a);
         final JSONObject cur = (index >= 0 && index < arr.length())
                 ? arr.optJSONObject(index) : null;
-        String curProto = cur == null
-                ? (presetProto == null ? "ftp" : presetProto)
-                : cur.optString("proto", "ftp");
-        LinearLayout root = column(a, 20);
+        final String proto = cur == null
+                ? ("sftp".equals(presetProto) ? "sftp" : "ftp")
+                : ("sftp".equals(cur.optString("proto", "ftp")) ? "sftp" : "ftp");
+        final boolean sftp = "sftp".equals(proto);
+        LinearLayout root = new LinearLayout(a);
+        root.setOrientation(LinearLayout.VERTICAL);
+        if (p.material) root.setPadding(0, 0, 0, 0);
+        else root.setPadding(dp(a, 20), dp(a, 4), dp(a, 20), dp(a, 8));
         final EditText name = field(a, p, root, "名前", "例: 自宅PC",
                 cur == null ? "" : cur.optString("name", ""), InputType.TYPE_CLASS_TEXT);
-        final RadioGroup protoGroup = radioGroup(a, p, root, "種類",
-                new String[]{"FTP", "SFTP"}, "sftp".equals(curProto) ? 1 : 0);
         final EditText host = field(a, p, root, "ホスト", "例: 192.168.1.10",
                 cur == null ? "" : cur.optString("host", ""), InputType.TYPE_CLASS_TEXT);
-        final EditText port = field(a, p, root, "ポート", "FTPは21、SFTPは22",
-                cur == null || cur.optInt("port", 0) == 0 ? ""
-                        : String.valueOf(cur.optInt("port", 0)),
+        int curPort = cur == null ? 0 : cur.optInt("port", 0);
+        final EditText port = field(a, p, root, "ポート", sftp ? "22" : "21",
+                String.valueOf(curPort > 0 ? curPort : (sftp ? 22 : 21)),
                 InputType.TYPE_CLASS_NUMBER);
         final EditText share = field(a, p, root, "開始フォルダ", "例: /home/user",
                 cur == null ? "" : cur.optString("share", ""), InputType.TYPE_CLASS_TEXT);
         String curAuth = cur == null ? "pass" : cur.optString("auth", "pass");
-        final RadioGroup authGroup = radioGroup(a, p, root, "認証方法",
-                new String[]{"パスワード認証", "鍵認証（SFTP）", "匿名（FTP）"},
-                "key".equals(curAuth) ? 1 : "anon".equals(curAuth) ? 2 : 0);
+        // Only the auth choices for the chosen kind are shown.
+        final String[] authItems = sftp
+                ? new String[]{"パスワード認証", "鍵認証"}
+                : new String[]{"パスワード認証", "匿名"};
+        final String[] authValues = sftp
+                ? new String[]{"pass", "key"}
+                : new String[]{"pass", "anon"};
+        int checkedAuth = 0;
+        for (int i = 0; i < authValues.length; i++) {
+            if (authValues[i].equals(curAuth)) checkedAuth = i;
+        }
+        // Auth rows sit between the start folder and the credential fields.
+        final Runnable[] refreshRef = new Runnable[1];
+        final int[] authSel = choiceGroup(a, p, root, "認証方法",
+                authItems, checkedAuth, new Runnable() {
+            public void run() { if (refreshRef[0] != null) refreshRef[0].run(); }
+        });
         final LinearLayout userBox = box(a, root);
+        final LinearLayout passBox = box(a, root);
+        final LinearLayout keyBox = box(a, root);
+        final LinearLayout phraseBox = box(a, root);
         final EditText user = field(a, p, userBox, "ユーザー名", "空欄でも可",
                 cur == null ? "" : cur.optString("user", ""), InputType.TYPE_CLASS_TEXT);
-        final LinearLayout passBox = box(a, root);
         final EditText pass = field(a, p, passBox, "パスワード",
                 cur == null ? "アカウントのパスワード" : "保存済みは空欄で維持",
                 "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        final LinearLayout keyBox = box(a, root);
         final EditText key = field(a, p, keyBox, "秘密鍵ファイルの場所",
                 "例: /storage/emulated/0/Download/id_ed25519",
                 cur == null ? "" : cur.optString("key", ""), InputType.TYPE_CLASS_TEXT);
-        final LinearLayout phraseBox = box(a, root);
         final EditText phrase = field(a, p, phraseBox, "パスフレーズ",
                 cur == null ? "必要な場合だけ" : "保存済みは空欄で維持",
                 "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
 
         final Runnable refresh = new Runnable() {
             public void run() {
-                int pr = checkedIndex(protoGroup);
-                int au = checkedIndex(authGroup);
-                setRadioEnabled(authGroup, 1, pr == 1);
-                setRadioEnabled(authGroup, 2, pr == 0);
-                if (pr == 0 && au == 1) authGroup.check(0x6d6600);
-                if (pr == 1 && au == 2) authGroup.check(0x6d6600);
-                au = checkedIndex(authGroup);
-                userBox.setVisibility(au == 2 ? View.GONE : View.VISIBLE);
-                passBox.setVisibility(au == 0 ? View.VISIBLE : View.GONE);
-                keyBox.setVisibility(au == 1 ? View.VISIBLE : View.GONE);
-                phraseBox.setVisibility(au == 1 ? View.VISIBLE : View.GONE);
-                if (text(port).length() == 0) port.setHint(pr == 0 ? "21" : "22");
+                String au = authValues[authSel[0]];
+                userBox.setVisibility("anon".equals(au) ? View.GONE : View.VISIBLE);
+                passBox.setVisibility("pass".equals(au) ? View.VISIBLE : View.GONE);
+                keyBox.setVisibility("key".equals(au) ? View.VISIBLE : View.GONE);
+                phraseBox.setVisibility("key".equals(au) ? View.VISIBLE : View.GONE);
             }
         };
-        protoGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            public void onCheckedChanged(RadioGroup g, int id) { refresh.run(); }
-        });
-        authGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            public void onCheckedChanged(RadioGroup g, int id) { refresh.run(); }
-        });
+        refreshRef[0] = refresh;
         refresh.run();
+        if (p.material) {
+            View divider = divider(a, p);
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 1);
+            dlp.topMargin = dp(a, 16);
+            root.addView(divider, dlp);
+        }
 
         AlertDialog.Builder b = new AlertDialog.Builder(a);
-        b.setTitle(index >= 0 ? "接続先を編集" : "接続先を追加");
+        b.setTitle((sftp ? "SFTP" : "FTP") + "接続先を" + (index >= 0 ? "編集" : "追加"));
         b.setView(scroll(a, root));
         b.setPositiveButton("保存", null);
         b.setNegativeButton("キャンセル", null);
@@ -527,23 +647,47 @@ public class FtpSftpPlugin {
         dlg.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(
                 new View.OnClickListener() {
             public void onClick(View v) {
-                if (save(a, index, cur, name, protoGroup, host, port, share,
-                        authGroup, user, pass, key, phrase)) {
+                if (save(a, index, cur, proto, authValues[authSel[0]], name, host,
+                        port, share, user, pass, key, phrase)) {
                     dlg.dismiss();
                     backToHostList(a);
                 }
             }
         });
     }
-    private static boolean save(Activity a, int index, JSONObject existing, EditText name,
-                                RadioGroup protoGroup, EditText host, EditText port,
-                                EditText share, RadioGroup authGroup, EditText user,
-                                EditText pass, EditText key, EditText phrase) {
+    // Kind choice from the plugin connection list, same row form as the
+    // host choice screens; the edit screen itself has no kind switch.
+    private static void showKindChoice(final Activity a) {
+        final Pal p = new Pal(a);
+        LinearLayout root = new LinearLayout(a);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(0, 0, 0, 0);
+        AlertDialog.Builder b = new AlertDialog.Builder(a);
+        b.setTitle("接続先を追加");
+        b.setView(root);
+        b.setNegativeButton("キャンセル", null);
+        final AlertDialog dlg = showStyled(b, a, p);
+        String[][] kinds = {{"FTP", "ftp"}, {"SFTP", "sftp"}};
+        for (final String[] kind : kinds) {
+            TextView r = label(a, p, kind[0], 15f, p.text);
+            r.setSingleLine(true);
+            r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
+            r.setBackground(ripple(a, p, 8f));
+            guardClick(r, new Runnable() { public void run() {
+                dlg.dismiss();
+                showEdit(a, -1, kind[1]);
+            }});
+            root.addView(r, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT));
+            root.addView(divider(a, p));
+        }
+    }
+    private static boolean save(Activity a, int index, JSONObject existing, String proto,
+                                String auth, EditText name, EditText host, EditText port,
+                                EditText share, EditText user, EditText pass,
+                                EditText key, EditText phrase) {
         try {
-            int pr = checkedIndex(protoGroup);
-            int au = checkedIndex(authGroup);
-            String proto = pr == 1 ? "sftp" : "ftp";
-            String auth = au == 1 ? "key" : au == 2 ? "anon" : "pass";
             if (text(name).length() == 0 || text(host).length() == 0) {
                 toast(a, "名前とホストを入れてください");
                 return false;

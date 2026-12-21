@@ -34,7 +34,6 @@
         }
     .end annotation
 
-    .line 205
     iput-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$4;->val$moved:[Z
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$4;->val$longFired:[Z
@@ -51,7 +50,6 @@
 .method public onLongClick(Landroid/view/View;)Z
     .locals 2
 
-    .line 207
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$4;->val$moved:[Z
 
     const/4 v0, 0x0
@@ -62,7 +60,6 @@
 
     return v0
 
-    .line 208
     :cond_0
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$4;->val$longFired:[Z
 
@@ -70,11 +67,9 @@
 
     aput-boolean v1, p1, v0
 
-    .line 209
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$4;->val$longTap:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 210
     return v1
 .end method

@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.3"
 
 .field private notificationPermissionRequested:Z
 
@@ -6312,6 +6312,8 @@
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->ensureRemoteHomeTile()V
 
     invoke-virtual {p0}, Ljp/melodyfiles/app/MainActivity;->ensureRemoteHomeRow()V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->refreshHomeCaption(Landroid/app/Activity;)V
 
     const/4 v0, 0x2
 

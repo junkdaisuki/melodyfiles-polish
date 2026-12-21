@@ -65,17 +65,49 @@ public final class PluginRemoteEntrySupport {
     }
 
     private static String[] pluginModule(Activity a) {
+        String[] m = pluginInstalled(a);
+        if (m == null) return null;
+        Object on = call(a, "extOn", new Class<?>[]{String.class}, "ftpsftp");
+        return Boolean.TRUE.equals(on) ? m : null;
+    }
+
+    private static String[] pluginInstalled(Activity a) {
         Object modules = call(a, "buildExtModules", new Class<?>[0]);
         if (!(modules instanceof List)) return null;
         for (Object item : (List<?>) modules) {
             if (!(item instanceof String[])) continue;
             String[] m = (String[]) item;
             if (m.length >= 4 && "ftpsftp".equals(m[0]) && "plugin".equals(m[3])) {
-                Object on = call(a, "extOn", new Class<?>[]{String.class}, "ftpsftp");
-                return Boolean.TRUE.equals(on) ? m : null;
+                return m;
             }
         }
         return null;
+    }
+
+    // Home remote tile caption: while the FTP/SFTP plugin is installed
+    // "FTP" and "SFTP" are added below "SMB"; without the plugin the
+    // original "SMB" only caption stays. The tile position and size do
+    // not change: the three lines use a smaller size and tighter line
+    // spacing so the text fits inside the tile.
+    public static void refreshHomeCaption(Activity a) {
+        try {
+            Object captions = getField(a, "tileCaptions");
+            if (!(captions instanceof java.util.Map)) return;
+            Object v = ((java.util.Map<?, ?>) captions).get("リモート");
+            if (!(v instanceof TextView)) return;
+            TextView caption = (TextView) v;
+            if (pluginInstalled(a) != null) {
+                caption.setIncludeFontPadding(false);
+                caption.setLineSpacing(0f, 0.85f);
+                caption.setTextSize(7.5f);
+                caption.setText("SMB\nFTP\nSFTP");
+            } else {
+                caption.setIncludeFontPadding(true);
+                caption.setLineSpacing(0f, 1f);
+                caption.setTextSize(10f);
+                caption.setText("SMB");
+            }
+        } catch (Throwable ignored) {}
     }
 
     public static void addEntry(final Activity a, LinearLayout list) {
@@ -239,32 +271,28 @@ public final class PluginRemoteEntrySupport {
             boolean material = mat instanceof Boolean && (Boolean) mat;
             int bg = isDark ? 0xFF1F1F1F : 0xFFFFFFFF;
             int text = isDark ? 0xFFEEEEEE : 0xFF212121;
+            int dividerColor = isDark ? 0xFF4D4D4D : 0xFFE0E0E0;
             int accent = isDark ? 0xFF4DB6AC : 0xFF00796B;
+            // Same form as the host choice screens: no root padding, rows
+            // are 15sp labels with 16/12dp padding, a 1dp divider between
+            // rows and below the last row, materialRipple glow radius 8.
             LinearLayout root = new LinearLayout(a);
             root.setOrientation(LinearLayout.VERTICAL);
-            root.setPadding(dp(a, 8), dp(a, 8), dp(a, 8), dp(a, 8));
+            root.setPadding(0, 0, 0, 0);
             AlertDialog.Builder b = new AlertDialog.Builder(a);
             b.setTitle("リモートロケーションを追加する");
             b.setView(root);
             b.setNegativeButton("キャンセル", null);
             final AlertDialog dlg = b.create();
-            try {
-                int id = a.getResources().getIdentifier(
-                        "MF_PopupCenterAnim", "style", a.getPackageName());
-                if (id != 0 && dlg.getWindow() != null) {
-                    dlg.getWindow().setWindowAnimations(id);
-                }
-            } catch (Throwable ignored) {}
+            applyCenterAnim(a, dlg);
             String[][] kinds = {{"SMB", null}, {"FTP", "ftp"}, {"SFTP", "sftp"}};
-            for (final String[] kind : kinds) {
-                LinearLayout r = new LinearLayout(a);
-                r.setOrientation(LinearLayout.VERTICAL);
+            for (int i = 0; i < kinds.length; i++) {
+                final String[] kind = kinds[i];
+                TextView r = label(a, kind[0], 15f, text);
+                r.setSingleLine(true);
                 r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
                 r.setClickable(true);
-                call(a, "materialRipple", new Class<?>[]{View.class, int.class}, r, 0);
-                TextView title = label(a, kind[0], 17f, text);
-                title.setSingleLine(true);
-                r.addView(title);
+                call(a, "materialRipple", new Class<?>[]{View.class, int.class}, r, 8);
                 final int slop = ViewConfiguration.get(a).getScaledTouchSlop();
                 final float[] down = new float[2];
                 final boolean[] moved = new boolean[1];
@@ -300,7 +328,14 @@ public final class PluginRemoteEntrySupport {
                         return false;
                     }
                 });
-                root.addView(r);
+                root.addView(r, new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT));
+                View divider = new View(a);
+                divider.setBackgroundColor(dividerColor);
+                divider.setLayoutParams(new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, dp(a, 1)));
+                root.addView(divider);
             }
             dlg.show();
             try {
@@ -323,6 +358,20 @@ public final class PluginRemoteEntrySupport {
                 android.widget.Button btn = dlg.getButton(DialogInterface.BUTTON_NEGATIVE);
                 if (btn != null) btn.setTextColor(accent);
             } catch (Throwable ignored) {}
+            // Host dialog refinement (title, buttons, fit) so no extra
+            // blank space remains; restore the center animation after it.
+            call(a, "materialDialog", new Class<?>[]{AlertDialog.class}, dlg);
+            applyCenterAnim(a, dlg);
+        } catch (Throwable ignored) {}
+    }
+
+    private static void applyCenterAnim(Activity a, AlertDialog dlg) {
+        try {
+            int id = a.getResources().getIdentifier(
+                    "MF_PopupCenterAnim", "style", a.getPackageName());
+            if (id != 0 && dlg.getWindow() != null) {
+                dlg.getWindow().setWindowAnimations(id);
+            }
         } catch (Throwable ignored) {}
     }
 
