@@ -287,6 +287,18 @@ public class FtpSftpPlugin {
     // shifts or reshapes after appearing. Button glow is pressed-state
     // only (no ripple), so nothing stays lit after release or dismiss.
     private static AlertDialog showStyled(AlertDialog.Builder b, Activity a, Pal p) {
+        return showStyled(b, a, p, false);
+    }
+    // refineAfterShow: the host materialDialog pass adds the title
+    // divider, the divider above the buttons, and the SMB button frame
+    // size, but it can only find the title and buttons once the dialog
+    // is shown. Before show those views do not exist yet, so the edit
+    // screen came out without the dividers and with oversized button
+    // frames. Running the same host pass again right after show (then
+    // re-applying the center animation and pressed-only glow) matches
+    // the SMB add screen exactly.
+    private static AlertDialog showStyled(AlertDialog.Builder b, Activity a, Pal p,
+                                          boolean refineAfterShow) {
         AlertDialog d = b.create();
         applyCenterAnim(d, a);
         styleDialog(d, a, p);
@@ -308,6 +320,16 @@ public class FtpSftpPlugin {
             }
         });
         d.show();
+        if (refineAfterShow) {
+            try {
+                Method m = a.getClass().getDeclaredMethod(
+                        "materialDialog", AlertDialog.class);
+                m.setAccessible(true);
+                m.invoke(a, d);
+            } catch (Throwable ignored) {}
+            applyCenterAnim(d, a);
+            styleDialog(d, a, p);
+        }
         // Only non-geometry touches after show: button color and
         // pressed-only glow. No size, padding or layout changes here.
         try {
@@ -844,7 +866,7 @@ public class FtpSftpPlugin {
         b.setView(scrollRef[0]);
         b.setPositiveButton("保存", null);
         b.setNegativeButton("キャンセル", null);
-        final AlertDialog dlg = showStyled(b, a, p);
+        final AlertDialog dlg = showStyled(b, a, p, true);
         dlgRef[0] = dlg;
         noLayoutAnim(root);
         if (scrollRef[0] != null) noLayoutAnim(scrollRef[0]);
