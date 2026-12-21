@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.11"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.12"
 
 .field private notificationPermissionRequested:Z
 
@@ -38436,15 +38436,34 @@
 
     if-ne v1, v2, :mf653_no_tabrow
 
-    invoke-virtual {v0, v14}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
+    :mf654_trim_loop
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    if-le v1, v2, :mf654_trim_done
+
+    add-int/lit8 v1, v1, -0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->removeViewAt(I)V
+
+    goto :mf654_trim_loop
+
+    :mf654_trim_done
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->removeViewAt(I)V
 
     goto :mf653_tabrow_kept
 
     :mf653_no_tabrow
     const/4 v14, 0x0
 
-    :mf653_tabrow_kept
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
+
+    :mf653_tabrow_kept
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
@@ -38714,8 +38733,18 @@
     invoke-virtual {v8, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     :cond_3
+    if-eqz v14, :mf654_header_append
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v0, v8, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;I)V
+
+    goto :mf654_header_added
+
+    :mf654_header_append
     invoke-virtual {v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    :mf654_header_added
     if-eqz v14, :mf653_new_tabrow
 
     iget v5, p0, Ljp/melodyfiles/app/MainActivity;->drawerTab:I
@@ -38776,8 +38805,6 @@
     goto :mf653_tab_loop
 
     :mf653_tab_done
-    invoke-virtual {v0, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
     goto :mf653_tabrow_added
 
     :mf653_new_tabrow
