@@ -44,7 +44,7 @@
         }
     .end annotation
 
-    .line 345
+    .line 388
     iput-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$down:[F
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$moved:[Z
@@ -71,7 +71,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 4
 
-    .line 347
+    .line 390
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -98,14 +98,14 @@
 
     goto :goto_0
 
-    .line 383
+    .line 426
     :cond_0
     invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$100(Landroid/view/View;)V
 
-    .line 384
+    .line 427
     return v2
 
-    .line 353
+    .line 396
     :cond_1
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
@@ -129,7 +129,7 @@
 
     if-gtz v0, :cond_2
 
-    .line 354
+    .line 397
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result p2
@@ -152,34 +152,34 @@
 
     if-lez p2, :cond_6
 
-    .line 355
+    .line 398
     :cond_2
     iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$moved:[Z
 
     aput-boolean v2, p2, v1
 
-    .line 356
+    .line 399
     invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$100(Landroid/view/View;)V
 
     goto :goto_0
 
-    .line 360
+    .line 403
     :cond_3
     invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$100(Landroid/view/View;)V
 
-    .line 361
+    .line 404
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$moved:[Z
 
     aget-boolean p1, p1, v1
 
     if-nez p1, :cond_4
 
-    .line 365
+    .line 408
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$kind:[Ljava/lang/String;
 
     aget-object p1, p1, v2
 
-    .line 366
+    .line 409
     iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$dlg:Landroid/app/AlertDialog;
 
     new-instance v0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6$1;
@@ -188,21 +188,21 @@
 
     invoke-virtual {p2, v0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 377
+    .line 420
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$root:Landroid/widget/LinearLayout;
 
     invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$500(Landroid/view/View;)V
 
-    .line 378
+    .line 421
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$dlg:Landroid/app/AlertDialog;
 
     invoke-virtual {p1}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 380
+    .line 423
     :cond_4
     return v2
 
-    .line 349
+    .line 392
     :cond_5
     iget-object v0, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$down:[F
 
@@ -224,13 +224,13 @@
 
     aput-boolean v1, p2, v1
 
-    .line 350
+    .line 393
     invoke-virtual {p1, v2}, Landroid/view/View;->setPressed(Z)V
 
-    .line 351
+    .line 394
     nop
 
-    .line 386
+    .line 429
     :cond_6
     :goto_0
     return v1

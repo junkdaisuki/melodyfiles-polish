@@ -128,8 +128,14 @@ public final class PluginRemoteEntrySupport {
     // Home remote tile caption: while the FTP/SFTP plugin is ON
     // "FTP / SFTP" is added below "SMB" at the same 10sp size as the
     // other home captions; when OFF or not added the original "SMB"
-    // only caption stays. The tile position and size do not change:
-    // two lines with tighter line spacing fit inside the tile.
+    // only caption stays. The tile position and size do not change.
+    // The tile centers its content, so the extra caption line would
+    // push the icon and the "リモート" title up above the other tiles.
+    // A top margin on the icon equal to the extra caption height
+    // cancels that shift exactly: the centered group grows by twice
+    // the extra height, half above the icon and half in the second
+    // caption line below, leaving icon and title at the same height
+    // as the other home tiles in both states.
     public static void refreshHomeCaption(Activity a) {
         try {
             Object captions = getField(a, "tileCaptions");
@@ -137,18 +143,52 @@ public final class PluginRemoteEntrySupport {
             Object v = ((java.util.Map<?, ?>) captions).get("リモート");
             if (!(v instanceof TextView)) return;
             TextView caption = (TextView) v;
-            if (pluginModule(a) != null) {
+            boolean on = pluginModule(a) != null;
+            int extra = 0;
+            if (on) {
                 caption.setIncludeFontPadding(false);
                 caption.setLineSpacing(0f, 0.9f);
                 caption.setTextSize(10f);
                 caption.setText("SMB\nFTP / SFTP");
+                int twoLines = measureCaption(caption);
+                caption.setIncludeFontPadding(true);
+                caption.setLineSpacing(0f, 1f);
+                caption.setText("SMB");
+                int oneLine = measureCaption(caption);
+                caption.setIncludeFontPadding(false);
+                caption.setLineSpacing(0f, 0.9f);
+                caption.setText("SMB\nFTP / SFTP");
+                extra = Math.max(0, twoLines - oneLine);
             } else {
                 caption.setIncludeFontPadding(true);
                 caption.setLineSpacing(0f, 1f);
                 caption.setTextSize(10f);
                 caption.setText("SMB");
             }
+            if (caption.getParent() instanceof LinearLayout) {
+                LinearLayout tile = (LinearLayout) caption.getParent();
+                if (tile.getChildCount() > 0) {
+                    View icon = tile.getChildAt(0);
+                    if (icon.getLayoutParams()
+                            instanceof LinearLayout.LayoutParams) {
+                        LinearLayout.LayoutParams lp =
+                                (LinearLayout.LayoutParams)
+                                        icon.getLayoutParams();
+                        if (lp.topMargin != extra) {
+                            lp.topMargin = extra;
+                            icon.setLayoutParams(lp);
+                        }
+                    }
+                }
+            }
         } catch (Throwable ignored) {}
+    }
+
+    private static int measureCaption(TextView caption) {
+        int spec = View.MeasureSpec.makeMeasureSpec(
+                0, View.MeasureSpec.UNSPECIFIED);
+        caption.measure(spec, spec);
+        return caption.getMeasuredHeight();
     }
 
     public static void addEntry(final Activity a, LinearLayout list) {
@@ -332,9 +372,12 @@ public final class PluginRemoteEntrySupport {
             final AlertDialog dlg = b.create();
             applyCenterAnim(a, dlg);
             String[][] kinds = {{"SMB", null}, {"FTP", "ftp"}, {"SFTP", "sftp"}};
+            final java.util.List<TextView> kindRows =
+                    new java.util.ArrayList<TextView>();
             for (int i = 0; i < kinds.length; i++) {
                 final String[] kind = kinds[i];
                 TextView r = label(a, kind[0], 15f, text);
+                kindRows.add(r);
                 r.setSingleLine(true);
                 r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
                 r.setClickable(true);
@@ -419,6 +462,20 @@ public final class PluginRemoteEntrySupport {
                 public void onDismiss(DialogInterface d) { clearGlowTree(root); }
             });
             dlg.show();
+            // The host materialDialog pass adds the title divider, the
+            // divider above the cancel button, and the SMB button frame
+            // size, but it can only find the title and button once the
+            // dialog is shown. Before show those views do not exist yet,
+            // so this screen came out without the dividers and with an
+            // oversized cancel frame. Run the same host pass again right
+            // after show, then re-apply the center animation and the
+            // pressed-only glow so nothing stays lit.
+            call(a, "materialDialog", new Class<?>[]{AlertDialog.class}, dlg);
+            applyCenterAnim(a, dlg);
+            for (TextView r : kindRows) {
+                r.setBackground(pressedGlow(a, isDark, 8f));
+                clearGlow(r);
+            }
             try {
                 int titleId = a.getResources().getIdentifier("alertTitle", "id", "android");
                 View tv = titleId == 0 ? null : dlg.findViewById(titleId);

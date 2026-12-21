@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 418
+    .line 461
     iput-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$7;->val$root:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onDismiss(Landroid/content/DialogInterface;)V
     .locals 0
 
-    .line 419
+    .line 462
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$7;->val$root:Landroid/widget/LinearLayout;
 
     invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$500(Landroid/view/View;)V

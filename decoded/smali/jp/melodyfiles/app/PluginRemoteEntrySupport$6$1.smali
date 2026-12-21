@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 367
+    .line 410
     iput-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6$1;->this$0:Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6$1;->val$proto:Ljava/lang/String;
@@ -47,12 +47,12 @@
 .method public onDismiss(Landroid/content/DialogInterface;)V
     .locals 4
 
-    .line 369
+    .line 412
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6$1;->val$proto:Ljava/lang/String;
 
     if-nez p1, :cond_0
 
-    .line 370
+    .line 413
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6$1;->this$0:Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;
 
     iget-object p1, p1, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;->val$a:Landroid/app/Activity;
@@ -71,21 +71,21 @@
 
     const/4 v2, -0x1
 
-    .line 371
+    .line 414
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
 
     aput-object v2, v0, v3
 
-    .line 370
+    .line 413
     const-string v2, "remoteConnAction"
 
     invoke-static {p1, v2, v1, v0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$300(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
     goto :goto_0
 
-    .line 373
+    .line 416
     :cond_0
     iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$6$1;->this$0:Ljp/melodyfiles/app/PluginRemoteEntrySupport$6;
 
@@ -99,7 +99,7 @@
 
     invoke-static {p1, v0, v1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$400(Landroid/app/Activity;[Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 375
+    .line 418
     :goto_0
     return-void
 .end method
