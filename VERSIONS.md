@@ -626,7 +626,25 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 | v167.8 | 実行620 | 2026-12-19 | 画像ビューアで回転した状態のままズームや移動をすると位置が崩れる形を直した | 確認あり |
 | v167.9 | 実行621 | 2026-12-19 | 画像を回転した時の全体表示が画面内に収まらない形を直した | 確認あり |
 | v167.10 | 実行622 | 2026-12-20 | 画像ビューアの表示解像度を上げ、全体表示とズーム時の画質を直した | 確認あり |
-| v167.11 | 実行623 | 2026-12-20 | 設定画面の項目一覧から「ストレージ診断」の行を取り除いた | 未確認 |
+| v167.11 | 実行623 | 2026-12-20 | 設定画面の項目一覧から「ストレージ診断」の行を取り除いた | 確認あり |
+| v167.12 | 実行624 | 2026-12-20 | 画像をズームインした状態で動かす時、指の動きに対して画像の動きが遅い形を直した | 報告あり（起動しない） |
+| v167.13 | 実行625 | 2026-12-20 | v167.12 が起動しない原因を直した | 確認あり |
+| v167.14 | 実行626 | 2026-12-20 | 画像を回転した後も前後スワイプの向きが画面上の指の向きと一致する形にした | 確認あり |
+| v167.15 | 実行627 | 2026-12-20 | ライブ通知で曲が替わっても表示が古い曲のまま残る形を直した | 確認あり |
+| v167.16 | 実行628 | 2026-12-20 | オーディオフォーカスとイヤホン抜去時の扱いを付け、再生中に音だけ消える形を直した | 確認あり |
+| v167.17 | 実行629 | 2026-12-20 | ライブ通知の定期更新で再提示される形と、ダッキング後に音量が戻らない形を直した | 確認あり |
+| v167.18 | 実行630 | 2026-12-21 | ライブ通知の定期更新を再生状態だけに分け、無音化とダッキング復帰を付けた | 確認あり |
+| v167.19 | 実行631 | 2026-12-21 | 再生継続の責任を再生サービス側へ移し、アプリを閉じた後も音が消えない形にした | 確認あり |
+| v167.20 | 実行632 | 2026-12-21 | 前景サービスの前景化を確実にし、ホームへ戻った後に音だけ消える形を直した | 確認あり |
+| v167.21 | 実行633 | 2026-12-21 | 再生開始の前に前景化を済ませ、ライブ通知の秒数がずれる形を直した | 確認あり |
+| v167.22 | 実行634 | 2026-12-21 | オーディオフォーカスの所有者を再生サービスに一本化し、音響効果を前面だけに限った | 確認あり |
+| v167.23 | 実行635 | 2026-12-21 | 再生診断の記録を設定画面へ出し、背景で音が消える形を切り分けられる形にした | 確認あり |
+| v167.24 | 実行636 | 2026-12-21 | 背景再生中に4秒ごとに再生位置へシークして音の出力を保つ形にした | 確認あり |
+| v167.25 | 実行637 | 2026-12-21 | 通知許可の確認と前景通知の即時表示を付け、背景でフォーカスを失う形を直した | 報告あり（起動しない） |
+| v167.26 | 実行638 | 2026-12-21 | v167.25 が起動しない原因を直した | 確認あり |
+| v167.27 | 実行639 | 2026-12-21 | 電池最適化の対象外にする確認を初回再生の前に付けた | 確認あり |
+| v167.28 | 実行640 | 2026-12-21 | 背景再生中の4秒ごとの処理を外し、再生診断を設定項目から開く形にした | 確認あり |
+| v167.29 | 実行641 | 2026-12-21 | 再生開始と曲切替でコーデックエラーになった時に一度だけ自動で再試行する形にした | 確認あり |
 
 ### 新規 APK の無い実行
 
@@ -8969,5 +8987,239 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 新規追加ファイル: 無し
 - ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.11.apk / サイズ 354,956 bytes / SHA-256 30355e52887dca6acd74c5785076cd7658a4722c7a37055e876a4beb25ba3c7a
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.10 の上に上書きインストールできる
-- 実機確認: 未確認。
+- 実機確認: 確認あり。
 - GitHubコミット: d08817ebb1b9c4e0ffc8aa813b5caeb43d10966a
+
+### v167.12（実行624、2026-12-20）
+
+- 変更内容: 画像をズームインした状態で動かす時、指の動きに対して画像の動きが遅い形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.12。POLISH_VERSION は恒常ルールに従い「v167.12」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 画像をズームインした状態で動かす時、指の動きに対して画像の動きが遅い形を直した。従来は移動開始の判定（12dp）と移動量を、回転・拡大・移動を含む変換後の ImageView 局所座標で扱っていたため、倍率が上がるほど動き出しまでに必要な指の移動量が倍率分だけ増え（2.5倍では画面上30dp相当）、移動中も指に対して遅れが残っていた。ズーム中の移動判定と移動量を画面座標（getRawX / getRawY）で扱う形にし、指の前回位置を viewerPanLastX / viewerPanLastY に保持して、画面上の指の移動量をそのまま画像の移動量へ反映する。倍率や回転角によらず指を動かした距離と画像が動く距離がそろい、0度・90度・180度・270度の全てで動かす向きが指の向きと一致する。移動開始は画面上12dpの判定を過ぎた位置を基準にするため動き出しで跳ばず、指を離した位置で止まり、慣性は付けていない。ピンチ後に指が1本へ減った時は次の移動で基準を取り直してから動かすため、残った指へ切り替わる時に画像が跳ばない。移動開始時に上下帯のタップ待ちを取り消す形も合わせた。移動範囲の判定（viewerTransBound）、全体表示時の前後移動の境界（基準倍率の1.01倍）、少しのスワイプ判定、ピンチ中心、ダブルタップ、回転後の全体表示、画質、上下帯、選択モード、その他メニュー、情報表示、ボタン位置は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` のみ（POLISH_VERSION、新規の欄 viewerPanLastX / viewerPanLastY、onTouch の押下・移動開始判定・移動・指を離す経路の画面座標化）。新規クラス・新規メソッドはない。再展開した v167.12 と v167.11 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ192件。再展開形に POLISH_VERSION「v167.12」と viewerPanLastX / viewerPanLastY の参照14件を確認した。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.12.apk / サイズ 354,956 bytes / SHA-256 620f77fe291c0a658e5445d014e361fb1928a76d47b3ba2b9436b499f3cdad8b
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.11 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: 53bb1e069ea0c1b2d8eddcc867e16cb51f8e3970
+
+### v167.13（実行625、2026-12-20）
+
+- 変更内容: v167.12 が起動しない原因を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.13。POLISH_VERSION は恒常ルールに従い「v167.13」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: v167.12 の onTouch で、ピンチ後に指が1本へ減った直後の移動かどうかを判定する箇所が、float の欄 viewerPinchDist から読み込んだ値を整数比較命令 if-ne で -0.5f の定数と比較していた。if-ne は整数または参照の比較であり、float レジスタへ使うとクラスの検証に失敗する形になる。MainActivity の検証失敗は起動経路で表面化するため、アプリが起動しない形になった。 その比較を cmpg-float で float 同士を比較し、結果の整数を if-nez で分岐する形へ改めた。判定の意味（viewerPinchDist が -0.5f の時だけ移動基準を取り直す）は変えていない。v167.12 のズーム中移動を画面座標で扱う修正、viewerPanLastX / viewerPanLastY、移動開始判定、移動範囲、ピンチ中心、ダブルタップ、回転後の全体表示、画質、上下帯、選択モード、その他メニュー、情報表示、ボタン位置はそのまま残した。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` のみ（POLISH_VERSION、onTouch の float 比較1箇所）。新規クラス・新規メソッド・新規の欄はない。再展開した v167.13 と v167.12 の smali 差分は MainActivity.smali の POLISH_VERSION と比較命令の2箇所のみで、クラス数は同じ192件。再展開形に POLISH_VERSION「v167.13」、cmpg-float による判定、viewerPanLastX / viewerPanLastY と getRawX / getRawY の参照が残ることを確認した。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.13.apk / サイズ 354,956 bytes / SHA-256 87bbea56bcddd81b22606113b9f482a9f20ba95d934eeec8924af8ce9110ba40
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.12 と v167.11 のどちらへも上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 8af6a0fa9939be3a93c14b53ba153b5db5fc3df9
+
+### v167.14（実行626、2026-12-20）
+
+- 変更内容: 画像を回転した後も前後スワイプの向きが画面上の指の向きと一致する形にした
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.14。POLISH_VERSION は恒常ルールに従い「v167.14」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 画像ビューアの前後スワイプ判定が、回転・拡大・移動を含む変換後の ImageView 局所座標（MotionEvent.getX / getY）の差分を使っていた。回転角によって画面上の指の向きと局所座標の横方向が一致せず、180度では左右が逆になり、90度・270度では横方向の移動が縦方向として扱われていた。 押下時の画面座標を viewerSwipeDownX / viewerSwipeDownY に保持し、タップ判定、上下帯タップ待ちの取消判定、前後スワイプ判定をすべて画面座標（getRawX / getRawY）の差分で扱う形にした。回転していない時、90度、180度、270度、一周して元の向きへ戻した時のどれでも、左へ払えば次の写真、右へ払えば前の写真へ進む。回転ボタンでは現在の回転角を360度で割った余りにし、負の値なら360度を足してから90度進めて再度360度で割った余りにするため、回転角は0度・90度・180度・270度の範囲に正規化される。ズーム中の移動速度と移動範囲、ピンチ中心、ダブルタップ、回転後の全体表示、画質、上下帯、少しのスワイプ判定（12dpのタップ判定と56dpの前後スワイプ判定）、選択モード、その他メニュー、情報表示、ボタン位置は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` のみ（POLISH_VERSION、新規の欄 viewerSwipeDownX / viewerSwipeDownY、回転角の正規化、onTouch の押下・移動・指を離す経路と前後スワイプ判定の画面座標化）。新規クラス・新規メソッドはない。再展開した v167.14 と v167.13 のツリー全体 diff は、apktool.yml（ファイル名のみ）、署名ファイル、MainActivity.smali のみで、クラス数は同じ192件。再展開形に POLISH_VERSION「v167.14」と viewerSwipeDownX / viewerSwipeDownY の参照を確認した。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.14.apk / サイズ 354,956 bytes / SHA-256 7688f6c5a41b6e354278539a8915043c89de0b1b04e740dd2cf9326249021a2b
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.13 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 4fa12b09613d0ad5fc1a889e6bb52c9fcbf78f70
+
+### v167.15（実行627、2026-12-20）
+
+- 変更内容: ライブ通知で曲が替わっても表示が古い曲のまま残る形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.15。POLISH_VERSION は恒常ルールに従い「v167.15」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: ライブ通知で曲が替わっても表示が古い曲のまま残る形を直した。曲変更の入口である playAt は、既存プレイヤーが無い場合でも古い通知が残っていれば、準備完了を待たずに新しい曲名・アーティスト・アルバム・ジャケット・再生時間・位置0・一時停止表示で同じ通知IDを更新する形にした。次の曲、前の曲、自動で次の曲へ進む経路、曲一覧から別の曲を選ぶ経路はすべて playAt を通る。再生準備が完了して実際に鳴り始めた後にも通知をもう一度同期し、再生・一時停止表示、現在位置、再生時間を新しい曲へ合わせる。ジャケット画像が背景読み込みで後から届いた時は、現在の曲とプレイヤーがあり通知が消されていない場合に通知を更新して新しいジャケットへ差し替える。定期更新は一時停止中でも止めず、通知を消した後は復活させない条件を保ったまま、曲情報とジャケットの遅れを拾う。通知の再構築では表示時刻を現在時刻へ更新し、startForeground の後に同じ通知IDで NotificationManager.notify を呼んで、同じライブ通知の内容差し替えを明示する形にした。サービスの更新開始経路でも同じ形にした。MediaSession のメタデータには曲ごとの識別子としてファイルパスを MEDIA_ID に入れ、DISPLAY_SUBTITLE にアーティスト、DISPLAY_DESCRIPTION にアルバムを追加し、曲名・表示用曲名・アーティスト・アルバムアーティスト・アルバム・再生時間・ジャケット画像の既存項目と合わせた。再生状態の位置、速度、シャッフル、リピート、ACTION_SEEK_TO を含む操作一覧は保ち、シークバーのつまみとシーク操作、通知の操作ボタン、再生継続、アプリを閉じても音が止まらない形は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION、playAt の通知更新条件、maybeUpdateLiveNotification の一時停止中更新、startKeepAlive の曲識別子の受け渡し、再生準備完了後の通知同期、ジャケット読み込み完了時の通知更新。PlaybackService は新規の欄 sMediaId、buildNotification の表示時刻更新、postNotification と onStartCommand の同一通知ID更新、updateMediaSession の MEDIA_ID・DISPLAY_SUBTITLE・DISPLAY_DESCRIPTION 追加。新規クラス・新規メソッドはない。再展開した v167.15 と v167.14 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ192件。再展開形に POLISH_VERSION「v167.15」、sMediaId、MEDIA_ID、DISPLAY_SUBTITLE、DISPLAY_DESCRIPTION、setWhen を確認した。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.15.apk / サイズ 354,956 bytes / SHA-256 d99a2c094ed0123b5f6b2158310f4873ce4bff42a006d5e79aeb62a36c9519f0
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.14 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 33449ff95a27d56409d82a91d204d17440512a6d
+
+### v167.16（実行628、2026-12-20）
+
+- 変更内容: オーディオフォーカスとイヤホン抜去時の扱いを付け、再生中に音だけ消える形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.16。POLISH_VERSION は恒常ルールに従い「v167.16」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 再生経路にオーディオフォーカスの取得と変化通知の受け取りがなく、MediaPlayer にも音楽再生用の AudioAttributes が設定されていなかった。他のアプリや通話などが音声を奪うと、システム側で出力が下げられたり止められたりしても再生表示と現在位置だけが進み続け、戻った時に音量と再生状態をそろえる処理がなかった。イヤホンを抜いた時の AUDIO_BECOMING_NOISY 受け取りもなかった。 MediaPlayer へ USAGE_MEDIA / CONTENT_TYPE_MUSIC の AudioAttributes を設定し、曲の再生開始と一時停止からの再開で AUDIOFOCUS_GAIN のオーディオフォーカスを取得する形にした。取得できない時は再生を開始せず一時停止表示へそろえ、遅延取得が認められた時はフォーカスが戻った時点で再生を始める。AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK では音量を0.2へ下げ、AUDIOFOCUS_GAIN で音量を1.0へ戻す。AUDIOFOCUS_LOSS_TRANSIENT では一時停止して表示とライブ通知をそろえ、フォーカスが戻れば再開する。AUDIOFOCUS_LOSS では一時停止表示へそろえる。手動の一時停止と再生停止ではフォーカスを返し、音量を1.0へ戻す。ライブ通知の定期同期でも、ダッキング中でなければ音量を1.0へ戻す。再生サービスで AUDIO_BECOMING_NOISY を受け取り、イヤホンを抜いた時は安全に一時停止して表示とライブ通知をそろえる。ライブ通知の曲表示更新、シークバーのつまみとシーク操作、通知ボタン、アプリを閉じても音が止まらない形は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`、`decoded/smali/jp/melodyfiles/app/PlaybackService.smali`、新規の `decoded/smali/jp/melodyfiles/app/PlaybackService$2.smali` の3件。MainActivity は OnAudioFocusChangeListener 実装、POLISH_VERSION、audioFocusRequest / audioFocusResume / audioFocusDucked の欄、applyPlaybackAudioAttributes / requestAudioFocusForPlayback / abandonAudioFocusForPlayback / restorePlaybackVolume / pauseForAudioFocus / onAudioFocusChange / notificationPauseForNoisy の追加、playAt の AudioAttributes 設定、再生準備完了時と togglePlay のフォーカス取得、手動一時停止と stopPlayback のフォーカス返却、startKeepAlive の音量復帰。PlaybackService は noisyReceiver の欄と onCreate / onDestroy の登録・解除。新規クラス PlaybackService$2 は AUDIO_BECOMING_NOISY の受け取り。再展開した v167.16 と v167.15 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali、新規の PlaybackService$2.smali のみで、クラス数は192件から193件になった。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: `decoded/smali/jp/melodyfiles/app/PlaybackService$2.smali`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.16.apk / サイズ 354,956 bytes / SHA-256 bf6e039a77f3eb26d5e1292d94a4f4c3df91458081480f635aa668d4aaff37e2
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.15 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: f0acf4735fa183680ecdc6528b3fcc300cd3f987
+
+### v167.17（実行629、2026-12-20）
+
+- 変更内容: ライブ通知の定期更新で再提示される形と、ダッキング後に音量が戻らない形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.17。POLISH_VERSION は恒常ルールに従い「v167.17」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: ライブ通知の定期更新（1秒ごと）で、通知の表示時刻を現在時刻へ更新し、startForeground の後に同じ通知IDで NotificationManager.notify を重ねて呼び、MediaSession へ毎回 setActive(true) を送っていたため、再提示のたびに新しい通知として扱われる形が残っていた。あわせて、AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK で音量を0.2へ下げた後、AUDIOFOCUS_GAIN が届かない場合はダッキング中の状態が残り続け、定期同期の音量復帰もその状態に阻まれて無音に近い形が続く経路があった。 通知の再構築で表示時刻を更新する処理を取り除き、postNotification と onStartCommand では startForeground による同一通知の更新だけにし、重ねての notify は例外時の代替経路だけに残した。updateMediaSession の毎回の setActive(true) を取り除き、有効化はセッション作成時だけにした。ダッキング開始時刻を audioFocusDuckedSince に記録し、音量復帰の判定でダッキングが4秒を超えて続いている場合はダッキング状態を解いて音量を1.0へ戻す形にした。開始時刻が記録されていない場合も状態を解いて戻す。曲変更時のライブ通知更新、シークバーのつまみとシーク操作、通知ボタン、アプリを閉じても音が止まらない形、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION、新規の欄 audioFocusDuckedSince、onAudioFocusChange のダッキング開始時刻記録、restorePlaybackVolume のダッキング期限判定。PlaybackService は buildNotification の setWhen 削除、postNotification と onStartCommand の重ねての notify 削除、updateMediaSession の setActive(true) 削除。新規クラス・新規メソッドはない。再展開した v167.17 と v167.16 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ193件。再展開形に POLISH_VERSION「v167.17」と audioFocusDuckedSince の参照4件を確認し、PlaybackService に setWhen が残っていないことを確認した。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.17.apk / サイズ 354,956 bytes / SHA-256 5287f73df1b15d3d650c7a0b41dd09b9d6db80fa00021689633dfaaf1337f829
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.16 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 7a9a214b4cb7b73fe49421a42b488d200cae3645
+
+### v167.18（実行630、2026-12-21）
+
+- 変更内容: ライブ通知の定期更新を再生状態だけに分け、無音化とダッキング復帰を付けた
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.18。POLISH_VERSION は恒常ルールに従い「v167.18」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: ライブ通知の定期更新が、再生状態と位置の同期だけでなく、曲名・アーティスト・アルバム・ジャケットの受け渡し、通知の作り直し、startForeground による再提示まで毎回行っていた。前面または背面で Activity が残っている間は定期処理が動き、ダッキング後の音量復帰判定も定期的に走る。一方、アプリを閉じて Activity が終了した後は onDestroy で ticker が取り除かれ、保持された Activity と再生サービスだけが残るため、ダッキング状態の期限判定と音量復帰を定期的に走らせる経路が無くなっていた。通知再提示や外部の短い音で AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK が入り、AUDIOFOCUS_GAIN が届かない場合、音量を下げた状態が残り、再生表示と現在位置だけが進む形になる経路があった。 定期更新経路を MediaSession の再生状態・位置更新だけに分離した。maybeUpdateLiveNotification は startKeepAlive ではなく updatePlaybackStateOnly を呼び、再生中かどうか、現在位置、再生時間を保持値へ反映して、PlaybackService.refreshPlaybackStateOnly から PlaybackState だけを更新する。再生速度は再生中1.0、一時停止中0.0とし、システム側の時間経過でシークバーが進む形にした。定期経路では曲名・アーティスト・アルバム・ジャケットをコピーせず、通知を作り直さず、既存サービスがある場合は startForeground も呼ばない。サービスが存在しない場合だけ、前景サービスを一度確立するために UPDATE_PLAYBACK を送る。通知の作り直しは、曲変更、再生・一時停止、ジャケット到着、シャッフル・リピート変更、シーク、通知操作、背面移行、Activity終了、タスク削除など、表示内容や状態が実際に変わる既存の startKeepAlive / postNotification 経路だけに残した。通知チャンネルは既存の「playback」から無音の新しい「playback_silent」へ切り替え、重要度は低いまま、チャンネル音を null、振動を無効にした。通知生成側でも defaults を0、音を null、振動を null とし、setOnlyAlertOnce を保った。ダッキング開始時には Handler へ4.001秒後の音量復帰処理を予約する形を追加し、Activity終了時とタスク削除時にも、ダッキング中なら同じ予約を確実にする。予約処理は ticker が止まった後も保持された Activity の音量復帰判定を走らせ、期限を過ぎていればダッキング状態を解いて音量を1.0へ戻し、通知を消していない場合だけ再生状態も同期する。曲変更時のライブ通知更新、シークバーのつまみとシーク操作、通知ボタン、アプリを閉じても音が止まらない形、イヤホンを抜いた時の一時停止、オーディオフォーカスの復帰は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`、`decoded/smali/jp/melodyfiles/app/PlaybackService.smali`、新規の `decoded/smali/jp/melodyfiles/app/PlaybackService$3.smali` の3件。MainActivity は POLISH_VERSION、新規の欄 audioFocusDuckWatchdog、maybeUpdateLiveNotification の定期経路差し替え、新規メソッド updatePlaybackStateOnly / scheduleAudioFocusDuckWatchdog / ensureAudioFocusDuckWatchdog / restorePlaybackVolumeAfterDuck、ダッキング開始時と onDestroy の復帰予約。PlaybackService は無音チャンネルへの切り替え、通知生成側の無音設定、新規メソッド refreshPlaybackStateOnly / updatePlaybackStateOnly、onTaskRemoved の復帰予約確認。新規クラス PlaybackService$3 はダッキング期限後の音量復帰を実行する Runnable。再展開した v167.18 と v167.17 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali、新規の PlaybackService$3.smali のみで、クラス数は193件から194件になった。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: `decoded/smali/jp/melodyfiles/app/PlaybackService$3.smali`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.18.apk / サイズ 354,956 bytes / SHA-256 f6f448ad3d43b52e812d69cefbc66614f5db31247095145a7e438b02c00eb301
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.17 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 03c1b4dda2f37c8d87ed5a12bdbaf249a6d3ab7a
+
+### v167.19（実行631、2026-12-21）
+
+- 変更内容: 再生継続の責任を再生サービス側へ移し、アプリを閉じた後も音が消えない形にした
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.19。POLISH_VERSION は恒常ルールに従い「v167.19」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: アプリを閉じて再生している時に必ず少し経って音だけが消え、一時停止・再開やシークで一時的に直る形が、通知再提示の停止、ダッキング復帰、無音チャンネルの修正でも直らなかった。MediaPlayer は MainActivity の欄にあり、Activity終了後は PlaybackService.sRetainedActivity に保持された終了済みActivityが残る。MediaPlayer.setWakeMode には Activity の Context が渡され、オーディオフォーカスのリスナーと要求も Activity 側にあり、Activity終了時に ticker が止まるため、アプリを閉じた後の再生継続を支える wake lock、フォーカス保持、定期確認の責任が前景サービス側に無かった。 再生継続の責任を PlaybackService 側へ移した。サービスは OnAudioFocusChangeListener を実装し、再生中だけ PARTIAL_WAKE_LOCK（6時間の上限付き、定期確認で再取得）を保持し、サービス自身の Context とリスナーで AUDIOFOCUS_GAIN を要求・保持する。サービス側のフォーカスが取れた後は Activity 側のフォーカス要求を返し、終了済みActivityに依存する経路を残さない。MediaPlayer の wake mode は生成時と startKeepAlive の再設定のどちらもアプリケーションContextで設定する。サービス側に Activity の ticker とは独立した2秒ごとの定期確認を持たせ、再生中は wake lock の保持、ダッキング期限を過ぎた音量の復帰、通常時の音量1.0、フォーカスが失われている場合の再要求、MediaPlayer が実際に再生中かどうかと再生位置の進行を確認する。再生表示が再生中なのに実際の位置が2回続けて進んでいない場合、または再生中表示なのに MediaPlayer が止まっている状態が2回続いた場合は、同じ位置へのシーク、音量復帰、必要ならフォーカス再要求、再生再開で自動復旧する。通常再生中はシークしない。一時停止、停止、曲終了後の停止、通知からの停止、イヤホンを抜いた時の一時停止、サービス終了では wake lock とフォーカスを解放し、定期確認も止める。一時的なフォーカス喪失ではサービス側で一時停止してフォーカス要求を保ち、復帰時に再生を再開する。ダッキングでは音量を下げ、復帰通知が来ない場合も期限後に音量を戻す。曲変更時のライブ通知更新、シークバーのつまみとシーク操作、通知ボタン、アプリを閉じても再生が続く形、前面再生、シャッフル・リピートは変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`、`decoded/smali/jp/melodyfiles/app/PlaybackService.smali`、新規の `decoded/smali/jp/melodyfiles/app/PlaybackService$4.smali` の3件。MainActivity は POLISH_VERSION、playAt の wake mode のアプリケーションContext化、startKeepAlive の wake mode 再設定とサービス側保持の同期・Activity側フォーカス返却、手動一時停止・停止・イヤホン抜去時の一時停止でのサービス側保持の解放、サービス向けの getPlaybackPlayer / onServicePlaybackStateChanged 追加。PlaybackService は OnAudioFocusChangeListener 実装、wake lock・定期確認・フォーカス状態の欄、保持・解放・定期確認・フォーカス変化処理の追加、onCreate / onStartCommand / onTaskRemoved での同期、onDestroy での解放。新規クラス PlaybackService$4 はサービス側の定期確認を実行する Runnable。再展開した v167.19 と v167.18 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali、新規の PlaybackService$4.smali のみで、クラス数は194件から195件になった。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。WAKE_LOCK 権限は既存の宣言を使う。
+- 新規追加ファイル: `decoded/smali/jp/melodyfiles/app/PlaybackService$4.smali`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.19.apk / サイズ 359,052 bytes / SHA-256 547eae880ad98e76aa6e8d67898861ceaa22de126524e0d0dd9a8fa6d2bfd242
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.18 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: b034500dfaf0f11d55bcf5627cd8694122b56a86
+
+### v167.20（実行632、2026-12-21）
+
+- 変更内容: 前景サービスの前景化を確実にし、ホームへ戻った後に音だけ消える形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.20。POLISH_VERSION は恒常ルールに従い「v167.20」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 本体スピーカーで再生してホームへ戻ると、丁度10秒くらいで再生表示は進んだまま音だけが消え、一時停止・再開やシークで一時的に戻る。Android 14以降、キャッシュ状態に入ったプロセスは10秒後に凍結されるため、前景サービスが実際に前景として効いておらず、プロセスがキャッシュ状態へ落ちて凍結されている形と一致する。従来の postNotification と onStartCommand は startForeground が失敗すると例外を握り潰し、NotificationManager.notify による通常通知へ落としていたため、通知が見えてもサービスは前景化していない形が残り得た。通知チャンネルも重要度が低く、onStartCommand の通知操作経路では前景化せずに戻る分岐があった。サービス側の2秒ごとの定期確認でも前景化を再実行していなかった。 前景化を ensureForeground に集約し、mediaPlayback 型（2）で startForeground を呼ぶ形にした。失敗した場合は通常通知へ落とさず、ジャケットや操作ボタンを含まない最小の通知（小アイコン、曲名、再生・一時停止表示、継続表示、transport カテゴリ、無音）で同じ型の startForeground を再試行し、成功した場合だけ前景化成功として返す。通知チャンネルは既存の「playback_silent」から新しい「playback_live」へ切り替え、重要度を通常（3）へ上げたうえで、チャンネル音 null、振動無効、バッジ無効を保ち、通知生成側でも defaults 0、優先度通常、音 null、振動 null、setOnlyAlertOnce を保つため、更新で通知音や振動は出ない。Android 16（API 36）以降では Notification.Builder.setRequestPromotedOngoing を反射で呼び、ライブ通知の promoted ongoing 指定を付ける。古いAndroidやメソッドが無い環境では反射の失敗を握って通常の通知生成を続ける。onStartCommand は、通知を消したことの通知（deleteIntent）で再表示しない分岐を除き、処理の前に ensureForeground を呼び、再生・一時停止、次の曲、前の曲、シャッフル、リピート、更新の各経路では処理の後にも ensureForeground とサービス側保持の同期を行ってから戻る。停止経路も前景化してから停止処理へ進み、停止後はサービス終了で前景状態を終える。Activity が無い状態で更新以外の操作を受けた場合も、前景化したうえでサービスを終える。再生中のサービス側定期確認（2秒ごと）と syncGuard の再生中分岐でも ensureForeground を再実行し、凍結される10秒より前に前景状態を繰り返し確立する。refreshNotification は既存サービスがあるだけで成功とせず、ensureForeground の実際の成功・失敗を返すため、startKeepAlive は前景化できていない場合に startForegroundService で UPDATE_PLAYBACK を送って起こし直す。一時停止中も通知と操作は維持し、停止・通知からの停止ではサービス終了時に stopForeground で前景状態を終える。曲変更時のライブ通知更新、シークバーのつまみとシーク操作、通知ボタン、前面再生、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION のみ。PlaybackService はチャンネルIDの playback_live 化と重要度の通常化、新規の欄 foregroundActive、新規メソッド applyPromotedOngoing / ensureForeground、buildNotification の優先度と promoted ongoing 指定、postNotification の ensureForeground 化、refreshNotification の実成功返却、syncGuard と guardTick の再生中分岐への前景化再実行、onDestroy の前景状態記録の解除、onStartCommand の前景化を欠かさない形への整理。通常通知への代替経路（NotificationManager.notify）は削除した。新規クラスはない。再展開した v167.20 と v167.19 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ195件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。前景サービスの型宣言（mediaPlayback）と FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK / POST_PROMOTED_NOTIFICATIONS 権限は既存の宣言を使う。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.20.apk / サイズ 359,052 bytes / SHA-256 068cbbea52af85a6702679fb0b52feb32cf368b2bbc7df77346f26b3c0d554cc
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.19 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: e91db56f4d4caafec443a21377c124aaca09d27e
+
+### v167.21（実行633、2026-12-21）
+
+- 変更内容: 再生開始の前に前景化を済ませ、ライブ通知の秒数がずれる形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.21。POLISH_VERSION は恒常ルールに従い「v167.21」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 本体スピーカーで再生してホームへ戻ると丁度10秒くらいで音だけが消える形が残り、再生する時の挙動とライブ通知の秒数カウントもおかしくなる時がある。初回再生では prepare の前に startKeepAlive を呼ばない分岐があり、再生準備完了後に player.start してから前景化していた。再開、オーディオフォーカス回復も player.start の後に前景化していた。背景音声制限では前景サービスを先に前景化してから音声を開始する順序が重要になる。2秒ごとの定期確認で通知全体を作り直す形も、秒数表示や再生挙動を乱す可能性がある。MediaSession の再生状態へ古い位置を新しい時刻で渡すと、システム側の外挿と実際の位置がずれて秒数が跳ぶ。自動復旧の同じ位置へのシークも位置表示を乱す可能性がある。 playAt は初回再生を含む全ての曲選択で、旧プレイヤーの解放と prepare の前に keepAliveTransition を立てて startKeepAlive を呼び、曲名・再生者・アルバム・再生位置0で PlaybackService を先に作成して mediaPlayback 前景サービスとして前景化する。再生開始は startPlayerAfterForeground に集約し、前景化が成功していることを確認してからオーディオフォーカスを要求し、その後に player.start する。サービスがまだ作成されていない、または前景化が成功していない場合は音声を開始せず、100ミリ秒ごとに最大50回まで前景化を待ってから開始する。待機中に対象プレイヤーが変わった場合、停止した場合、曲を変更した場合は待機を取り消し、古い開始が後から走らない形にした。再生準備完了、togglePlay の再開、通知と MediaSession からの再生、自動で次の曲、オーディオフォーカス回復はこの経路を通る。サービス側のフォーカス回復と定期確認からの復旧開始も、ensureForegroundIfNeeded で前景化を確認し、フォーカスを確認してから開始する。画面のシークバー、DAPのシークバー、ライブ通知のシークは seekPlayerTo に集約し、前景化を確認してからシークし、シーク直後に実際の位置で通知と MediaSession を同期する。2秒ごとの定期確認と syncGuard、onStartCommand の前後では、前景化が成功済みの場合は通知全体を作り直さず再投稿もしない。失敗している場合だけ前景化を再試行する。定期確認では MediaPlayer の実際の再生位置と長さを読み、MediaSession の再生状態だけを実際の位置、再生速度1.0、更新時刻で更新する。通知と MediaSession を作る時も、実際に再生中なら実際の位置と長さへ同期してから渡す。自動復旧のシークは外し、再生中なのに位置が進んでいない場合はシークも再開始もせず、実際の位置で状態だけを更新する。実際に再生していない状態が続く場合だけ、前景化とフォーカスの後にシークなしで再開始する。一時停止中も通知と操作は維持し、停止・通知からの停止では前景サービスを終える。曲変更時のライブ通知更新、シークバーのつまみとシーク操作、通知ボタン、前面再生、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`、`decoded/smali/jp/melodyfiles/app/PlaybackService.smali`、`decoded/smali/jp/melodyfiles/app/MainActivity$3.smali`、`decoded/smali/jp/melodyfiles/app/MainActivity$4.smali`、新規の `decoded/smali/jp/melodyfiles/app/PlaybackService$5.smali` の5件。MainActivity は POLISH_VERSION、pendingPlaybackStart / pendingPlaybackPlayer / pendingPlaybackRetries / pendingPlaybackRunnable の欄、cancelPendingPlaybackStart / ensureForegroundBeforePlayback / schedulePendingPlaybackStart / retryPendingPlaybackStart / startPlayerAfterForeground / seekPlayerTo の追加、playAt の初回再生を含む前景化先行、再生準備完了・togglePlay・フォーカス回復の開始経路差し替え、notificationSeekTo の seekPlayerTo 化、stopPlayback の待機取り消し。PlaybackService は syncActualPosition / ensureForegroundIfNeeded / isForegroundActive / foregroundReady の追加、buildNotification と updateMediaSession と updatePlaybackStateOnly の実際の位置への同期、syncGuard と guardTick と onStartCommand の通知作り直し回避、guardTick の自動シーク削除と実際の位置での状態更新、フォーカス回復と復旧開始の前景化先行。MainActivity$3 と MainActivity$4 はシーク完了時の呼び出し先を seekPlayerTo へ差し替えた。新規クラス PlaybackService$5 は前景化完了まで待つ再生開始の再試行を実行する Runnable。再展開した v167.21 と v167.20 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali、MainActivity$3.smali、MainActivity$4.smali、新規の PlaybackService$5.smali のみで、クラス数は195件から196件になった。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: `decoded/smali/jp/melodyfiles/app/PlaybackService$5.smali`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.21.apk / サイズ 359,052 bytes / SHA-256 9299736cb0b1ea5a0701d7e9b4e9512c3428729c1dfb3e451d740091856cb509
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.20 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: ac3e6e9b8a600be70cd035ef62f39bfa36ffaadf
+
+### v167.22（実行634、2026-12-21）
+
+- 変更内容: オーディオフォーカスの所有者を再生サービスに一本化し、音響効果を前面だけに限った
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.22。POLISH_VERSION は恒常ルールに従い「v167.22」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 本体スピーカーでも WF-1000XM4 でも、ホームへ戻って丁度10秒くらいで実際に聞く音だけ消える形が残る。画面録画では曲が最後まで聞こえ、ライブ通知の秒数も進むため、MediaPlayer 自体は止まっておらず、出力先へ届く段階で音が消えている形に絞れる。Activity 側と PlaybackService 側の両方にオーディオフォーカス要求と放棄の経路があり、所有者が二重になっていた。Equalizer は再生開始時に作成されて有効化され、BassBoost も作成されていた。 オーディオフォーカスの所有者を PlaybackService だけにした。MainActivity 側の requestAudioFocusForPlayback と abandonAudioFocusForPlayback、その欄とダッキング監視、pauseForAudioFocus を削除し、onAudioFocusChange は何もしない形にした。全ての再生開始は startPlayerAfterForeground で前景化を確認した後、PlaybackService.requestPlaybackFocus でサービス側フォーカス取得を確認してから player.start する。サービス側フォーカス回復と定期確認からの復旧開始も、前景化とフォーカスの後に開始する形を維持した。再生準備完了時の setupEqualizer 呼び出しを外し、Equalizer と BassBoost は showEqualizerDialog を開いた時に equalizer が無い場合だけ作成する。onPause で releaseAudioEffects を呼び、Equalizer と BassBoost を無効化して解放し、欄を null に戻す。前面へ戻ってイコライザー画面を開いた時に必要な場合だけ作り直す。restorePlaybackVolume は PlaybackService.isPlaybackDucked が真の間は音量を戻さず、ダッキング中でない場合だけ1.0へ戻す。再生中の定期確認は従来どおりダッキング中でない場合に音量を1.0へ戻し、通知は作り直さない。ライブ通知の秒数は実際の位置と更新時刻で渡す形を維持し、自動シークは入れていない。一時停止中も通知と操作は維持し、停止・通知からの停止では前景サービスを終える。曲変更時のライブ通知更新、シークバーのつまみとシーク操作、通知ボタン、前面再生、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION、Activity側フォーカス欄と要求・放棄・監視・一時停止処理の削除、startPlayerAfterForeground のサービス側フォーカス取得への差し替え、restorePlaybackVolume のサービス側ダッキング判定、releaseAudioEffects の追加、再生準備完了時の setupEqualizer 削除、showEqualizerDialog での必要時作成、onPause での音響効果解放。PlaybackService は requestPlaybackFocus と isPlaybackDucked の追加。新規クラスはない。再展開した v167.22 と v167.21 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ196件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.22.apk / サイズ 359,052 bytes / SHA-256 bf41db4adb329b01bb6600af15562a4dbfd436de3ade1f6ce5d2ee5e3d467ffb
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.21 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: ef18cd6c54c1707ec4831642763b0f34a670d97f
+
+### v167.23（実行635、2026-12-21）
+
+- 変更内容: 再生診断の記録を設定画面へ出し、背景で音が消える形を切り分けられる形にした
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.23。POLISH_VERSION は恒常ルールに従い「v167.23」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: ホームへ戻って丁度10秒くらいで実際に聞く音だけ消える形について、次の一手を決める診断をアプリ内へ入れる。前景化の順序、通知再投稿、ダッキング回復、wake lock、フォーカス所有者の一本化、音響効果の解放では直っていないため、同じ仮説を繰り返さず、端末内で起きた出来事を記録して切り分ける。 PlaybackService に診断記録 diagEvent / diagClear / diagText / diag / diagInt / diagEventInt / diagTick を追加し、時刻付きの出来事を最大40件まで SharedPreferences「mf_diag」へ保存する形にした。再起動後も残り、playAt で新しい再生を始めた時に古い記録を消して PLAY_AT から記録し直す。記録項目はサービス作成・終了（SVC_CREATE / SVC_DESTROY）、前景化の成功・再試行成功・失敗（FG_OK / FG_OK_RETRY / FG_FAIL）、オーディオフォーカスの取得結果（FOCUS_REQ=値）と変化（FOCUS_GAIN / FOCUS_DUCK / FOCUS_LOSS_TRANSIENT / FOCUS_LOSS）、再生開始・開始失敗・一時停止・イヤホン抜去時の一時停止（PLAY_START / PLAY_START_FAIL / PAUSE / PAUSE_NOISY）、2秒ごとの定期確認（TICK 実際の再生位置、再生中かどうか、前景化、フォーカス保持、ダッキング、音楽ストリームの音量と最大音量、ミュート状態、AudioManager のモード、出力先デバイスの種類）。曲名やファイル名や個人情報は記録しない。設定画面のバージョン行の下へ「再生診断」と記録を10spの等幅文字で表示し、既存の行の高さとボタン位置は変えていない。あわせて normalizeAudioOutput を追加し、再生開始時（startPlayerAfterForeground、フォーカス回復、定期確認からの復旧開始）に AudioManager のモードが通常でなければ通常へ戻して MODE_RESET を記録し、音楽ストリームがミュートされていたら ADJUST_UNMUTE で解除して UNMUTE_MUSIC を記録する。手動で下げた音量自体は上げない。ライブ通知の秒数、通知ボタン、曲変更時の更新、シーク、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION、playAt の診断記録消去と PLAY_AT 記録、startPlayerAfterForeground の normalizeAudioOutput と PLAY_START / PLAY_START_FAIL 記録、togglePlay と notificationPauseForNoisy の一時停止記録、showSettingsDialog のバージョン行の下への診断表示追加。PlaybackService は診断記録と normalizeAudioOutput の新規メソッド、ensureForeground の前景化遷移記録、requestGuardFocus の取得結果記録、guardTick の TICK 記録と復旧開始前の normalizeAudioOutput、onAudioFocusChange の変化記録と回復開始前の normalizeAudioOutput、onCreate / onDestroy の記録。新規クラスはない。再展開した v167.23 と v167.22 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ196件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.23.apk / サイズ 359,052 bytes / SHA-256 7a53f03b973b5175fe959f10a32228277f67ed238411dae661012894f77be837
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.22 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: fdc04c1cf85dc23f30d96f2dca3723d33e422834
+
+### v167.24（実行636、2026-12-21）
+
+- 変更内容: 背景再生中に4秒ごとに再生位置へシークして音の出力を保つ形にした
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.24。POLISH_VERSION は恒常ルールに従い「v167.24」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 再生開始02:07:23、定期確認は02:07:25から02:07:40まで2秒ごとに続き、再生位置は3794から18520まで進んだ。前景化成功、フォーカス保持、音量4/15、ミュート無し、ダッキング無し。それでも実際に聞く音は消えていた。画面録画では曲が聞こえ、秒数も進む。一時停止・再開やシークで一時的に直る。アプリ側の再生は止まっておらず、出力だけが背景移行から約10秒で消されている。 MainActivity の onResume / onPause で PlaybackService.sActivityResumed を更新し、前面・背景の判定に使う形にした。PlaybackService の guardTick は再生中の実際の位置と長さを読んだ後、maybeKeepAliveOutput を呼ぶ。背景で再生中、ダッキング中でなく、曲変更の途中でなく、曲の終わりから5秒より手前の場合だけ、2秒ごとの定期確認を2回数えて4秒ごとに、サービス側フォーカスを再要求し、player の音量を1.0へ戻し、現在の再生位置へシークして再生を続ける。前面再生中は回数を戻して処理を行わず、一時停止中・停止中は guardTick の再生中分岐へ入らないため行わない。診断記録へ KEEPALIVE pos=位置 を残し、TICK へ player.getRoutedDevice の種類を route=値 として追加した。ライブ通知の秒数、通知ボタン、曲変更時の更新、手動シーク、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION、isPlaybackTransition の追加、onResume / onPause の sActivityResumed 更新。PlaybackService は sActivityResumed と guardKeepAliveCount の欄、maybeKeepAliveOutput の追加、guardTick からの呼び出し、diagTick の route 追加。新規クラスはない。再展開した v167.24 と v167.23 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ196件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.24.apk / サイズ 359,052 bytes / SHA-256 e4d7251d160fcb3e3c3191c07d4235d1115f001dbd8f08d690252101b60b875b
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.23 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 48583b8221d0a4fc3029bb67275653dbdad01159
+
+### v167.25（実行637、2026-12-21）
+
+- 変更内容: 通知許可の確認と前景通知の即時表示を付け、背景でフォーカスを失う形を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.25。POLISH_VERSION は恒常ルールに従い「v167.25」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 再生開始02:10:26、前景化成功、フォーカス取得成功、出力先route=2（本体スピーカー）、音量4/15、ミュート無し。02:10:31のKEEPALIVEではフォーカス再要求が成功した。02:10:35からフォーカス要求が失敗し（FOCUS_REQ=0）、focus=falseになった。それでも再生位置は進み、実際に聞く音は消えた。背景では音声を扱う資格が無い扱いになっている形に絞れる。通知の許可状態は不明。 MainActivity に requestNotificationPermissionForPlayback と notificationPermissionRequested 欄を追加し、playAt の初回再生の前に、Android 13以降で通知許可（POST_NOTIFICATIONS）が未許可なら一度だけ許可を求める形にした。許可されなくても再生自体は止めない。PlaybackService の diagTick へ通知が有効かどうか（notif=）、通知チャンネル playback_live の重要度（chan=、チャンネルが無い場合は-1）、前景通知（ID 1）が実際に表示中かどうか（fgnotif=）を追加した。背景の maybeKeepAliveOutput からサービス側フォーカスの再要求を外し、音量を1.0へ戻すことと現在の位置へのシークだけにした。guardTick でフォーカス未保持時に再要求する経路も、前面（sActivityResumed）の場合だけに限定し、背景では失敗した再要求で保持中のフォーカスまで失う形を避けた。applyForegroundServiceBehaviorImmediate を追加し、Android 12以降では反射で setForegroundServiceBehavior(1)（即時表示）を通常の前景通知と最小通知の再試行の両方へ設定し、前景通知が遅延されずにすぐ表示される形にした。古いAndroidやメソッドが無い環境では反射の失敗を握って通常の通知生成を続ける。ライブ通知の秒数、通知ボタン、曲変更時の更新、手動シーク、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION、notificationPermissionRequested 欄、requestNotificationPermissionForPlayback の追加、playAt からの呼び出し。PlaybackService は applyForegroundServiceBehaviorImmediate の追加と buildNotification・最小通知再試行からの呼び出し、diagTick の notif / chan / fgnotif 追加、maybeKeepAliveOutput のフォーカス再要求削除、guardTick のフォーカス再要求の前面限定。新規クラスはない。再展開した v167.25 と v167.24 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ196件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.25.apk / サイズ 359,052 bytes / SHA-256 3616132bca1d7e4bbcae3c117baeb16b6907aa5ecdf14fb393a219054fe608ff
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.24 の上に上書きインストールできる
+- 実機確認: 報告あり（起動しない）。
+- GitHubコミット: c6c6e8c98bc82f2c3122c5f9e82fdb07c3941dee
+
+### v167.26（実行638、2026-12-21）
+
+- 変更内容: v167.25 が起動しない原因を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.26。POLISH_VERSION は恒常ルールに従い「v167.26」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: v167.25 で追加した PlaybackService.applyForegroundServiceBehaviorImmediate で、反射呼び出しの引数配列を入れたレジスタ v1 を、そのまま Integer.valueOf(I) の整数引数として渡していた。参照型のレジスタを整数として使う形のため、クラス検証で失敗して起動しない形になっていた。try-catch では検証エラーを捕まえられない。 v167.25 の内容（通知許可の確認、診断への notif / chan / fgnotif 追加、背景KEEPALIVEでのフォーカス再要求停止、前景通知の即時表示）を全部残し、applyForegroundServiceBehaviorImmediate で整数値1を別レジスタ v2 へ入れてから Integer.valueOf(I) へ渡す形へ直した。部分的な差し戻しはしていない。ライブ通知の秒数、通知ボタン、曲変更時の更新、手動シーク、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION のみ。PlaybackService は applyForegroundServiceBehaviorImmediate のレジスタ修正のみ。新規クラスはない。再展開した v167.26 と v167.25 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ196件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.26.apk / サイズ 359,052 bytes / SHA-256 c21cdaeb9adfb05eb944bc4c441c6a8df20dc267ed24cf9e5f2288e5001400c5
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.25 と v167.24 のどちらへも上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: a501a54b3fd8a4f81879d22d7a2846a0bdf05b9a
+
+### v167.27（実行639、2026-12-21）
+
+- 変更内容: 電池最適化の対象外にする確認を初回再生の前に付けた
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.27。POLISH_VERSION は恒常ルールに従い「v167.27」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 通知は有効（notif=true）、チャンネル重要度3、前景通知は表示中（fgnotif=true）、フォーカス保持、音量4/15、ミュート無し、出力先route=2。それでも背景では実際に聞く音が消え、アプリへ戻ると音が聞こえる。再生位置は進み続け、画面録画では曲が聞こえる。 PlaybackService の diagTick へ電池最適化の対象外かどうか（batt=、PowerManager が無い場合は null）を追加した。MainActivity に requestBatteryOptimizationExemptionForPlayback と batteryOptimizationRequested 欄を追加し、playAt の初回再生の前に、電池最適化の対象外でない場合だけ一度、対象外にするためのシステム画面（android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS、package URI付き）を開く形にした。既に対象外なら開かず、開けなくても例外を握って再生自体は止めない。AndroidManifest へ REQUEST_IGNORE_BATTERY_OPTIMIZATIONS 権限を追加した。ライブ通知の秒数、通知ボタン、曲変更時の更新、手動シーク、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/AndroidManifest.xml`、`decoded/smali/jp/melodyfiles/app/MainActivity.smali`、`decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の3件。MainActivity は POLISH_VERSION、batteryOptimizationRequested 欄、requestBatteryOptimizationExemptionForPlayback の追加、playAt からの呼び出し。PlaybackService は diagTick の batt 追加。新規クラスはない。再展開した v167.27 と v167.26 のツリー全体 diff は、apktool.yml、署名ファイル、AndroidManifest.xml、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ196件。リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.27.apk / サイズ 359,052 bytes / SHA-256 0765f3cf10604a214eadc5896a1bc78b4cdff667b4baf8569dbeabc2f9f7042b
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.26 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 1973281a3c1eaef4219fb1efa7abb6f890dbf197
+
+### v167.28（実行640、2026-12-21）
+
+- 変更内容: 背景再生中の4秒ごとの処理を外し、再生診断を設定項目から開く形にした
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.28。POLISH_VERSION は恒常ルールに従い「v167.28」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 電池設定を制限なしにしたことで背景再生時に音が消える問題は直ったが、背景再生中の4秒ごとのKEEPALIVE処理（現在の位置へのシークと音量戻し）で音が一瞬途切れる。あわせて、再生診断の記録が設定画面へそのまま出ていて邪魔な形だった。 PlaybackService の maybeKeepAliveOutput と guardKeepAliveCount 欄、guardTick からの呼び出しを削除し、背景再生中の4秒ごとのシークと音量戻しを行わない形にした。定期確認でダッキング中でない場合の音量戻しも外し、ダッキング期限後の復帰だけを残した。診断記録のTICK、batt、notif、chan、fgnotif、routeと、電池最適化の対象外でない場合にシステム画面を開く処理は残した。設定画面では診断記録の直接表示をやめ、バージョン行の下へ既存の設定項目と同じ settingsRow で「再生診断 ›」の項目だけを置いた。押すと showPlaybackDiagDialog が記録をスクロールできる表示で開き、「閉じる」で閉じられる。開く前に設定画面のスクロール位置を記録し、設定画面自体は閉じないため戻った時の位置を保つ。項目の見た目、押した時の光、少しのスワイプ判定は settingsRow の既存の形を使い、記録表示の開閉アニメーションは既存の設定子画面と同じ中央を中心にした形（0x7f050006）を使った。ライブ通知の秒数、通知ボタン、曲変更時の更新、手動シーク、シャッフル・リピート、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` と `decoded/smali/jp/melodyfiles/app/PlaybackService.smali` の2件。MainActivity は POLISH_VERSION、showSettingsDialog の診断直接表示から「再生診断」項目への差し替え、設定項目の押下判定への診断項目の追加、showPlaybackDiagDialog の追加。PlaybackService は maybeKeepAliveOutput と guardKeepAliveCount の削除、guardTick の呼び出しとダッキング中でない場合の音量戻しの削除。新規クラスはない。再展開した v167.28 と v167.27 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PlaybackService.smali のみで、クラス数は同じ196件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.28.apk / サイズ 359,052 bytes / SHA-256 64bd9e47a6e26ce5d358e3490dfd3cb408ff9826572916a83bc0180f7dc7d403
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.27 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 71c9e74294e4483c5356de143599dc7203884f9a
+
+### v167.29（実行641、2026-12-21）
+
+- 変更内容: 再生開始と曲切替でコーデックエラーになった時に一度だけ自動で再試行する形にした
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v167.29。POLISH_VERSION は恒常ルールに従い「v167.29」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 変更内容: 再生開始と曲切替の直後に、前のプレイヤーの解放と新しいプレイヤーのコーデック取得が重なり、たまに準備や開始が失敗してコーデックエラーの表示になる形。失敗したプレイヤーをそのままにしていたため、自動では戻らなかった。 playbackRetryUsed と playbackRetryArmed の欄を追加した。通常の playAt では再試行済みを解除し、再試行の playAt では診断記録を消さず PLAY_RETRY_START を残す。準備例外（PLAY_PREPARE_FAIL）、再生エラー（PLAY_ERROR_WHAT / PLAY_ERROR_EXTRA）、再生開始例外（PLAY_START_FAIL）のいずれでも、未再試行ならプレイヤーを解放して400ms後に同じ曲を位置0から作り直して一度だけ再試行し、PLAY_RETRY_SCHEDULED を記録する。再試行が再生開始まで進んだら PLAY_RETRY_OK、再試行でも失敗したら PLAY_RETRY_FAIL を記録して従来のエラー表示を残す。DSD（DSF/DFF）の案内と次の曲への移動は従来のまま。曲名やファイル名は記録しない。ライブ通知の秒数、通知ボタン、曲変更時の更新、手動シーク、シャッフル・リピート、自動で次の曲へ進む処理、イヤホンを抜いた時の一時停止は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali` の1件。MainActivity は POLISH_VERSION、playbackRetryUsed / playbackRetryArmed 欄、playAt の再試行判定と準備例外時の再試行、再生エラーリスナーの診断記録と再試行、delayedPlayErrorToast の再試行実行、startPlayerAfterForeground の再試行成功記録と開始例外時の再試行。新規クラスはない。再展開した v167.29 と v167.28 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali のみで、クラス数は同じ196件。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v167.29.apk / サイズ 359,052 bytes / SHA-256 9882fb8a77d479e9a430adcda3f48433ba3eccbfe484dc0b70bb977c99592d8a
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.28 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: fbd4ab4f3149aef211bca06f4490c51840a9754b
