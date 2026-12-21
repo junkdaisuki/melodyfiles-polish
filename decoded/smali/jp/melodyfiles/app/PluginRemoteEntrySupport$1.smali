@@ -34,6 +34,7 @@
         }
     .end annotation
 
+    .line 174
     iput-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$1;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$1;->val$module:[Ljava/lang/String;
@@ -50,6 +51,7 @@
 .method public run()V
     .locals 4
 
+    .line 175
     iget-object v0, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$1;->val$a:Landroid/app/Activity;
 
     iget-object v1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$1;->val$module:[Ljava/lang/String;
@@ -60,5 +62,6 @@
 
     invoke-static {v0, v1, v3, v2}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$000(Landroid/app/Activity;[Ljava/lang/String;Ljava/lang/String;I)V
 
+    .line 176
     return-void
 .end method

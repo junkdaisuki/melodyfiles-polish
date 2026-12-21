@@ -38,6 +38,7 @@
         }
     .end annotation
 
+    .line 251
     iput-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$down:[F
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$moved:[Z
@@ -58,6 +59,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 4
 
+    .line 253
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -78,13 +80,20 @@
 
     if-eq v0, p2, :cond_0
 
+    const/4 p2, 0x4
+
+    if-eq v0, p2, :cond_0
+
     goto :goto_0
 
+    .line 273
     :cond_0
-    invoke-virtual {p1, v2}, Landroid/view/View;->setPressed(Z)V
+    invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$100(Landroid/view/View;)V
 
+    .line 274
     return v1
 
+    .line 260
     :cond_1
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
@@ -108,6 +117,7 @@
 
     if-gtz v0, :cond_2
 
+    .line 261
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result p2
@@ -130,66 +140,81 @@
 
     if-lez p2, :cond_6
 
+    .line 262
     :cond_2
     iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$moved:[Z
 
     aput-boolean v1, p2, v2
 
-    invoke-virtual {p1, v2}, Landroid/view/View;->setPressed(Z)V
+    .line 263
+    invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$100(Landroid/view/View;)V
 
     goto :goto_0
 
+    .line 267
     :cond_3
-    invoke-virtual {p1, v2}, Landroid/view/View;->setPressed(Z)V
+    invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$100(Landroid/view/View;)V
 
-    iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$moved:[Z
+    .line 268
+    iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$moved:[Z
 
-    aget-boolean p1, p1, v2
+    aget-boolean p2, p2, v2
 
-    if-nez p1, :cond_4
+    if-nez p2, :cond_4
 
-    iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$longFired:[Z
+    iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$longFired:[Z
 
-    aget-boolean p1, p1, v2
+    aget-boolean p2, p2, v2
 
-    if-nez p1, :cond_4
+    if-nez p2, :cond_4
 
-    iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$tap:Ljava/lang/Runnable;
+    iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$tap:Ljava/lang/Runnable;
 
-    if-eqz p1, :cond_4
+    if-eqz p2, :cond_4
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-interface {p2}, Ljava/lang/Runnable;->run()V
 
+    .line 269
     :cond_4
+    invoke-static {p1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->access$100(Landroid/view/View;)V
+
+    .line 270
     return v1
 
+    .line 255
     :cond_5
-    iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$down:[F
+    iget-object v0, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$down:[F
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
-    move-result v0
+    move-result v3
 
-    aput v0, p1, v2
+    aput v3, v0, v2
 
-    iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$down:[F
+    iget-object v0, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$down:[F
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result p2
 
-    aput p2, p1, v1
+    aput p2, v0, v1
 
-    iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$moved:[Z
+    .line 256
+    iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$moved:[Z
 
-    aput-boolean v2, p1, v2
+    aput-boolean v2, p2, v2
 
-    iget-object p1, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$longFired:[Z
+    iget-object p2, p0, Ljp/melodyfiles/app/PluginRemoteEntrySupport$3;->val$longFired:[Z
 
-    aput-boolean v2, p1, v2
+    aput-boolean v2, p2, v2
 
+    .line 257
+    invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
+
+    .line 258
     nop
 
+    .line 276
     :cond_6
     :goto_0
     return v2

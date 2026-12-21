@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
+import android.content.res.ColorStateList;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
@@ -62,6 +64,45 @@ public final class PluginRemoteEntrySupport {
         t.setTextSize(size);
         t.setTextColor(color);
         return t;
+    }
+
+    // Pressed-only glow: no ripple, so no grey band stays after
+    // release, cancel, slight swipe, dismiss, or returning.
+    private static StateListDrawable pressedGlow(Activity a, boolean dark, float radiusDp) {
+        StateListDrawable d = new StateListDrawable();
+        GradientDrawable on = new GradientDrawable();
+        on.setShape(GradientDrawable.RECTANGLE);
+        on.setColor(dark ? 0x33FFFFFF : 0x22000000);
+        on.setCornerRadius(radiusDp * a.getResources().getDisplayMetrics().density);
+        GradientDrawable off = new GradientDrawable();
+        off.setShape(GradientDrawable.RECTANGLE);
+        off.setColor(0x00000000);
+        off.setCornerRadius(radiusDp * a.getResources().getDisplayMetrics().density);
+        d.addState(new int[]{android.R.attr.state_pressed}, on);
+        d.addState(new int[]{}, off);
+        return d;
+    }
+    private static void clearGlow(View v) {
+        try {
+            v.cancelPendingInputEvents();
+            v.setPressed(false);
+            if (v.getBackground() != null) v.getBackground().setState(new int[]{});
+            if (v.getForeground() != null) v.getForeground().setState(new int[]{});
+            v.jumpDrawablesToCurrentState();
+            v.invalidate();
+        } catch (Throwable ignored) {}
+    }
+    private static void clearGlowTree(View v) {
+        if (v == null) return;
+        clearGlow(v);
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) clearGlowTree(g.getChildAt(i));
+        }
+    }
+    private static boolean isDark(Activity a) {
+        Object dark = getField(a, "darkMode");
+        return dark instanceof Boolean && (Boolean) dark;
     }
 
     private static String[] pluginModule(Activity a) {
@@ -160,7 +201,7 @@ public final class PluginRemoteEntrySupport {
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(a, 10), dp(a, 6), dp(a, 10), dp(a, 6));
         row.setClickable(true);
-        call(a, "materialRipple", new Class<?>[]{View.class, int.class}, row, 0);
+        row.setBackground(pressedGlow(a, isDark, 8f));
         row.setClipToOutline(false);
 
         FrameLayout icon = new FrameLayout(a);
@@ -213,20 +254,23 @@ public final class PluginRemoteEntrySupport {
                     case MotionEvent.ACTION_DOWN:
                         down[0] = e.getX(); down[1] = e.getY();
                         moved[0] = false; longFired[0] = false;
+                        v.setPressed(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
                         if (Math.abs(e.getX() - down[0]) > slop
                                 || Math.abs(e.getY() - down[1]) > slop) {
                             moved[0] = true;
-                            v.setPressed(false);
+                            clearGlow(v);
                         }
                         break;
                     case MotionEvent.ACTION_UP:
-                        v.setPressed(false);
+                        clearGlow(v);
                         if (!moved[0] && !longFired[0] && tap != null) tap.run();
+                        clearGlow(v);
                         return true;
                     case MotionEvent.ACTION_CANCEL:
-                        v.setPressed(false);
+                    case MotionEvent.ACTION_OUTSIDE:
+                        clearGlow(v);
                         return true;
                 }
                 return false;
@@ -238,7 +282,9 @@ public final class PluginRemoteEntrySupport {
                 public boolean onLongClick(View v) {
                     if (moved[0]) return false;
                     longFired[0] = true;
+                    clearGlow(v);
                     longTap.run();
+                    clearGlow(v);
                     return true;
                 }
             });
@@ -276,7 +322,7 @@ public final class PluginRemoteEntrySupport {
             // Same form as the host choice screens: no root padding, rows
             // are 15sp labels with 16/12dp padding, a 1dp divider between
             // rows and below the last row, materialRipple glow radius 8.
-            LinearLayout root = new LinearLayout(a);
+            final LinearLayout root = new LinearLayout(a);
             root.setOrientation(LinearLayout.VERTICAL);
             root.setPadding(0, 0, 0, 0);
             AlertDialog.Builder b = new AlertDialog.Builder(a);
@@ -292,7 +338,7 @@ public final class PluginRemoteEntrySupport {
                 r.setSingleLine(true);
                 r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
                 r.setClickable(true);
-                call(a, "materialRipple", new Class<?>[]{View.class, int.class}, r, 8);
+                r.setBackground(pressedGlow(a, isDark, 8f));
                 final int slop = ViewConfiguration.get(a).getScaledTouchSlop();
                 final float[] down = new float[2];
                 final boolean[] moved = new boolean[1];
@@ -301,28 +347,40 @@ public final class PluginRemoteEntrySupport {
                         switch (e.getActionMasked()) {
                             case MotionEvent.ACTION_DOWN:
                                 down[0] = e.getX(); down[1] = e.getY(); moved[0] = false;
+                                v.setPressed(true);
                                 break;
                             case MotionEvent.ACTION_MOVE:
                                 if (Math.abs(e.getX() - down[0]) > slop
                                         || Math.abs(e.getY() - down[1]) > slop) {
                                     moved[0] = true;
-                                    v.setPressed(false);
+                                    clearGlow(v);
                                 }
                                 break;
                             case MotionEvent.ACTION_UP:
-                                v.setPressed(false);
+                                clearGlow(v);
                                 if (!moved[0]) {
+                                    // Open the next screen only after this
+                                    // window has fully dismissed, so the
+                                    // two windows never overlap or shift.
+                                    final String proto = kind[1];
+                                    dlg.setOnDismissListener(
+                                            new DialogInterface.OnDismissListener() {
+                                        public void onDismiss(DialogInterface d) {
+                                            if (proto == null) {
+                                                call(a, "remoteConnAction",
+                                                        new Class<?>[]{int.class}, -1);
+                                            } else {
+                                                openAdd(a, module, proto);
+                                            }
+                                        }
+                                    });
+                                    clearGlowTree(root);
                                     dlg.dismiss();
-                                    if (kind[1] == null) {
-                                        call(a, "remoteConnAction",
-                                                new Class<?>[]{int.class}, -1);
-                                    } else {
-                                        openAdd(a, module, kind[1]);
-                                    }
                                 }
                                 return true;
                             case MotionEvent.ACTION_CANCEL:
-                                v.setPressed(false);
+                            case MotionEvent.ACTION_OUTSIDE:
+                                clearGlow(v);
                                 return true;
                         }
                         return false;
@@ -337,7 +395,8 @@ public final class PluginRemoteEntrySupport {
                         LinearLayout.LayoutParams.MATCH_PARENT, dp(a, 1)));
                 root.addView(divider);
             }
-            dlg.show();
+            // Decide shape before showing: background, gravity and host
+            // refinement first, then show once with no post-show reshape.
             try {
                 GradientDrawable shape = new GradientDrawable();
                 shape.setShape(GradientDrawable.RECTANGLE);
@@ -346,22 +405,32 @@ public final class PluginRemoteEntrySupport {
                         * a.getResources().getDisplayMetrics().density);
                 if (dlg.getWindow() != null) {
                     dlg.getWindow().setBackgroundDrawable(shape);
+                    dlg.getWindow().setGravity(android.view.Gravity.CENTER);
                     View decor = dlg.getWindow().getDecorView();
                     if (decor != null) {
                         decor.setBackground(shape);
                         if (material) decor.setClipToOutline(true);
                     }
                 }
+            } catch (Throwable ignored) {}
+            call(a, "materialDialog", new Class<?>[]{AlertDialog.class}, dlg);
+            applyCenterAnim(a, dlg);
+            dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                public void onDismiss(DialogInterface d) { clearGlowTree(root); }
+            });
+            dlg.show();
+            try {
                 int titleId = a.getResources().getIdentifier("alertTitle", "id", "android");
                 View tv = titleId == 0 ? null : dlg.findViewById(titleId);
                 if (tv instanceof TextView) ((TextView) tv).setTextColor(text);
                 android.widget.Button btn = dlg.getButton(DialogInterface.BUTTON_NEGATIVE);
-                if (btn != null) btn.setTextColor(accent);
+                if (btn != null) {
+                    btn.setTextColor(accent);
+                    btn.setBackground(pressedGlow(a, isDark, material ? 20f : 0f));
+                    clearGlow(btn);
+                }
             } catch (Throwable ignored) {}
-            // Host dialog refinement (title, buttons, fit) so no extra
-            // blank space remains; restore the center animation after it.
-            call(a, "materialDialog", new Class<?>[]{AlertDialog.class}, dlg);
-            applyCenterAnim(a, dlg);
+            clearGlowTree(root);
         } catch (Throwable ignored) {}
     }
 

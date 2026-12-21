@@ -13,7 +13,6 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
 import android.os.Environment;
@@ -140,11 +139,6 @@ public class FtpSftpPlugin {
         g.setCornerRadius(radiusDp * a.getResources().getDisplayMetrics().density);
         return g;
     }
-    private static RippleDrawable ripple(Activity a, Pal p, float radiusDp) {
-        int state = p.dark ? 0x66FFFFFF : 0x66000000;
-        return new RippleDrawable(ColorStateList.valueOf(state), null,
-                shape(0xFFFFFFFF, radiusDp, a));
-    }
     // Pressed-only glow without ripple expansion: the ripple hotspot
     // kept a grey band over the auth rows after switching. A plain
     // pressed-state shape shows only while pressed and clears at once
@@ -158,12 +152,47 @@ public class FtpSftpPlugin {
     }
     private static void clearGlow(View v) {
         try {
+            v.cancelPendingInputEvents();
             v.setPressed(false);
             if (v.getBackground() != null) {
                 v.getBackground().setState(new int[]{});
             }
+            if (v.getForeground() != null) {
+                v.getForeground().setState(new int[]{});
+            }
             v.jumpDrawablesToCurrentState();
             v.invalidate();
+        } catch (Throwable ignored) {}
+    }
+    // Clear every pressed glow in a dialog tree, so nothing stays lit
+    // after a switch, a dismiss, or returning to the screen.
+    private static void clearGlowTree(View v) {
+        if (v == null) return;
+        clearGlow(v);
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                clearGlowTree(g.getChildAt(i));
+            }
+        }
+    }
+    // Open the next screen only after this window has fully dismissed,
+    // so two windows never overlap, shift, or double-draw.
+    private static void dismissThen(final AlertDialog d, final Runnable next) {
+        clearDialogGlow(d);
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface dialog) {
+                clearDialogGlow(d);
+                if (next != null) next.run();
+            }
+        });
+        d.dismiss();
+    }
+    private static void clearDialogGlow(AlertDialog d) {
+        try {
+            if (d != null && d.getWindow() != null) {
+                clearGlowTree(d.getWindow().getDecorView());
+            }
         } catch (Throwable ignored) {}
     }
     // No layout-change animation anywhere inside a dialog: switching
@@ -249,20 +278,35 @@ public class FtpSftpPlugin {
             }
         } catch (Throwable ignored) {}
     }
+    // Decide the window shape before it is shown: background, center
+    // animation, host refinement (title, buttons, fit) and gravity are
+    // all set while the dialog is still hidden, so the window never
+    // shifts or reshapes after appearing. Button glow is pressed-state
+    // only (no ripple), so nothing stays lit after release or dismiss.
     private static AlertDialog showStyled(AlertDialog.Builder b, Activity a, Pal p) {
         AlertDialog d = b.create();
         applyCenterAnim(d, a);
-        d.show();
         styleDialog(d, a, p);
-        // Host dialog refinement (title, buttons, fit, glow) so plugin
-        // dialogs match the other host dialogs; restore center anim.
+        try {
+            if (d.getWindow() != null) {
+                d.getWindow().setGravity(android.view.Gravity.CENTER);
+            }
+        } catch (Throwable ignored) {}
         try {
             Method m = a.getClass().getDeclaredMethod("materialDialog", AlertDialog.class);
             m.setAccessible(true);
             m.invoke(a, d);
-            applyCenterAnim(d, a);
-            return d;
         } catch (Throwable ignored) {}
+        applyCenterAnim(d, a);
+        styleDialog(d, a, p);
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface dialog) {
+                clearDialogGlow((AlertDialog) dialog);
+            }
+        });
+        d.show();
+        // Only non-geometry touches after show: button color and
+        // pressed-only glow. No size, padding or layout changes here.
         try {
             int[] ids = {DialogInterface.BUTTON_POSITIVE, DialogInterface.BUTTON_NEGATIVE,
                     DialogInterface.BUTTON_NEUTRAL};
@@ -270,10 +314,15 @@ public class FtpSftpPlugin {
                 android.widget.Button btn = d.getButton(id);
                 if (btn != null) {
                     btn.setTextColor(p.accent);
-                    btn.setBackground(ripple(a, p, p.material ? 20f : 0f));
+                    btn.setBackground(pressedGlow(a, p, p.material ? 20f : 0f));
+                    clearGlow(btn);
                 }
             }
+            int titleId = a.getResources().getIdentifier("alertTitle", "id", "android");
+            View t = titleId == 0 ? null : d.findViewById(titleId);
+            if (t instanceof TextView) ((TextView) t).setTextColor(p.text);
         } catch (Throwable ignored) {}
+        clearDialogGlow(d);
         return d;
     }
 
@@ -288,6 +337,7 @@ public class FtpSftpPlugin {
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         down[0] = e.getX(); down[1] = e.getY(); moved[0] = false;
+                        view.setPressed(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
                         if (Math.abs(e.getX() - down[0]) > slop
@@ -301,6 +351,7 @@ public class FtpSftpPlugin {
                         if (!moved[0]) action.run();
                         return true;
                     case MotionEvent.ACTION_CANCEL:
+                    case MotionEvent.ACTION_OUTSIDE:
                         clearGlow(view);
                         return true;
                 }
@@ -346,7 +397,7 @@ public class FtpSftpPlugin {
         LinearLayout r = new LinearLayout(a);
         r.setOrientation(LinearLayout.VERTICAL);
         r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
-        r.setBackground(ripple(a, p, 8f));
+        r.setBackground(pressedGlow(a, p, 8f));
         TextView t = label(a, p, main, 15f, p.text);
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -458,7 +509,7 @@ public class FtpSftpPlugin {
         b.setNegativeButton("閉じる", null);
         final AlertDialog dlg = showStyled(b, a, p);
         guardClick(edit, new Runnable() { public void run() {
-            dlg.dismiss(); showEdit(a, idx);
+            dismissThen(dlg, new Runnable() { public void run() { showEdit(a, idx); } });
         }});
         guardClick(del, new Runnable() { public void run() {
             dlg.dismiss();
@@ -518,7 +569,7 @@ public class FtpSftpPlugin {
             e.setPadding(dp(a, 16), 0, dp(a, 16), 0);
             e.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
             e.setIncludeFontPadding(false);
-            e.setForeground(ripple(a, p, 8f));
+            e.setForeground(pressedGlow(a, p, 8f));
         } else {
             e.setPadding(0, dp(a, 8), 0, dp(a, 8));
         }
@@ -535,8 +586,13 @@ public class FtpSftpPlugin {
                     case MotionEvent.ACTION_MOVE:
                         if (Math.abs(ev.getX() - down[0]) > slop
                                 || Math.abs(ev.getY() - down[1]) > slop) {
-                            v.setPressed(false);
+                            clearGlow(v);
                         }
+                        break;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                    case MotionEvent.ACTION_OUTSIDE:
+                        clearGlow(v);
                         break;
                 }
                 return false;
@@ -567,6 +623,7 @@ public class FtpSftpPlugin {
             r.setBackground(pressedGlow(a, p, 8f));
             rows[i] = r;
             guardClick(r, new Runnable() { public void run() {
+                for (int j = 0; j < rows.length; j++) clearGlow(rows[j]);
                 if (selected[0] == idx) return;
                 selected[0] = idx;
                 for (int j = 0; j < marks.length; j++) {
@@ -574,6 +631,7 @@ public class FtpSftpPlugin {
                     clearGlow(rows[j]);
                 }
                 if (onChange != null) onChange.run();
+                for (int j = 0; j < rows.length; j++) clearGlow(rows[j]);
             }});
             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -661,51 +719,47 @@ public class FtpSftpPlugin {
 
         final AlertDialog[] dlgRef = new AlertDialog[1];
         final ScrollView[] scrollRef = new ScrollView[1];
-        final Runnable refresh = new Runnable() {
+        // Fixed window size: the form with no credential fields (the
+        // FTP anonymous form). Switching auth never changes the window
+        // size or position; taller auth forms scroll inside instead.
+        final Runnable applyAuthVisibility = new Runnable() {
             public void run() {
-                // One-frame switch: visibility, glow clearing and the
-                // height fit all land together, with no layout
-                // animation, so text never doubles or overlaps and
-                // the dialog does not stretch or shrink on screen.
-                noLayoutAnim(root);
-                if (scrollRef[0] != null) noLayoutAnim(scrollRef[0]);
                 String au = authValues[authSel[0]];
                 userBox.setVisibility("anon".equals(au) ? View.GONE : View.VISIBLE);
                 passBox.setVisibility("pass".equals(au) ? View.VISIBLE : View.GONE);
                 keyBox.setVisibility("key".equals(au) ? View.VISIBLE : View.GONE);
                 phraseBox.setVisibility("key".equals(au) ? View.VISIBLE : View.GONE);
-                for (int i = 0; i < root.getChildCount(); i++) {
-                    clearGlow(root.getChildAt(i));
-                }
-                if (dlgRef[0] != null) {
-                    try {
-                        Method m = a.getClass().getDeclaredMethod(
-                                "materialDialogFit", AlertDialog.class);
-                        m.setAccessible(true);
-                        m.invoke(a, dlgRef[0]);
-                    } catch (Throwable ignored) {
-                        try {
-                            if (scrollRef[0] != null) {
-                                ViewGroup.LayoutParams lp =
-                                        scrollRef[0].getLayoutParams();
-                                lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-                                scrollRef[0].setLayoutParams(lp);
-                            }
-                            if (dlgRef[0].getWindow() != null) {
-                                dlgRef[0].getWindow().setLayout(
-                                        ViewGroup.LayoutParams.MATCH_PARENT,
-                                        ViewGroup.LayoutParams.WRAP_CONTENT);
-                            }
-                        } catch (Throwable ignored2) {}
-                    }
-                    noLayoutAnim(root);
-                    root.requestLayout();
-                    root.invalidate();
-                }
+            }
+        };
+        final Runnable refresh = new Runnable() {
+            public void run() {
+                // One-frame switch: visibility and glow clearing only.
+                // No height fit, no window layout change, so the window
+                // never shifts, stretches or double-draws.
+                noLayoutAnim(root);
+                if (scrollRef[0] != null) noLayoutAnim(scrollRef[0]);
+                applyAuthVisibility.run();
+                clearGlowTree(root);
+                if (dlgRef[0] != null) clearDialogGlow(dlgRef[0]);
+                root.requestLayout();
+                root.invalidate();
             }
         };
         refreshRef[0] = refresh;
-        refresh.run();
+        // Measure the anonymous form (all credential boxes gone) and
+        // lock the scroll height to it before the dialog is shown.
+        userBox.setVisibility(View.GONE);
+        passBox.setVisibility(View.GONE);
+        keyBox.setVisibility(View.GONE);
+        phraseBox.setVisibility(View.GONE);
+        int displayW = a.getResources().getDisplayMetrics().widthPixels;
+        int displayH = a.getResources().getDisplayMetrics().heightPixels;
+        root.measure(
+                View.MeasureSpec.makeMeasureSpec(displayW, View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        final int fixedScrollH = Math.min(root.getMeasuredHeight(),
+                (int) (displayH * 0.72f));
+        applyAuthVisibility.run();
         if (p.material) {
             View divider = divider(a, p);
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
@@ -717,6 +771,15 @@ public class FtpSftpPlugin {
         AlertDialog.Builder b = new AlertDialog.Builder(a);
         b.setTitle((sftp ? "SFTP" : "FTP") + "接続先を" + (index >= 0 ? "編集" : "追加"));
         scrollRef[0] = scroll(a, root);
+        scrollRef[0].setFillViewport(true);
+        // Anonymous-form height, decided before showing; the host fit
+        // inside showStyled measures this same fixed height.
+        userBox.setVisibility(View.GONE);
+        passBox.setVisibility(View.GONE);
+        keyBox.setVisibility(View.GONE);
+        phraseBox.setVisibility(View.GONE);
+        scrollRef[0].setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, fixedScrollH));
         b.setView(scrollRef[0]);
         b.setPositiveButton("保存", null);
         b.setNegativeButton("キャンセル", null);
@@ -729,7 +792,10 @@ public class FtpSftpPlugin {
                 noLayoutAnim(dlg.getWindow().getDecorView());
             }
         } catch (Throwable ignored) {}
+        // Restore the selected auth fields inside the fixed window;
+        // visibility only, no resize.
         refresh.run();
+        clearDialogGlow(dlg);
         dlg.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(
                 new View.OnClickListener() {
             public void onClick(View v) {
@@ -758,10 +824,9 @@ public class FtpSftpPlugin {
             TextView r = label(a, p, kind[0], 15f, p.text);
             r.setSingleLine(true);
             r.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 12));
-            r.setBackground(ripple(a, p, 8f));
+            r.setBackground(pressedGlow(a, p, 8f));
             guardClick(r, new Runnable() { public void run() {
-                dlg.dismiss();
-                showEdit(a, -1, kind[1]);
+                dismissThen(dlg, new Runnable() { public void run() { showEdit(a, -1, kind[1]); } });
             }});
             root.addView(r, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -964,7 +1029,7 @@ public class FtpSftpPlugin {
         LinearLayout del = row(a, p, "削除", null);
         root.addView(ren); root.addView(divider(a, p)); root.addView(del);
         guardClick(ren, new Runnable() { public void run() {
-            dlg.dismiss(); renameDialog(a, idx, path, name);
+            dismissThen(dlg, new Runnable() { public void run() { renameDialog(a, idx, path, name); } });
         }});
         guardClick(del, new Runnable() { public void run() {
             dlg.dismiss();
@@ -1024,10 +1089,10 @@ public class FtpSftpPlugin {
         b.setNegativeButton("閉じる", null);
         final AlertDialog dlg = showStyled(b, a, p);
         guardClick(folder, new Runnable() { public void run() {
-            dlg.dismiss(); createDialog(a, idx, path, true);
+            dismissThen(dlg, new Runnable() { public void run() { createDialog(a, idx, path, true); } });
         }});
         guardClick(file, new Runnable() { public void run() {
-            dlg.dismiss(); createDialog(a, idx, path, false);
+            dismissThen(dlg, new Runnable() { public void run() { createDialog(a, idx, path, false); } });
         }});
     }
     private static void createDialog(final Activity a, final int idx,
