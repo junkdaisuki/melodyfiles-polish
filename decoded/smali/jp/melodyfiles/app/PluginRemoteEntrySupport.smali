@@ -1266,7 +1266,7 @@
     :cond_1
     check-cast v0, Landroid/widget/TextView;
 
-    invoke-static {p0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->pluginInstalled(Landroid/app/Activity;)[Ljava/lang/String;
+    invoke-static {p0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->pluginModule(Landroid/app/Activity;)[Ljava/lang/String;
 
     move-result-object p0
 
@@ -1278,15 +1278,15 @@
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    const p0, 0x3f59999a    # 0.85f
+    const p0, 0x3f666666    # 0.9f
 
     invoke-virtual {v0, v1, p0}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    const/high16 p0, 0x40f00000    # 7.5f
+    const/high16 p0, 0x41200000    # 10.0f
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTextSize(F)V
 
-    const-string p0, "SMB\nFTP\nSFTP"
+    const-string p0, "SMB\nFTP / SFTP"
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

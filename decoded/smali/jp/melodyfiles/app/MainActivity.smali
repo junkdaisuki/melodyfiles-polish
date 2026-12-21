@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.4"
 
 .field private notificationPermissionRequested:Z
 
@@ -24409,6 +24409,8 @@
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
     move-result v0
+
+    invoke-static {p0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->refreshHomeCaption(Landroid/app/Activity;)V
 
     return-void
 .end method

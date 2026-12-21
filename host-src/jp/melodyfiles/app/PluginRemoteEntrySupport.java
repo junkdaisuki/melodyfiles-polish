@@ -84,11 +84,11 @@ public final class PluginRemoteEntrySupport {
         return null;
     }
 
-    // Home remote tile caption: while the FTP/SFTP plugin is installed
-    // "FTP" and "SFTP" are added below "SMB"; without the plugin the
-    // original "SMB" only caption stays. The tile position and size do
-    // not change: the three lines use a smaller size and tighter line
-    // spacing so the text fits inside the tile.
+    // Home remote tile caption: while the FTP/SFTP plugin is ON
+    // "FTP / SFTP" is added below "SMB" at the same 10sp size as the
+    // other home captions; when OFF or not added the original "SMB"
+    // only caption stays. The tile position and size do not change:
+    // two lines with tighter line spacing fit inside the tile.
     public static void refreshHomeCaption(Activity a) {
         try {
             Object captions = getField(a, "tileCaptions");
@@ -96,11 +96,11 @@ public final class PluginRemoteEntrySupport {
             Object v = ((java.util.Map<?, ?>) captions).get("リモート");
             if (!(v instanceof TextView)) return;
             TextView caption = (TextView) v;
-            if (pluginInstalled(a) != null) {
+            if (pluginModule(a) != null) {
                 caption.setIncludeFontPadding(false);
-                caption.setLineSpacing(0f, 0.85f);
-                caption.setTextSize(7.5f);
-                caption.setText("SMB\nFTP\nSFTP");
+                caption.setLineSpacing(0f, 0.9f);
+                caption.setTextSize(10f);
+                caption.setText("SMB\nFTP / SFTP");
             } else {
                 caption.setIncludeFontPadding(true);
                 caption.setLineSpacing(0f, 1f);
