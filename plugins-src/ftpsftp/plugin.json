@@ -1,1 +1,1 @@
-{"desc": "ONにするとFTPとSFTPの接続先を使える。リモート画面の入口からも開ける", "entry": "jp.melodyfiles.plugin.ftpsftp.FtpSftpPlugin", "id": "ftpsftp", "name": "FTP/SFTP", "version": "1.0"}
+{"desc": "リモートロケーションの追加からFTPとSFTPの接続先を作れる", "entry": "jp.melodyfiles.plugin.ftpsftp.FtpSftpPlugin", "id": "ftpsftp", "name": "FTP/SFTP", "version": "1.1"}

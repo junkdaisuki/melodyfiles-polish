@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.2"
 
 .field private notificationPermissionRequested:Z
 
@@ -42187,6 +42187,8 @@
     move-result-object v13
 
     invoke-virtual {v9, v13}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {p0, v9}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->hookAddRow(Landroid/app/Activity;Landroid/view/View;)V
 
     const-string v13, "\uff0b"
 

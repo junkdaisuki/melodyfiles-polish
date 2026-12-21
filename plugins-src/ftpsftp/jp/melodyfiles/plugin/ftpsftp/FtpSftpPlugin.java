@@ -55,7 +55,7 @@ import java.util.regex.Pattern;
  * FTP/SFTP プラグイン（MelodyFiles 拡張機能、別jar）。
  * ホスト側の約束事:
  *   public static String pluginName() / pluginDesc()
- *   public static String onEnabled(Context) … ONにされた時に接続先一覧を開く
+ *   public static String onEnabled(Context) … ONにされた時は有効化だけ
  *   public static void onOpen(Activity) … リモート画面の入口から開く
  * 接続先とパスワード・パスフレーズは端末内だけに保存する。
  * FTPはパッシブモードでバイナリ転送、SFTPは同梱JSchで接続する。
@@ -69,14 +69,27 @@ public class FtpSftpPlugin {
         return "ONにするとFTPとSFTPの接続先を使える。リモート画面の入口からも開ける";
     }
     public static String onEnabled(Context ctx) {
-        if (ctx instanceof Activity) {
-            final Activity a = (Activity) ctx;
-            UI.post(new Runnable() { public void run() { showConnections(a); } });
-            return null;
-        }
+        // Enabling only: do not open any screen here. Connections are
+        // added from the host "リモートロケーションを追加する" kind
+        // chooser and opened from the remote location list rows.
         return "FTP/SFTPが有効になりました";
     }
     public static void onOpen(Activity a) { showConnections(a); }
+    // Direct entry from the host remote location list.
+    public static void onOpenConnection(Activity a, int idx) { browse(a, idx, null); }
+    public static void onMenuConnection(Activity a, int idx) { connMenu(a, idx); }
+    public static void onAddConnection(Activity a, String proto) {
+        showEdit(a, -1, proto);
+    }
+    // After save/delete, refresh the host remote location list so the
+    // connection appears there directly; fall back to the plugin list.
+    private static void backToHostList(Activity a) {
+        try {
+            java.lang.reflect.Method m = a.getClass().getDeclaredMethod("remoteConnShow");
+            m.setAccessible(true);
+            m.invoke(a);
+        } catch (Throwable e) { showConnections(a); }
+    }
 
     // ---------- palette (host dark/material) ----------
     private static Boolean readBool(Activity a, String name) {
@@ -142,8 +155,23 @@ public class FtpSftpPlugin {
             if (t instanceof TextView) ((TextView) t).setTextColor(p.text);
         } catch (Throwable ignored) {}
     }
+    // Same open/close form as the host settings and popups: center-pivot
+    // scale 0.92 -> 1.0 over 170ms with fade on open, 1.0 -> 0.94 over
+    // 140ms with fade on close (host style MF_PopupCenterAnim). The window
+    // animation runs for every dismiss route: back button, close buttons,
+    // and moving up a folder (dismiss plus the parent dialog opening).
+    private static void applyCenterAnim(AlertDialog d, Activity a) {
+        try {
+            int id = a.getResources().getIdentifier(
+                    "MF_PopupCenterAnim", "style", a.getPackageName());
+            if (id != 0 && d.getWindow() != null) {
+                d.getWindow().setWindowAnimations(id);
+            }
+        } catch (Throwable ignored) {}
+    }
     private static AlertDialog showStyled(AlertDialog.Builder b, Activity a, Pal p) {
         AlertDialog d = b.create();
+        applyCenterAnim(d, a);
         d.show();
         styleDialog(d, a, p);
         try {
@@ -350,7 +378,7 @@ public class FtpSftpPlugin {
             for (int i = 0; i < arr2.length(); i++) if (i != idx) out.put(arr2.opt(i));
             saveConns(a, out);
             toast(a, "削除しました");
-            showConnections(a);
+            backToHostList(a);
         }});
     }
 
@@ -422,11 +450,17 @@ public class FtpSftpPlugin {
     }
 
     public static void showEdit(final Activity a, final int index) {
+        showEdit(a, index, null);
+    }
+    public static void showEdit(final Activity a, final int index,
+                                final String presetProto) {
         final Pal p = new Pal(a);
         JSONArray arr = loadConns(a);
         final JSONObject cur = (index >= 0 && index < arr.length())
                 ? arr.optJSONObject(index) : null;
-        String curProto = cur == null ? "ftp" : cur.optString("proto", "ftp");
+        String curProto = cur == null
+                ? (presetProto == null ? "ftp" : presetProto)
+                : cur.optString("proto", "ftp");
         LinearLayout root = column(a, 20);
         final EditText name = field(a, p, root, "名前", "例: 自宅PC",
                 cur == null ? "" : cur.optString("name", ""), InputType.TYPE_CLASS_TEXT);
@@ -496,7 +530,7 @@ public class FtpSftpPlugin {
                 if (save(a, index, cur, name, protoGroup, host, port, share,
                         authGroup, user, pass, key, phrase)) {
                     dlg.dismiss();
-                    showConnections(a);
+                    backToHostList(a);
                 }
             }
         });
