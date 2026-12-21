@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.7"
 
 .field private notificationPermissionRequested:Z
 

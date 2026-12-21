@@ -24,6 +24,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -652,6 +655,52 @@ public class FtpSftpPlugin {
     private static String text(EditText e) {
         return e.getText() == null ? "" : e.getText().toString().trim();
     }
+    // Lock the whole dialog window height to the anonymous form (no
+    // credential fields). Fixing only the ScrollView height did not
+    // hold on device: AlertDialog installs the custom view with
+    // MATCH_PARENT layout params and the window height wraps the
+    // content, so taller auth forms grew the window and switching
+    // auth moved its top and bottom edges. Here the scroll height is
+    // re-applied after install and the window itself gets an exact
+    // height measured from the anonymous form; switching auth only
+    // re-asserts that same height, so the window never shifts and
+    // taller forms scroll inside.
+    private static void lockEditWindow(Activity a, AlertDialog dlg,
+                                       ScrollView scroll, int fixedScrollH,
+                                       int[] fixedWindowH) {
+        try {
+            if (scroll != null) {
+                ViewGroup.LayoutParams lp = scroll.getLayoutParams();
+                if (lp == null) {
+                    lp = new FrameLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, fixedScrollH);
+                }
+                lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
+                lp.height = fixedScrollH;
+                scroll.setLayoutParams(lp);
+                scroll.setFillViewport(true);
+            }
+            if (dlg == null) return;
+            Window win = dlg.getWindow();
+            if (win == null) return;
+            int displayW = a.getResources().getDisplayMetrics().widthPixels;
+            int displayH = a.getResources().getDisplayMetrics().heightPixels;
+            if (fixedWindowH[0] <= 0) {
+                View decor = win.getDecorView();
+                decor.measure(
+                        View.MeasureSpec.makeMeasureSpec(
+                                displayW, View.MeasureSpec.AT_MOST),
+                        View.MeasureSpec.makeMeasureSpec(
+                                displayH, View.MeasureSpec.AT_MOST));
+                int h = decor.getMeasuredHeight();
+                if (h <= fixedScrollH) h = fixedScrollH + dp(a, 120);
+                fixedWindowH[0] = Math.min(h, displayH);
+            }
+            WindowManager.LayoutParams attrs = win.getAttributes();
+            win.setGravity(Gravity.CENTER);
+            win.setLayout(attrs.width, fixedWindowH[0]);
+        } catch (Throwable ignored) {}
+    }
 
     public static void showEdit(final Activity a, final int index) {
         showEdit(a, index, null);
@@ -719,6 +768,8 @@ public class FtpSftpPlugin {
 
         final AlertDialog[] dlgRef = new AlertDialog[1];
         final ScrollView[] scrollRef = new ScrollView[1];
+        final int[] fixedWindowH = new int[1];
+        final int[] fixedScrollHRef = new int[1];
         // Fixed window size: the form with no credential fields (the
         // FTP anonymous form). Switching auth never changes the window
         // size or position; taller auth forms scroll inside instead.
@@ -738,7 +789,14 @@ public class FtpSftpPlugin {
                 // never shifts, stretches or double-draws.
                 noLayoutAnim(root);
                 if (scrollRef[0] != null) noLayoutAnim(scrollRef[0]);
+                // First call runs while the credential boxes are still
+                // hidden, so the window height is measured from the
+                // anonymous form; later switches re-assert it unchanged.
+                lockEditWindow(a, dlgRef[0], scrollRef[0],
+                        fixedScrollHRef[0], fixedWindowH);
                 applyAuthVisibility.run();
+                lockEditWindow(a, dlgRef[0], scrollRef[0],
+                        fixedScrollHRef[0], fixedWindowH);
                 clearGlowTree(root);
                 if (dlgRef[0] != null) clearDialogGlow(dlgRef[0]);
                 root.requestLayout();
@@ -746,8 +804,18 @@ public class FtpSftpPlugin {
             }
         };
         refreshRef[0] = refresh;
-        // Measure the anonymous form (all credential boxes gone) and
-        // lock the scroll height to it before the dialog is shown.
+        if (p.material) {
+            View divider = divider(a, p);
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 1);
+            dlp.topMargin = dp(a, 16);
+            root.addView(divider, dlp);
+        }
+        // Measure the anonymous form (all credential boxes gone,
+        // divider included) and lock the scroll height to it. The
+        // whole window height is locked from this form after the
+        // dialog is shown (see lockEditWindow), because the custom
+        // view layout params set here are replaced on install.
         userBox.setVisibility(View.GONE);
         passBox.setVisibility(View.GONE);
         keyBox.setVisibility(View.GONE);
@@ -759,14 +827,7 @@ public class FtpSftpPlugin {
                 View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         final int fixedScrollH = Math.min(root.getMeasuredHeight(),
                 (int) (displayH * 0.72f));
-        applyAuthVisibility.run();
-        if (p.material) {
-            View divider = divider(a, p);
-            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, 1);
-            dlp.topMargin = dp(a, 16);
-            root.addView(divider, dlp);
-        }
+        fixedScrollHRef[0] = fixedScrollH;
 
         AlertDialog.Builder b = new AlertDialog.Builder(a);
         b.setTitle((sftp ? "SFTP" : "FTP") + "接続先を" + (index >= 0 ? "編集" : "追加"));
