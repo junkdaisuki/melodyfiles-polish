@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.11"
 
 .field private notificationPermissionRequested:Z
 
@@ -38406,6 +38406,44 @@
     return-void
 
     :cond_0
+    const/4 v14, 0x0
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    if-lt v1, v2, :mf653_no_tabrow
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v14
+
+    instance-of v1, v14, Landroid/widget/LinearLayout;
+
+    if-eqz v1, :mf653_no_tabrow
+
+    check-cast v14, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v14}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x3
+
+    if-ne v1, v2, :mf653_no_tabrow
+
+    invoke-virtual {v0, v14}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
+
+    goto :mf653_tabrow_kept
+
+    :mf653_no_tabrow
+    const/4 v14, 0x0
+
+    :mf653_tabrow_kept
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
@@ -38515,19 +38553,21 @@
 
     invoke-direct {v9, v7}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v10, 0x0
+    move-object v8, v9
 
-    neg-int v11, v6
+    const/4 v9, 0x0
 
-    move v12, v11
+    neg-int v10, v6
 
-    const/4 v13, 0x0
+    move v11, v10
 
-    move v14, v11
+    const/4 v12, 0x0
 
-    invoke-virtual/range {v9 .. v14}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
+    move v13, v10
 
-    invoke-virtual {v0, v9}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual/range {v8 .. v13}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
+
+    invoke-virtual {v0, v8}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
 
@@ -38676,11 +38716,78 @@
     :cond_3
     invoke-virtual {v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    if-eqz v14, :mf653_new_tabrow
+
+    iget v5, p0, Ljp/melodyfiles/app/MainActivity;->drawerTab:I
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v6
+
+    if-eqz v6, :mf653_light_tab
+
+    const v6, -0x8a8a8b
+
+    goto :mf653_tab_color_ready
+
+    :mf653_light_tab
+    const v6, -0x757576
+
+    :mf653_tab_color_ready
+    const/4 v7, 0x0
+
+    :mf653_tab_loop
+    const/4 v8, 0x3
+
+    if-ge v7, v8, :mf653_tab_done
+
+    invoke-virtual {v14, v7}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v9
+
+    check-cast v9, Landroid/widget/TextView;
+
+    if-ne v7, v5, :mf653_tab_unselected
+
+    const v10, -0xff7685
+
+    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x1
+
+    invoke-virtual {v9, v10, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+
+    goto :mf653_tab_next
+
+    :mf653_tab_unselected
+    invoke-virtual {v9, v6}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v9, v10, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+
+    :mf653_tab_next
+    add-int/lit8 v7, v7, 0x1
+
+    goto :mf653_tab_loop
+
+    :mf653_tab_done
+    invoke-virtual {v0, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    goto :mf653_tabrow_added
+
+    :mf653_new_tabrow
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerTabRow()Landroid/widget/LinearLayout;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    :mf653_tabrow_added
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->drawerDivider(I)Landroid/view/View;
 
