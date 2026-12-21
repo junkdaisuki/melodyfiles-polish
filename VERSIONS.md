@@ -645,6 +645,16 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 | v167.27 | 実行639 | 2026-12-21 | 電池最適化の対象外にする確認を初回再生の前に付けた | 確認あり |
 | v167.28 | 実行640 | 2026-12-21 | 背景再生中の4秒ごとの処理を外し、再生診断を設定項目から開く形にした | 確認あり |
 | v167.29 | 実行641 | 2026-12-21 | 再生開始と曲切替でコーデックエラーになった時に一度だけ自動で再試行する形にした | 確認あり |
+| v168 | 実行642 | 2026-12-21 | FTPとSFTPを内蔵の拡張機能として追加した | 確認あり |
+| v168.1 | 実行643 | 2026-12-21 | FTP/SFTPを別jarの拡張機能へ作り直し、本体のリモート接続先はSMBだけの形へ戻した | 確認あり |
+| v168.2 | 実行644 | 2026-12-21 | FTP/SFTP接続先をリモートロケーションへ統合し、プラグイン画面の開閉を中央アニメーションへ揃えた | 確認あり |
+| v168.3 | 実行645 | 2026-12-21 | 種類選択と接続先画面の形を本体へ揃え、種類切り替えを取り除き、ホーム表記へFTP/SFTPを入れた | 確認あり |
+| v168.4 | 実行646 | 2026-12-21 | ホーム表記をON連動で即時反映し、認証方法の光残りと匿名時の空白を直した | 確認あり |
+| v168.5 | 実行647 | 2026-12-21 | 認証方法切り替え時の重なりと光残りを直した | 確認あり |
+| v168.6 | 実行648 | 2026-12-21 | 全画面の光残りとウィンドウずれを直し、接続先画面の大きさを匿名形へ固定した | 確認あり |
+| v168.7 | 実行649 | 2026-12-21 | 認証方法切り替え時のウィンドウずれを直した | 確認あり |
+| v168.8 | 実行650 | 2026-12-21 | 接続先追加・編集画面の区切り線とキャンセル・保存の枠をSMB画面へ揃えた | 確認あり |
+| v168.9 | 実行651 | 2026-12-21 | 種類選択画面の区切り線とキャンセルの枠をSMB画面へ揃えた | 未確認 |
 
 ### 新規 APK の無い実行
 
@@ -9223,3 +9233,148 @@ GitHubコミットは、WORKLOG.md 内の GitHub スナップショット記録�
 - 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.28 の上に上書きインストールできる
 - 実機確認: 確認あり。
 - GitHubコミット: fbd4ab4f3149aef211bca06f4490c51840a9754b
+
+### v168（実行642、2026-12-21）
+
+- 変更内容: FTPとSFTPを内蔵の拡張機能として追加した
+- 差分・変更点:
+  - 版数: 新機能のため MelodyFiles は v168。POLISH_VERSION は恒常ルールに従い「v168」に更新した。versionCode は 7 のまま。プラグインは変更していない。
+  - 追加内容: FTPとSFTPを内蔵の拡張機能「FTP/SFTP」として追加した。拡張機能の行はON/OFF切り替えだけの形を守り、行から画面は開かない。長押し削除は内蔵行では働かない。OFFの時はFTP/SFTP接続先を開けず、ONにする案内を表示する。接続先は既存のリモート接続先と同じ一覧で追加・編集・削除でき、名前、種類（SMB/FTP/SFTP）、ホスト、ポート（FTP/SFTP）、共有名または開始フォルダ、認証方法を持つ。認証方法はパスワード認証、鍵認証（SFTP）、匿名（FTP）から選べ、種類に合わない選択肢は無効化し、選んだ方法に必要な入力欄だけを表示する。鍵認証では秘密鍵ファイルの場所とパスフレーズを入力できる。パスワードとパスフレーズは端末内の接続先保存領域だけに保存し、空欄のまま保存すると保存済みの値を維持する。接続先を開くと既存のリモートフォルダの仕組みで一覧が出て、フォルダを開く、戻る、パンくず、検索、並び替え、選択、コピー、移動、削除、名前変更、新規作成、ファイルを開く、共有、テキスト編集の書き戻しは既存経路を通る。FTPはパッシブモードで接続し、バイナリ転送（TYPE I）、MLSD優先・LIST解析の順で一覧を取得する。SFTPは同梱JSch（assets/ftpsftp.jar、実行時に読み込む）でパスワード認証または鍵認証により接続する。接続や操作に失敗した時は理由を表示する。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`、新規 `host-src/jp/melodyfiles/app/FtpSftpSupport.java` とその生成smali8件（FtpSftpSupport ほか内部クラス7件）、新規 `decoded/assets/ftpsftp.jar`（JSch 0.2.21 をdex化したもの、226,348 bytes）。MainActivity は POLISH_VERSION、buildExtModules への内蔵モジュール登録、remoteEditDialog 冒頭の編集画面振り分け、smbList 冒頭のFTP/SFTP振り分け、extLongPress の内蔵行削除防止。再展開した v168 と v167.29 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、新規FtpSftpSupport生成smali8件、assets/ftpsftp.jar のみで、クラス数は196件から204件になった。AndroidManifest.xml、リソース、アイコン、プラグインは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: `host-src/jp/melodyfiles/app/FtpSftpSupport.java`、`decoded/smali/jp/melodyfiles/app/FtpSftpSupport.smali` ほか内部クラス7件、`decoded/assets/ftpsftp.jar`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.apk / サイズ 596,684 bytes / SHA-256 602c1f181e516938bc4f01ec21bef216521fe2a5e772f589b469786e2e7e8476
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v167.29 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 85c1920e72b0c036e0193caf0d9895f4b05f6832
+
+### v168.1（実行643、2026-12-21）
+
+- 変更内容: FTP/SFTPを別jarの拡張機能へ作り直し、本体のリモート接続先はSMBだけの形へ戻した
+- 差分・変更点:
+  - 版数: v168の作り直しのため MelodyFiles は v168.1、FTP/SFTPプラグインは v1.0。POLISH_VERSION は恒常ルールに従い「v168.1」に更新した。versionCode は 7 のまま。
+  - 変更内容: 本体から内蔵のFTP/SFTP拡張機能とリモート接続先へのFTP/SFTP統合を取り除き、本体のリモート接続先は従来のSMBだけの形へ戻した。assets/ftpsftp.jar も本体から取り除いた。FTP/SFTPは別jarの拡張機能として作り直し、jar直下に classes.dex と plugin.json を入れ、拡張機能へ追加してONにした時に接続先一覧が開く形にした。同じID（ftpsftp）で再追加したら置き換わる。プラグインがONの時はリモート画面に「FTP/SFTP」の入口行が出て、そこからも開ける。本体の拡張機能の行はON/OFFだけの形を守る。
+  - プラグイン内容: 接続先の追加・編集・削除（長押しで編集・削除）、一覧表示、フォルダを開く、戻る（上へ）、ファイルを開く、ダウンロード（Download/MelodyFiles/FTP-SFTP へ保存）、アップロード、削除（フォルダは中身ごと）、名前変更、新規作成（フォルダ・ファイル）に対応する。v168で作ったFTP/SFTP接続先は初回起動時にプラグイン側の保存領域へ移し、SMB一覧からは外す。認証方法はパスワード認証、鍵認証（SFTP）、匿名（FTP）から選べ、種類に合わない選択肢は無効化し、選んだ方法に必要な入力欄だけを表示する。鍵認証では秘密鍵ファイルの場所とパスフレーズを入力できる。パスワードとパスフレーズは端末内だけに保存し、空欄のまま保存すると保存済みの値を維持する。接続や操作に失敗した時は理由を表示する。FTPはパッシブモードでバイナリ転送（TYPE I）、MLSD優先・LIST解析の順で一覧を取得する。SFTPはjar内に同梱したJSchでパスワード認証または鍵認証により接続する。
+  - 画面の修正: 接続先追加・編集画面の種類と認証方法の選択肢は縦並びで横幅いっぱいにし、文字が縦に崩れない形にした。見出しと入力欄は左右20dpの余白の中に置き、左端で切れない形にした。ダークモードとMaterial表示（角丸28dp）、押した時の光、少しのスワイプで反応しない形を揃えた。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、内蔵モジュール登録の削除、remoteEditDialog と smbList の振り分け削除、extLongPress の内蔵行削除防止の削除、remoteConnShow への入口追加の呼び出し）、新規 `host-src/jp/melodyfiles/app/PluginRemoteEntrySupport.java` とその生成smali2件、削除した FtpSftpSupport 生成smali8件と `host-src/jp/melodyfiles/app/FtpSftpSupport.java` と `decoded/assets/ftpsftp.jar`。プラグインは新規 `plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java` と `plugins-src/ftpsftp/plugin.json`。再展開した v168.1 と v168 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、削除されたFtpSftpSupport生成smali8件とassets/ftpsftp.jar、新規PluginRemoteEntrySupport生成smali2件のみで、クラス数は204件から198件になった。再展開形の MainActivity に内蔵の ftpsftp 登録と FTP/SFTP 行の文字列が残っていないことを確認した。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: `host-src/jp/melodyfiles/app/PluginRemoteEntrySupport.java`、`decoded/smali/jp/melodyfiles/app/PluginRemoteEntrySupport.smali` ほか内部クラス1件、`plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java`、`plugins-src/ftpsftp/plugin.json`
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.1.apk / サイズ 363,148 bytes / SHA-256 eb66637d110c782faf8af5f4462973e3bceb4271edb26a65eec05a3e1ef9b0c8。プラグインは FtpSftp-plugin-v1.0.jar / サイズ 248,548 bytes / SHA-256 fec8ed32fb5db545c28982d1882cc5533081d75bacb8820325665371d11e2d07
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 2f7e0e173ec3eafe9720d74557e32b58ff2b6fdd
+
+### v168.2（実行644、2026-12-21）
+
+- 変更内容: FTP/SFTP接続先をリモートロケーションへ統合し、プラグイン画面の開閉を中央アニメーションへ揃えた
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v168.2、FTP/SFTPプラグインは v1.1。POLISH_VERSION は恒常ルールに従い「v168.2」に更新した。versionCode は 7 のまま。
+  - 変更内容: FTP/SFTPプラグインの全ダイアログ（フォルダ画面、接続先の追加・編集、長押しメニュー、名前変更、新規作成、アップロード元選択）の開閉アニメーションを、本体の設定・ポップアップと同じ中央を中心にした形へ揃えた。プラグインの showStyled で表示前に本体の MF_PopupCenterAnim スタイル（中央50%/50%を中心に開く時0.92→1.0を170ms・フェード110ms、閉じる時1.0→0.94を140ms・フェード140ms、decelerate）をウィンドウアニメーションへ設定する。ウィンドウアニメーションのため、戻るボタン、閉じる・キャンセル・保存ボタン、フォルダを上へ戻る操作（閉じて親画面が開く）のどれでも同じ形で戻る。
+  - リモートロケーションへの統合: 別の「FTP/SFTP」入口行は置かない。プラグインがONの間、「リモートロケーションを追加する」を押すとSMB、FTP、SFTPの種類選択（中央を中心にした開閉、ダークモードとMaterial表示、押した時の光、少しのスワイプで反応しない形）が出る。SMBは従来の追加画面、FTPとSFTPはプラグインの追加画面が種類を選んだ状態で開く。作ったFTP/SFTP接続先はリモートロケーションの一覧へほかの接続先と同じ行の形（横並び、中央寄せ、余白10/6dp、フォルダアイコンとPCバッジの40x34dp枠、文字列の左余白12dp、名前17sp、説明13sp、materialRippleの光、1dp区切り）で直接並び、押すとプラグイン側のフォルダ画面が開き、長押しで編集・削除のメニューが出る。保存・削除の後はリモートロケーション一覧を再表示する。プラグインがOFFの時や追加されていない時は、接続先の行も種類選択も出ず、従来のSMBだけの形になる。拡張機能の設定でONにした時は画面を開かず有効化だけにする。本体の拡張機能の行はON/OFFだけの形を守り、認証方法、FTPとSFTPの接続処理は変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、追加行への hookAddRow 呼び出し）、`host-src/jp/melodyfiles/app/PluginRemoteEntrySupport.java` とその生成smali7件（接続先の直接表示、行の形の統一、種類選択、OFF・未追加時の非表示）。プラグインは `plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java`（applyCenterAnim、onOpenConnection / onMenuConnection / onAddConnection、保存・削除後の本体一覧再表示、ON時の有効化のみ）と `plugins-src/ftpsftp/plugin.json`（version 1.1、説明文）。再展開した v168.2 と v168.1 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PluginRemoteEntrySupport生成smali7件のみで、クラス数は198件から203件になった。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: `decoded/smali/jp/melodyfiles/app/PluginRemoteEntrySupport` の内部クラス生成smali（クラス数198件から203件）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.2.apk / サイズ 363,148 bytes / SHA-256 1a717bb8d10fc69527678feafb36f638b9554dc135ddec840a0cea123c4df602。プラグインは FtpSftp-plugin-v1.1.jar / サイズ 248,809 bytes / SHA-256 b64e3494b55282e006050f58f46bcef36c25357f61fda40459793a2be487ba29
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168.1 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: dd40bbc5842199b1109af287eb37ccb89cba1602
+
+### v168.3（実行645、2026-12-21）
+
+- 変更内容: 種類選択と接続先画面の形を本体へ揃え、種類切り替えを取り除き、ホーム表記へFTP/SFTPを入れた
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v168.3、FTP/SFTPプラグインは v1.2。POLISH_VERSION は恒常ルールに従い「v168.3」に更新した。versionCode は 7 のまま。
+  - 種類選択の修正: 「リモートロケーションを追加する」のSMB、FTP、SFTPの行を、本体のほかの選択画面と同じ形へ揃えた。1行は15sp、余白16/12/16/12dp、materialRippleの光（半径8dp）、少しのスワイプで反応しない形にし、各行の下へ1dpの区切り（ダーク0xFF4D4D4D、ライト0xFFE0E0E0）を入れた。表示後に本体の materialDialog でタイトル、ボタン、大きさを整え、選択肢の下の余分な空白を取り除く。開閉は中央を中心にした開く170ms、閉じる140msのまま。
+  - 接続先追加・編集の修正: プラグイン側の画面を本体のSMB接続先追加画面とほかの選択画面へ揃えた。認証方法の丸は本体の RadioMarkDrawable と同じ24dp（外円半径9/24、内点半径5/24、線幅2/24、選択色0xFF009688）で、行は15sp、余白16/12/16/12dp、丸との間隔12dp、押した時の光と少しのスワイプで反応しない形にした。見出しは13sp（Material表示15sp）、余白は本体と同じ上12dp・下4dp（Material表示は左右16dp、上8dp、下4dp）。入力欄は文字15sp、背景ダーク0xFF2A2A2A・ライト白、枠1dp、角丸8dpで、Material表示では高さ34dp、左右余白16dp、押した時の光を付けた。画面の余白はMaterial表示0、通常表示20/4/20/8dp。表示後に本体の materialDialog でタイトルとボタンを整え、開閉アニメーションは中央を中心にした形へ戻す。
+  - 種類切り替えの削除: 接続先追加画面の中のFTPとSFTPの切り替えを取り除いた。種類は追加の前に選び、選んだ種類のポート初期値（FTPは21、SFTPは22）と認証方法だけを出す。FTPはパスワード認証と匿名、SFTPはパスワード認証と鍵認証。編集画面でも種類の切り替えは出さず、保存済みの種類のまま編集する。必要な入力欄だけを表示し、パスワードとパスフレーズは端末内だけに保存して空欄保存では保存済みの値を維持する。プラグイン側の接続先一覧の「追加」も、まずFTPとSFTPの種類選択を出してから追加画面を開く形にした。
+  - ホーム表記: FTP/SFTPプラグインを入れている時は、ホームのリモート項目で「SMB」の下に「FTP」「SFTP」の文字を入れる。文字は小さく行間を詰めて項目の中へ収め、項目の位置と大きさは変えない。プラグインが入っていない時は従来の「SMB」だけの表記に戻す。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、applyExtTileVisibility への refreshHomeCaption 呼び出し）、`host-src/jp/melodyfiles/app/PluginRemoteEntrySupport.java` とその生成smali7件（種類選択の行と区切り、materialDialog 適用後の中央アニメーション再適用、プラグイン有無の判定分割、ホーム表記の更新）。プラグインは `plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java`（RadioMark、入力欄と見出しの形、種類切り替え削除、認証方法の限定表示、種類選択）と `plugins-src/ftpsftp/plugin.json`（version 1.2）。再展開した v168.3 と v168.2 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PluginRemoteEntrySupport生成smali7件のみで、クラス数は同じ203件。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.3.apk / サイズ 363,148 bytes / SHA-256 c9190b8e3b163e18592a9e5ca279cfbc3c2e40d7ef0504ccf798155d11cdb183。プラグインは FtpSftp-plugin-v1.2.jar / サイズ 206,752 bytes / SHA-256 1d2d551a919915b9399cd710e3beeb69cbe62b3fd69d329903bfc30fc3257532
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168.2 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: de7fe4ca3e488b59ea554a783aba4e6d3b50b3a7
+
+### v168.4（実行646、2026-12-21）
+
+- 変更内容: ホーム表記をON連動で即時反映し、認証方法の光残りと匿名時の空白を直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v168.4、FTP/SFTPプラグインは v1.3。POLISH_VERSION は恒常ルールに従い「v168.4」に更新した。versionCode は 7 のまま。
+  - ホーム表記: ホームのリモート項目の説明文字を、ほかのホーム項目と同じ10spへ戻した。FTP/SFTPプラグインがONの間は「SMB」の下に「FTP / SFTP」を2行目として入れ、行間を詰めて項目の中へ収める。項目の位置と大きさは変えていない。OFFの時とプラグインが入っていない時は従来の「SMB」だけの表記になる。判定は追加済みかどうかではなくONかどうかへ変えた。
+  - 即時反映: 拡張機能のON/OFFを保存する extSet の中で、保存後にホーム表記を更新する。画面を行って戻らなくても、OFFで「SMB」だけへ戻り、ONで「FTP / SFTP」が付く。
+  - 認証方法の光: プラグインの押下判定で、指を離した時、取り消された時、少しのスワイプで判定が外れた時に、押下状態を解除して描画状態を現在へ進める。光は押している間だけ出て、離したら消える。認証方法の選択肢の行は入力欄と同じ左右の余白（Material表示は左右16dp）の中に収め、背景は透明のまま光だけが出る形にした。
+  - 匿名時の空白: 認証方法を切り替えた後に本体の materialDialogFit で画面の高さを内容へ合わせ直す。FTPで匿名を選んで入力欄が消えても、下へ大きな空白が残らない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSION、extSet への refreshHomeCaption 呼び出し）、`host-src/jp/melodyfiles/app/PluginRemoteEntrySupport.java` と `decoded/smali/jp/melodyfiles/app/PluginRemoteEntrySupport.smali`（ON判定、10sp、2行表記）。プラグインは `plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java`（押下解除、選択肢行の余白、高さの合わせ直し）と `plugins-src/ftpsftp/plugin.json`（version 1.3）。再展開した v168.4 と v168.3 のツリー全体 diff は、apktool.yml、署名ファイル、MainActivity.smali、PluginRemoteEntrySupport.smali のみで、クラス数は同じ203件。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.4.apk / サイズ 363,148 bytes / SHA-256 b20dcb8640de52af29cec014e4d5a92dbd46ad3f0476343ee0140b46a1347054。プラグインは FtpSftp-plugin-v1.3.jar / サイズ 207,387 bytes / SHA-256 2071d85759d8f85f246cc214676e8d87a75e944716e034b3c49eb0b46eb2b259
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168.3 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: ddff02a45d9c309016dd52a51ced177ecd5fb7e3、6528e1fcb94c42d2ef632327dd8bdf1845f2bd06
+
+### v168.5（実行647、2026-12-21）
+
+- 変更内容: 認証方法切り替え時の重なりと光残りを直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v168.5、FTP/SFTPプラグインは v1.4。POLISH_VERSION は恒常ルールに従い「v168.5」に更新した。versionCode は 7 のまま。
+  - 認証方法切り替えの修正: FTPとSFTPの接続先追加・編集画面で、認証方法を切り替える時の入力欄の表示と非表示、高さ合わせ、光の解除を同じフレームで終わらせる形にした。表示切り替えの後に遅れて高さを合わせる経路を外し、画面内のレイアウト遷移を再帰的に無効化して、文字と入力欄が二重に見えたり重なったり、画面が伸び縮みして見えたりしない形にした。匿名を選んだ時の大きな空白は残さない。
+  - 光残りの修正: 認証方法の選択肢の背景を、広がるrippleから押している間だけ出る押下状態の形へ変えた。切り替え時と指を離した時、取り消された時、少しのスワイプで判定が外れた時に、押下状態と背景の状態を解除して描画を現在へ進める。灰色の帯が切り替えの後に残らない形にした。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSIONのみ）。プラグインは `plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java`（pressedGlow、clearGlow、noLayoutAnim、認証切り替えの同フレーム化）と `plugins-src/ftpsftp/plugin.json`（version 1.4）。再展開した v168.5 と v168.4 のsmali差分は MainActivity.smali の POLISH_VERSION のみで、クラス数は同じ203件。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.5.apk / サイズ 363,148 bytes / SHA-256 79f2e604c09227ec6d092cea4b42435763ba69f82f4d955d31d75807745845fe。プラグインは FtpSftp-plugin-v1.4.jar / サイズ 210,246 bytes / SHA-256 b87ccba0060fed33cfe7c8118bd65a6efb65e0bfd16a194436172917ed99bf5a
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168.4 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 024005e71d17411eac42f2a50b9cf73ae5ffddbf
+
+### v168.6（実行648、2026-12-21）
+
+- 変更内容: 全画面の光残りとウィンドウずれを直し、接続先画面の大きさを匿名形へ固定した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v168.6、FTP/SFTPプラグインは v1.5。POLISH_VERSION は恒常ルールに従い「v168.6」に更新した。versionCode は 7 のまま。
+  - 光残りの修正: プラグインの全画面（接続先一覧、フォルダ、ファイルメニュー、名前変更、新規作成、種類選択、接続先追加・編集）と本体の種類選択・接続先行で、rippleをやめ押している間だけ出る押下状態の光に統一した。指を離した時、取り消された時、少しのスワイプで判定が外れた時、画面が切り替わった時、閉じた時に、押下状態と背景・前景の状態を解除して描画を現在へ進める。ダイアログのボタンも同じ形にし、匿名の行に残る灰色の光を残さない。押した所だけが光り、ほかの行まで光らない。
+  - ウィンドウずれの修正: ダイアログの背景、中央アニメーション、本体の整形（タイトル、ボタン、高さ合わせ）、中央配置を表示前に決めてから一度だけ表示し、表示後に大きさや余白を変えない形にした。種類選択やメニューから次の画面へ移る時は、前のウィンドウが閉じ終わってから次を開き、二つのウィンドウが重なってずれたり二重に見えたりしない形にした。
+  - 固定サイズ: FTPとSFTPの接続先追加・編集画面は、FTPで匿名を選んだ時（認証用の入力欄が無い形）の高さにスクロール領域を固定してから表示する。認証方法を切り替えてもウィンドウの大きさと位置は変わらず、入力欄が増える認証方法では中身がスクロールして収まる。匿名を選んだ時の大きな空白は残らない。切り替えは表示・非表示と光の解除だけで、高さ合わせやウィンドウ配置の変更は行わない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSIONのみ）、`host-src/jp/melodyfiles/app/PluginRemoteEntrySupport.java` と生成smali9件（pressedGlow、clearGlow、表示前の整形、閉じてから次を開く形）。プラグインは `plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java`（pressedGlow統一、clearGlowTree、dismissThen、表示前の整形、匿名形の高さ固定）と `plugins-src/ftpsftp/plugin.json`（version 1.5）。再展開した v168.6 と v168.5 の差分は、apktool.yml、署名ファイル、MainActivity.smali、PluginRemoteEntrySupport生成smaliのみで、クラス数は203件から205件。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: `decoded/smali/jp/melodyfiles/app/PluginRemoteEntrySupport` の内部クラス生成smali（クラス数203件から205件）
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.6.apk / サイズ 367,244 bytes / SHA-256 4a81aadf2102793d49c7e1316b70de6c4d077109c8a8befb3ac56d487c7bbfad。プラグインは FtpSftp-plugin-v1.5.jar / サイズ 211,264 bytes / SHA-256 154c4f9248aecb2cb33c85c69296e28a0245a3f599945dd088edb5ee5364e678
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168.5 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 4654fde2186edeb63c8129522aceaefc81797fcc
+
+### v168.7（実行649、2026-12-21）
+
+- 変更内容: 認証方法切り替え時のウィンドウずれを直した
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v168.7、FTP/SFTPプラグインは v1.6。POLISH_VERSION は恒常ルールに従い「v168.7」に更新した。versionCode は 7 のまま。
+  - ウィンドウずれの修正: FTPとSFTPの接続先追加・編集画面で、認証方法を切り替えるたびにウィンドウの大きさと位置がずれる形を直した。前回はスクロール領域の高さだけを匿名形に固定したが、AlertDialog がカスタムビューのレイアウト指定を表示時に置き換え、ウィンドウの高さが内容に合わせて変わるため実機で効いていなかった。今回は表示後にスクロール高さを再適用し、ウィンドウ全体の高さを匿名形（認証用入力欄が無い形）で測って正確な高さとして固定する形にした。認証方法の切り替えでは同じ高さを再適用するだけで、上端・下端・左右は動かない。入力欄が増える認証方法（パスワード認証・鍵認証）では中身がスクロールして収まる。区切り線も匿名形の測定に含めた。
+  - 守った形: ボタンの光は押している間だけ出し離したら消える形、開閉アニメーションは中央を中心にした開く170ms・閉じる140ms、ホーム表記、リモートロケーション追加への統合、接続先一覧、認証方法の内容は変えていない。直したのは認証方法切り替え時のウィンドウのずれだけで、ほかの見た目や動きは変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSIONのみ）。プラグインは `plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java`（lockEditWindow 追加、認証切り替え時のウィンドウ高さ固定、区切り線を測定前に追加）と `plugins-src/ftpsftp/plugin.json`（version 1.6）。再展開した v168.7 と v168.6 の差分は、apktool.yml、署名ファイル、MainActivity.smali のみで、クラス数は205件のまま。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.7.apk / サイズ 367,244 bytes / SHA-256 e8a152ee44513fc5b3e774cff97f945fb0204383fd6182fe2276621f864e0fc6。プラグインは FtpSftp-plugin-v1.6.jar / サイズ 209,376 bytes / SHA-256 3b64dd000ba0089debc6a02091eab6cb110272cca1c7809e24b04bbef740c9c9
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168.6 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: 4477fc4c689add92ae68a414a8bf51ad5def5772
+
+### v168.8（実行650、2026-12-21）
+
+- 変更内容: 接続先追加・編集画面の区切り線とキャンセル・保存の枠をSMB画面へ揃えた
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v168.8、FTP/SFTPプラグインは v1.7。POLISH_VERSION は恒常ルールに従い「v168.8」に更新した。versionCode は 7 のまま。
+  - 区切り線とボタン枠の修正: FTPとSFTPの接続先追加・編集画面で、題名の下の区切り線とキャンセル・保存の上の区切り線が無く、キャンセルと保存のボタンの枠がSMB接続先追加画面より大きい形を直した。原因は、本体の materialDialog 整形（題名下の線、ボタン上の線、ボタン枠の高さと余白）を表示前にだけ通していたこと。表示前は題名とボタンのビューがまだ無く、整形が当たっていなかった。接続先追加・編集画面だけ、表示直後に同じ本体整形をもう一度通し、その後に中央アニメーションと押下時だけの光を再適用する形にした。線の色と太さ、ボタンの枠、文字の位置と余白は本体のSMB画面と同じ処理で決まる。
+  - 守った形: 認証方法を切り替えてもウィンドウの大きさと位置が変わらない形（整形後の匿名形でウィンドウ全体の高さを固定し、切り替えでは同じ高さを再適用する）、ボタンの光は押している間だけ出し離したら消える形、開閉アニメーションは中央を中心にした開く170ms・閉じる140ms、ホーム表記、リモートロケーション追加への統合、接続先一覧、認証方法の内容は変えていない。ほかの画面の見た目と動きも変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSIONのみ）。プラグインは `plugins-src/ftpsftp/jp/melodyfiles/plugin/ftpsftp/FtpSftpPlugin.java`（showStyled の refineAfterShow 追加、接続先追加・編集画面で表示後に本体整形を再適用）と `plugins-src/ftpsftp/plugin.json`（version 1.7）。再展開した v168.8 と v168.7 の差分は、apktool.yml、署名ファイル、MainActivity.smali のみで、クラス数は205件のまま。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.8.apk / サイズ 367,244 bytes / SHA-256 628713ea6175f27c445d1e6a7b333d597441b4b5701264a56f5967052e9e708f。プラグインは FtpSftp-plugin-v1.7.jar / サイズ 211,814 bytes / SHA-256 88d88d48e0fec77f034e3b2c7a739e7a356f774a928fcf864a93d5afd9b111b6
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168.7 の上に上書きインストールできる
+- 実機確認: 確認あり。
+- GitHubコミット: ba4efee3d782645dc01834ff095bdb7480d3225b
+
+### v168.9（実行651、2026-12-21）
+
+- 変更内容: 種類選択画面の区切り線とキャンセルの枠をSMB画面へ揃えた
+- 差分・変更点:
+  - 版数: 修正のみのため MelodyFiles は v168.9。POLISH_VERSION は恒常ルールに従い「v168.9」に更新した。versionCode は 7 のまま。プラグインは変更が要らないため FtpSftp-plugin-v1.7.jar のまま。
+  - 区切り線とボタン枠の修正: リモートロケーション追加の種類選択画面（SMB、FTP、SFTP）で、題名の下の区切り線とキャンセルの上の区切り線が無く、キャンセルのボタンの枠がSMB接続先追加画面より大きい形を直した。原因は接続先追加・編集画面と同じで、本体の materialDialog 整形（題名下の線、ボタン上の線、ボタン枠の高さと余白）を表示前にだけ通していたこと。表示前は題名とボタンのビューがまだ無く、整形が当たっていなかった。種類選択画面でも表示直後に同じ本体整形をもう一度通し、その後に中央アニメーションと、行とキャンセルの押下時だけの光を再適用する形にした。線の色と太さ、キャンセルの枠、文字の位置と余白は本体のSMB画面と同じ処理で決まる。
+  - 守った形: SMB、FTP、SFTPの行の区切り線、光は押している間だけ出し離したら消える形、少しのスワイプで反応しない形、開閉アニメーションは中央を中心にした開く170ms・閉じる140ms、種類を選んで次の画面へ移る時は前のウィンドウが閉じ終わってから次を開く形、接続先追加・編集画面の線とボタン枠、認証方法切り替え時のウィンドウ固定、ホーム表記、接続先一覧、認証方法の内容は変えていない。ほかの画面の見た目と動きも変えていない。
+  - 差分詳細: 本体の変更ファイルは `decoded/smali/jp/melodyfiles/app/MainActivity.smali`（POLISH_VERSIONのみ）、`host-src/jp/melodyfiles/app/PluginRemoteEntrySupport.java`（showKindChooser で表示後に materialDialog を再適用し、中央アニメーションと行の押下時だけの光を再適用）と生成smali4件（PluginRemoteEntrySupport、$6、$6$1、$7。$6系と$7は行番号のずれのみ）。再展開した v168.9 と v168.8 の差分は、apktool.yml、署名ファイル、MainActivity.smali、PluginRemoteEntrySupport生成smali4件のみで、クラス数は205件のまま。AndroidManifest.xml、リソース、アイコンは無変更。カスタムアイコンは入れていない。
+- 新規追加ファイル: 無し
+- ビルド: APKファイル名 MelodyFiles_3.2_polish-v168.9.apk / サイズ 367,244 bytes / SHA-256 a07df59bbe0b850fc6fb4ae93675cd2d1defafd3a9b5630f516e4b0d6d5bc575。プラグインは FtpSftp-plugin-v1.7.jar / サイズ 211,814 bytes / SHA-256 88d88d48e0fec77f034e3b2c7a739e7a356f774a928fcf864a93d5afd9b111b6
+- 上書きインストール: apksigner verify OK、署名証明書の SHA-256 は従来と同一（6d04caf30c393316de1d7fba0f815120bc7b088f277c0c79100973b406e51e58）で、v168.8 の上に上書きインストールできる
+- 実機確認: 未確認。
+- GitHubコミット: 未記録
