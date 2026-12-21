@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v168"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.1"
 
 .field private notificationPermissionRequested:Z
 
@@ -12151,52 +12151,6 @@
     const-string v1, "info"
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    const-string v1, "ftpsftp"
-
-    invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    const/4 v1, 0x6
-
-    new-array v1, v1, [Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    const-string v9, "ftpsftp"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x1
-
-    const-string v9, "FTP/SFTP"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x2
-
-    const-string v9, "\u30ea\u30e2\u30fc\u30c8\u306bFTP\u3068SFTP\u306e\u63a5\u7d9a\u5148\u3092\u8ffd\u52a0\u3059\u308b"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x3
-
-    const-string v9, "builtin"
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x4
-
-    const-string v9, ""
-
-    aput-object v9, v1, v2
-
-    const/4 v2, 0x5
-
-    const-string v9, ""
-
-    aput-object v9, v1, v2
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     iget-object v1, p0, Ljp/melodyfiles/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
@@ -42186,6 +42140,8 @@
     goto/16 :goto_2
 
     :cond_d
+    invoke-static {p0, v1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->addEntry(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+
     new-instance v9, Landroid/widget/LinearLayout;
 
     invoke-direct {v9, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -43744,15 +43700,6 @@
 .method private remoteEditDialog(I[Ljava/lang/String;)V
     .locals 14
 
-    invoke-static/range {p0 .. p2}, Ljp/melodyfiles/app/FtpSftpSupport;->showEdit(Landroid/app/Activity;I[Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :mf642_edit_orig
-
-    return-void
-
-    :mf642_edit_orig
     move-object v8, p0
 
     move v0, p1
@@ -60537,16 +60484,6 @@
     move-object/from16 v1, p0
 
     move-object/from16 v2, p5
-
-    invoke-static/range {p0 .. p5}, Ljp/melodyfiles/app/FtpSftpSupport;->handle(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[[Ljava/lang/String;
-
-    move-result-object v0
-
-    if-eqz v0, :mf642_smb
-
-    return-object v0
-
-    :mf642_smb
 
     const-string v3, ""
 
@@ -79202,17 +79139,6 @@
 
     aget-object v0, v1, v2
 
-    const-string v2, "ftpsftp"
-
-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :mf642_ext_del_ok
-
-    return-void
-
-    :mf642_ext_del_ok
     const/4 v2, 0x1
 
     aget-object v1, v1, v2
