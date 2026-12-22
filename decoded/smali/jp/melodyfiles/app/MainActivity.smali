@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.24"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.25"
 
 .field private notificationPermissionRequested:Z
 
@@ -20795,6 +20795,152 @@
     return-object v0
 .end method
 
+.method private static isDrawerTabGlowView(Landroid/view/View;)Z
+    .locals 2
+
+    if-eqz p0, :mf682_not_tab
+
+    invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v0
+
+    const-string v1, "mfDrawerTabGlow"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    return v0
+
+    :mf682_not_tab
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private applyDrawerTabGlow(Landroid/widget/TextView;)V
+    .locals 8
+
+    if-eqz p1, :mf682_glow_done
+
+    const-string v1, "mfDrawerTabGlow"
+
+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
+
+    invoke-virtual {p1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v3
+
+    if-eqz v3, :mf682_glow_done
+
+    invoke-interface {v3}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {p1}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
+
+    move-result v3
+
+    float-to-int v3, v3
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v5
+
+    if-eqz v5, :mf682_tab_glow_light
+
+    const v5, 0x66ffffff
+
+    goto :mf682_tab_glow_color
+
+    :mf682_tab_glow_light
+    const v5, 0x3d000000
+
+    :mf682_tab_glow_color
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v2, :mf682_tab_glow_square
+
+    const/16 v2, 0x1c
+
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    goto :mf682_tab_glow_radius
+
+    :mf682_tab_glow_square
+    const/4 v2, 0x0
+
+    int-to-float v2, v2
+
+    :mf682_tab_glow_radius
+    new-instance v4, Ljp/melodyfiles/app/TabGlowDrawable;
+
+    invoke-direct {v4, v5, v2, v3}, Ljp/melodyfiles/app/TabGlowDrawable;-><init>(IFI)V
+
+    new-instance v6, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v6, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    new-instance v1, Landroid/graphics/drawable/StateListDrawable;
+
+    invoke-direct {v1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+
+    const/4 v5, 0x1
+
+    new-array v5, v5, [I
+
+    const v7, 0x10100a7
+
+    const/4 v2, 0x0
+
+    aput v7, v5, v2
+
+    invoke-virtual {v1, v5, v4}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    const/4 v5, 0x0
+
+    new-array v5, v5, [I
+
+    invoke-virtual {v1, v5, v6}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v5, 0x96
+
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
+    const/16 v2, 0x77
+
+    invoke-virtual {p1, v2}, Landroid/view/View;->setForegroundGravity(I)V
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setClipToOutline(Z)V
+
+    :mf682_glow_done
+    return-void
+.end method
+
 .method private drawerTabLabel(Ljava/lang/String;I)Landroid/widget/TextView;
     .locals 8
 
@@ -20868,118 +21014,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    # Drawer tabs each take one third of the drawer. The
-    # pressed glow no longer relies on inset or layer width
-    # settings, which still drew near the full tab width on
-    # device. The pressed face is a TabGlowDrawable whose
-    # drawn width is capped at the measured label width
-    # itself and centered in the tab bounds, inside the
-    # same StateListDrawable form (enter 1ms so hasGlow
-    # always recognizes it, exit fade 150ms on release).
-    # The background is cleared so no theme background
-    # glow can show full width either. Color density
-    # (white mode 0x3d black, dark mode 0x66 white), tab
-    # position and size, and label position stay as they
-    # are.
-    invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+    # Drawer tabs carry their own text-width glow. Tag the
+    # tab so the shared glow walks (ensureGlow,
+    # materialRipple, guardWalk, sheet/search glow) never
+    # lay a second full-width face over it, and apply the
+    # glow through one helper that refreshDrawer also
+    # reapplies to the retained tab row, clearing any
+    # background/foreground face another path may have set.
+    const-string v1, "mfDrawerTabGlow"
 
-    move-result-object v3
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
-    invoke-virtual {v3, p1}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
-
-    move-result v3
-
-    float-to-int v3, v3
-
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
-
-    move-result v5
-
-    if-eqz v5, :mf681_tab_glow_light
-
-    const v5, 0x66ffffff
-
-    goto :mf681_tab_glow_color
-
-    :mf681_tab_glow_light
-    const v5, 0x3d000000
-
-    :mf681_tab_glow_color
-    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
-
-    if-eqz v2, :mf681_tab_glow_square
-
-    const/16 v2, 0x1c
-
-    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v2
-
-    int-to-float v2, v2
-
-    goto :mf681_tab_glow_radius
-
-    :mf681_tab_glow_square
-    const/4 v2, 0x0
-
-    int-to-float v2, v2
-
-    :mf681_tab_glow_radius
-    new-instance v4, Ljp/melodyfiles/app/TabGlowDrawable;
-
-    invoke-direct {v4, v5, v2, v3}, Ljp/melodyfiles/app/TabGlowDrawable;-><init>(IFI)V
-
-    new-instance v6, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v6, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    new-instance v1, Landroid/graphics/drawable/StateListDrawable;
-
-    invoke-direct {v1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
-
-    const/4 v5, 0x1
-
-    new-array v5, v5, [I
-
-    const v7, 0x10100a7
-
-    const/4 v2, 0x0
-
-    aput v7, v5, v2
-
-    invoke-virtual {v1, v5, v4}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
-
-    const/4 v5, 0x0
-
-    new-array v5, v5, [I
-
-    invoke-virtual {v1, v5, v6}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
-
-    const/4 v5, 0x1
-
-    invoke-virtual {v1, v5}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
-
-    const/16 v5, 0x96
-
-    invoke-virtual {v1, v5}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
-
-    const/16 v2, 0x77
-
-    invoke-virtual {v0, v2}, Landroid/view/View;->setForegroundGravity(I)V
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setClipToOutline(Z)V
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDrawerTabGlow(Landroid/widget/TextView;)V
 
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -26783,6 +26829,12 @@
 
     if-eqz p1, :cond_1
 
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->isDrawerTabGlowView(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
     iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->homePanel:Landroid/widget/LinearLayout;
 
     if-eq p1, v0, :cond_0
@@ -31765,6 +31817,12 @@
     :try_start_0
     if-eqz p1, :cond_1
 
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->isDrawerTabGlowView(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
     invoke-virtual {p1}, Landroid/view/View;->isPressed()Z
 
     move-result v0
@@ -31949,6 +32007,12 @@
 
     :try_start_0
     if-eqz p1, :cond_1
+
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->isDrawerTabGlowView(Landroid/view/View;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
 
     invoke-virtual {p1}, Landroid/view/View;->isPressed()Z
 
@@ -32145,6 +32209,12 @@
     :try_start_0
     if-eqz p1, :cond_0
 
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->isDrawerTabGlowView(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -32269,6 +32339,12 @@
 
     :try_start_0
     if-eqz p1, :cond_0
+
+    invoke-static {p1}, Ljp/melodyfiles/app/MainActivity;->isDrawerTabGlowView(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
 
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
@@ -39141,6 +39217,8 @@
     invoke-virtual {v9, v10, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
     :mf653_tab_next
+    invoke-direct {p0, v9}, Ljp/melodyfiles/app/MainActivity;->applyDrawerTabGlow(Landroid/widget/TextView;)V
+
     add-int/lit8 v7, v7, 0x1
 
     goto :mf653_tab_loop
