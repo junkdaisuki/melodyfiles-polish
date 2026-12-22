@@ -47,6 +47,24 @@ public final class PluginTrashSupport {
             return f.get(o);
         } catch (Exception e) { return null; }
     }
+    private static void setField(Object o, String name, Object value) {
+        try {
+            Field f = o.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            f.set(o, value);
+        } catch (Exception ignored) {}
+    }
+    private static boolean underHomePanel(Activity a, View v) {
+        Object home = getField(a, "homePanel");
+        if (!(home instanceof View) || v == null) return false;
+        View cur = v;
+        while (cur != null) {
+            if (cur == home) return true;
+            Object parent = cur.getParent();
+            cur = parent instanceof View ? (View) parent : null;
+        }
+        return false;
+    }
     private static int dp(Activity a, int v) {
         Object r = call(a, "dp", new Class<?>[]{int.class}, v);
         return r instanceof Integer ? (Integer) r : v * 3;
@@ -123,6 +141,12 @@ public final class PluginTrashSupport {
         try {
             File dir = trashDir(a);
             if (!dir.exists()) dir.mkdirs();
+            // Category entry point is the trash itself: back from
+            // here goes straight home, with no root in between.
+            setField(a, "homeEntryDir", dir);
+            // Same forward navigation animation as entering any
+            // other category (enterCategory sets this to 1).
+            setField(a, "pendingNavAnim", Integer.valueOf(1));
             String[] module = pluginModule(a);
             if (module != null) {
                 Object cls = call(a, "loadPluginClass",
@@ -186,10 +210,16 @@ public final class PluginTrashSupport {
                 }
                 return;
             }
-            if (existing instanceof TextView
-                    && ((TextView) existing).getParent() != null) {
-                ((TextView) existing).setText(caption(a));
-                return;
+            if (existing instanceof TextView) {
+                View tile = (View) ((TextView) existing).getParent();
+                if (tile != null && underHomePanel(a, tile)) {
+                    tile.setVisibility(View.VISIBLE);
+                    ((TextView) existing).setText(caption(a));
+                    return;
+                }
+                // The home panel was rebuilt and this tile is no
+                // longer in it; drop the stale entry and re-add.
+                map.remove("ごみ箱");
             }
             Object remoteCap = map.get("リモート");
             if (!(remoteCap instanceof TextView)) return;
@@ -320,5 +350,47 @@ public final class PluginTrashSupport {
                 dlg.getWindow().setWindowAnimations(id);
             }
         } catch (Throwable ignored) {}
+    }
+
+    /**
+     * Drawer trash popup: title, item rows and the empty/close
+     * buttons use the same row form as the other popups (44dp row,
+     * 16dp side padding, text centred vertically in its row).
+     * Reasserted after the generic dialog shaping so no earlier
+     * padding or gravity survives.
+     */
+    public static void alignTrashDialog(Activity a, AlertDialog d) {
+        try {
+            float den = a.getResources().getDisplayMetrics().density;
+            int row = Math.round(44f * den);
+            int side = Math.round(16f * den);
+            int id = a.getResources().getIdentifier(
+                    "alertTitle", "id", "android");
+            View t = d.findViewById(id);
+            if (t instanceof TextView) {
+                TextView tv = (TextView) t;
+                tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+                tv.setIncludeFontPadding(false);
+                tv.setPadding(side, 0, side, 0);
+                tv.setHeight(row);
+                tv.setMinimumHeight(row);
+            }
+            int[] which = {DialogInterface.BUTTON_POSITIVE,
+                    DialogInterface.BUTTON_NEUTRAL,
+                    DialogInterface.BUTTON_NEGATIVE};
+            for (int w : which) {
+                android.widget.Button b = d.getButton(w);
+                if (b == null) continue;
+                b.setGravity(Gravity.CENTER);
+                b.setIncludeFontPadding(false);
+                b.setPadding(side, 0, side, 0);
+                b.setMinimumHeight(row);
+                if (b.getLayoutParams() != null) {
+                    b.getLayoutParams().height = row;
+                    b.requestLayout();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
     }
 }

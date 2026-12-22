@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v169"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v169.1"
 
 .field private notificationPermissionRequested:Z
 
@@ -8257,6 +8257,41 @@
     goto :goto_2
 
     :cond_a
+    iget-object v6, p0, Ljp/melodyfiles/app/MainActivity;->homeEntryDir:Ljava/io/File;
+
+    if-eqz v6, :bc_entry_check_done
+
+    invoke-virtual {v6}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v6, ".MelodyFilesTrash"
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :bc_entry_check_done
+
+    const/4 v6, 0x0
+
+    invoke-interface {v1, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Ljava/io/File;
+
+    iget-object v7, p0, Ljp/melodyfiles/app/MainActivity;->homeEntryDir:Ljava/io/File;
+
+    invoke-virtual {v6, v7}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :bc_entry_check_done
+
+    goto :goto_2
+
+    :bc_entry_check_done
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->isInternalDir(Ljava/io/File;)Z
 
     move-result v6
@@ -71624,6 +71659,8 @@
 
     .line 176
     invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->trashPubDark(Landroid/app/AlertDialog;)V
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
     :try_end_3
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
 

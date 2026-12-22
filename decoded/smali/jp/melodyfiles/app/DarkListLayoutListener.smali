@@ -474,6 +474,119 @@
     invoke-virtual {v8, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     :mf558_child_fg_ok
+    # Multi-line rows (trash popup: name / size / original place)
+    # keep a taller row with the text block centred vertically,
+    # instead of being squeezed into the single-line 44dp row.
+    instance-of v1, v8, Landroid/widget/TextView;
+
+    if-eqz v1, :mf656_not_multiline
+
+    move-object v11, v8
+
+    check-cast v11, Landroid/widget/TextView;
+
+    invoke-virtual {v11}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    if-eqz v1, :mf656_not_multiline
+
+    invoke-interface {v1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v10, "\n"
+
+    invoke-virtual {v1, v10}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :mf656_not_multiline
+
+    invoke-virtual {v8}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v10, 0x42900000    # 72.0f
+
+    mul-float/2addr v10, v1
+
+    const/high16 v1, 0x3f000000    # 0.5f
+
+    add-float/2addr v10, v1
+
+    float-to-int v10, v10
+
+    invoke-virtual {v8}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    if-eq v1, v10, :cond_4
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v8, v10}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    if-eqz v1, :mf656_ml_pad
+
+    iput v10, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v8, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :mf656_ml_pad
+    invoke-virtual {v8}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v10, 0x41000000    # 8.0f
+
+    mul-float/2addr v10, v1
+
+    const/high16 v1, 0x3f000000    # 0.5f
+
+    add-float/2addr v10, v1
+
+    float-to-int v10, v10
+
+    invoke-virtual {v8, v4, v10, v4, v10}, Landroid/view/View;->setPadding(IIII)V
+
+    const/high16 v1, 0x41800000    # 16.0f
+
+    invoke-virtual {v11, v1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const v1, 0x800013
+
+    invoke-virtual {v11, v1}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v11, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    if-eqz v9, :cond_4
+
+    const v1, -0x111112
+
+    invoke-virtual {v11, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    goto :cond_4
+
+    :mf656_not_multiline
     if-eqz v9, :cond_mf483_radio_done
 
     instance-of v1, v8, Landroid/widget/CheckedTextView;
@@ -582,6 +695,25 @@
     goto :goto_1
 
     :cond_5
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    if-eqz v1, :mf656_list_height_ok
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    if-ne v1, v3, :cond_mf483_alpha_restore
+
+    :mf656_list_height_ok
     invoke-virtual {v0}, Landroid/widget/AdapterView;->getCount()I
 
     move-result v1
