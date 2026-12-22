@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.23"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.24"
 
 .field private notificationPermissionRequested:Z
 
@@ -20869,28 +20869,18 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     # Drawer tabs each take one third of the drawer. The
-    # pressed glow keeps the form that already lights other
-    # buttons: a StateListDrawable whose pressed face is a
-    # GradientDrawable and whose resting face is transparent,
-    # fading out over 150ms on release. Only the width is
-    # fixed here: the state list sits in a LayerDrawable
-    # whose single layer width is the measured label width
-    # plus 16dp total side padding, capped at the tab width
-    # minus 12dp, with the layer gravity centered, so the
-    # glow width fits the label instead of the whole tab.
-    # The enter fade is 1ms so hasGlow always recognizes
-    # this foreground and ensureGlow never replaces it with
-    # a full-width ripple. The background is cleared so no
-    # theme background glow can show full width either.
-    # Color density (white mode 0x3d black, dark mode 0x66
-    # white), tab position and size, and label position
-    # stay as they are.
-    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
-
-    move-result v2
-
-    div-int/lit8 v2, v2, 0x3
-
+    # pressed glow no longer relies on inset or layer width
+    # settings, which still drew near the full tab width on
+    # device. The pressed face is a TabGlowDrawable whose
+    # drawn width is capped at the measured label width
+    # itself and centered in the tab bounds, inside the
+    # same StateListDrawable form (enter 1ms so hasGlow
+    # always recognizes it, exit fade 150ms on release).
+    # The background is cleared so no theme background
+    # glow can show full width either. Color density
+    # (white mode 0x3d black, dark mode 0x66 white), tab
+    # position and size, and label position stay as they
+    # are.
     invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v3
@@ -20901,66 +20891,43 @@
 
     float-to-int v3, v3
 
-    const/16 v4, 0x10
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    add-int v3, v3, v4
-
-    const/16 v4, 0xc
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    sub-int v4, v2, v4
-
-    if-le v3, v4, :mf680_tab_glow_width_ok
-
-    move v3, v4
-
-    :mf680_tab_glow_width_ok
-    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v5
 
-    if-eqz v5, :mf680_tab_glow_light
+    if-eqz v5, :mf681_tab_glow_light
 
     const v5, 0x66ffffff
 
-    goto :mf680_tab_glow_color
+    goto :mf681_tab_glow_color
 
-    :mf680_tab_glow_light
+    :mf681_tab_glow_light
     const v5, 0x3d000000
 
-    :mf680_tab_glow_color
-    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    :mf681_tab_glow_color
+    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    iget-boolean v5, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+    if-eqz v2, :mf681_tab_glow_square
 
-    if-eqz v5, :mf680_tab_glow_square
+    const/16 v2, 0x1c
 
-    const/16 v5, 0x1c
+    invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
-    invoke-direct {p0, v5}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    move-result v2
 
-    move-result v5
+    int-to-float v2, v2
 
-    int-to-float v5, v5
+    goto :mf681_tab_glow_radius
 
-    goto :mf680_tab_glow_radius
+    :mf681_tab_glow_square
+    const/4 v2, 0x0
 
-    :mf680_tab_glow_square
-    const/4 v5, 0x0
+    int-to-float v2, v2
 
-    :mf680_tab_glow_radius
-    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    :mf681_tab_glow_radius
+    new-instance v4, Ljp/melodyfiles/app/TabGlowDrawable;
+
+    invoke-direct {v4, v5, v2, v3}, Ljp/melodyfiles/app/TabGlowDrawable;-><init>(IFI)V
 
     new-instance v6, Landroid/graphics/drawable/GradientDrawable;
 
@@ -21000,33 +20967,11 @@
 
     invoke-virtual {v1, v5}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
-    const/4 v5, 0x1
+    const/16 v2, 0x77
 
-    new-array v5, v5, [Landroid/graphics/drawable/Drawable;
+    invoke-virtual {v0, v2}, Landroid/view/View;->setForegroundGravity(I)V
 
-    const/4 v2, 0x0
-
-    aput-object v1, v5, v2
-
-    new-instance v2, Landroid/graphics/drawable/LayerDrawable;
-
-    invoke-direct {v2, v5}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v2, v5, v3}, Landroid/graphics/drawable/LayerDrawable;->setLayerWidth(II)V
-
-    const/4 v5, 0x0
-
-    const/16 v7, 0x11
-
-    invoke-virtual {v2, v5, v7}, Landroid/graphics/drawable/LayerDrawable;->setLayerGravity(II)V
-
-    const/16 v1, 0x77
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setForegroundGravity(I)V
-
-    invoke-virtual {v0, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     const/4 v1, 0x0
 
