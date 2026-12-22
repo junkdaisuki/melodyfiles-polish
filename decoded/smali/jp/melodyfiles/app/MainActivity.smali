@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.17"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.18"
 
 .field private notificationPermissionRequested:Z
 
@@ -20796,7 +20796,7 @@
 .end method
 
 .method private drawerTabLabel(Ljava/lang/String;I)Landroid/widget/TextView;
-    .locals 6
+    .locals 8
 
     iget v0, p0, Ljp/melodyfiles/app/MainActivity;->drawerTab:I
 
@@ -20921,6 +20921,74 @@
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
     :mf567_tab_glow_done
+    # Drawer tabs each take one third of the drawer, so the
+    # full-width foreground glow spreads far wider than the
+    # label. Inset the same glow left and right so its width
+    # follows the measured label plus the usual button padding,
+    # keeping its color, pressed hold and fade unchanged and
+    # leaving the tab position and size as they are.
+    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :mf675_tab_glow_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
+
+    move-result v2
+
+    div-int/lit8 v2, v2, 0x3
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+
+    move-result-object v3
+
+    invoke-virtual {v3, p1}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
+
+    move-result v3
+
+    float-to-int v3, v3
+
+    const/16 v4, 0x18
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    add-int v3, v3, v4
+
+    sub-int v2, v2, v3
+
+    div-int/lit8 v2, v2, 0x2
+
+    const/4 v4, 0x6
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    if-ge v2, v4, :mf675_tab_inset_ok
+
+    move v2, v4
+
+    :mf675_tab_inset_ok
+    move-object v3, v1
+
+    move v4, v2
+
+    const/4 v5, 0x0
+
+    move v6, v2
+
+    const/4 v7, 0x0
+
+    new-instance v2, Landroid/graphics/drawable/InsetDrawable;
+
+    invoke-direct/range {v2 .. v7}, Landroid/graphics/drawable/InsetDrawable;-><init>(Landroid/graphics/drawable/Drawable;IIII)V
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    :mf675_tab_glow_done
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, 0x0
