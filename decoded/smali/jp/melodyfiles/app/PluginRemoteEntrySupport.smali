@@ -2543,16 +2543,11 @@
     invoke-virtual {v0, v3}, Landroid/widget/Button;->setTextColor(I)V
 
     .line 486
-    if-eqz v15, :cond_c
+    # Single glow layer: host foreground glow only, transparent
+    # background (no doubled pressed glow on the button).
+    const/4 v1, 0x0
 
-    const/high16 v1, 0x41a00000    # 20.0f
-
-    :cond_c
-    invoke-static {v10, v12, v1}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->pressedGlow(Landroid/app/Activity;ZF)Landroid/graphics/drawable/StateListDrawable;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setBackgroundColor(I)V
 
     .line 487
     invoke-static {v0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->clearGlow(Landroid/view/View;)V

@@ -339,7 +339,12 @@ public class FtpSftpPlugin {
                 android.widget.Button btn = d.getButton(id);
                 if (btn != null) {
                     btn.setTextColor(p.accent);
-                    btn.setBackground(pressedGlow(a, p, p.material ? 20f : 0f));
+                    // Single glow layer: the host materialDialog
+                    // pass already set the foreground glow, same
+                    // density and shape as the other buttons. A
+                    // background pressed glow on top of it doubled
+                    // the density and mismatched the shape.
+                    btn.setBackgroundColor(0);
                     clearGlow(btn);
                 }
             }

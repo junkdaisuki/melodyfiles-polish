@@ -1628,9 +1628,53 @@
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
     :cond_0
-    const/16 v1, 0x14
+    # Top-bar buttons: full-frame glow like the other buttons.
+    # The inset icon-only glow at 0x2e black was invisible in
+    # white mode, so use a denser 0x59 black there; dark mode
+    # keeps the single 0x66 white layer.
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
-    invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+    move-result v1
+
+    if-eqz v1, :mf660_ab_light
+
+    const v2, 0x66ffffff
+
+    goto :mf660_ab_color
+
+    :mf660_ab_light
+    const v2, 0x59000000
+
+    :mf660_ab_color
+    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v4, -0x1
+
+    invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/16 v4, 0x14
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    const/4 v4, 0x0
+
+    new-instance v1, Landroid/graphics/drawable/RippleDrawable;
+
+    invoke-direct {v1, v2, v4, v3}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     const/16 v1, 0x8
 
@@ -29495,6 +29539,19 @@
     :try_start_0
     if-eqz p1, :cond_8
 
+    # Dialog buttons kept the default button background, whose
+    # own pressed state showed under the foreground glow as a
+    # second, inset rounded block in both colour modes. Clear
+    # it (and the default elevation animator) so the single
+    # foreground glow matches the other buttons and rows.
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setBackgroundColor(I)V
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setStateListAnimator(Landroid/animation/StateListAnimator;)V
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setElevation(F)V
+
     iget-boolean v0, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
     const/4 v1, 0x0
@@ -31555,7 +31612,21 @@
 
     if-nez v4, :mf657_glow_white
 
-    const/16 v3, 0x2e
+    # Black glow: keep at least the lightened 0x2e, but do not
+    # flatten an intentionally denser glow (top-bar buttons)
+    # back down, and cap old dense defaults at 0x59.
+    const/16 v4, 0x2e
+
+    if-ge v3, v4, :mf660_glow_black_cap
+
+    move v3, v4
+
+    :mf660_glow_black_cap
+    const/16 v4, 0x59
+
+    if-le v3, v4, :mf572_alpha_ok
+
+    move v3, v4
 
     goto :mf572_alpha_ok
 
@@ -49088,105 +49159,69 @@
 .end method
 
 .method private remoteStyle(Landroid/app/AlertDialog;)V
-    .locals 8
+    .locals 3
 
+    # Same centre animation as the other screens: open 170ms,
+    # close 140ms (MF_PopupCenterAnim), for back and cancel
+    # alike. The old own animator (alpha/scale 200ms) plus the
+    # platform window animation made this screen differ.
     :try_start_0
+    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->trashPubShape(Landroid/app/AlertDialog;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    :goto_0
+    :try_start_1
+    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->trashPubDark(Landroid/app/AlertDialog;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    goto :goto_1
+
+    :catchall_1
+    move-exception v0
+
+    :goto_1
+    :try_start_2
+    if-eqz p1, :cond_0
+
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_0
 
-    iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
-
-    if-eqz v2, :cond_0
-
-    const v1, 0x1030002
+    const v1, 0x7f050005
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v4
+    move-result-object v0
 
-    if-eqz v4, :cond_1
+    if-eqz v0, :cond_0
 
-    const/4 v3, 0x0
+    const/high16 v1, 0x3f800000    # 1.0f
 
-    int-to-float v3, v3
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
-    invoke-virtual {v4, v3}, Landroid/view/View;->setAlpha(F)V
+    invoke-virtual {v0, v1}, Landroid/view/View;->setScaleX(F)V
 
-    const v3, 0x3f733333    # 0.95f
-
-    invoke-virtual {v4, v3}, Landroid/view/View;->setScaleX(F)V
-
-    invoke-virtual {v4, v3}, Landroid/view/View;->setScaleY(F)V
-
-    invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v5
-
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    invoke-virtual {v5, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v3}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v3}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v5
-
-    const-wide/16 v6, 0xc8
-
-    invoke-virtual {v5, v6, v7}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    goto :goto_0
+    invoke-virtual {v0, v1}, Landroid/view/View;->setScaleY(F)V
 
     :cond_0
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    :cond_1
-    :goto_0
-    goto :goto_1
-
-    :catchall_0
-    move-exception v0
-
-    .line 56
-    :goto_1
-    :try_start_1
-    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->trashPubShape(Landroid/app/AlertDialog;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    goto :goto_2
-
-    :catchall_1
-    move-exception v0
-
-    .line 57
-    :goto_2
-    :try_start_2
-    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->trashPubDark(Landroid/app/AlertDialog;)V
+    return-void
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    goto :goto_3
-
     :catchall_2
-    move-exception p1
+    move-exception v0
 
-    .line 58
-    :goto_3
     return-void
 .end method
 
