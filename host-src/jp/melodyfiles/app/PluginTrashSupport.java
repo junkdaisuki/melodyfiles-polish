@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Environment;
 import android.view.Gravity;
@@ -417,6 +418,7 @@ public final class PluginTrashSupport {
             int side = Math.round(16f * den);
             int padV = Math.round(10f * den);
             list.setDividerHeight(1);
+            int totalHeight = 0;
             for (int i = 0; i < list.getChildCount(); i++) {
                 View child = list.getChildAt(i);
                 if (!(child instanceof TextView)) continue;
@@ -428,10 +430,14 @@ public final class PluginTrashSupport {
                         if (text.charAt(j) == '\n') lines++;
                 }
                 int height = Math.round(
-                        Math.max(72f, lines * 24f + 24f) * den);
+                        Math.max(80f, lines * 26f + 28f) * den);
+                totalHeight += height + 1;
                 tv.setTextSize(16f);
+                tv.setSingleLine(false);
+                tv.setMaxLines(10);
+                tv.setEllipsize(null);
                 tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-                tv.setIncludeFontPadding(false);
+                tv.setIncludeFontPadding(true);
                 tv.setPadding(side, padV, side, padV);
                 tv.setMinimumHeight(height);
                 ViewGroup.LayoutParams lp = tv.getLayoutParams();
@@ -439,6 +445,14 @@ public final class PluginTrashSupport {
                     lp.height = height;
                     tv.setLayoutParams(lp);
                 }
+            }
+            // The dialog list height was fixed from the single-line
+            // 44dp row before these rows grew, which clipped the
+            // size and original-place lines at the divider. Size
+            // the list to the rows it actually holds.
+            if (totalHeight > 0 && list.getLayoutParams() != null) {
+                list.getLayoutParams().height = totalHeight;
+                list.setLayoutParams(list.getLayoutParams());
             }
             list.requestLayout();
             if (d.getWindow() != null) {
@@ -493,6 +507,45 @@ public final class PluginTrashSupport {
                     public void run() { alignTrashRows(a, d); }
                 });
             }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static int navBackdropGen;
+
+    /**
+     * Folder navigation slides the list itself, so the area it
+     * vacates shows the browse root behind it. That root carries
+     * the screen background colour while the list carries its own
+     * (black in dark mode, white in light), which left a band of
+     * the wrong colour at the side during the animation. Paint
+     * the root with the list colour for the animation, then put
+     * the screen colour back.
+     */
+    public static void navBackdrop(final Activity a, View animated) {
+        try {
+            Object root = getField(a, "browseRoot");
+            if (!(root instanceof View) || animated == null) return;
+            final View browseRoot = (View) root;
+            int listColor;
+            Drawable bg = animated.getBackground();
+            if (bg instanceof ColorDrawable) {
+                listColor = ((ColorDrawable) bg).getColor();
+            } else {
+                Object dark = getField(a, "darkMode");
+                listColor = Boolean.TRUE.equals(dark)
+                        ? 0xFF000000 : 0xFFFFFFFF;
+            }
+            browseRoot.setBackgroundColor(listColor);
+            final int gen = ++navBackdropGen;
+            browseRoot.postDelayed(new Runnable() {
+                public void run() {
+                    if (gen != navBackdropGen) return;
+                    Object dark = getField(a, "darkMode");
+                    browseRoot.setBackgroundColor(Boolean.TRUE.equals(dark)
+                            ? 0xFF121212 : 0xFFF7F7F9);
+                }
+            }, 500);
         } catch (Throwable ignored) {
         }
     }

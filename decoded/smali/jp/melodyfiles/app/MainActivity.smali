@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.2"
 
 .field private notificationPermissionRequested:Z
 
@@ -3976,6 +3976,8 @@
     .locals 7
 
     if-eqz p1, :cond_0
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->navBackdrop(Landroid/app/Activity;Landroid/view/View;)V
 
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 

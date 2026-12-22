@@ -476,7 +476,7 @@
     :mf558_child_fg_ok
     # Multi-line rows (trash popup: name / size / original place)
     # keep a taller row with the text block centred vertically,
-    # instead of being squeezed into the single-line 44dp row (92dp).
+    # instead of being squeezed into the single-line 44dp row (106dp).
     instance-of v1, v8, Landroid/widget/TextView;
 
     if-eqz v1, :mf656_not_multiline
@@ -513,7 +513,7 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v10, 0x42b80000    # 92.0f
+    const/high16 v10, 0x42d40000    # 106.0f
 
     mul-float/2addr v10, v1
 
@@ -554,7 +554,7 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v10, 0x41000000    # 8.0f
+    const/high16 v10, 0x41200000    # 10.0f
 
     mul-float/2addr v10, v1
 
@@ -574,7 +574,7 @@
 
     invoke-virtual {v11, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/4 v1, 0x0
+    const/4 v1, 0x1
 
     invoke-virtual {v11, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
@@ -695,34 +695,62 @@
     goto :goto_1
 
     :cond_5
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
-
-    move-result v1
-
-    if-eqz v1, :mf656_list_height_ok
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
-
-    move-result v1
-
-    if-ne v1, v3, :cond_mf483_alpha_restore
-
-    :mf656_list_height_ok
+    # Size the list to the rows it actually holds. Fixing it from
+    # the single-line 44dp row clipped multi-line rows (trash
+    # popup name / size / original place) at the divider.
     invoke-virtual {v0}, Landroid/widget/AdapterView;->getCount()I
 
     move-result v1
 
     if-ne v1, v6, :cond_mf483_alpha_restore
 
-    mul-int v1, v6, v3
+    if-eqz v6, :cond_mf483_alpha_restore
 
+    const/4 v1, 0x0
+
+    const/4 v7, 0x0
+
+    :mf659_sum_loop
+    if-ge v7, v6, :mf659_sum_done
+
+    invoke-virtual {v0, v7}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v11
+
+    if-eqz v11, :mf659_sum_measured
+
+    iget v11, v11, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-gtz v11, :mf659_sum_add
+
+    :mf659_sum_measured
+    invoke-virtual {v10}, Landroid/view/View;->getHeight()I
+
+    move-result v11
+
+    if-gtz v11, :mf659_sum_add
+
+    move v11, v3
+
+    :mf659_sum_add
+    add-int/2addr v1, v11
+
+    add-int/lit8 v7, v7, 0x1
+
+    goto :mf659_sum_loop
+
+    :mf659_sum_done
     add-int/lit8 v7, v6, -0x1
+
+    invoke-virtual {v0}, Landroid/widget/ListView;->getDividerHeight()I
+
+    move-result v10
+
+    mul-int/2addr v7, v10
 
     add-int/2addr v1, v7
 
