@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.4"
 
 .field private notificationPermissionRequested:Z
 
@@ -19054,6 +19054,8 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+
     .line 1962
     return-void
 .end method
@@ -20800,6 +20802,35 @@
 
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->ensureGlow(Landroid/view/View;I)V
 
+    # Drawer tabs: the shared black glow at 0x2e was invisible on
+    # the white drawer in white mode. Use the same denser 0x59
+    # black as the top-bar buttons there; dark mode keeps the
+    # single 0x66 white layer and the same fade as other buttons.
+    invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/graphics/drawable/RippleDrawable;
+
+    if-eqz v2, :mf661_tab_glow_done
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v2
+
+    if-nez v2, :mf661_tab_glow_done
+
+    check-cast v1, Landroid/graphics/drawable/RippleDrawable;
+
+    const v2, 0x59000000
+
+    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/RippleDrawable;->setColor(Landroid/content/res/ColorStateList;)V
+
+    :mf661_tab_glow_done
     invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v1
@@ -55065,6 +55096,8 @@
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
 
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+
     .line 2167
     return-void
 .end method
@@ -71038,6 +71071,8 @@
 
     .line 192
     invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->trashPubDark(Landroid/app/AlertDialog;)V
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
 

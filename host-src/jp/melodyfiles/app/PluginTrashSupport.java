@@ -363,6 +363,7 @@ public final class PluginTrashSupport {
             call(a, "trashPubShape", new Class<?>[]{AlertDialog.class}, dlg);
             call(a, "applyDarkDialogFrame",
                     new Class<?>[]{AlertDialog.class}, dlg);
+            alignTrashDialog(a, dlg);
         } catch (Throwable ignored) {}
     }
 
@@ -391,6 +392,7 @@ public final class PluginTrashSupport {
             call(a, "trashPubShape", new Class<?>[]{AlertDialog.class}, dlg);
             call(a, "applyDarkDialogFrame",
                     new Class<?>[]{AlertDialog.class}, dlg);
+            alignTrashDialog(a, dlg);
         } catch (Throwable ignored) {}
     }
 
@@ -410,10 +412,81 @@ public final class PluginTrashSupport {
     // text block centred vertically, in every design mode (the
     // material row listener alone left the size line cut by the
     // divider in the current design).
+    // Empty trash and the delete confirmations use a message
+    // instead of the item list. Give it the height its lines
+    // need (one line the same 44dp row as the title and
+    // buttons), text centred vertically with equal top/bottom
+    // margins, and size its scrolling parent to that row so no
+    // blank band is left below the text pushing the buttons
+    // down.
+    private static void alignEmptyMessage(final Activity a,
+                                          final AlertDialog d) {
+        try {
+            float den = a.getResources().getDisplayMetrics().density;
+            int side = Math.round(16f * den);
+            int id = a.getResources().getIdentifier(
+                    "message", "id", "android");
+            View m = id == 0 ? null : d.findViewById(id);
+            if (!(m instanceof TextView)) return;
+            TextView tv = (TextView) m;
+            int lines = 1;
+            CharSequence text = tv.getText();
+            if (text != null) {
+                for (int j = 0; j < text.length(); j++)
+                    if (text.charAt(j) == '\n') lines++;
+            }
+            int row = Math.round(
+                    (lines <= 1 ? 44f : 24f + lines * 20f) * den);
+            tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+            tv.setIncludeFontPadding(false);
+            tv.setPadding(side, 0, side, 0);
+            tv.setHeight(row);
+            tv.setMinimumHeight(row);
+            if (tv.getLayoutParams() != null) {
+                tv.getLayoutParams().height = row;
+                tv.setLayoutParams(tv.getLayoutParams());
+            }
+            View parent = tv.getParent() instanceof View
+                    ? (View) tv.getParent() : null;
+            if (parent != null) {
+                parent.setPadding(0, 0, 0, 0);
+                parent.setMinimumHeight(row);
+                if (parent.getLayoutParams() != null) {
+                    parent.getLayoutParams().height = row;
+                    parent.setLayoutParams(parent.getLayoutParams());
+                }
+                View grand = parent.getParent() instanceof View
+                        ? (View) parent.getParent() : null;
+                if (grand != null) {
+                    grand.setPadding(0, 0, 0, 0);
+                    grand.setMinimumHeight(0);
+                    if (grand.getLayoutParams() != null) {
+                        grand.getLayoutParams().height =
+                                ViewGroup.LayoutParams.WRAP_CONTENT;
+                        grand.setLayoutParams(grand.getLayoutParams());
+                    }
+                }
+            }
+            if (d.getWindow() != null) {
+                WindowManager.LayoutParams attrs =
+                        d.getWindow().getAttributes();
+                if (attrs != null && attrs.height > 0) {
+                    attrs.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    d.getWindow().setAttributes(attrs);
+                }
+            }
+            tv.requestLayout();
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void alignTrashRows(final Activity a, final AlertDialog d) {
         try {
             ListView list = d.getListView();
-            if (list == null) return;
+            if (list == null) {
+                alignEmptyMessage(a, d);
+                return;
+            }
             float den = a.getResources().getDisplayMetrics().density;
             int side = Math.round(16f * den);
             int padV = Math.round(10f * den);
@@ -503,6 +576,44 @@ public final class PluginTrashSupport {
                     b.requestLayout();
                 }
             }
+            // The button panel itself kept a taller themed height
+            // with the 44dp buttons sitting at its bottom, leaving
+            // a blank band above the button text. Size the panel
+            // to the same 44dp row as the other popups.
+            android.widget.Button any = d.getButton(
+                    DialogInterface.BUTTON_POSITIVE);
+            if (any == null) any = d.getButton(
+                    DialogInterface.BUTTON_NEGATIVE);
+            if (any != null && any.getParent() instanceof View) {
+                View panel = (View) any.getParent();
+                panel.setPadding(panel.getPaddingLeft(), 0,
+                        panel.getPaddingRight(), 0);
+                panel.setMinimumHeight(row);
+                if (panel.getLayoutParams() != null) {
+                    panel.getLayoutParams().height = row;
+                    panel.setLayoutParams(panel.getLayoutParams());
+                }
+                // No extra band between the divider and the
+                // button row either: the panel's parent carries
+                // no vertical padding or margin, so the row sits
+                // directly under the divider like the other
+                // popups instead of the text alone being moved.
+                if (panel.getParent() instanceof View) {
+                    View wrap = (View) panel.getParent();
+                    wrap.setPadding(wrap.getPaddingLeft(), 0,
+                            wrap.getPaddingRight(), 0);
+                    wrap.setMinimumHeight(0);
+                    if (wrap.getLayoutParams()
+                            instanceof ViewGroup.MarginLayoutParams) {
+                        ViewGroup.MarginLayoutParams mlp =
+                                (ViewGroup.MarginLayoutParams)
+                                        wrap.getLayoutParams();
+                        mlp.topMargin = 0;
+                        mlp.bottomMargin = 0;
+                        wrap.setLayoutParams(mlp);
+                    }
+                }
+            }
             alignTrashRows(a, d);
             // Rows may not be laid out yet at show time; restyle
             // once the list has its children.
@@ -511,6 +622,15 @@ public final class PluginTrashSupport {
                 list.post(new Runnable() {
                     public void run() { alignTrashRows(a, d); }
                 });
+            } else {
+                int mid = a.getResources().getIdentifier(
+                        "message", "id", "android");
+                View m = mid == 0 ? null : d.findViewById(mid);
+                if (m != null) {
+                    m.post(new Runnable() {
+                        public void run() { alignTrashRows(a, d); }
+                    });
+                }
             }
         } catch (Throwable ignored) {
         }

@@ -188,9 +188,141 @@
     goto :goto_0
 
     :cond_3
+    # The button panel itself kept a taller themed height with
+    # the 44dp buttons sitting at its bottom, leaving a blank
+    # band above the button text. Size the panel to the same
+    # 44dp row as the other popups.
+    const/4 v2, -0x1
+
+    invoke-virtual {p1, v2}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v2
+
+    if-nez v2, :mf661_panel_have
+
+    const/4 v2, -0x2
+
+    invoke-virtual {p1, v2}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v2
+
+    if-eqz v2, :mf661_panel_done
+
+    :mf661_panel_have
+    invoke-virtual {v2}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v3
+
+    instance-of v5, v3, Landroid/view/View;
+
+    if-eqz v5, :mf661_panel_done
+
+    check-cast v3, Landroid/view/View;
+
+    invoke-virtual {v3}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v5
+
+    invoke-virtual {v3}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v3, v5, v7, v6, v7}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v3, v1}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
+    if-eqz v5, :mf661_panel_wrap
+
+    iput v1, v5, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v3, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :mf661_panel_wrap
+    # No extra band between the divider and the button row
+    # either: the panel parent carries no vertical padding or
+    # margin, so the row sits directly under the divider like
+    # the other popups instead of the text alone being moved.
+    invoke-virtual {v3}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    instance-of v5, v2, Landroid/view/View;
+
+    if-eqz v5, :mf661_panel_done
+
+    check-cast v2, Landroid/view/View;
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v5
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v2, v5, v7, v6, v7}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v2, v7}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
+    instance-of v6, v5, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v6, :mf661_panel_done
+
+    check-cast v5, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    iput v7, v5, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    iput v7, v5, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+
+    invoke-virtual {v2, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :mf661_panel_done
     invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashRows(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
+
+    move-result-object v0
+
+    if-eqz v0, :mf661_empty_post
+
+    new-instance v1, Ljp/melodyfiles/app/PluginTrashSupport$4;
+
+    invoke-direct {v1, p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport$4;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->post(Ljava/lang/Runnable;)Z
+
+    goto :cond_4
+
+    :mf661_empty_post
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v1, "message"
+
+    const-string v2, "id"
+
+    const-string v3, "android"
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
@@ -200,7 +332,7 @@
 
     invoke-direct {v1, p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport$4;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/ListView;->post(Ljava/lang/Runnable;)Z
+    invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -214,6 +346,241 @@
     return-void
 .end method
 
+# Empty trash uses a message instead of the item list. Give it
+# the same single 44dp row as the title and buttons, text
+# centred vertically with equal top/bottom margins, and size
+# its scrolling parent to that row so no blank band is left
+# below the text pushing the close button down.
+.method private static alignEmptyMessage(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+    .locals 8
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v1, 0x42300000    # 44.0f
+
+    mul-float/2addr v1, v0
+
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    const/high16 v2, 0x41800000    # 16.0f
+
+    mul-float/2addr v2, v0
+
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    const-string v4, "message"
+
+    const-string v5, "id"
+
+    const-string v6, "android"
+
+    invoke-virtual {v3, v4, v5, v6}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :mf661_empty_done
+
+    invoke-virtual {p1, v3}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/widget/TextView;
+
+    if-eqz v4, :mf661_empty_done
+
+    check-cast v3, Landroid/widget/TextView;
+
+    # Height follows the message line count (one line 44dp,
+    # two lines 64dp), text centred with equal top/bottom
+    # margins, as in the item rows.
+    invoke-virtual {v3}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v4
+
+    const/4 v5, 0x1
+
+    if-eqz v4, :mf661_msg_height
+
+    const/4 v6, 0x0
+
+    :mf661_msg_loop
+    invoke-interface {v4}, Ljava/lang/CharSequence;->length()I
+
+    move-result v7
+
+    if-ge v6, v7, :mf661_msg_height
+
+    invoke-interface {v4, v6}, Ljava/lang/CharSequence;->charAt(I)C
+
+    move-result v7
+
+    add-int/lit8 v7, v7, -0xa
+
+    if-nez v7, :mf661_msg_next
+
+    add-int/lit8 v5, v5, 0x1
+
+    :mf661_msg_next
+    add-int/lit8 v6, v6, 0x1
+
+    goto :mf661_msg_loop
+
+    :mf661_msg_height
+    const/4 v6, 0x1
+
+    if-le v5, v6, :mf661_msg_done
+
+    int-to-float v6, v5
+
+    const/high16 v7, 0x41a00000    # 20.0f
+
+    mul-float/2addr v6, v7
+
+    const/high16 v7, 0x41c00000    # 24.0f
+
+    add-float/2addr v6, v7
+
+    mul-float/2addr v6, v0
+
+    invoke-static {v6}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    :mf661_msg_done
+    const v4, 0x800013
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    invoke-virtual {v3, v2, v4, v2, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setHeight(I)V
+
+    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
+
+    invoke-virtual {v3}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v4
+
+    if-eqz v4, :mf661_empty_parent
+
+    iput v1, v4, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :mf661_empty_parent
+    invoke-virtual {v3}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v4
+
+    instance-of v5, v4, Landroid/view/View;
+
+    if-eqz v5, :mf661_empty_window
+
+    check-cast v4, Landroid/view/View;
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5, v5, v5, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v4, v1}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v6
+
+    if-eqz v6, :mf661_empty_grand
+
+    iput v1, v6, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :mf661_empty_grand
+    invoke-virtual {v4}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v6
+
+    instance-of v7, v6, Landroid/view/View;
+
+    if-eqz v7, :mf661_empty_window
+
+    check-cast v6, Landroid/view/View;
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v6, v5, v5, v5, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v6, v5}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v6}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v7
+
+    if-eqz v7, :mf661_empty_window
+
+    const/4 v4, -0x2
+
+    iput v4, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v6, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :mf661_empty_window
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v4
+
+    if-eqz v4, :mf661_empty_layout
+
+    invoke-virtual {v4}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v5
+
+    if-eqz v5, :mf661_empty_layout
+
+    iget v6, v5, Landroid/view/WindowManager$LayoutParams;->height:I
+
+    if-lez v6, :mf661_empty_layout
+
+    const/4 v6, -0x2
+
+    iput v6, v5, Landroid/view/WindowManager$LayoutParams;->height:I
+
+    invoke-virtual {v4, v5}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+
+    :mf661_empty_layout
+    invoke-virtual {v3}, Landroid/widget/TextView;->requestLayout()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :mf661_empty_done
+
+    :catchall_0
+    move-exception p0
+
+    :mf661_empty_done
+    return-void
+.end method
+
 .method private static alignTrashRows(Landroid/app/Activity;Landroid/app/AlertDialog;)V
     .locals 14
 
@@ -223,6 +590,8 @@
     move-result-object v0
 
     if-nez v0, :cond_0
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignEmptyMessage(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
     return-void
 
@@ -2040,6 +2409,8 @@
     aput-object p1, v1, v4
 
     invoke-static {p0, v0, v2, v1}, Ljp/melodyfiles/app/PluginTrashSupport;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -2141,6 +2512,8 @@
     aput-object p1, v1, v4
 
     invoke-static {p0, v0, v2, v1}, Ljp/melodyfiles/app/PluginTrashSupport;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

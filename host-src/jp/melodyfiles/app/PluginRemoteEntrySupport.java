@@ -361,7 +361,10 @@ public final class PluginRemoteEntrySupport {
             int accent = isDark ? 0xFF4DB6AC : 0xFF00796B;
             // Same form as the host choice screens: no root padding, rows
             // are 15sp labels with 16/12dp padding, a 1dp divider between
-            // rows and below the last row, materialRipple glow radius 8.
+            // rows, materialRipple glow radius 8. No divider below the
+            // last row: the host materialDialog pass adds the 1dp
+            // divider above the cancel button, and stacking this one
+            // under it made that line twice as thick as the others.
             final LinearLayout root = new LinearLayout(a);
             root.setOrientation(LinearLayout.VERTICAL);
             root.setPadding(0, 0, 0, 0);
@@ -432,11 +435,13 @@ public final class PluginRemoteEntrySupport {
                 root.addView(r, new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));
-                View divider = new View(a);
-                divider.setBackgroundColor(dividerColor);
-                divider.setLayoutParams(new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, dp(a, 1)));
-                root.addView(divider);
+                if (i < kinds.length - 1) {
+                    View divider = new View(a);
+                    divider.setBackgroundColor(dividerColor);
+                    divider.setLayoutParams(new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT, dp(a, 1)));
+                    root.addView(divider);
+                }
             }
             // Decide shape before showing: background, gravity and host
             // refinement first, then show once with no post-show reshape.

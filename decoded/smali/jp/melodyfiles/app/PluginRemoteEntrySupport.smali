@@ -2217,6 +2217,14 @@
 
     invoke-virtual {v2, v12, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    # No divider below the last row: the host materialDialog pass
+    # adds the 1dp divider above the cancel button, and stacking
+    # this one under it made that line twice as thick as the
+    # title and between-row dividers (same 1dp, same colour).
+    const/4 v1, 0x2
+
+    if-ge v0, v1, :mf661_no_last_divider
+
     .line 435
     new-instance v1, Landroid/view/View;
 
@@ -2244,6 +2252,8 @@
 
     .line 439
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    :mf661_no_last_divider
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
