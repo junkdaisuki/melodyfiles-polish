@@ -419,6 +419,77 @@ public final class PluginTrashSupport {
     // margins, and size its scrolling parent to that row so no
     // blank band is left below the text pushing the buttons
     // down.
+    // Lines the message actually occupies once wrapping is
+    // counted, not only its newline count. A connection
+    // failure message with a diagnostic line wraps past its
+    // newline count; sizing by newlines alone pinned it to a
+    // two-line height, so the diagnostic line overlapped the
+    // button divider and the buttons were cut off below.
+    private static int wrappedLines(Activity a, AlertDialog d,
+                                    TextView tv, int side) {
+        CharSequence text = tv.getText();
+        if (text == null || text.length() == 0) return 1;
+        int avail = 0;
+        try {
+            if (d.getWindow() != null) {
+                View decor = d.getWindow().getDecorView();
+                if (decor != null) avail = decor.getWidth();
+            }
+        } catch (Throwable ignored) {
+        }
+        if (avail <= 0) {
+            avail = Math.round(a.getResources()
+                    .getDisplayMetrics().widthPixels * 0.9f);
+        }
+        avail -= side * 2;
+        if (avail <= 0) return 1;
+        android.graphics.Paint paint = tv.getPaint();
+        int lines = 0;
+        for (String part : text.toString().split("\n", -1)) {
+            float w = paint.measureText(part);
+            lines += Math.max(1,
+                    (int) Math.ceil(w / (float) avail));
+        }
+        return Math.max(1, lines);
+    }
+
+    // Long wrapping message: no fixed height anywhere between
+    // the text and the panel stack, so the whole message and
+    // the whole button row are inside the window.
+    private static void wrapMessage(Activity a, TextView tv,
+                                    int side, int row) {
+        float den = a.getResources().getDisplayMetrics().density;
+        int padV = Math.round(8f * den);
+        tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        tv.setIncludeFontPadding(false);
+        tv.setPadding(side, padV, side, padV);
+        tv.setMinimumHeight(row);
+        if (tv.getLayoutParams() != null) {
+            tv.getLayoutParams().height =
+                    ViewGroup.LayoutParams.WRAP_CONTENT;
+            tv.setLayoutParams(tv.getLayoutParams());
+        }
+        View up = tv.getParent() instanceof View
+                ? (View) tv.getParent() : null;
+        for (int i = 0; up != null && i < 3; i++) {
+            up.setPadding(0, 0, 0, 0);
+            up.setMinimumHeight(0);
+            if (up.getLayoutParams() != null) {
+                up.getLayoutParams().height =
+                        ViewGroup.LayoutParams.WRAP_CONTENT;
+                if (up.getLayoutParams() instanceof
+                        LinearLayout.LayoutParams) {
+                    ((LinearLayout.LayoutParams)
+                            up.getLayoutParams()).weight = 0f;
+                }
+                up.setLayoutParams(up.getLayoutParams());
+            }
+            up = up.getParent() instanceof View
+                    ? (View) up.getParent() : null;
+        }
+        tv.requestLayout();
+    }
+
     private static void alignEmptyMessage(final Activity a,
                                           final AlertDialog d) {
         try {
@@ -429,11 +500,21 @@ public final class PluginTrashSupport {
             View m = id == 0 ? null : d.findViewById(id);
             if (!(m instanceof TextView)) return;
             TextView tv = (TextView) m;
-            int lines = 1;
+            int lines = wrappedLines(a, d, tv, side);
             CharSequence text = tv.getText();
-            if (text != null) {
-                for (int j = 0; j < text.length(); j++)
-                    if (text.charAt(j) == '\n') lines++;
+            if (lines > 2 || (text != null && text.length() > 80)) {
+                wrapMessage(a, tv, side,
+                        Math.round(CHROME_ROW_DP * den));
+                if (d.getWindow() != null) {
+                    WindowManager.LayoutParams attrs =
+                            d.getWindow().getAttributes();
+                    if (attrs != null && attrs.height > 0) {
+                        attrs.height =
+                                WindowManager.LayoutParams.WRAP_CONTENT;
+                        d.getWindow().setAttributes(attrs);
+                    }
+                }
+                return;
             }
             int row = Math.round(
                     (lines <= 1 ? 44f : 16f + lines * 20f) * den);
@@ -592,6 +673,12 @@ public final class PluginTrashSupport {
         int side = Math.round(CHROME_SIDE_DP * den);
         tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         tv.setIncludeFontPadding(false);
+        // One line in the settings row height: a long title
+        // (remote location add) wrapped to a second line and
+        // broke the row form when its frame was narrower than
+        // the text.
+        tv.setSingleLine(true);
+        tv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         tv.setPadding(side, 0, side, 0);
         tv.setHeight(row);
         tv.setMinimumHeight(row);
@@ -814,7 +901,21 @@ public final class PluginTrashSupport {
                         LinearLayout.LayoutParams llp =
                                 (LinearLayout.LayoutParams)
                                         b.getLayoutParams();
-                        llp.weight = 0f;
+                        if (visible >= 3) {
+                            // The platform bar groups cancel and
+                            // positive at the right with a spacer
+                            // between them and the neutral
+                            // button, so cancel and restore sat
+                            // close together while the left gap
+                            // was wide. Three buttons share the
+                            // row in equal thirds instead.
+                            llp.width = 0;
+                            llp.weight = 1f;
+                            llp.leftMargin = 0;
+                            llp.rightMargin = 0;
+                        } else {
+                            llp.weight = 0f;
+                        }
                         llp.gravity = Gravity.CENTER_VERTICAL;
                     }
                     b.setLayoutParams(b.getLayoutParams());
@@ -845,6 +946,35 @@ public final class PluginTrashSupport {
                     if (up.getId() == btnPanelId) break;
                     up = up.getParent() instanceof View
                             ? (View) up.getParent() : null;
+                }
+            }
+            if (visible >= 3) {
+                // The spacer that pushed cancel/positive to the
+                // right must not take a share of the thirds.
+                for (int w : which) {
+                    android.widget.Button b = d.getButton(w);
+                    if (b == null
+                            || !(b.getParent() instanceof ViewGroup))
+                        continue;
+                    ViewGroup bar = (ViewGroup) b.getParent();
+                    for (int i = 0; i < bar.getChildCount(); i++) {
+                        View child = bar.getChildAt(i);
+                        if (child instanceof android.widget.Button)
+                            continue;
+                        child.setVisibility(View.GONE);
+                        if (child.getLayoutParams() != null) {
+                            child.getLayoutParams().width = 0;
+                            if (child.getLayoutParams() instanceof
+                                    LinearLayout.LayoutParams) {
+                                ((LinearLayout.LayoutParams)
+                                        child.getLayoutParams())
+                                        .weight = 0f;
+                            }
+                            child.setLayoutParams(
+                                    child.getLayoutParams());
+                        }
+                    }
+                    break;
                 }
             }
             View buttonPanel = findPanel(a, d, "buttonPanel");
@@ -984,19 +1114,58 @@ public final class PluginTrashSupport {
             if (title instanceof TextView) {
                 TextView tv = (TextView) title;
                 styleDialogTitle(tv, material, dark);
+                View parent = tv.getParent() instanceof View
+                        ? (View) tv.getParent() : null;
                 if (tv.getLayoutParams() != null) {
-                    tv.getLayoutParams().width =
-                            ViewGroup.LayoutParams.MATCH_PARENT;
                     tv.getLayoutParams().height = row;
+                    if (parent instanceof LinearLayout
+                            && ((LinearLayout) parent)
+                                    .getOrientation()
+                                    == LinearLayout.HORIZONTAL
+                            && tv.getLayoutParams() instanceof
+                                    LinearLayout.LayoutParams) {
+                        // The title template is a horizontal
+                        // frame (icon + title). MATCH_PARENT
+                        // there left the title narrower than
+                        // its text, so a long title wrapped
+                        // to two lines inside the 44dp row.
+                        // Give it all remaining width instead.
+                        LinearLayout.LayoutParams llp =
+                                (LinearLayout.LayoutParams)
+                                        tv.getLayoutParams();
+                        llp.width = 0;
+                        llp.weight = 1f;
+                        llp.leftMargin = 0;
+                        llp.rightMargin = 0;
+                    } else {
+                        tv.getLayoutParams().width =
+                                ViewGroup.LayoutParams.MATCH_PARENT;
+                    }
                     tv.setLayoutParams(tv.getLayoutParams());
+                }
+                // An unused icon slot must not take title width.
+                View icon = findPanel(a, d, "icon");
+                if (icon != null
+                        && icon.getVisibility() != View.VISIBLE
+                        && icon.getLayoutParams() != null) {
+                    icon.getLayoutParams().width = 0;
+                    if (icon.getLayoutParams() instanceof
+                            ViewGroup.MarginLayoutParams) {
+                        ViewGroup.MarginLayoutParams mlp =
+                                (ViewGroup.MarginLayoutParams)
+                                        icon.getLayoutParams();
+                        mlp.leftMargin = 0;
+                        mlp.rightMargin = 0;
+                    }
+                    icon.setLayoutParams(icon.getLayoutParams());
+                    icon.setPadding(0, 0, 0, 0);
                 }
                 // Pin only the title template/topPanel row.
                 // Its parent is the whole panel stack
                 // (top+content+button); pinning that to one
                 // row squeezed the title divider and content.
-                View parent = tv.getParent() instanceof View
-                        ? (View) tv.getParent() : null;
                 pinRow(parent, row);
+                if (parent != null) parent.setPadding(0, 0, 0, 0);
                 if (parent != null
                         && parent.getParent() instanceof View) {
                     View stack = (View) parent.getParent();
@@ -1015,20 +1184,23 @@ public final class PluginTrashSupport {
             if (message instanceof TextView) {
                 TextView tv = (TextView) message;
                 CharSequence text = tv.getText();
-                int lines = 1;
-                if (text != null) {
-                    for (int i = 0; i < text.length(); i++)
-                        if (text.charAt(i) == '\n') lines++;
-                }
                 tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
                 tv.setIncludeFontPadding(false);
                 tv.setPadding(side, 0, side, 0);
                 tv.setTextColor(textColor);
                 tv.setTextSize(material ? 14f : 16f);
                 tv.setMinimumHeight(row);
+                int lines = wrappedLines(a, d, tv, side);
                 // Short messages get the row height their lines
-                // need; long wrapping text keeps wrap height.
-                if (text == null || text.length() <= 80) {
+                // need; a message that wraps past two lines
+                // (connection failure with its diagnostic line)
+                // keeps wrap height with no fixed frame between
+                // it and the button row, so nothing is clipped
+                // or overlapped by the divider.
+                if (lines > 2
+                        || (text != null && text.length() > 80)) {
+                    wrapMessage(a, tv, side, row);
+                } else {
                     int height = Math.round(
                             (lines <= 1 ? 44f : 16f + lines * 20f)
                                     * den);

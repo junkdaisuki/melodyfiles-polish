@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1233
+    .line 1405
     iput-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$d:Landroid/app/AlertDialog;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 2
 
-    .line 1234
+    .line 1406
     iget-object v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$a:Landroid/app/Activity;
 
     iget-object v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$d:Landroid/app/AlertDialog;
