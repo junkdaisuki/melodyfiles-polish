@@ -2,7 +2,9 @@ package jp.melodyfiles.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.DialogInterface;
+import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Environment;
 import android.view.Gravity;
@@ -14,6 +16,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -22,13 +28,13 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Host integration for the trash category extension (separate jar,
- * id "trash"). The category itself is the existing trash folder
- * (.MelodyFilesTrash) opened through the normal folder surface, so
- * search, sort, selection, long press, glow and the slight-swipe
- * guard match the other categories. Moving a deleted file into the
- * trash is delegated to the plugin jar; when the plugin is OFF or
- * not added, deletion is permanent again and no category is shown.
+ * Built-in trash category. The category itself is the existing
+ * trash folder (.MelodyFilesTrash) opened through the normal
+ * folder surface, so search, sort, selection, long press, glow
+ * and the slight-swipe guard match the other categories. Deleted
+ * files move into the trash here in the host; no plugin jar is
+ * involved, and a previously added trash plugin is filtered out
+ * of the extension list so nothing is doubled.
  */
 public final class PluginTrashSupport {
     private PluginTrashSupport() {}
@@ -80,22 +86,9 @@ public final class PluginTrashSupport {
         return t;
     }
 
-    private static String[] pluginModule(Activity a) {
-        Object modules = call(a, "buildExtModules", new Class<?>[0]);
-        if (!(modules instanceof List)) return null;
-        for (Object item : (List<?>) modules) {
-            if (!(item instanceof String[])) continue;
-            String[] m = (String[]) item;
-            if (m.length >= 4 && "trash".equals(m[0]) && "plugin".equals(m[3])) {
-                Object on = call(a, "extOn", new Class<?>[]{String.class}, "trash");
-                return Boolean.TRUE.equals(on) ? m : null;
-            }
-        }
-        return null;
-    }
-
+    // Built-in: always available, with or without any plugin jar.
     public static boolean enabled(Activity a) {
-        try { return pluginModule(a) != null; } catch (Throwable t) { return false; }
+        return true;
     }
 
     public static File trashDir(Activity a) {
@@ -112,29 +105,101 @@ public final class PluginTrashSupport {
         return path.equals(dir) || path.startsWith(dir + "/");
     }
 
-    // Deletion while the extension is ON: the plugin jar moves the
-    // file into the trash and records where it came from. If the
-    // move fails the original file is kept and the reason is shown.
+    private static File unique(File dir, String name) {
+        File dst = new File(dir, name);
+        if (!dst.exists()) return dst;
+        String base = name;
+        String ext = "";
+        int dot = name.lastIndexOf('.');
+        if (dot > 0) {
+            base = name.substring(0, dot);
+            ext = name.substring(dot);
+        }
+        for (int i = 1; ; i++) {
+            dst = new File(dir, base + " (" + i + ")" + ext);
+            if (!dst.exists()) return dst;
+        }
+    }
+
+    private static boolean copyTree(File src, File dst) {
+        try {
+            if (src.isDirectory()) {
+                if (!dst.exists() && !dst.mkdirs()) return false;
+                File[] kids = src.listFiles();
+                if (kids != null) {
+                    for (File k : kids) {
+                        if (!copyTree(k, new File(dst, k.getName()))) return false;
+                    }
+                }
+                return true;
+            }
+            InputStream in = new FileInputStream(src);
+            try {
+                OutputStream out = new FileOutputStream(dst);
+                try {
+                    byte[] buf = new byte[65536];
+                    int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                    out.flush();
+                } finally { out.close(); }
+            } finally { in.close(); }
+            dst.setLastModified(src.lastModified());
+            return true;
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
+    private static boolean deleteTree(File f) {
+        if (f == null || !f.exists()) return true;
+        if (f.isDirectory()) {
+            File[] kids = f.listFiles();
+            if (kids != null) for (File k : kids) deleteTree(k);
+        }
+        return f.delete();
+    }
+
+    private static boolean moveTree(File src, File dst) {
+        if (src.renameTo(dst)) return true;
+        if (!copyTree(src, dst)) {
+            deleteTree(dst);
+            return false;
+        }
+        return deleteTree(src);
+    }
+
+    // Deletion: move into the trash and record where it came from
+    // (same .MelodyFilesTrash and trash_meta records the drawer
+    // popup restores from). Same names are kept side by side with
+    // a suffix, folders keep their contents, and if the move fails
+    // the original file is kept and the reason is shown. Deleting
+    // inside the trash itself is permanent.
     public static boolean deleteToTrash(Activity a, File f) {
         try {
-            String[] module = pluginModule(a);
-            if (module == null) return false;
-            Object cls = call(a, "loadPluginClass",
-                    new Class<?>[]{String[].class}, (Object) module);
-            if (!(cls instanceof Class)) throw new Exception("load");
-            Method m = ((Class<?>) cls).getMethod("moveToTrash",
-                    Activity.class, File.class);
-            Object r = m.invoke(null, a, f);
-            if (Boolean.TRUE.equals(r)) return true;
+            return deleteToTrashInner(a, f);
+        } catch (Throwable e) {
             Toast.makeText(a, "ゴミ箱へ移せませんでした。元のファイルは消していません",
                     Toast.LENGTH_LONG).show();
             return false;
-        } catch (Throwable e) {
-            Toast.makeText(a,
-                    "ゴミ箱プラグインを使えませんでした。元のファイルは消していません。設定→拡張機能→「ファイルから追加」で Trashプラグインのjarを追加し直してください",
-                    Toast.LENGTH_LONG).show();
-            return false;
         }
+    }
+
+    private static boolean deleteToTrashInner(Activity a, File f) throws Exception {
+            if (f == null || !f.exists()) return false;
+            if (insideTrash(a, f)) {
+                boolean gone = deleteTree(f);
+                return gone;
+            }
+            File dir = trashDir(a);
+            if (!dir.exists() && !dir.mkdirs()) throw new Exception("mkdirs");
+            File dst = unique(dir, f.getName());
+            String original = f.getParentFile() == null ? ""
+                    : f.getParentFile().getAbsolutePath();
+            if (!moveTree(f, dst)) throw new Exception("move");
+            SharedPreferences prefs =
+                    a.getSharedPreferences("trash_meta", Context.MODE_PRIVATE);
+            prefs.edit().putString(dst.getName(), original).apply();
+            return true;
     }
 
     public static void openCategory(final Activity a) {
@@ -147,19 +212,6 @@ public final class PluginTrashSupport {
             // Same forward navigation animation as entering any
             // other category (enterCategory sets this to 1).
             setField(a, "pendingNavAnim", Integer.valueOf(1));
-            String[] module = pluginModule(a);
-            if (module != null) {
-                Object cls = call(a, "loadPluginClass",
-                        new Class<?>[]{String[].class}, (Object) module);
-                if (cls instanceof Class) {
-                    try {
-                        Method m = ((Class<?>) cls).getMethod("onOpenCategory",
-                                Activity.class);
-                        m.invoke(null, a);
-                        return;
-                    } catch (Throwable ignored) {}
-                }
-            }
             call(a, "openDir", new Class<?>[]{File.class}, dir);
             a.setTitle("ごみ箱");
         } catch (Throwable ignored) {}
@@ -190,31 +242,28 @@ public final class PluginTrashSupport {
     }
 
     // Home tile: cloned from the remote tile (same frame, padding,
-    // background, icon/title/caption positions) and placed as the
-    // third tile of the same row while the extension is ON. Removed
-    // again when OFF or not added, so no other tile moves.
+    // background, icon/title/caption positions) and placed at the
+    // left end of the bottom row (trash, PC access, remote).
+    // Always shown (built-in).
     public static void refreshHomeTile(final Activity a) {
         try {
             Object captions = getField(a, "tileCaptions");
             if (!(captions instanceof Map)) return;
             Map map = (Map) captions;
             Object existing = map.get("ごみ箱");
-            boolean on = enabled(a);
-            if (!on) {
-                if (existing instanceof TextView) {
-                    View tile = (View) ((TextView) existing).getParent();
-                    if (tile != null && tile.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) tile.getParent()).removeView(tile);
-                    }
-                    map.remove("ごみ箱");
-                }
-                return;
-            }
             if (existing instanceof TextView) {
                 View tile = (View) ((TextView) existing).getParent();
                 if (tile != null && underHomePanel(a, tile)) {
                     tile.setVisibility(View.VISIBLE);
                     ((TextView) existing).setText(caption(a));
+                    // Keep it at the left end of the bottom row.
+                    if (tile.getParent() instanceof LinearLayout) {
+                        LinearLayout row = (LinearLayout) tile.getParent();
+                        if (row.indexOfChild(tile) != 0) {
+                            row.removeView(tile);
+                            row.addView(tile, 0);
+                        }
+                    }
                     return;
                 }
                 // The home panel was rebuilt and this tile is no
@@ -283,12 +332,12 @@ public final class PluginTrashSupport {
             int m = dp(a, 3);
             lp.setMargins(m, m, m, m);
             tile.setLayoutParams(lp);
-            row.addView(tile);
+            row.addView(tile, 0);
         } catch (Throwable ignored) {}
     }
 
-    // Permanent-delete confirmation used while the extension is OFF
-    // (and inside the trash itself): no move-to-trash wording.
+    // Permanent-delete confirmation used inside the trash itself:
+    // no move-to-trash wording.
     public static void showPermanentDelete(final Activity a, final File f) {
         try {
             AlertDialog.Builder b = new AlertDialog.Builder(a);
@@ -304,11 +353,13 @@ public final class PluginTrashSupport {
             });
             b.setNegativeButton("キャンセル", null);
             AlertDialog dlg = b.create();
-            call(a, "materialDialog", new Class<?>[]{AlertDialog.class}, dlg);
-            applyCenterAnim(a, dlg);
             dlg.show();
-            call(a, "materialDialog", new Class<?>[]{AlertDialog.class}, dlg);
-            applyCenterAnim(a, dlg);
+            // Same shaping as the normal delete confirmation:
+            // dialog shape (center animation, dividers, button
+            // frames) and dark frame, in the same order.
+            call(a, "trashPubShape", new Class<?>[]{AlertDialog.class}, dlg);
+            call(a, "applyDarkDialogFrame",
+                    new Class<?>[]{AlertDialog.class}, dlg);
         } catch (Throwable ignored) {}
     }
 
@@ -330,26 +381,18 @@ public final class PluginTrashSupport {
             });
             b.setNegativeButton("キャンセル", null);
             AlertDialog dlg = b.create();
-            call(a, "materialDialog", new Class<?>[]{AlertDialog.class}, dlg);
-            applyCenterAnim(a, dlg);
             dlg.show();
-            call(a, "materialDialog", new Class<?>[]{AlertDialog.class}, dlg);
-            applyCenterAnim(a, dlg);
+            // Same shaping as the normal delete confirmation:
+            // dialog shape (center animation, dividers, button
+            // frames) and dark frame, in the same order.
+            call(a, "trashPubShape", new Class<?>[]{AlertDialog.class}, dlg);
+            call(a, "applyDarkDialogFrame",
+                    new Class<?>[]{AlertDialog.class}, dlg);
         } catch (Throwable ignored) {}
     }
 
     public static boolean usePermanentDialog(Activity a, File f) {
-        return !enabled(a) || insideTrash(a, f);
-    }
-
-    private static void applyCenterAnim(Activity a, AlertDialog dlg) {
-        try {
-            int id = a.getResources().getIdentifier(
-                    "MF_PopupCenterAnim", "style", a.getPackageName());
-            if (id != 0 && dlg.getWindow() != null) {
-                dlg.getWindow().setWindowAnimations(id);
-            }
-        } catch (Throwable ignored) {}
+        return insideTrash(a, f);
     }
 
     /**

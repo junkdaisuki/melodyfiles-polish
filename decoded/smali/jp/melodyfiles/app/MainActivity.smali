@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v169.1"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170"
 
 .field private notificationPermissionRequested:Z
 
@@ -12207,6 +12207,10 @@
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     const-string v1, "info"
+
+    invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    const-string v1, "trash"
 
     invoke-interface {v3, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
@@ -25608,7 +25612,7 @@
     goto :mf540_flat_color
 
     :mf540_flat_light
-    const v1, 0x66000000
+    const v1, 0x2e000000
 
     :mf540_flat_color
 
@@ -31543,6 +31547,17 @@
 
     and-int/lit16 v3, v3, 0xff
 
+    const v4, 0xffffff
+
+    and-int v4, v2, v4
+
+    if-nez v4, :mf657_glow_white
+
+    const/16 v3, 0x2e
+
+    goto :mf572_alpha_ok
+
+    :mf657_glow_white
     const/16 v4, 0x66
 
     if-ge v3, v4, :mf572_alpha_ok
@@ -31983,8 +31998,16 @@
 
     and-int v2, v2, v3
 
+    if-nez v2, :mf657_search_glow_dark
+
+    const v3, 0x2e000000
+
+    goto :mf657_search_glow_alpha
+
+    :mf657_search_glow_dark
     const v3, 0x66000000
 
+    :mf657_search_glow_alpha
     or-int v2, v2, v3
 
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
@@ -52294,7 +52317,7 @@
     goto :mf540_sel_color
 
     :mf540_sel_light
-    const v1, 0x66000000
+    const v1, 0x2e000000
 
     :mf540_sel_color
 
@@ -93296,7 +93319,7 @@
     goto :mf565_bc_color
 
     :mf565_bc_light
-    const v0, 0x66000000
+    const v0, 0x2e000000
 
     :mf565_bc_color
     new-instance v8, Landroid/graphics/drawable/GradientDrawable;

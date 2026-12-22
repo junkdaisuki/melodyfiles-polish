@@ -130,7 +130,7 @@ public final class PluginPackageImporter {
     private static boolean validId(String id) {
         if (id == null || id.length() == 0 || id.length() > 64) return false;
         if ("thumb".equals(id) || "size".equals(id) || "info".equals(id)
-                || "sample".equals(id)) {
+                || "sample".equals(id) || "trash".equals(id)) {
             return false;
         }
         if (id.contains("..")) return false;

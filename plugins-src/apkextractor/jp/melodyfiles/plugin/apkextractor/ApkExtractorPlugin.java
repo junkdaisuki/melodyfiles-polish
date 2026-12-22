@@ -163,7 +163,7 @@ public class ApkExtractorPlugin {
     }
 
     private static RippleDrawable rippleDrawable(Palette pal, float radiusDp, float density) {
-        int state = pal.dark ? 0x66FFFFFF : 0x66000000;
+        int state = pal.dark ? 0x66FFFFFF : 0x2E000000;
         GradientDrawable mask = roundedDrawable(0xFFFFFFFF, radiusDp, density);
         return new RippleDrawable(ColorStateList.valueOf(state), null, mask);
     }
