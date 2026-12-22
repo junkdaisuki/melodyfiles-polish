@@ -641,6 +641,13 @@ public final class PluginTrashSupport {
             View decor = d.getWindow().getDecorView();
             if (decor == null) return;
             boolean dark = Boolean.TRUE.equals(getField(a, "darkMode"));
+            // Same text form as the settings popup, which is the
+            // reference: the generic shaping sets these sizes only
+            // when it runs after show(), so popups shaped before
+            // show() kept the themed title/message/button sizes
+            // and each popup looked different. Reassert them here.
+            boolean material = Boolean.TRUE.equals(
+                    getField(a, "materialMode"));
             float den = a.getResources().getDisplayMetrics().density;
             int row = Math.round(44f * den);
             int side = Math.round(16f * den);
@@ -655,6 +662,12 @@ public final class PluginTrashSupport {
                 tv.setHeight(row);
                 tv.setMinimumHeight(row);
                 tv.setTextColor(textColor);
+                tv.setTextSize(material ? 18f : 20f);
+                tv.setTypeface(material
+                        ? android.graphics.Typeface.create(
+                                "sans-serif-medium",
+                                android.graphics.Typeface.NORMAL)
+                        : android.graphics.Typeface.DEFAULT);
                 if (tv.getLayoutParams() != null) {
                     tv.getLayoutParams().width =
                             ViewGroup.LayoutParams.MATCH_PARENT;
@@ -686,6 +699,7 @@ public final class PluginTrashSupport {
                 tv.setIncludeFontPadding(false);
                 tv.setPadding(side, 0, side, 0);
                 tv.setTextColor(textColor);
+                tv.setTextSize(material ? 14f : 16f);
                 tv.setMinimumHeight(row);
                 // Short messages get the row height their lines
                 // need; long wrapping text keeps wrap height.
@@ -714,6 +728,37 @@ public final class PluginTrashSupport {
             if (list != null) {
                 list.setPadding(0, 0, 0, 0);
                 list.setClipToPadding(false);
+                // Row dividers reaching both edges, like the
+                // settings rows.
+                list.setDivider(new android.graphics.drawable
+                        .ColorDrawable(dividerColor));
+                list.setDividerHeight(Math.max(1, Math.round(den)));
+            }
+            // No themed padding or margin around the panels, so
+            // the button row sits directly under its divider in
+            // a 44dp row (the sort cancel sat low with a blank
+            // band above it).
+            String[] panelNames = {"topPanel", "contentPanel",
+                    "buttonPanel"};
+            for (String panelName : panelNames) {
+                View panel = findPanel(a, d, panelName);
+                if (panel == null) continue;
+                panel.setPadding(0, 0, 0, 0);
+                if (panel.getLayoutParams()
+                        instanceof ViewGroup.MarginLayoutParams) {
+                    ViewGroup.MarginLayoutParams mlp =
+                            (ViewGroup.MarginLayoutParams)
+                                    panel.getLayoutParams();
+                    mlp.topMargin = 0;
+                    mlp.bottomMargin = 0;
+                    mlp.leftMargin = 0;
+                    mlp.rightMargin = 0;
+                    if ("buttonPanel".equals(panelName))
+                        mlp.height = row;
+                    panel.setLayoutParams(mlp);
+                }
+                if ("buttonPanel".equals(panelName))
+                    panel.setMinimumHeight(row);
             }
             int[] which = {DialogInterface.BUTTON_POSITIVE,
                     DialogInterface.BUTTON_NEUTRAL,
@@ -725,6 +770,9 @@ public final class PluginTrashSupport {
                 if (any == null) any = b;
                 b.setGravity(Gravity.CENTER);
                 b.setIncludeFontPadding(false);
+                b.setTextSize(material ? 16f : 14f);
+                b.setTypeface(android.graphics.Typeface.DEFAULT);
+                b.setAllCaps(!material);
                 b.setPadding(side, 0, side, 0);
                 b.setMinimumHeight(row);
                 b.setHeight(row);
@@ -770,6 +818,8 @@ public final class PluginTrashSupport {
     public static void alignTrashDialog(final Activity a, final AlertDialog d) {
         alignDialogChrome(a, d);
         try {
+            boolean material = Boolean.TRUE.equals(
+                    getField(a, "materialMode"));
             float den = a.getResources().getDisplayMetrics().density;
             int row = Math.round(44f * den);
             int side = Math.round(16f * den);
@@ -792,6 +842,9 @@ public final class PluginTrashSupport {
                 if (b == null) continue;
                 b.setGravity(Gravity.CENTER);
                 b.setIncludeFontPadding(false);
+                b.setTextSize(material ? 16f : 14f);
+                b.setTypeface(android.graphics.Typeface.DEFAULT);
+                b.setAllCaps(!material);
                 b.setPadding(side, 0, side, 0);
                 b.setMinimumHeight(row);
                 if (b.getLayoutParams() != null) {

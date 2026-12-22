@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.9"
 
 .field private notificationPermissionRequested:Z
 
@@ -14865,6 +14865,21 @@
     move-result v4
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    # Reach both edges like the settings title divider: cancel
+    # the root side padding with negative side margins, so the
+    # line spans the full popup width without moving any text.
+    const/16 v4, 0x10
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    neg-int v4, v4
+
+    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -70925,7 +70940,7 @@
 
     new-instance v4, Landroid/text/style/StyleSpan;
 
-    const/4 v5, 0x1
+    const/4 v5, 0x0
 
     invoke-direct {v4, v5}, Landroid/text/style/StyleSpan;-><init>(I)V
 
@@ -70935,7 +70950,7 @@
 
     new-instance v4, Landroid/text/style/RelativeSizeSpan;
 
-    const v5, 0x3f8ccccd    # 1.1f
+    const/high16 v5, 0x3f800000    # 1.0f
 
     invoke-direct {v4, v5}, Landroid/text/style/RelativeSizeSpan;-><init>(F)V
 
@@ -70951,7 +70966,7 @@
 
     new-instance v6, Landroid/text/style/RelativeSizeSpan;
 
-    const v7, 0x3f59999a    # 0.85f
+    const v7, 0x3f600000    # 0.875f
 
     invoke-direct {v6, v7}, Landroid/text/style/RelativeSizeSpan;-><init>(F)V
 
