@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.7"
 
 .field private notificationPermissionRequested:Z
 
@@ -29542,6 +29542,8 @@
 
     :mf556_dlg_list_done
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->materialDialogFit(Landroid/app/AlertDialog;)V
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignDialogChrome(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
     :cond_8
     return-void

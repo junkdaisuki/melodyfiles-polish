@@ -545,7 +545,230 @@ public final class PluginTrashSupport {
         }
     }
 
+    /**
+     * One chrome for every AlertDialog popup. The generic shaping
+     * often runs before show(), when the title, message and
+     * button views do not exist yet, so some popups kept the
+     * themed title position, missed the title/button dividers
+     * and kept themed message/button spacing while others were
+     * shaped after show(). Reassert the same form here and once
+     * more after layout: title at the left in a 44dp row, 1dp
+     * divider under the title and above the buttons, message
+     * and button text centred vertically in their rows with
+     * equal top/bottom margins, 16dp left edge everywhere, and
+     * background/text colours following the colour mode.
+     */
+    public static void alignDialogChrome(final Activity a,
+                                         final AlertDialog d) {
+        try {
+            if (a == null || d == null || d.getWindow() == null) return;
+            final View decor = d.getWindow().getDecorView();
+            if (decor == null) return;
+            if (!Boolean.TRUE.equals(decor.getTag(0x6d663634))) {
+                decor.setTag(0x6d663634, Boolean.TRUE);
+                decor.post(new Runnable() {
+                    public void run() { alignDialogChromeNow(a, d); }
+                });
+            }
+            alignDialogChromeNow(a, d);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static View findPanel(Activity a, AlertDialog d,
+                                  String name) {
+        int id = a.getResources().getIdentifier(name, "id", "android");
+        return id == 0 ? null : d.findViewById(id);
+    }
+
+    private static void ensureDivider(Activity a, View decor,
+                                      String tag, int color) {
+        if (decor.findViewWithTag(tag) != null) return;
+        // parentPanel: vertical LinearLayout holding topPanel,
+        // contentPanel and buttonPanel.
+        LinearLayout panel = null;
+        java.util.ArrayDeque<View> queue =
+                new java.util.ArrayDeque<View>();
+        queue.add(decor);
+        while (!queue.isEmpty() && panel == null) {
+            View v = queue.poll();
+            if (v instanceof LinearLayout
+                    && ((LinearLayout) v).getOrientation()
+                            == LinearLayout.VERTICAL
+                    && v.findViewById(a.getResources()
+                            .getIdentifier("topPanel", "id",
+                                    "android")) != null
+                    && v.findViewById(a.getResources()
+                            .getIdentifier("buttonPanel", "id",
+                                    "android")) != null) {
+                panel = (LinearLayout) v;
+                break;
+            }
+            if (v instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) v;
+                for (int i = 0; i < g.getChildCount(); i++)
+                    queue.add(g.getChildAt(i));
+            }
+        }
+        if (panel == null) return;
+        int topId = a.getResources().getIdentifier(
+                "topPanel", "id", "android");
+        int btnId = a.getResources().getIdentifier(
+                "buttonPanel", "id", "android");
+        int index = -1;
+        for (int i = 0; i < panel.getChildCount(); i++) {
+            View child = panel.getChildAt(i);
+            if ("materialTitleDivider".equals(tag)
+                    && child.getId() == topId) index = i + 1;
+            if ("materialButtonDivider".equals(tag)
+                    && child.getId() == btnId) index = i;
+        }
+        if (index < 0) return;
+        View divider = new View(a);
+        divider.setTag(tag);
+        divider.setBackgroundColor(color);
+        float den = a.getResources().getDisplayMetrics().density;
+        panel.addView(divider, index,
+                new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        Math.max(1, Math.round(den))));
+    }
+
+    private static void alignDialogChromeNow(Activity a,
+                                             AlertDialog d) {
+        try {
+            if (d.getWindow() == null) return;
+            View decor = d.getWindow().getDecorView();
+            if (decor == null) return;
+            boolean dark = Boolean.TRUE.equals(getField(a, "darkMode"));
+            float den = a.getResources().getDisplayMetrics().density;
+            int row = Math.round(44f * den);
+            int side = Math.round(16f * den);
+            int textColor = dark ? 0xFFEEEEEE : 0xFF212121;
+            int dividerColor = dark ? 0xFF4D4D4D : 0xFFE0E0E0;
+            View title = findPanel(a, d, "alertTitle");
+            if (title instanceof TextView) {
+                TextView tv = (TextView) title;
+                tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+                tv.setIncludeFontPadding(false);
+                tv.setPadding(side, 0, side, 0);
+                tv.setHeight(row);
+                tv.setMinimumHeight(row);
+                tv.setTextColor(textColor);
+                if (tv.getLayoutParams() != null) {
+                    tv.getLayoutParams().width =
+                            ViewGroup.LayoutParams.MATCH_PARENT;
+                    tv.getLayoutParams().height = row;
+                    tv.setLayoutParams(tv.getLayoutParams());
+                }
+                View parent = tv.getParent() instanceof View
+                        ? (View) tv.getParent() : null;
+                if (parent != null) {
+                    parent.setPadding(0, 0, 0, 0);
+                    parent.setMinimumHeight(row);
+                    if (parent.getLayoutParams() != null) {
+                        parent.getLayoutParams().height = row;
+                        parent.setLayoutParams(
+                                parent.getLayoutParams());
+                    }
+                }
+            }
+            View message = findPanel(a, d, "message");
+            if (message instanceof TextView) {
+                TextView tv = (TextView) message;
+                CharSequence text = tv.getText();
+                int lines = 1;
+                if (text != null) {
+                    for (int i = 0; i < text.length(); i++)
+                        if (text.charAt(i) == '\n') lines++;
+                }
+                tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+                tv.setIncludeFontPadding(false);
+                tv.setPadding(side, 0, side, 0);
+                tv.setTextColor(textColor);
+                tv.setMinimumHeight(row);
+                // Short messages get the row height their lines
+                // need; long wrapping text keeps wrap height.
+                if (text == null || text.length() <= 80) {
+                    int height = Math.round(
+                            (lines <= 1 ? 44f : 24f + lines * 20f)
+                                    * den);
+                    tv.setHeight(height);
+                    if (tv.getLayoutParams() != null) {
+                        tv.getLayoutParams().height = height;
+                        tv.setLayoutParams(tv.getLayoutParams());
+                    }
+                    View parent = tv.getParent() instanceof View
+                            ? (View) tv.getParent() : null;
+                    if (parent != null) {
+                        parent.setPadding(0, 0, 0, 0);
+                        if (parent.getLayoutParams() != null) {
+                            parent.getLayoutParams().height = height;
+                            parent.setLayoutParams(
+                                    parent.getLayoutParams());
+                        }
+                    }
+                }
+            }
+            ListView list = d.getListView();
+            if (list != null) {
+                list.setPadding(0, 0, 0, 0);
+                list.setClipToPadding(false);
+            }
+            int[] which = {DialogInterface.BUTTON_POSITIVE,
+                    DialogInterface.BUTTON_NEUTRAL,
+                    DialogInterface.BUTTON_NEGATIVE};
+            android.widget.Button any = null;
+            for (int w : which) {
+                android.widget.Button b = d.getButton(w);
+                if (b == null) continue;
+                if (any == null) any = b;
+                b.setGravity(Gravity.CENTER);
+                b.setIncludeFontPadding(false);
+                b.setPadding(side, 0, side, 0);
+                b.setMinimumHeight(row);
+                b.setHeight(row);
+                if (b.getLayoutParams() != null) {
+                    b.getLayoutParams().height = row;
+                    b.setLayoutParams(b.getLayoutParams());
+                }
+            }
+            if (any != null && any.getParent() instanceof View) {
+                View panel = (View) any.getParent();
+                panel.setPadding(panel.getPaddingLeft(), 0,
+                        panel.getPaddingRight(), 0);
+                panel.setMinimumHeight(row);
+                if (panel.getLayoutParams() != null) {
+                    panel.getLayoutParams().height = row;
+                    panel.setLayoutParams(panel.getLayoutParams());
+                }
+                if (panel.getParent() instanceof View) {
+                    View wrap = (View) panel.getParent();
+                    wrap.setPadding(wrap.getPaddingLeft(), 0,
+                            wrap.getPaddingRight(), 0);
+                    wrap.setMinimumHeight(0);
+                    if (wrap.getLayoutParams()
+                            instanceof ViewGroup.MarginLayoutParams) {
+                        ViewGroup.MarginLayoutParams mlp =
+                                (ViewGroup.MarginLayoutParams)
+                                        wrap.getLayoutParams();
+                        mlp.topMargin = 0;
+                        mlp.bottomMargin = 0;
+                        wrap.setLayoutParams(mlp);
+                    }
+                }
+            }
+            ensureDivider(a, decor, "materialTitleDivider",
+                    dividerColor);
+            ensureDivider(a, decor, "materialButtonDivider",
+                    dividerColor);
+            decor.requestLayout();
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static void alignTrashDialog(final Activity a, final AlertDialog d) {
+        alignDialogChrome(a, d);
         try {
             float den = a.getResources().getDisplayMetrics().density;
             int row = Math.round(44f * den);

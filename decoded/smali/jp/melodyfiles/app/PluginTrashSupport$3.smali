@@ -32,6 +32,7 @@
         }
     .end annotation
 
+    .line 375
     iput-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$list:Ljava/util/List;
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
@@ -46,6 +47,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 5
 
+    .line 377
     iget-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$list:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -65,10 +67,12 @@
 
     move-result-object p2
 
+    .line 378
     instance-of v1, p2, Ljava/io/File;
 
     if-eqz v1, :cond_0
 
+    .line 379
     iget-object v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
 
     const/4 v2, 0x1
@@ -87,9 +91,11 @@
 
     invoke-static {v1, p2, v3, v2}, Ljp/melodyfiles/app/PluginTrashSupport;->access$000(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
+    .line 380
     :cond_0
     goto :goto_0
 
+    .line 381
     :cond_1
     iget-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
 
@@ -101,6 +107,7 @@
 
     invoke-static {p1, v2, p2, v1}, Ljp/melodyfiles/app/PluginTrashSupport;->access$000(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
+    .line 382
     iget-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
 
     new-array p2, v0, [Ljava/lang/Class;
@@ -111,9 +118,11 @@
 
     invoke-static {p1, v1, p2, v0}, Ljp/melodyfiles/app/PluginTrashSupport;->access$000(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
+    .line 383
     iget-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
 
     invoke-static {p1}, Ljp/melodyfiles/app/PluginTrashSupport;->refreshHomeTile(Landroid/app/Activity;)V
 
+    .line 384
     return-void
 .end method
