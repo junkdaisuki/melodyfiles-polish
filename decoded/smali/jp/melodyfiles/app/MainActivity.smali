@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.20"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.21"
 
 .field private notificationPermissionRequested:Z
 
@@ -20871,13 +20871,14 @@
     # Drawer tabs each take one third of the drawer. Give
     # the pressed glow an explicit intrinsic size: measured
     # label width plus 16dp total side padding, height
-    # 40dp, centered by foreground gravity. Inset-based
-    # sizing left the glow spread across the tab on device,
-    # so the width is fixed from the label itself. The
-    # glow is pressed-state only and fades out over 150ms
-    # on release like other buttons. Color density (white
-    # mode 0x3d black, dark mode 0x66 white), tab position
-    # and size stay as they are.
+    # 40dp, centered by foreground gravity. Both the
+    # pressed face and the transparent resting face carry
+    # that same intrinsic size, so the foreground bounds
+    # are decided before the first press and the glow can
+    # actually appear. The glow is pressed-state only and
+    # fades out over 150ms on release like other buttons.
+    # Color density (white mode 0x3d black, dark mode 0x66
+    # white), tab position and size stay as they are.
     invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v3
@@ -20942,7 +20943,11 @@
 
     move-result v4
 
-    invoke-virtual {v3, v2, v4}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
+    move v6, v2
+
+    move v7, v4
+
+    invoke-virtual {v3, v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
 
     new-instance v1, Landroid/graphics/drawable/StateListDrawable;
 
@@ -20964,11 +20969,15 @@
 
     new-array v2, v2, [I
 
-    new-instance v3, Landroid/graphics/drawable/ColorDrawable;
+    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     const/4 v4, 0x0
 
-    invoke-direct {v3, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    invoke-virtual {v3, v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
