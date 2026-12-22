@@ -3,9 +3,11 @@
 .source "TabGlowDrawable.java"
 
 # Pressed glow for the drawer tabs. The drawn width is
-# capped at the measured label width itself, centered in
-# whatever bounds the view gives this drawable, so no
-# inset or layer width setting can stretch it wider.
+# capped at the measured label width plus the normal
+# button padding, and the drawn height at the normal
+# button height, centered in whatever bounds the view
+# gives this drawable, so no inset or layer width
+# setting can stretch it wider or taller.
 
 .field private final paint:Landroid/graphics/Paint;
 
@@ -17,10 +19,12 @@
 
 .field private final maxWidth:I
 
+.field private final maxHeight:I
+
 .field private alpha:I
 
 
-.method public constructor <init>(IFI)V
+.method public constructor <init>(IFII)V
     .locals 2
 
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
@@ -46,6 +50,8 @@
     iput p2, p0, Ljp/melodyfiles/app/TabGlowDrawable;->radius:F
 
     iput p3, p0, Ljp/melodyfiles/app/TabGlowDrawable;->maxWidth:I
+
+    iput p4, p0, Ljp/melodyfiles/app/TabGlowDrawable;->maxHeight:I
 
     const/16 v0, 0xff
 
@@ -86,6 +92,23 @@
     iget v7, v0, Landroid/graphics/Rect;->top:I
 
     iget v8, v0, Landroid/graphics/Rect;->bottom:I
+
+    sub-int v3, v8, v7
+
+    iget v4, p0, Ljp/melodyfiles/app/TabGlowDrawable;->maxHeight:I
+
+    if-le v4, v3, :mf683_height_capped
+
+    move v4, v3
+
+    :mf683_height_capped
+    add-int v7, v7, v8
+
+    sub-int v7, v7, v4
+
+    div-int/lit8 v7, v7, 0x2
+
+    add-int v8, v7, v4
 
     iget v1, p0, Ljp/melodyfiles/app/TabGlowDrawable;->baseAlpha:I
 

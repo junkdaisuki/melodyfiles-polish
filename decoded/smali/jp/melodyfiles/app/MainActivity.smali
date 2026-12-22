@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.25"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.26"
 
 .field private notificationPermissionRequested:Z
 
@@ -20821,7 +20821,7 @@
 .method private applyDrawerTabGlow(Landroid/widget/TextView;)V
     .locals 8
 
-    if-eqz p1, :mf682_glow_done
+    if-eqz p1, :mf683_glow_done
 
     const-string v1, "mfDrawerTabGlow"
 
@@ -20831,7 +20831,7 @@
 
     move-result-object v3
 
-    if-eqz v3, :mf682_glow_done
+    if-eqz v3, :mf683_glow_done
 
     invoke-interface {v3}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
@@ -20847,25 +20847,43 @@
 
     float-to-int v3, v3
 
+    # Glow width is the label width plus the normal
+    # button padding (24dp total); glow height is the
+    # normal button height (40dp), capped in the
+    # drawable so the face is not a tall narrow oval.
+    const/16 v0, 0x18
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
+    add-int v3, v3, v0
+
+    const/16 v0, 0x28
+
+    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v0
+
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v5
 
-    if-eqz v5, :mf682_tab_glow_light
+    if-eqz v5, :mf683_tab_glow_light
 
     const v5, 0x66ffffff
 
-    goto :mf682_tab_glow_color
+    goto :mf683_tab_glow_color
 
-    :mf682_tab_glow_light
+    :mf683_tab_glow_light
     const v5, 0x3d000000
 
-    :mf682_tab_glow_color
+    :mf683_tab_glow_color
     iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-eqz v2, :mf682_tab_glow_square
+    if-eqz v2, :mf683_tab_glow_square
 
-    const/16 v2, 0x1c
+    const/16 v2, 0x14
 
     invoke-direct {p0, v2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -20873,17 +20891,17 @@
 
     int-to-float v2, v2
 
-    goto :mf682_tab_glow_radius
+    goto :mf683_tab_glow_radius
 
-    :mf682_tab_glow_square
+    :mf683_tab_glow_square
     const/4 v2, 0x0
 
     int-to-float v2, v2
 
-    :mf682_tab_glow_radius
+    :mf683_tab_glow_radius
     new-instance v4, Ljp/melodyfiles/app/TabGlowDrawable;
 
-    invoke-direct {v4, v5, v2, v3}, Ljp/melodyfiles/app/TabGlowDrawable;-><init>(IFI)V
+    invoke-direct {v4, v5, v2, v3, v0}, Ljp/melodyfiles/app/TabGlowDrawable;-><init>(IFII)V
 
     new-instance v6, Landroid/graphics/drawable/GradientDrawable;
 
@@ -20937,7 +20955,7 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setClipToOutline(Z)V
 
-    :mf682_glow_done
+    :mf683_glow_done
     return-void
 .end method
 
