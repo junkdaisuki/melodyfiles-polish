@@ -22,8 +22,16 @@
     return-object p0
 .end method
 
+.method static synthetic access$100(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashRows(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+
+    return-void
+.end method
+
 .method public static alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
-    .locals 7
+    .locals 8
 
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -54,118 +62,333 @@
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
-    move-result-object p0
+    move-result-object v2
 
-    const-string v2, "alertTitle"
+    const-string v3, "alertTitle"
 
-    const-string v3, "id"
+    const-string v4, "id"
 
-    const-string v4, "android"
+    const-string v5, "android"
 
-    invoke-virtual {p0, v2, v3, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v2, v3, v4, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result p0
+    move-result v2
 
-    invoke-virtual {p1, p0}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
+    invoke-virtual {p1, v2}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
 
-    move-result-object p0
+    move-result-object v2
 
-    instance-of v2, p0, Landroid/widget/TextView;
+    instance-of v3, v2, Landroid/widget/TextView;
 
-    const/4 v3, 0x0
+    const/4 v4, 0x0
 
-    if-eqz v2, :cond_0
+    if-eqz v3, :cond_0
 
-    check-cast p0, Landroid/widget/TextView;
+    check-cast v2, Landroid/widget/TextView;
 
-    const v2, 0x800013
+    const v3, 0x800013
 
-    invoke-virtual {p0, v2}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
 
-    invoke-virtual {p0, v3}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    invoke-virtual {p0, v0, v3, v0, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v2, v0, v4, v0, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setHeight(I)V
+    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setHeight(I)V
 
-    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
+    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
     :cond_0
-    const/4 p0, 0x3
+    const/4 v2, 0x3
 
-    new-array v2, p0, [I
+    new-array v3, v2, [I
 
-    const/4 v4, -0x1
+    const/4 v5, -0x1
 
-    aput v4, v2, v3
+    aput v5, v3, v4
 
-    const/4 v4, -0x3
+    const/4 v5, -0x3
 
-    const/4 v5, 0x1
+    const/4 v6, 0x1
 
-    aput v4, v2, v5
+    aput v5, v3, v6
 
-    const/4 v4, 0x2
+    const/4 v5, 0x2
 
-    const/4 v5, -0x2
+    const/4 v6, -0x2
 
-    aput v5, v2, v4
+    aput v6, v3, v5
 
-    move v4, v3
+    move v5, v4
 
     :goto_0
-    if-ge v4, p0, :cond_3
+    if-ge v5, v2, :cond_3
 
-    aget v5, v2, v4
+    aget v6, v3, v5
 
-    invoke-virtual {p1, v5}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+    invoke-virtual {p1, v6}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
 
-    move-result-object v5
+    move-result-object v6
 
-    if-nez v5, :cond_1
+    if-nez v6, :cond_1
 
     goto :goto_1
 
     :cond_1
-    const/16 v6, 0x11
+    const/16 v7, 0x11
 
-    invoke-virtual {v5, v6}, Landroid/widget/Button;->setGravity(I)V
+    invoke-virtual {v6, v7}, Landroid/widget/Button;->setGravity(I)V
 
-    invoke-virtual {v5, v3}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
+    invoke-virtual {v6, v4}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
 
-    invoke-virtual {v5, v0, v3, v0, v3}, Landroid/widget/Button;->setPadding(IIII)V
+    invoke-virtual {v6, v0, v4, v0, v4}, Landroid/widget/Button;->setPadding(IIII)V
 
-    invoke-virtual {v5, v1}, Landroid/widget/Button;->setMinimumHeight(I)V
+    invoke-virtual {v6, v1}, Landroid/widget/Button;->setMinimumHeight(I)V
 
-    invoke-virtual {v5}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {v6}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    move-result-object v6
+    move-result-object v7
 
-    if-eqz v6, :cond_2
+    if-eqz v7, :cond_2
 
-    invoke-virtual {v5}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {v6}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    move-result-object v6
+    move-result-object v7
 
-    iput v1, v6, Landroid/view/ViewGroup$LayoutParams;->height:I
+    iput v1, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    invoke-virtual {v5}, Landroid/widget/Button;->requestLayout()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    invoke-virtual {v6}, Landroid/widget/Button;->requestLayout()V
 
     :cond_2
     :goto_1
-    add-int/lit8 v4, v4, 0x1
+    add-int/lit8 v5, v5, 0x1
 
     goto :goto_0
 
     :cond_3
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashRows(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_4
+
+    new-instance v1, Ljp/melodyfiles/app/PluginTrashSupport$4;
+
+    invoke-direct {v1, p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport$4;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->post(Ljava/lang/Runnable;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :cond_4
     goto :goto_2
 
     :catchall_0
     move-exception p0
 
     :goto_2
+    return-void
+.end method
+
+.method private static alignTrashRows(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+    .locals 13
+
+    :try_start_0
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v1, 0x41800000    # 16.0f
+
+    mul-float v2, p0, v1
+
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v2
+
+    const/high16 v3, 0x41200000    # 10.0f
+
+    mul-float/2addr v3, p0
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v0, v4}, Landroid/widget/ListView;->setDividerHeight(I)V
+
+    const/4 v5, 0x0
+
+    move v6, v5
+
+    :goto_0
+    invoke-virtual {v0}, Landroid/widget/ListView;->getChildCount()I
+
+    move-result v7
+
+    if-ge v6, v7, :cond_6
+
+    invoke-virtual {v0, v6}, Landroid/widget/ListView;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v7
+
+    instance-of v8, v7, Landroid/widget/TextView;
+
+    if-nez v8, :cond_1
+
+    goto :goto_2
+
+    :cond_1
+    check-cast v7, Landroid/widget/TextView;
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v8
+
+    nop
+
+    if-eqz v8, :cond_3
+
+    move v10, v4
+
+    move v9, v5
+
+    :goto_1
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+
+    move-result v11
+
+    if-ge v9, v11, :cond_4
+
+    invoke-interface {v8, v9}, Ljava/lang/CharSequence;->charAt(I)C
+
+    move-result v11
+
+    const/16 v12, 0xa
+
+    if-ne v11, v12, :cond_2
+
+    add-int/lit8 v10, v10, 0x1
+
+    :cond_2
+    add-int/lit8 v9, v9, 0x1
+
+    goto :goto_1
+
+    :cond_3
+    move v10, v4
+
+    :cond_4
+    const/high16 v8, 0x42900000    # 72.0f
+
+    int-to-float v9, v10
+
+    const/high16 v10, 0x41c00000    # 24.0f
+
+    mul-float/2addr v9, v10
+
+    add-float/2addr v9, v10
+
+    invoke-static {v8, v9}, Ljava/lang/Math;->max(FF)F
+
+    move-result v8
+
+    mul-float/2addr v8, p0
+
+    invoke-static {v8}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
+    invoke-virtual {v7, v1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const v9, 0x800013
+
+    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setGravity(I)V
+
+    invoke-virtual {v7, v5}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    invoke-virtual {v7, v2, v3, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setMinimumHeight(I)V
+
+    invoke-virtual {v7}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v9
+
+    if-eqz v9, :cond_5
+
+    iput v8, v9, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_5
+    :goto_2
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_0
+
+    :cond_6
+    invoke-virtual {v0}, Landroid/widget/ListView;->requestLayout()V
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_7
+
+    nop
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_7
+
+    iget v0, p0, Landroid/view/WindowManager$LayoutParams;->height:I
+
+    if-lez v0, :cond_7
+
+    const/4 v0, -0x2
+
+    iput v0, p0, Landroid/view/WindowManager$LayoutParams;->height:I
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p0}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :cond_7
+    goto :goto_3
+
+    :catchall_0
+    move-exception p0
+
+    :goto_3
     return-void
 .end method
 
@@ -354,13 +577,9 @@
 
     invoke-virtual {p0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object p0
-
     const-string v1, " B"
 
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
 
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -373,19 +592,13 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    const-string v0, "\u4ef6 \u30fb "
 
-    const-string v1, "\u4ef6 \u30fb "
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v0
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
@@ -881,15 +1094,11 @@
 
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p0
+    const-string p0, "/"
 
-    const-string v1, "/"
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
@@ -1572,21 +1781,15 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
-
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
-
     const-string v2, "\u300d\u3092\u5b8c\u5168\u306b\u524a\u9664\u3057\u307e\u3059\u304b\uff1f"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
 
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
@@ -1603,8 +1806,6 @@
 
     :goto_0
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1699,13 +1900,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v1
-
     const-string v2, "\u4ef6\u3092\u5b8c\u5168\u306b\u524a\u9664\u3057\u307e\u3059\u304b\uff1f\n\u30d5\u30a9\u30eb\u30c0\u306e\u5834\u5408\u306f\u4e2d\u8eab\u3082\u524a\u9664\u3055\u308c\u307e\u3059\u3002"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1997,27 +2194,17 @@
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v3
-
     const-string v4, " ("
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v3
-
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
 
     const-string v4, ")"
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v3
-
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
 
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

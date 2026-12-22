@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.1"
 
 .field private notificationPermissionRequested:Z
 
@@ -49947,7 +49947,7 @@
     const/4 v2, 0x6
 
     :cond_2
-    const/16 v3, 0xd
+    const/16 v3, 0xe
 
     new-array v3, v3, [Ljava/lang/String;
 
@@ -50013,17 +50013,23 @@
 
     const/16 v4, 0xa
 
-    const-string v5, "PC\u304b\u3089\u30a2\u30af\u30bb\u30b9"
+    const-string v5, "\u3054\u307f\u7bb1"
 
     aput-object v5, v3, v4
 
     const/16 v4, 0xb
 
-    const-string v5, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+    const-string v5, "PC\u304b\u3089\u30a2\u30af\u30bb\u30b9"
 
     aput-object v5, v3, v4
 
     const/16 v4, 0xc
+
+    const-string v5, "USB\u30b9\u30c8\u30ec\u30fc\u30b8"
+
+    aput-object v5, v3, v4
+
+    const/16 v4, 0xd
 
     const-string v5, "\u30ea\u30e2\u30fc\u30c8"
 
@@ -50083,7 +50089,7 @@
     goto :goto_2
 
     :cond_3
-    const/16 v8, 0xb
+    const/16 v8, 0xc
 
     if-ne v6, v8, :cond_7
 

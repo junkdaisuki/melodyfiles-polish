@@ -10,8 +10,10 @@ import android.os.Environment;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -402,7 +404,56 @@ public final class PluginTrashSupport {
      * Reasserted after the generic dialog shaping so no earlier
      * padding or gravity survives.
      */
-    public static void alignTrashDialog(Activity a, AlertDialog d) {
+    // Item rows carry name / size / original place on separate
+    // lines. Give each row the height its lines need, with the
+    // text block centred vertically, in every design mode (the
+    // material row listener alone left the size line cut by the
+    // divider in the current design).
+    private static void alignTrashRows(final Activity a, final AlertDialog d) {
+        try {
+            ListView list = d.getListView();
+            if (list == null) return;
+            float den = a.getResources().getDisplayMetrics().density;
+            int side = Math.round(16f * den);
+            int padV = Math.round(10f * den);
+            list.setDividerHeight(1);
+            for (int i = 0; i < list.getChildCount(); i++) {
+                View child = list.getChildAt(i);
+                if (!(child instanceof TextView)) continue;
+                TextView tv = (TextView) child;
+                CharSequence text = tv.getText();
+                int lines = 1;
+                if (text != null) {
+                    for (int j = 0; j < text.length(); j++)
+                        if (text.charAt(j) == '\n') lines++;
+                }
+                int height = Math.round(
+                        Math.max(72f, lines * 24f + 24f) * den);
+                tv.setTextSize(16f);
+                tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+                tv.setIncludeFontPadding(false);
+                tv.setPadding(side, padV, side, padV);
+                tv.setMinimumHeight(height);
+                ViewGroup.LayoutParams lp = tv.getLayoutParams();
+                if (lp != null) {
+                    lp.height = height;
+                    tv.setLayoutParams(lp);
+                }
+            }
+            list.requestLayout();
+            if (d.getWindow() != null) {
+                WindowManager.LayoutParams attrs =
+                        d.getWindow().getAttributes();
+                if (attrs != null && attrs.height > 0) {
+                    attrs.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                    d.getWindow().setAttributes(attrs);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static void alignTrashDialog(final Activity a, final AlertDialog d) {
         try {
             float den = a.getResources().getDisplayMetrics().density;
             int row = Math.round(44f * den);
@@ -432,6 +483,15 @@ public final class PluginTrashSupport {
                     b.getLayoutParams().height = row;
                     b.requestLayout();
                 }
+            }
+            alignTrashRows(a, d);
+            // Rows may not be laid out yet at show time; restyle
+            // once the list has its children.
+            ListView list = d.getListView();
+            if (list != null) {
+                list.post(new Runnable() {
+                    public void run() { alignTrashRows(a, d); }
+                });
             }
         } catch (Throwable ignored) {
         }

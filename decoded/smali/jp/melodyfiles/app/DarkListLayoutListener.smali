@@ -476,7 +476,7 @@
     :mf558_child_fg_ok
     # Multi-line rows (trash popup: name / size / original place)
     # keep a taller row with the text block centred vertically,
-    # instead of being squeezed into the single-line 44dp row.
+    # instead of being squeezed into the single-line 44dp row (92dp).
     instance-of v1, v8, Landroid/widget/TextView;
 
     if-eqz v1, :mf656_not_multiline
@@ -513,7 +513,7 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v10, 0x42900000    # 72.0f
+    const/high16 v10, 0x42b80000    # 92.0f
 
     mul-float/2addr v10, v1
 
