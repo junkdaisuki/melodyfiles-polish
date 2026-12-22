@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.21"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.22"
 
 .field private notificationPermissionRequested:Z
 
@@ -20868,17 +20868,26 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    # Drawer tabs each take one third of the drawer. Give
-    # the pressed glow an explicit intrinsic size: measured
-    # label width plus 16dp total side padding, height
-    # 40dp, centered by foreground gravity. Both the
-    # pressed face and the transparent resting face carry
-    # that same intrinsic size, so the foreground bounds
-    # are decided before the first press and the glow can
-    # actually appear. The glow is pressed-state only and
-    # fades out over 150ms on release like other buttons.
-    # Color density (white mode 0x3d black, dark mode 0x66
-    # white), tab position and size stay as they are.
+    # Drawer tabs each take one third of the drawer. Use
+    # the same pressed-glow form that already lights other
+    # buttons (searchBtnGlow): a StateListDrawable whose
+    # pressed face is a GradientDrawable and whose resting
+    # face is transparent, wrapped in an InsetDrawable and
+    # set as the foreground, fading out over 150ms on
+    # release. Only the horizontal inset differs: it is
+    # half of (tab width minus measured label width plus
+    # 16dp total side padding), at least 6dp, so the glow
+    # width fits the label instead of the whole tab. No
+    # intrinsic size and no foreground gravity are used;
+    # gravity is reset to FILL. Color density (white mode
+    # 0x3d black, dark mode 0x66 white), tab position and
+    # size, and label position stay as they are.
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->drawerWidth()I
+
+    move-result v2
+
+    div-int/lit8 v2, v2, 0x3
+
     invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v3
@@ -20895,8 +20904,23 @@
 
     move-result v4
 
-    add-int v2, v3, v4
+    add-int v3, v3, v4
 
+    sub-int v2, v2, v3
+
+    div-int/lit8 v2, v2, 0x2
+
+    const/4 v4, 0x6
+
+    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v4
+
+    if-ge v2, v4, :mf679_tab_inset_ok
+
+    move v2, v4
+
+    :mf679_tab_inset_ok
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -20905,23 +20929,23 @@
 
     move-result v4
 
-    if-eqz v4, :mf677_tab_glow_light
+    if-eqz v4, :mf679_tab_glow_light
 
     const v4, 0x66ffffff
 
-    goto :mf677_tab_glow_color
+    goto :mf679_tab_glow_color
 
-    :mf677_tab_glow_light
+    :mf679_tab_glow_light
     const v4, 0x3d000000
 
-    :mf677_tab_glow_color
+    :mf679_tab_glow_color
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-eqz v4, :mf677_tab_glow_square
+    if-eqz v4, :mf679_tab_glow_square
 
-    const/16 v4, 0x14
+    const/16 v4, 0x1c
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -20929,71 +20953,75 @@
 
     int-to-float v4, v4
 
-    goto :mf677_tab_glow_radius
+    goto :mf679_tab_glow_radius
 
-    :mf677_tab_glow_square
+    :mf679_tab_glow_square
     const/4 v4, 0x0
 
-    :mf677_tab_glow_radius
+    :mf679_tab_glow_radius
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    const/16 v4, 0x28
+    new-instance v6, Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    move-result v4
+    const/4 v4, 0x0
 
-    move v6, v2
-
-    move v7, v4
-
-    invoke-virtual {v3, v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
+    invoke-virtual {v6, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     new-instance v1, Landroid/graphics/drawable/StateListDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
 
-    const/4 v2, 0x1
+    const/4 v5, 0x1
 
-    new-array v2, v2, [I
+    new-array v5, v5, [I
 
-    const/4 v4, 0x0
+    const v4, 0x10100a7
 
-    const v5, 0x10100a7
+    const/4 v7, 0x0
 
-    aput v5, v2, v4
+    aput v4, v5, v7
 
-    invoke-virtual {v1, v2, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v5, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    const/4 v2, 0x0
+    const/4 v5, 0x0
 
-    new-array v2, v2, [I
+    new-array v5, v5, [I
 
-    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
+    invoke-virtual {v1, v5, v6}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v5, 0x0
 
-    const/4 v4, 0x0
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
 
-    invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/16 v5, 0x96
 
-    invoke-virtual {v3, v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
+    invoke-virtual {v1, v5}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
 
-    invoke-virtual {v1, v2, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    move v4, v2
 
-    const/4 v2, 0x0
+    const/4 v5, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+    move v6, v2
 
-    const/16 v2, 0x96
+    const/4 v7, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+    move-object v3, v1
 
-    const/16 v2, 0x11
+    new-instance v2, Landroid/graphics/drawable/InsetDrawable;
 
-    invoke-virtual {v0, v2}, Landroid/view/View;->setForegroundGravity(I)V
+    invoke-direct/range {v2 .. v7}, Landroid/graphics/drawable/InsetDrawable;-><init>(Landroid/graphics/drawable/Drawable;IIII)V
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+    const/16 v1, 0x77
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setForegroundGravity(I)V
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setClipToOutline(Z)V
 
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
