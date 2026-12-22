@@ -436,7 +436,7 @@ public final class PluginTrashSupport {
                     if (text.charAt(j) == '\n') lines++;
             }
             int row = Math.round(
-                    (lines <= 1 ? 44f : 24f + lines * 20f) * den);
+                    (lines <= 1 ? 44f : 16f + lines * 20f) * den);
             tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
             tv.setIncludeFontPadding(false);
             tv.setPadding(side, 0, side, 0);
@@ -796,7 +796,7 @@ public final class PluginTrashSupport {
                 // need; long wrapping text keeps wrap height.
                 if (text == null || text.length() <= 80) {
                     int height = Math.round(
-                            (lines <= 1 ? 44f : 24f + lines * 20f)
+                            (lines <= 1 ? 44f : 16f + lines * 20f)
                                     * den);
                     tv.setHeight(height);
                     if (tv.getLayoutParams() != null) {
@@ -807,10 +807,23 @@ public final class PluginTrashSupport {
                             ? (View) tv.getParent() : null;
                     if (parent != null) {
                         parent.setPadding(0, 0, 0, 0);
+                        parent.setMinimumHeight(0);
                         if (parent.getLayoutParams() != null) {
                             parent.getLayoutParams().height = height;
                             parent.setLayoutParams(
                                     parent.getLayoutParams());
+                            View grand = parent.getParent() instanceof View
+                                    ? (View) parent.getParent() : null;
+                            if (grand != null) {
+                                grand.setPadding(0, 0, 0, 0);
+                                grand.setMinimumHeight(0);
+                                if (grand.getLayoutParams() != null) {
+                                    grand.getLayoutParams().height =
+                                            ViewGroup.LayoutParams.WRAP_CONTENT;
+                                    grand.setLayoutParams(
+                                            grand.getLayoutParams());
+                                }
+                            }
                         }
                     }
                 }

@@ -525,7 +525,7 @@
     goto :goto_4
 
     :cond_a
-    const/high16 v10, 0x41c00000    # 24.0f
+    const/high16 v10, 0x41800000    # 16.0f
 
     int-to-float v8, v8
 
@@ -622,6 +622,38 @@
 
     .line 812
     invoke-virtual {v5, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/4 v10, 0x0
+
+    invoke-virtual {v5, v10}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v5}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v14
+
+    instance-of v8, v14, Landroid/view/View;
+
+    if-eqz v8, :cond_d
+
+    check-cast v14, Landroid/view/View;
+
+    move-object v5, v14
+
+    invoke-virtual {v5, v10, v10, v10, v10}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v5, v10}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v14
+
+    if-eqz v14, :cond_d
+
+    const/4 v8, -0x2
+
+    iput v8, v14, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v5, v14}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 818
     :cond_d
@@ -1265,7 +1297,7 @@
     goto :goto_2
 
     :cond_5
-    const/high16 v3, 0x41c00000    # 24.0f
+    const/high16 v3, 0x41800000    # 16.0f
 
     int-to-float v4, v7
 
