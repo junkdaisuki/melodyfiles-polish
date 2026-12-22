@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.12"
 
 .field private notificationPermissionRequested:Z
 
@@ -14699,25 +14699,13 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const/16 v4, 0x10
+    const/4 v4, 0x0
 
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    invoke-virtual {v0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
 
-    move-result v4
+    invoke-virtual {v0, v4}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    const/16 v6, 0xa
-
-    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v6
-
-    const/16 v7, 0xc
-
-    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v7
-
-    invoke-virtual {v0, v4, v6, v4, v7}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v0, v4}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
     new-instance v1, Landroid/widget/LinearLayout;
 
@@ -14751,33 +14739,19 @@
 
     iget-boolean v4, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-eqz v4, :cond_mf665_title_current
+    iget-boolean v6, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
-    const-string v4, "sans-serif-medium"
-
-    const/4 v6, 0x0
-
-    invoke-static {v4, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v4
-
-    goto :goto_mf665_title_face
-
-    :cond_mf665_title_current
-    const/high16 v4, 0x41a00000    # 20.0f
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextSize(F)V
-
-    sget-object v4, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
-
-    :goto_mf665_title_face
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-static {v2, v4, v6}, Ljp/melodyfiles/app/PluginTrashSupport;->styleDialogTitle(Landroid/widget/TextView;ZZ)V
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, 0x0
 
-    const/4 v6, -0x2
+    const/16 v6, 0x2c
+
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
 
     const/high16 v7, 0x3f800000    # 1.0f
 
@@ -14807,7 +14781,7 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/16 v4, 0x8
+    const/16 v4, 0x10
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -14821,61 +14795,26 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    # Title divider, same 1dp line and colour as other popups.
-    new-instance v2, Landroid/view/View;
-
-    invoke-direct {v2, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    const-string v4, "materialTitleDivider"
-
-    invoke-virtual {v2, v4}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
-
+    # Title divider from the shared chrome factory.
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v4
 
-    if-eqz v4, :cond_mf665_divider_light
+    const-string v6, "materialTitleDivider"
 
-    const v4, -0xb2b2b3
+    invoke-static {p0, v6, v4}, Ljp/melodyfiles/app/PluginTrashSupport;->chromeDivider(Landroid/app/Activity;Ljava/lang/String;Z)Landroid/view/View;
 
-    goto :goto_mf665_divider_color
+    move-result-object v2
 
-    :cond_mf665_divider_light
-    const v4, -0x1f1f20
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    :goto_mf665_divider_color
-    invoke-virtual {v2, v4}, Landroid/view/View;->setBackgroundColor(I)V
+    move-result-object v3
 
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    check-cast v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v4, -0x1
-
-    const/4 v6, 0x1
-
-    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v6
-
-    invoke-direct {v3, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    const/16 v4, 0x2
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
+    const/4 v4, 0x0
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    # Reach both edges like the settings title divider: cancel
-    # the root side padding with negative side margins, so the
-    # line spans the full popup width without moving any text.
-    const/16 v4, 0x10
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    neg-int v4, v4
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
@@ -14901,7 +14840,7 @@
 
     move-result v4
 
-    const/16 v6, 0x8
+    const/16 v6, 0x18
 
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -14931,9 +14870,15 @@
 
     move-result v4
 
-    const/4 v6, 0x0
+    const/16 v6, 0x18
 
-    invoke-virtual {v2, v4, v4, v4, v6}, Landroid/view/View;->setPadding(IIII)V
+    invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v6
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v2, v6, v4, v6, v7}, Landroid/view/View;->setPadding(IIII)V
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
@@ -14961,7 +14906,7 @@
 
     move-result v4
 
-    const/16 v6, 0x8
+    const/16 v6, 0x18
 
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -15063,7 +15008,7 @@
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    const/16 v4, 0x8
+    const/16 v4, 0x18
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -15101,13 +15046,17 @@
 
     move-result v4
 
-    const/16 v6, 0x8
+    const/16 v6, 0x18
 
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
     move-result v6
 
-    const/4 v7, 0x0
+    const/16 v7, 0xc
+
+    invoke-direct {p0, v7}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v7
 
     invoke-virtual {v1, v6, v4, v6, v7}, Landroid/view/View;->setPadding(IIII)V
 
@@ -29478,79 +29427,11 @@
 
     check-cast v0, Landroid/widget/TextView;
 
-    if-eqz v9, :cond_2
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->darkMode:Z
 
-    const/high16 v1, 0x41900000    # 18.0f
-
-    goto :goto_0
-
-    :cond_2
-    const/high16 v1, 0x41a00000    # 20.0f
-
-    :goto_0
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
-
-    if-eqz v9, :cond_3
-
-    const-string v1, "sans-serif-medium"
-
-    const/4 v2, 0x0
-
-    invoke-static {v1, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v1
-
-    goto :goto_1
-
-    :cond_3
-    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
-
-    :goto_1
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    const/16 v1, 0x10
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v1
-
-    const/4 v2, 0x0
-
-    const/4 v3, 0x0
-
-    const/16 v4, 0x10
-
-    invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v4
-
-    invoke-virtual {v0, v1, v2, v4, v3}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    const/16 v1, 0x2c
-
-    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setHeight(I)V
-
-    const v1, 0x800013
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialDialogTitleTop(Landroid/widget/TextView;)V
+    invoke-static {v0, v9, v1}, Ljp/melodyfiles/app/PluginTrashSupport;->styleDialogTitle(Landroid/widget/TextView;ZZ)V
 
     :cond_4
-    if-nez v9, :cond_mf413_title_done
-
-    instance-of v1, v0, Landroid/widget/TextView;
-
-    if-eqz v1, :cond_mf413_title_done
-
-    check-cast v0, Landroid/widget/TextView;
-
-    invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->materialDialogTitleTop(Landroid/widget/TextView;)V
-
     :cond_mf413_title_done
     const v0, 0x102000b
 

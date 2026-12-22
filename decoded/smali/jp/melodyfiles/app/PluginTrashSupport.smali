@@ -4,6 +4,20 @@
 
 
 # static fields
+.field public static final CHROME_BUTTON_SP_CURRENT:F = 14.0f
+
+.field public static final CHROME_BUTTON_SP_MATERIAL:F = 16.0f
+
+.field public static final CHROME_DIVIDER_DP:F = 1.0f
+
+.field public static final CHROME_ROW_DP:F = 44.0f
+
+.field public static final CHROME_SIDE_DP:F = 16.0f
+
+.field public static final CHROME_TITLE_SP_CURRENT:F = 20.0f
+
+.field public static final CHROME_TITLE_SP_MATERIAL:F = 18.0f
+
 .field private static navBackdropGen:I
 
 
@@ -69,7 +83,7 @@
 .method public static alignDialogChrome(Landroid/app/Activity;Landroid/app/AlertDialog;)V
     .locals 4
 
-    .line 564
+    .line 623
     if-eqz p0, :cond_3
 
     if-eqz p1, :cond_3
@@ -83,7 +97,7 @@
 
     goto :goto_1
 
-    .line 565
+    .line 624
     :cond_0
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
@@ -93,12 +107,12 @@
 
     move-result-object v0
 
-    .line 566
+    .line 625
     if-nez v0, :cond_1
 
     return-void
 
-    .line 567
+    .line 626
     :cond_1
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -114,45 +128,45 @@
 
     if-nez v1, :cond_2
 
-    .line 568
+    .line 627
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v0, v2, v1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 569
+    .line 628
     new-instance v1, Ljp/melodyfiles/app/PluginTrashSupport$4;
 
     invoke-direct {v1, p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport$4;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 573
+    .line 632
     :cond_2
     invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignDialogChromeNow(Landroid/app/Activity;Landroid/app/AlertDialog;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 575
+    .line 634
     goto :goto_0
 
-    .line 574
+    .line 633
     :catchall_0
     move-exception p0
 
-    .line 576
+    .line 635
     :goto_0
     return-void
 
-    .line 564
+    .line 623
     :cond_3
     :goto_1
     return-void
 .end method
 
 .method private static alignDialogChromeNow(Landroid/app/Activity;Landroid/app/AlertDialog;)V
-    .locals 20
+    .locals 18
 
-    .line 661
+    .line 733
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -170,7 +184,7 @@
 
     return-void
 
-    .line 662
+    .line 734
     :cond_0
     invoke-virtual/range {p1 .. p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
@@ -180,12 +194,12 @@
 
     move-result-object v4
 
-    .line 663
+    .line 735
     if-nez v4, :cond_1
 
     return-void
 
-    .line 664
+    .line 736
     :cond_1
     sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -199,22 +213,22 @@
 
     move-result v5
 
-    .line 670
+    .line 742
     sget-object v6, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     const-string v7, "materialMode"
 
-    .line 671
+    .line 743
     invoke-static {v0, v7}, Ljp/melodyfiles/app/PluginTrashSupport;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v7
 
-    .line 670
+    .line 742
     invoke-virtual {v6, v7}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
-    .line 672
+    .line 744
     invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v7
@@ -225,7 +239,7 @@
 
     iget v7, v7, Landroid/util/DisplayMetrics;->density:F
 
-    .line 673
+    .line 745
     const/high16 v8, 0x42300000    # 44.0f
 
     mul-float v9, v7, v8
@@ -234,7 +248,7 @@
 
     move-result v9
 
-    .line 674
+    .line 746
     const/high16 v10, 0x41800000    # 16.0f
 
     mul-float v11, v7, v10
@@ -243,285 +257,254 @@
 
     move-result v11
 
-    .line 675
+    .line 747
+    invoke-static {v5}, Ljp/melodyfiles/app/PluginTrashSupport;->chromeTextColor(Z)I
+
+    move-result v12
+
+    .line 748
+    invoke-static {v5}, Ljp/melodyfiles/app/PluginTrashSupport;->chromeDividerColor(Z)I
+
+    move-result v13
+
+    .line 749
+    const-string v14, "alertTitle"
+
+    invoke-static {v0, v1, v14}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v14
+
+    .line 750
+    instance-of v15, v14, Landroid/widget/TextView;
+
+    const/4 v8, -0x1
+
+    const/16 v16, 0x0
+
+    const/4 v10, 0x0
+
+    if-eqz v15, :cond_4
+
+    .line 751
+    check-cast v14, Landroid/widget/TextView;
+
+    .line 752
+    invoke-static {v14, v6, v5}, Ljp/melodyfiles/app/PluginTrashSupport;->styleDialogTitle(Landroid/widget/TextView;ZZ)V
+
+    .line 753
+    invoke-virtual {v14}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
     if-eqz v5, :cond_2
 
-    const v12, -0x111112
+    .line 754
+    invoke-virtual {v14}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
+    iput v8, v5, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    .line 756
+    invoke-virtual {v14}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
+    iput v9, v5, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 757
+    invoke-virtual {v14}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
+    invoke-virtual {v14, v5}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 763
+    :cond_2
+    invoke-virtual {v14}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v5
+
+    instance-of v5, v5, Landroid/view/View;
+
+    if-eqz v5, :cond_3
+
+    .line 764
+    invoke-virtual {v14}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/view/View;
 
     goto :goto_0
 
-    :cond_2
-    const v12, -0xdededf
+    :cond_3
+    move-object/from16 v5, v16
 
-    .line 676
+    .line 765
     :goto_0
-    if-eqz v5, :cond_3
+    invoke-static {v5, v9}, Ljp/melodyfiles/app/PluginTrashSupport;->pinRow(Landroid/view/View;I)V
 
-    const v5, -0xb2b2b3
+    .line 766
+    if-eqz v5, :cond_4
+
+    .line 767
+    invoke-virtual {v5}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v14
+
+    instance-of v14, v14, Landroid/view/View;
+
+    if-eqz v14, :cond_4
+
+    .line 768
+    invoke-virtual {v5}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/view/View;
+
+    .line 769
+    invoke-virtual {v5, v10}, Landroid/view/View;->setMinimumHeight(I)V
+
+    .line 770
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v14
+
+    if-eqz v14, :cond_4
+
+    .line 771
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v14
+
+    iget v14, v14, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-ne v14, v9, :cond_4
+
+    .line 773
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v14
+
+    const/4 v15, -0x2
+
+    iput v15, v14, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 775
+    nop
+
+    .line 776
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v14
+
+    .line 775
+    invoke-virtual {v5, v14}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 780
+    :cond_4
+    const-string v5, "message"
+
+    invoke-static {v0, v1, v5}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v5
+
+    .line 781
+    instance-of v14, v5, Landroid/widget/TextView;
+
+    if-eqz v14, :cond_d
+
+    .line 782
+    check-cast v5, Landroid/widget/TextView;
+
+    .line 783
+    invoke-virtual {v5}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v14
+
+    .line 784
+    nop
+
+    .line 785
+    if-eqz v14, :cond_7
+
+    .line 786
+    move v8, v10
+
+    const/16 v17, 0x1
+
+    :goto_1
+    invoke-interface {v14}, Ljava/lang/CharSequence;->length()I
+
+    move-result v15
+
+    if-ge v8, v15, :cond_6
+
+    .line 787
+    invoke-interface {v14, v8}, Ljava/lang/CharSequence;->charAt(I)C
+
+    move-result v15
+
+    const/16 v10, 0xa
+
+    if-ne v15, v10, :cond_5
+
+    add-int/lit8 v17, v17, 0x1
+
+    .line 786
+    :cond_5
+    add-int/lit8 v8, v8, 0x1
+
+    const/4 v10, 0x0
 
     goto :goto_1
 
-    :cond_3
-    const v5, -0x1f1f20
-
-    .line 677
-    :goto_1
-    const-string v13, "alertTitle"
-
-    invoke-static {v0, v1, v13}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v13
-
-    .line 678
-    instance-of v14, v13, Landroid/widget/TextView;
-
-    const/4 v15, -0x1
-
-    const/high16 v16, 0x41a00000    # 20.0f
-
-    const v8, 0x800013
-
-    const/16 v17, 0x0
-
-    const/4 v10, 0x0
-
-    if-eqz v14, :cond_8
-
-    .line 679
-    check-cast v13, Landroid/widget/TextView;
-
-    .line 680
-    invoke-virtual {v13, v8}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 681
-    invoke-virtual {v13, v10}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-
-    .line 682
-    invoke-virtual {v13, v11, v10, v11, v10}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 683
-    invoke-virtual {v13, v9}, Landroid/widget/TextView;->setHeight(I)V
-
-    .line 684
-    invoke-virtual {v13, v9}, Landroid/widget/TextView;->setMinimumHeight(I)V
-
-    .line 685
-    invoke-virtual {v13, v12}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 686
-    if-eqz v6, :cond_4
-
-    const/high16 v14, 0x41900000    # 18.0f
+    :cond_6
+    move/from16 v8, v17
 
     goto :goto_2
 
-    :cond_4
-    const/high16 v14, 0x41a00000    # 20.0f
-
-    :goto_2
-    invoke-virtual {v13, v14}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 687
-    if-eqz v6, :cond_5
-
-    .line 688
-    const-string v14, "sans-serif-medium"
-
-    invoke-static {v14, v10}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v14
-
-    goto :goto_3
-
-    .line 691
-    :cond_5
-    sget-object v14, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
-
-    .line 687
-    :goto_3
-    invoke-virtual {v13, v14}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 692
-    invoke-virtual {v13}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v14
-
-    if-eqz v14, :cond_6
-
-    .line 693
-    invoke-virtual {v13}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v14
-
-    iput v15, v14, Landroid/view/ViewGroup$LayoutParams;->width:I
-
-    .line 695
-    invoke-virtual {v13}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v14
-
-    iput v9, v14, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    .line 696
-    invoke-virtual {v13}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v14
-
-    invoke-virtual {v13, v14}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 701
-    :cond_6
-    invoke-virtual {v13}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v14
-
-    instance-of v14, v14, Landroid/view/View;
-
-    if-eqz v14, :cond_7
-
-    .line 702
-    invoke-virtual {v13}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v13
-
-    check-cast v13, Landroid/view/View;
-
-    goto :goto_4
-
+    .line 785
     :cond_7
-    move-object/from16 v13, v17
-
-    .line 703
-    :goto_4
-    invoke-static {v13, v9}, Ljp/melodyfiles/app/PluginTrashSupport;->pinRow(Landroid/view/View;I)V
-
-    .line 704
-    if-eqz v13, :cond_8
-
-    .line 705
-    invoke-virtual {v13}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v14
-
-    instance-of v14, v14, Landroid/view/View;
-
-    if-eqz v14, :cond_8
-
-    .line 706
-    invoke-virtual {v13}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v13
-
-    check-cast v13, Landroid/view/View;
-
-    invoke-static {v13, v9}, Ljp/melodyfiles/app/PluginTrashSupport;->pinRow(Landroid/view/View;I)V
-
-    .line 708
-    :cond_8
-    const-string v13, "message"
-
-    invoke-static {v0, v1, v13}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v13
-
-    .line 709
-    instance-of v14, v13, Landroid/widget/TextView;
-
-    const/high16 v18, 0x41600000    # 14.0f
-
-    if-eqz v14, :cond_11
-
-    .line 710
-    check-cast v13, Landroid/widget/TextView;
-
-    .line 711
-    invoke-virtual {v13}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
-
-    move-result-object v14
-
-    .line 712
-    nop
-
-    .line 713
-    if-eqz v14, :cond_b
-
-    .line 714
-    const/4 v15, 0x0
-
-    const/16 v19, 0x1
-
-    :goto_5
-    invoke-interface {v14}, Ljava/lang/CharSequence;->length()I
-
-    move-result v10
-
-    if-ge v15, v10, :cond_a
-
-    .line 715
-    invoke-interface {v14, v15}, Ljava/lang/CharSequence;->charAt(I)C
-
-    move-result v10
-
-    const/16 v8, 0xa
-
-    if-ne v10, v8, :cond_9
-
-    add-int/lit8 v19, v19, 0x1
-
-    .line 714
-    :cond_9
-    add-int/lit8 v15, v15, 0x1
-
-    const v8, 0x800013
-
-    const/4 v10, 0x0
-
-    goto :goto_5
-
-    :cond_a
-    move/from16 v8, v19
-
-    goto :goto_6
-
-    .line 713
-    :cond_b
     const/4 v8, 0x1
 
-    .line 717
-    :goto_6
+    .line 789
+    :goto_2
     const v10, 0x800013
 
-    invoke-virtual {v13, v10}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 718
+    .line 790
     const/4 v10, 0x0
 
-    invoke-virtual {v13, v10}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 719
-    invoke-virtual {v13, v11, v10, v11, v10}, Landroid/widget/TextView;->setPadding(IIII)V
+    .line 791
+    invoke-virtual {v5, v11, v10, v11, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 720
-    invoke-virtual {v13, v12}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 792
+    invoke-virtual {v5, v12}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 721
-    if-eqz v6, :cond_c
+    .line 793
+    if-eqz v6, :cond_8
 
     const/high16 v10, 0x41600000    # 14.0f
 
-    goto :goto_7
+    goto :goto_3
 
-    :cond_c
+    :cond_8
     const/high16 v10, 0x41800000    # 16.0f
 
-    :goto_7
-    invoke-virtual {v13, v10}, Landroid/widget/TextView;->setTextSize(F)V
+    :goto_3
+    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 722
-    invoke-virtual {v13, v9}, Landroid/widget/TextView;->setMinimumHeight(I)V
+    .line 794
+    invoke-virtual {v5, v9}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
-    .line 725
-    if-eqz v14, :cond_d
+    .line 797
+    if-eqz v14, :cond_9
 
     invoke-interface {v14}, Ljava/lang/CharSequence;->length()I
 
@@ -529,496 +512,593 @@
 
     const/16 v12, 0x50
 
-    if-gt v10, v12, :cond_11
+    if-gt v10, v12, :cond_d
 
-    .line 727
-    :cond_d
+    .line 799
+    :cond_9
     const/4 v10, 0x1
 
-    if-gt v8, v10, :cond_e
+    if-gt v8, v10, :cond_a
 
     const/high16 v8, 0x42300000    # 44.0f
 
-    goto :goto_8
+    goto :goto_4
 
-    :cond_e
+    :cond_a
     const/high16 v10, 0x41c00000    # 24.0f
 
     int-to-float v8, v8
 
-    mul-float v8, v8, v16
+    const/high16 v12, 0x41a00000    # 20.0f
+
+    mul-float/2addr v8, v12
 
     add-float/2addr v8, v10
 
-    :goto_8
-    mul-float v8, v8, v7
+    :goto_4
+    mul-float/2addr v8, v7
 
-    .line 726
+    .line 798
     invoke-static {v8}, Ljava/lang/Math;->round(F)I
 
     move-result v8
 
-    .line 729
-    invoke-virtual {v13, v8}, Landroid/widget/TextView;->setHeight(I)V
+    .line 801
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setHeight(I)V
 
-    .line 730
-    invoke-virtual {v13}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    .line 802
+    invoke-virtual {v5}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v10
 
-    if-eqz v10, :cond_f
+    if-eqz v10, :cond_b
 
-    .line 731
-    invoke-virtual {v13}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    .line 803
+    invoke-virtual {v5}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v10
 
     iput v8, v10, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 732
-    invoke-virtual {v13}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    .line 804
+    invoke-virtual {v5}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v10
 
-    invoke-virtual {v13, v10}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 734
-    :cond_f
-    invoke-virtual {v13}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+    .line 806
+    :cond_b
+    invoke-virtual {v5}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v10
 
     instance-of v10, v10, Landroid/view/View;
 
-    if-eqz v10, :cond_10
+    if-eqz v10, :cond_c
 
-    .line 735
-    invoke-virtual {v13}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+    .line 807
+    invoke-virtual {v5}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/view/View;
+
+    goto :goto_5
+
+    :cond_c
+    move-object/from16 v5, v16
+
+    .line 808
+    :goto_5
+    if-eqz v5, :cond_d
+
+    .line 809
+    const/4 v10, 0x0
+
+    invoke-virtual {v5, v10, v10, v10, v10}, Landroid/view/View;->setPadding(IIII)V
+
+    .line 810
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v10
 
-    check-cast v10, Landroid/view/View;
+    if-eqz v10, :cond_d
 
-    goto :goto_9
+    .line 811
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    :cond_10
-    move-object/from16 v10, v17
+    move-result-object v10
 
-    .line 736
-    :goto_9
-    if-eqz v10, :cond_11
+    iput v8, v10, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 737
-    const/4 v12, 0x0
-
-    invoke-virtual {v10, v12, v12, v12, v12}, Landroid/view/View;->setPadding(IIII)V
-
-    .line 738
-    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v12
-
-    if-eqz v12, :cond_11
-
-    .line 739
-    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v12
-
-    iput v8, v12, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    .line 740
+    .line 812
     nop
 
-    .line 741
-    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    .line 813
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v8
 
-    .line 740
-    invoke-virtual {v10, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    .line 812
+    invoke-virtual {v5, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 746
-    :cond_11
+    .line 818
+    :cond_d
     invoke-virtual/range {p1 .. p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
 
-    move-result-object v8
+    move-result-object v5
 
-    .line 747
-    if-eqz v8, :cond_12
+    .line 819
+    if-eqz v5, :cond_e
 
-    .line 748
-    const/4 v10, 0x0
+    .line 820
+    const/4 v8, 0x0
 
-    invoke-virtual {v8, v10, v10, v10, v10}, Landroid/widget/ListView;->setPadding(IIII)V
+    invoke-virtual {v5, v8, v8, v8, v8}, Landroid/widget/ListView;->setPadding(IIII)V
 
-    .line 749
-    invoke-virtual {v8, v10}, Landroid/widget/ListView;->setClipToPadding(Z)V
+    .line 821
+    invoke-virtual {v5, v8}, Landroid/widget/ListView;->setClipToPadding(Z)V
 
-    .line 752
-    new-instance v10, Landroid/graphics/drawable/ColorDrawable;
+    .line 824
+    new-instance v8, Landroid/graphics/drawable/ColorDrawable;
 
-    invoke-direct {v10, v5}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-direct {v8, v13}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
-    invoke-virtual {v8, v10}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v5, v8}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
 
-    .line 754
+    .line 826
     invoke-static {v7}, Ljava/lang/Math;->round(F)I
 
     move-result v7
 
-    const/4 v10, 0x1
+    const/4 v8, 0x1
 
-    invoke-static {v10, v7}, Ljava/lang/Math;->max(II)I
+    invoke-static {v8, v7}, Ljava/lang/Math;->max(II)I
 
     move-result v7
 
-    invoke-virtual {v8, v7}, Landroid/widget/ListView;->setDividerHeight(I)V
+    invoke-virtual {v5, v7}, Landroid/widget/ListView;->setDividerHeight(I)V
 
-    .line 760
-    :cond_12
-    const/4 v7, 0x3
+    .line 832
+    :cond_e
+    const-string v5, "contentPanel"
 
-    new-array v8, v7, [Ljava/lang/String;
+    filled-new-array {v3, v5, v2}, [Ljava/lang/String;
 
-    const/4 v10, 0x0
+    move-result-object v5
 
-    aput-object v3, v8, v10
+    .line 834
+    const/4 v7, 0x0
 
-    const-string v10, "contentPanel"
+    :goto_6
+    const/4 v8, 0x3
 
-    const/4 v12, 0x1
+    if-ge v7, v8, :cond_15
 
-    aput-object v10, v8, v12
+    aget-object v8, v5, v7
 
-    const/4 v10, 0x2
+    .line 835
+    invoke-static {v0, v1, v8}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
 
-    aput-object v2, v8, v10
+    move-result-object v10
 
-    .line 762
+    .line 836
+    if-nez v10, :cond_f
+
+    goto :goto_7
+
+    .line 837
+    :cond_f
     const/4 v12, 0x0
 
-    :goto_a
-    if-ge v12, v7, :cond_19
+    invoke-virtual {v10, v12, v12, v12, v12}, Landroid/view/View;->setPadding(IIII)V
 
-    aget-object v13, v8, v12
+    .line 838
+    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    .line 763
-    invoke-static {v0, v1, v13}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
+    move-result-object v12
+
+    instance-of v12, v12, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v12, :cond_12
+
+    .line 840
+    nop
+
+    .line 842
+    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v12
+
+    check-cast v12, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    .line 843
+    const/4 v14, 0x0
+
+    iput v14, v12, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    .line 844
+    iput v14, v12, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+
+    .line 845
+    iput v14, v12, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    .line 846
+    iput v14, v12, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    .line 847
+    invoke-virtual {v2, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v14
+
+    if-nez v14, :cond_10
+
+    .line 848
+    invoke-virtual {v3, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v14
+
+    if-eqz v14, :cond_11
+
+    .line 849
+    :cond_10
+    iput v9, v12, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    .line 850
+    :cond_11
+    invoke-virtual {v10, v12}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 852
+    :cond_12
+    invoke-virtual {v2, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-nez v12, :cond_13
+
+    .line 853
+    invoke-virtual {v3, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_14
+
+    .line 854
+    :cond_13
+    invoke-virtual {v10, v9}, Landroid/view/View;->setMinimumHeight(I)V
+
+    .line 834
+    :cond_14
+    :goto_7
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_6
+
+    .line 856
+    :cond_15
+    const-string v10, "parentPanel"
+
+    invoke-static {v0, v1, v10}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_mf669_custom
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v10, v12, v12, v12, v12}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v10, v12}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v14
 
-    .line 764
-    if-nez v14, :cond_13
+    instance-of v15, v14, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    goto :goto_b
+    if-eqz v15, :cond_mf669_custom
 
-    .line 765
-    :cond_13
-    const/4 v15, 0x0
+    check-cast v14, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    invoke-virtual {v14, v15, v15, v15, v15}, Landroid/view/View;->setPadding(IIII)V
+    iput v12, v14, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 766
-    invoke-virtual {v14}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    iput v12, v14, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    move-result-object v15
+    iput v12, v14, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    instance-of v15, v15, Landroid/view/ViewGroup$MarginLayoutParams;
+    iput v12, v14, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    if-eqz v15, :cond_16
+    const/4 v15, -0x2
 
-    .line 768
-    nop
+    iput v15, v14, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 770
-    invoke-virtual {v14}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {v10, v14}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result-object v15
+    :cond_mf669_custom
+    const-string v10, "alertTitle"
 
-    check-cast v15, Landroid/view/ViewGroup$MarginLayoutParams;
+    invoke-static {v0, v1, v10}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
 
-    .line 771
-    const/4 v10, 0x0
+    move-result-object v10
 
-    iput v10, v15, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+    if-nez v10, :cond_mf669_done
 
-    .line 772
-    iput v10, v15, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+    const-string v10, "customPanel"
 
-    .line 773
-    iput v10, v15, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+    invoke-static {v0, v1, v10}, Ljp/melodyfiles/app/PluginTrashSupport;->findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
 
-    .line 774
-    iput v10, v15, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+    move-result-object v10
 
-    .line 775
-    invoke-virtual {v2, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-eqz v10, :cond_mf669_done
 
-    move-result v10
+    const/4 v12, 0x0
 
-    if-nez v10, :cond_14
+    invoke-virtual {v10, v12, v12, v12, v12}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 776
-    invoke-virtual {v3, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v10, v12}, Landroid/view/View;->setMinimumHeight(I)V
 
-    move-result v10
+    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    if-eqz v10, :cond_15
+    move-result-object v14
 
-    .line 777
-    :cond_14
-    iput v9, v15, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+    instance-of v15, v14, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 778
-    :cond_15
-    invoke-virtual {v14, v15}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    if-eqz v15, :cond_mf669_done
 
-    .line 780
-    :cond_16
-    invoke-virtual {v2, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    check-cast v14, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    move-result v10
+    iput v12, v14, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    if-nez v10, :cond_17
+    iput v12, v14, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 781
-    invoke-virtual {v3, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    iput v12, v14, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    move-result v10
+    iput v12, v14, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    if-eqz v10, :cond_18
+    invoke-virtual {v10, v14}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 782
-    :cond_17
-    invoke-virtual {v14, v9}, Landroid/view/View;->setMinimumHeight(I)V
-
-    .line 762
-    :cond_18
-    :goto_b
-    add-int/lit8 v12, v12, 0x1
-
-    const/4 v10, 0x2
-
-    goto :goto_a
-
-    .line 784
-    :cond_19
-    new-array v2, v7, [I
+    :cond_mf669_done
+    new-array v2, v8, [I
 
     const/4 v3, -0x1
 
-    const/4 v8, 0x0
+    const/4 v5, 0x0
 
-    aput v3, v2, v8
+    aput v3, v2, v5
 
     const/4 v3, -0x3
 
-    const/4 v10, 0x1
+    const/4 v5, 0x1
 
-    aput v3, v2, v10
+    aput v3, v2, v5
 
-    const/4 v3, -0x2
+    const/4 v3, 0x2
 
-    const/4 v8, 0x2
+    const/4 v7, -0x2
 
-    aput v3, v2, v8
+    aput v7, v2, v3
 
-    .line 787
+    .line 859
     nop
 
-    .line 788
-    move-object/from16 v12, v17
+    .line 860
+    move-object/from16 v3, v16
 
-    const/4 v8, 0x0
+    const/4 v10, 0x0
 
-    :goto_c
-    if-ge v8, v7, :cond_1f
+    :goto_8
+    if-ge v10, v8, :cond_1b
 
-    aget v13, v2, v8
+    aget v7, v2, v10
 
-    .line 789
-    invoke-virtual {v1, v13}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+    .line 861
+    invoke-virtual {v1, v7}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
 
-    move-result-object v13
+    move-result-object v7
 
-    .line 790
-    if-nez v13, :cond_1a
+    .line 862
+    if-nez v7, :cond_16
 
-    const/4 v14, 0x0
+    goto :goto_b
 
-    goto :goto_f
+    .line 863
+    :cond_16
+    if-nez v3, :cond_17
 
-    .line 791
+    move-object v3, v7
+
+    .line 864
+    :cond_17
+    const/16 v12, 0x11
+
+    invoke-virtual {v7, v12}, Landroid/widget/Button;->setGravity(I)V
+
+    .line 865
+    const/4 v12, 0x0
+
+    invoke-virtual {v7, v12}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
+
+    .line 866
+    if-eqz v6, :cond_18
+
+    const/high16 v12, 0x41800000    # 16.0f
+
+    goto :goto_9
+
+    .line 867
+    :cond_18
+    const/high16 v12, 0x41600000    # 14.0f
+
+    .line 866
+    :goto_9
+    invoke-virtual {v7, v12}, Landroid/widget/Button;->setTextSize(F)V
+
+    .line 868
+    sget-object v12, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {v7, v12}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 869
+    if-nez v6, :cond_19
+
+    move v12, v5
+
+    goto :goto_a
+
+    :cond_19
+    const/4 v12, 0x0
+
+    :goto_a
+    invoke-virtual {v7, v12}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    .line 870
+    const/4 v12, 0x0
+
+    invoke-virtual {v7, v11, v12, v11, v12}, Landroid/widget/Button;->setPadding(IIII)V
+
+    .line 871
+    invoke-virtual {v7, v9}, Landroid/widget/Button;->setMinimumHeight(I)V
+
+    .line 872
+    invoke-virtual {v7, v9}, Landroid/widget/Button;->setHeight(I)V
+
+    .line 873
+    invoke-virtual {v7}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v12
+
+    if-eqz v12, :cond_1a
+
+    .line 874
+    invoke-virtual {v7}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v12
+
+    iput v9, v12, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 875
+    invoke-virtual {v7}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v12
+
+    invoke-virtual {v7, v12}, Landroid/widget/Button;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 860
     :cond_1a
-    if-nez v12, :cond_1b
+    :goto_b
+    add-int/lit8 v10, v10, 0x1
 
-    move-object v12, v13
+    goto :goto_8
 
-    .line 792
+    .line 882
     :cond_1b
-    const/16 v14, 0x11
+    if-eqz v3, :cond_1d
 
-    invoke-virtual {v13, v14}, Landroid/widget/Button;->setGravity(I)V
-
-    .line 793
-    const/4 v14, 0x0
-
-    invoke-virtual {v13, v14}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
-
-    .line 794
-    if-eqz v6, :cond_1c
-
-    const/high16 v14, 0x41800000    # 16.0f
-
-    goto :goto_d
-
-    :cond_1c
-    const/high16 v14, 0x41600000    # 14.0f
-
-    :goto_d
-    invoke-virtual {v13, v14}, Landroid/widget/Button;->setTextSize(F)V
-
-    .line 795
-    sget-object v14, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
-
-    invoke-virtual {v13, v14}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 796
-    if-nez v6, :cond_1d
-
-    const/4 v14, 0x1
-
-    goto :goto_e
-
-    :cond_1d
-    const/4 v14, 0x0
-
-    :goto_e
-    invoke-virtual {v13, v14}, Landroid/widget/Button;->setAllCaps(Z)V
-
-    .line 797
-    const/4 v14, 0x0
-
-    invoke-virtual {v13, v11, v14, v11, v14}, Landroid/widget/Button;->setPadding(IIII)V
-
-    .line 798
-    invoke-virtual {v13, v9}, Landroid/widget/Button;->setMinimumHeight(I)V
-
-    .line 799
-    invoke-virtual {v13, v9}, Landroid/widget/Button;->setHeight(I)V
-
-    .line 800
-    invoke-virtual {v13}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v15
-
-    if-eqz v15, :cond_1e
-
-    .line 801
-    invoke-virtual {v13}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v15
-
-    iput v9, v15, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    .line 802
-    invoke-virtual {v13}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v15
-
-    invoke-virtual {v13, v15}, Landroid/widget/Button;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 788
-    :cond_1e
-    :goto_f
-    add-int/lit8 v8, v8, 0x1
-
-    goto :goto_c
-
-    .line 809
-    :cond_1f
-    const/4 v14, 0x0
-
-    if-eqz v12, :cond_22
-
-    .line 810
-    invoke-virtual {v12}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
+    .line 883
+    invoke-virtual {v3}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
 
     move-result-object v2
 
     instance-of v2, v2, Landroid/view/View;
 
-    if-eqz v2, :cond_20
+    if-eqz v2, :cond_1c
 
-    .line 811
-    invoke-virtual {v12}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v2
-
-    check-cast v2, Landroid/view/View;
-
-    goto :goto_10
-
-    :cond_20
-    move-object/from16 v2, v17
-
-    .line 812
-    :goto_10
-    const/4 v10, 0x0
-
-    :goto_11
-    const/4 v6, 0x2
-
-    if-ge v10, v6, :cond_22
-
-    if-eqz v2, :cond_22
-
-    .line 813
-    invoke-static {v2, v9}, Ljp/melodyfiles/app/PluginTrashSupport;->pinRow(Landroid/view/View;I)V
-
-    .line 814
-    invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v7
-
-    instance-of v7, v7, Landroid/view/View;
-
-    if-eqz v7, :cond_21
-
-    .line 815
-    invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+    .line 884
+    invoke-virtual {v3}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
 
     move-result-object v2
 
-    check-cast v2, Landroid/view/View;
+    move-object/from16 v16, v2
 
-    goto :goto_12
+    check-cast v16, Landroid/view/View;
 
-    :cond_21
-    move-object/from16 v2, v17
+    goto :goto_c
 
-    .line 812
-    :goto_12
-    add-int/lit8 v10, v10, 0x1
-
-    goto :goto_11
-
-    .line 818
-    :cond_22
-    const-string v2, "materialTitleDivider"
-
-    invoke-static {v0, v4, v2, v5}, Ljp/melodyfiles/app/PluginTrashSupport;->ensureDivider(Landroid/app/Activity;Landroid/view/View;Ljava/lang/String;I)V
-
-    .line 820
-    const-string v2, "materialButtonDivider"
-
-    invoke-static {v0, v4, v2, v5}, Ljp/melodyfiles/app/PluginTrashSupport;->ensureDivider(Landroid/app/Activity;Landroid/view/View;Ljava/lang/String;I)V
-
-    .line 825
+    :cond_1c
     nop
 
-    .line 826
+    :goto_c
+    move-object/from16 v2, v16
+
+    .line 885
+    invoke-static {v2, v9}, Ljp/melodyfiles/app/PluginTrashSupport;->pinRow(Landroid/view/View;I)V
+
+    .line 886
+    if-eqz v2, :cond_1d
+
+    .line 887
+    invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v3
+
+    instance-of v3, v3, Landroid/view/View;
+
+    if-eqz v3, :cond_1d
+
+    .line 888
+    invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/view/View;
+
+    .line 889
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setMinimumHeight(I)V
+
+    .line 890
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_1d
+
+    .line 891
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    iget v3, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-ne v3, v9, :cond_1d
+
+    .line 893
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    const/4 v5, -0x2
+
+    iput v5, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 895
+    nop
+
+    .line 896
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    .line 895
+    invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 900
+    :cond_1d
+    const-string v2, "materialTitleDivider"
+
+    invoke-static {v0, v4, v2, v13}, Ljp/melodyfiles/app/PluginTrashSupport;->ensureDivider(Landroid/app/Activity;Landroid/view/View;Ljava/lang/String;I)V
+
+    .line 902
+    const-string v2, "materialButtonDivider"
+
+    invoke-static {v0, v4, v2, v13}, Ljp/melodyfiles/app/PluginTrashSupport;->ensureDivider(Landroid/app/Activity;Landroid/view/View;Ljava/lang/String;I)V
+
+    .line 907
+    nop
+
+    .line 908
     invoke-virtual/range {p1 .. p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
@@ -1027,14 +1107,16 @@
 
     move-result-object v0
 
-    .line 827
-    if-eqz v0, :cond_23
+    .line 909
+    if-eqz v0, :cond_1e
 
     iget v2, v0, Landroid/view/WindowManager$LayoutParams;->height:I
 
-    if-eq v2, v3, :cond_23
+    const/4 v3, -0x2
 
-    .line 830
+    if-eq v2, v3, :cond_1e
+
+    .line 912
     invoke-virtual/range {p1 .. p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object v1
@@ -1043,21 +1125,21 @@
 
     invoke-virtual {v1, v0, v3}, Landroid/view/Window;->setLayout(II)V
 
-    .line 833
-    :cond_23
+    .line 915
+    :cond_1e
     invoke-virtual {v4}, Landroid/view/View;->requestLayout()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 835
-    goto :goto_13
+    .line 917
+    goto :goto_d
 
-    .line 834
+    .line 916
     :catchall_0
     move-exception v0
 
-    .line 836
-    :goto_13
+    .line 918
+    :goto_d
     return-void
 .end method
 
@@ -1079,7 +1161,7 @@
     .line 426
     const/high16 v1, 0x41800000    # 16.0f
 
-    mul-float v1, v1, v0
+    mul-float/2addr v1, v0
 
     invoke-static {v1}, Ljava/lang/Math;->round(F)I
 
@@ -1142,9 +1224,9 @@
     if-eqz v3, :cond_3
 
     .line 435
-    const/4 v6, 0x0
+    move v7, v4
 
-    const/4 v7, 0x1
+    move v6, v5
 
     :goto_1
     invoke-interface {v3}, Ljava/lang/CharSequence;->length()I
@@ -1172,7 +1254,7 @@
 
     .line 434
     :cond_3
-    const/4 v7, 0x1
+    move v7, v4
 
     .line 439
     :cond_4
@@ -1189,12 +1271,12 @@
 
     const/high16 v6, 0x41a00000    # 20.0f
 
-    mul-float v4, v4, v6
+    mul-float/2addr v4, v6
 
     add-float/2addr v3, v4
 
     :goto_2
-    mul-float v3, v3, v0
+    mul-float/2addr v3, v0
 
     .line 438
     invoke-static {v3}, Ljava/lang/Math;->round(F)I
@@ -1402,418 +1484,84 @@
 .end method
 
 .method public static alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
-    .locals 16
+    .locals 4
 
-    .line 839
-    move-object/from16 v0, p0
+    .line 923
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignDialogChrome(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
-    move-object/from16 v1, p1
-
-    const-string v2, "android"
-
-    const-string v3, "id"
-
-    invoke-static/range {p0 .. p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignDialogChrome(Landroid/app/Activity;Landroid/app/AlertDialog;)V
-
-    .line 841
+    .line 925
     :try_start_0
-    sget-object v4, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashRows(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
-    const-string v5, "materialMode"
+    .line 928
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
 
-    .line 842
-    invoke-static {v0, v5}, Ljp/melodyfiles/app/PluginTrashSupport;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object v0
 
-    move-result-object v5
+    .line 929
+    if-eqz v0, :cond_0
 
-    .line 841
-    invoke-virtual {v4, v5}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    .line 930
+    new-instance v1, Ljp/melodyfiles/app/PluginTrashSupport$5;
 
-    move-result v4
+    invoke-direct {v1, p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport$5;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
-    .line 843
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v5
-
-    iget v5, v5, Landroid/util/DisplayMetrics;->density:F
-
-    .line 844
-    const/high16 v6, 0x42300000    # 44.0f
-
-    mul-float v6, v6, v5
-
-    invoke-static {v6}, Ljava/lang/Math;->round(F)I
-
-    move-result v6
-
-    .line 845
-    const/high16 v7, 0x41800000    # 16.0f
-
-    mul-float v5, v5, v7
-
-    invoke-static {v5}, Ljava/lang/Math;->round(F)I
-
-    move-result v5
-
-    .line 846
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v8
-
-    const-string v9, "alertTitle"
-
-    invoke-virtual {v8, v9, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v8
-
-    .line 848
-    invoke-virtual {v1, v8}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
-
-    move-result-object v8
-
-    .line 849
-    instance-of v9, v8, Landroid/widget/TextView;
-
-    const/4 v10, 0x0
-
-    if-eqz v9, :cond_0
-
-    .line 850
-    check-cast v8, Landroid/widget/TextView;
-
-    .line 851
-    const v9, 0x800013
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 852
-    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-
-    .line 853
-    invoke-virtual {v8, v5, v10, v5, v10}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 854
-    invoke-virtual {v8, v6}, Landroid/widget/TextView;->setHeight(I)V
-
-    .line 855
-    invoke-virtual {v8, v6}, Landroid/widget/TextView;->setMinimumHeight(I)V
-
-    .line 857
-    :cond_0
-    const/4 v8, 0x3
-
-    new-array v9, v8, [I
-
-    const/4 v11, -0x1
-
-    aput v11, v9, v10
-
-    const/4 v12, -0x3
-
-    const/4 v13, 0x1
-
-    aput v12, v9, v13
-
-    const/4 v12, 0x2
-
-    const/4 v14, -0x2
-
-    aput v14, v9, v12
-
-    .line 860
-    const/4 v12, 0x0
-
-    :goto_0
-    if-ge v12, v8, :cond_5
-
-    aget v15, v9, v12
-
-    .line 861
-    invoke-virtual {v1, v15}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
-
-    move-result-object v15
-
-    .line 862
-    if-nez v15, :cond_1
-
-    goto :goto_3
-
-    .line 863
-    :cond_1
-    const/16 v7, 0x11
-
-    invoke-virtual {v15, v7}, Landroid/widget/Button;->setGravity(I)V
-
-    .line 864
-    invoke-virtual {v15, v10}, Landroid/widget/Button;->setIncludeFontPadding(Z)V
-
-    .line 865
-    if-eqz v4, :cond_2
-
-    const/high16 v7, 0x41800000    # 16.0f
+    invoke-virtual {v0, v1}, Landroid/widget/ListView;->post(Ljava/lang/Runnable;)Z
 
     goto :goto_1
 
-    :cond_2
-    const/high16 v7, 0x41600000    # 14.0f
+    .line 934
+    :cond_0
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
-    :goto_1
-    invoke-virtual {v15, v7}, Landroid/widget/Button;->setTextSize(F)V
+    move-result-object v0
 
-    .line 866
-    sget-object v7, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+    const-string v1, "message"
 
-    invoke-virtual {v15, v7}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
+    const-string v2, "id"
 
-    .line 867
-    if-nez v4, :cond_3
+    const-string v3, "android"
 
-    const/4 v7, 0x1
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    goto :goto_2
+    move-result v0
 
-    :cond_3
-    const/4 v7, 0x0
+    .line 936
+    if-nez v0, :cond_1
 
-    :goto_2
-    invoke-virtual {v15, v7}, Landroid/widget/Button;->setAllCaps(Z)V
-
-    .line 868
-    invoke-virtual {v15, v5, v10, v5, v10}, Landroid/widget/Button;->setPadding(IIII)V
-
-    .line 869
-    invoke-virtual {v15, v6}, Landroid/widget/Button;->setMinimumHeight(I)V
-
-    .line 870
-    invoke-virtual {v15}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v7
-
-    if-eqz v7, :cond_4
-
-    .line 871
-    invoke-virtual {v15}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v7
-
-    iput v6, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    .line 872
-    invoke-virtual {v15}, Landroid/widget/Button;->requestLayout()V
-
-    .line 860
-    :cond_4
-    :goto_3
-    add-int/lit8 v12, v12, 0x1
-
-    const/high16 v7, 0x41800000    # 16.0f
+    const/4 v0, 0x0
 
     goto :goto_0
 
-    .line 879
-    :cond_5
-    invoke-virtual {v1, v11}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+    :cond_1
+    invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
 
-    move-result-object v4
+    move-result-object v0
 
-    .line 881
-    if-nez v4, :cond_6
+    .line 937
+    :goto_0
+    if-eqz v0, :cond_2
 
-    invoke-virtual {v1, v14}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+    .line 938
+    new-instance v1, Ljp/melodyfiles/app/PluginTrashSupport$6;
 
-    move-result-object v4
+    invoke-direct {v1, p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport$6;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
-    .line 883
-    :cond_6
-    if-eqz v4, :cond_8
-
-    invoke-virtual {v4}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v5
-
-    instance-of v5, v5, Landroid/view/View;
-
-    if-eqz v5, :cond_8
-
-    .line 884
-    invoke-virtual {v4}, Landroid/widget/Button;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v4
-
-    check-cast v4, Landroid/view/View;
-
-    .line 885
-    invoke-virtual {v4}, Landroid/view/View;->getPaddingLeft()I
-
-    move-result v5
-
-    .line 886
-    invoke-virtual {v4}, Landroid/view/View;->getPaddingRight()I
-
-    move-result v7
-
-    .line 885
-    invoke-virtual {v4, v5, v10, v7, v10}, Landroid/view/View;->setPadding(IIII)V
-
-    .line 887
-    invoke-virtual {v4, v6}, Landroid/view/View;->setMinimumHeight(I)V
-
-    .line 888
-    invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v5
-
-    if-eqz v5, :cond_7
-
-    .line 889
-    invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v5
-
-    iput v6, v5, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    .line 890
-    invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v4, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 897
-    :cond_7
-    invoke-virtual {v4}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v5
-
-    instance-of v5, v5, Landroid/view/View;
-
-    if-eqz v5, :cond_8
-
-    .line 898
-    invoke-virtual {v4}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v4
-
-    check-cast v4, Landroid/view/View;
-
-    .line 899
-    invoke-virtual {v4}, Landroid/view/View;->getPaddingLeft()I
-
-    move-result v5
-
-    .line 900
-    invoke-virtual {v4}, Landroid/view/View;->getPaddingRight()I
-
-    move-result v6
-
-    .line 899
-    invoke-virtual {v4, v5, v10, v6, v10}, Landroid/view/View;->setPadding(IIII)V
-
-    .line 901
-    invoke-virtual {v4, v10}, Landroid/view/View;->setMinimumHeight(I)V
-
-    .line 902
-    invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v5
-
-    instance-of v5, v5, Landroid/view/ViewGroup$MarginLayoutParams;
-
-    if-eqz v5, :cond_8
-
-    .line 904
-    nop
-
-    .line 906
-    invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/view/ViewGroup$MarginLayoutParams;
-
-    .line 907
-    iput v10, v5, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
-
-    .line 908
-    iput v10, v5, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
-
-    .line 909
-    invoke-virtual {v4, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 913
-    :cond_8
-    invoke-static/range {p0 .. p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashRows(Landroid/app/Activity;Landroid/app/AlertDialog;)V
-
-    .line 916
-    invoke-virtual/range {p1 .. p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
-
-    move-result-object v4
-
-    .line 917
-    if-eqz v4, :cond_9
-
-    .line 918
-    new-instance v2, Ljp/melodyfiles/app/PluginTrashSupport$5;
-
-    invoke-direct {v2, v0, v1}, Ljp/melodyfiles/app/PluginTrashSupport$5;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
-
-    invoke-virtual {v4, v2}, Landroid/widget/ListView;->post(Ljava/lang/Runnable;)Z
-
-    goto :goto_5
-
-    .line 922
-    :cond_9
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v4
-
-    const-string v5, "message"
-
-    invoke-virtual {v4, v5, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v2
-
-    .line 924
-    if-nez v2, :cond_a
-
-    const/4 v2, 0x0
-
-    goto :goto_4
-
-    :cond_a
-    invoke-virtual {v1, v2}, Landroid/app/AlertDialog;->findViewById(I)Landroid/view/View;
-
-    move-result-object v2
-
-    .line 925
-    :goto_4
-    if-eqz v2, :cond_b
-
-    .line 926
-    new-instance v3, Ljp/melodyfiles/app/PluginTrashSupport$6;
-
-    invoke-direct {v3, v0, v1}, Ljp/melodyfiles/app/PluginTrashSupport$6;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
-
-    invoke-virtual {v2, v3}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+    invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 932
-    :cond_b
-    :goto_5
-    goto :goto_6
+    .line 944
+    :cond_2
+    :goto_1
+    goto :goto_2
 
-    .line 931
+    .line 943
     :catchall_0
-    move-exception v0
+    move-exception p0
 
-    .line 933
-    :goto_6
+    .line 945
+    :goto_2
     return-void
 .end method
 
@@ -1859,7 +1607,7 @@
     .line 492
     const/high16 v3, 0x41200000    # 10.0f
 
-    mul-float v3, v3, p0
+    mul-float/2addr v3, p0
 
     invoke-static {v3}, Ljava/lang/Math;->round(F)I
 
@@ -1876,9 +1624,9 @@
     .line 495
     const/4 v5, 0x0
 
-    const/4 v6, 0x0
+    move v6, v5
 
-    const/4 v7, 0x0
+    move v7, v6
 
     :goto_0
     invoke-virtual {v0}, Landroid/widget/ListView;->getChildCount()I
@@ -1917,9 +1665,9 @@
     if-eqz v9, :cond_3
 
     .line 502
-    const/4 v11, 0x0
+    move v12, v4
 
-    const/4 v12, 0x1
+    move v11, v5
 
     :goto_1
     invoke-interface {v9}, Ljava/lang/CharSequence;->length()I
@@ -1945,7 +1693,7 @@
 
     .line 501
     :cond_3
-    const/4 v12, 0x1
+    move v12, v4
 
     .line 510
     :cond_4
@@ -1962,13 +1710,13 @@
 
     const/high16 v12, 0x41a00000    # 20.0f
 
-    mul-float v11, v11, v12
+    mul-float/2addr v11, v12
 
     add-float/2addr v9, v11
 
     .line 511
     :goto_2
-    mul-float v9, v9, p0
+    mul-float/2addr v9, p0
 
     invoke-static {v9}, Ljava/lang/Math;->round(F)I
 
@@ -2188,7 +1936,7 @@
 
     if-nez v0, :cond_1
 
-    const/4 v0, 0x0
+    move v0, v1
 
     goto :goto_1
 
@@ -2204,22 +1952,20 @@
     .line 237
     const-wide/32 v4, 0x40000000
 
-    const/4 p0, 0x1
+    cmp-long p0, v2, v4
 
-    cmp-long v6, v2, v4
+    const/4 v4, 0x1
 
-    if-ltz v6, :cond_2
+    if-ltz p0, :cond_2
 
     .line 238
-    sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
+    sget-object p0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    new-array p0, p0, [Ljava/lang/Object;
+    new-array v4, v4, [Ljava/lang/Object;
 
     long-to-double v2, v2
 
     const-wide/high16 v5, 0x41d0000000000000L    # 1.073741824E9
-
-    invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
 
     div-double/2addr v2, v5
 
@@ -2227,11 +1973,11 @@
 
     move-result-object v2
 
-    aput-object v2, p0, v1
+    aput-object v2, v4, v1
 
     const-string v1, "%.1f GB"
 
-    invoke-static {v4, v1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p0, v1, v4}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -2239,22 +1985,20 @@
 
     .line 239
     :cond_2
-    const-wide/32 v4, 0x100000
+    const-wide/32 v5, 0x100000
 
-    cmp-long v6, v2, v4
+    cmp-long p0, v2, v5
 
-    if-ltz v6, :cond_3
+    if-ltz p0, :cond_3
 
     .line 240
-    sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
+    sget-object p0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    new-array p0, p0, [Ljava/lang/Object;
+    new-array v4, v4, [Ljava/lang/Object;
 
     long-to-double v2, v2
 
     const-wide/high16 v5, 0x4130000000000000L    # 1048576.0
-
-    invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
 
     div-double/2addr v2, v5
 
@@ -2262,11 +2006,11 @@
 
     move-result-object v2
 
-    aput-object v2, p0, v1
+    aput-object v2, v4, v1
 
     const-string v1, "%.1f MB"
 
-    invoke-static {v4, v1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p0, v1, v4}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -2274,22 +2018,20 @@
 
     .line 241
     :cond_3
-    const-wide/16 v4, 0x400
+    const-wide/16 v5, 0x400
 
-    cmp-long v6, v2, v4
+    cmp-long p0, v2, v5
 
-    if-ltz v6, :cond_4
+    if-ltz p0, :cond_4
 
     .line 242
-    sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
+    sget-object p0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    new-array p0, p0, [Ljava/lang/Object;
+    new-array v4, v4, [Ljava/lang/Object;
 
     long-to-double v2, v2
 
     const-wide/high16 v5, 0x4090000000000000L    # 1024.0
-
-    invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
 
     div-double/2addr v2, v5
 
@@ -2297,11 +2039,11 @@
 
     move-result-object v2
 
-    aput-object v2, p0, v1
+    aput-object v2, v4, v1
 
     const-string v1, "%.1f KB"
 
-    invoke-static {v4, v1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p0, v1, v4}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -2315,9 +2057,13 @@
 
     invoke-virtual {p0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
+    move-result-object p0
+
     const-string v1, " B"
 
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
 
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -2331,17 +2077,115 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v0, "\u4ef6 \u30fb "
+    move-result-object v0
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v1, "\u4ef6 \u30fb "
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
+.end method
+
+.method public static chromeDivider(Landroid/app/Activity;Ljava/lang/String;Z)Landroid/view/View;
+    .locals 1
+
+    .line 610
+    new-instance v0, Landroid/view/View;
+
+    invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 611
+    invoke-virtual {v0, p1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    .line 612
+    invoke-static {p2}, Ljp/melodyfiles/app/PluginTrashSupport;->chromeDividerColor(Z)I
+
+    move-result p1
+
+    invoke-virtual {v0, p1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    .line 613
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
+
+    .line 614
+    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 p2, 0x3f800000    # 1.0f
+
+    mul-float/2addr p0, p2
+
+    .line 616
+    invoke-static {p0}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    const/4 p2, 0x1
+
+    invoke-static {p2, p0}, Ljava/lang/Math;->max(II)I
+
+    move-result p0
+
+    const/4 p2, -0x1
+
+    invoke-direct {p1, p2, p0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 614
+    invoke-virtual {v0, p1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 617
+    return-object v0
+.end method
+
+.method public static chromeDividerColor(Z)I
+    .locals 0
+
+    .line 575
+    if-eqz p0, :cond_0
+
+    const p0, -0xb2b2b3
+
+    goto :goto_0
+
+    :cond_0
+    const p0, -0x1f1f20
+
+    :goto_0
+    return p0
+.end method
+
+.method public static chromeTextColor(Z)I
+    .locals 0
+
+    .line 579
+    if-eqz p0, :cond_0
+
+    const p0, -0x111112
+
+    goto :goto_0
+
+    :cond_0
+    const p0, -0xdededf
+
+    :goto_0
+    return p0
 .end method
 
 .method private static copyTree(Ljava/io/File;Ljava/io/File;)Z
@@ -2386,7 +2230,7 @@
     .line 133
     array-length v1, p0
 
-    const/4 v3, 0x0
+    move v3, v0
 
     :goto_0
     if-ge v3, v1, :cond_2
@@ -2819,292 +2663,337 @@
 .end method
 
 .method private static ensureDivider(Landroid/app/Activity;Landroid/view/View;Ljava/lang/String;I)V
-    .locals 10
+    .locals 11
 
-    .line 586
+    .line 645
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
-
-    return-void
-
-    .line 589
-    :cond_0
-    const/4 v0, 0x0
-
-    .line 590
-    new-instance v1, Ljava/util/ArrayDeque;
-
-    invoke-direct {v1}, Ljava/util/ArrayDeque;-><init>()V
-
-    .line 592
-    invoke-virtual {v1, p1}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
-
-    .line 593
-    :goto_0
-    invoke-virtual {v1}, Ljava/util/ArrayDeque;->isEmpty()Z
-
-    move-result p1
+    .line 646
+    const/4 v1, -0x1
 
     const/4 v2, 0x0
 
-    const-string v3, "buttonPanel"
+    const/4 v3, 0x1
 
-    const-string v4, "topPanel"
+    if-eqz v0, :cond_1
 
-    const-string v5, "android"
+    .line 651
+    invoke-virtual {v0, p3}, Landroid/view/View;->setBackgroundColor(I)V
 
-    const-string v6, "id"
+    .line 652
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    const/4 v7, 0x1
-
-    if-nez p1, :cond_3
-
-    .line 594
-    invoke-virtual {v1}, Ljava/util/ArrayDeque;->poll()Ljava/lang/Object;
+    .line 653
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object p1
 
-    check-cast p1, Landroid/view/View;
+    if-eqz p1, :cond_0
 
-    .line 595
-    instance-of v8, p1, Landroid/widget/LinearLayout;
-
-    if-eqz v8, :cond_1
-
-    move-object v8, p1
-
-    check-cast v8, Landroid/widget/LinearLayout;
-
-    .line 596
-    invoke-virtual {v8}, Landroid/widget/LinearLayout;->getOrientation()I
-
-    move-result v9
-
-    if-ne v9, v7, :cond_1
-
-    .line 598
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v9
-
-    .line 599
-    invoke-virtual {v9, v4, v6, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v9
-
-    .line 598
-    invoke-virtual {p1, v9}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v9
-
-    if-eqz v9, :cond_1
-
-    .line 601
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v9
-
-    .line 602
-    invoke-virtual {v9, v3, v6, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v9
-
-    .line 601
-    invoke-virtual {p1, v9}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v9
-
-    if-eqz v9, :cond_1
-
-    .line 604
-    nop
-
-    .line 605
-    move-object v0, v8
-
-    goto :goto_2
-
-    .line 607
-    :cond_1
-    instance-of v3, p1, Landroid/view/ViewGroup;
-
-    if-eqz v3, :cond_2
-
-    .line 608
-    check-cast p1, Landroid/view/ViewGroup;
-
-    .line 609
-    nop
-
-    :goto_1
-    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
-
-    move-result v3
-
-    if-ge v2, v3, :cond_2
-
-    .line 610
-    invoke-virtual {p1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v3
-
-    invoke-virtual {v1, v3}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
-
-    .line 609
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_1
-
-    .line 612
-    :cond_2
-    goto :goto_0
-
-    .line 613
-    :cond_3
-    :goto_2
-    if-nez v0, :cond_4
-
-    return-void
-
-    .line 614
-    :cond_4
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v4, v6, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result p1
-
-    .line 616
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v3, v6, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v1
-
-    .line 618
-    nop
-
-    .line 619
-    const/4 v3, -0x1
-
-    const/4 v4, -0x1
-
-    :goto_3
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v5
-
-    if-ge v2, v5, :cond_7
-
-    .line 620
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v5
-
-    .line 621
-    const-string v6, "materialTitleDivider"
-
-    invoke-virtual {v6, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_5
-
-    .line 622
-    invoke-virtual {v5}, Landroid/view/View;->getId()I
-
-    move-result v6
-
-    if-ne v6, p1, :cond_5
-
-    add-int/lit8 v4, v2, 0x1
-
-    .line 623
-    :cond_5
-    const-string v6, "materialButtonDivider"
-
-    invoke-virtual {v6, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_6
-
-    .line 624
-    invoke-virtual {v5}, Landroid/view/View;->getId()I
-
-    move-result v5
-
-    if-ne v5, v1, :cond_6
-
-    move v4, v2
-
-    .line 619
-    :cond_6
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_3
-
-    .line 626
-    :cond_7
-    if-gez v4, :cond_8
-
-    return-void
-
-    .line 627
-    :cond_8
-    new-instance p1, Landroid/view/View;
-
-    invoke-direct {p1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    .line 628
-    invoke-virtual {p1, p2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
-
-    .line 629
-    invoke-virtual {p1, p3}, Landroid/view/View;->setBackgroundColor(I)V
-
-    .line 630
+    .line 654
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
 
+    .line 655
     invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
     move-result-object p0
 
     iget p0, p0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 631
-    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
+    .line 656
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    .line 634
+    move-result-object p1
+
+    iput v1, p1, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    .line 658
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p1
+
+    const/high16 p2, 0x3f800000    # 1.0f
+
+    mul-float/2addr p0, p2
+
+    .line 659
     invoke-static {p0}, Ljava/lang/Math;->round(F)I
 
     move-result p0
 
-    invoke-static {v7, p0}, Ljava/lang/Math;->max(II)I
+    .line 658
+    invoke-static {v3, p0}, Ljava/lang/Math;->max(II)I
 
     move-result p0
 
-    invoke-direct {p2, v3, p0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    iput p0, p1, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 631
-    invoke-virtual {v0, p1, v4, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    .line 660
+    nop
 
-    .line 635
+    .line 661
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p0
+
+    .line 660
+    invoke-virtual {v0, p0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 663
+    :cond_0
+    return-void
+
+    .line 667
+    :cond_1
+    const/4 v0, 0x0
+
+    .line 668
+    new-instance v4, Ljava/util/ArrayDeque;
+
+    invoke-direct {v4}, Ljava/util/ArrayDeque;-><init>()V
+
+    .line 670
+    invoke-virtual {v4, p1}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
+
+    .line 671
+    :goto_0
+    invoke-virtual {v4}, Ljava/util/ArrayDeque;->isEmpty()Z
+
+    move-result p1
+
+    const-string v5, "buttonPanel"
+
+    const-string v6, "topPanel"
+
+    const-string v7, "android"
+
+    const-string v8, "id"
+
+    if-nez p1, :cond_4
+
+    .line 672
+    invoke-virtual {v4}, Ljava/util/ArrayDeque;->poll()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/view/View;
+
+    .line 673
+    instance-of v9, p1, Landroid/widget/LinearLayout;
+
+    if-eqz v9, :cond_2
+
+    move-object v9, p1
+
+    check-cast v9, Landroid/widget/LinearLayout;
+
+    .line 674
+    invoke-virtual {v9}, Landroid/widget/LinearLayout;->getOrientation()I
+
+    move-result v10
+
+    if-ne v10, v3, :cond_2
+
+    .line 676
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v10
+
+    .line 677
+    invoke-virtual {v10, v6, v8, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v10
+
+    .line 676
+    invoke-virtual {p1, v10}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_2
+
+    .line 679
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v10
+
+    .line 680
+    invoke-virtual {v10, v5, v8, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v10
+
+    .line 679
+    invoke-virtual {p1, v10}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_2
+
+    .line 682
+    nop
+
+    .line 683
+    move-object v0, v9
+
+    goto :goto_2
+
+    .line 685
+    :cond_2
+    instance-of v5, p1, Landroid/view/ViewGroup;
+
+    if-eqz v5, :cond_3
+
+    .line 686
+    check-cast p1, Landroid/view/ViewGroup;
+
+    .line 687
+    move v5, v2
+
+    :goto_1
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v6
+
+    if-ge v5, v6, :cond_3
+
+    .line 688
+    invoke-virtual {p1, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v6
+
+    invoke-virtual {v4, v6}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
+
+    .line 687
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_1
+
+    .line 690
+    :cond_3
+    goto :goto_0
+
+    .line 691
+    :cond_4
+    :goto_2
+    if-nez v0, :cond_5
+
+    return-void
+
+    .line 692
+    :cond_5
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v6, v8, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p1
+
+    .line 694
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v5, v8, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v4
+
+    .line 696
+    nop
+
+    .line 697
+    move v5, v2
+
+    :goto_3
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v6
+
+    if-ge v5, v6, :cond_8
+
+    .line 698
+    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v6
+
+    .line 699
+    const-string v7, "materialTitleDivider"
+
+    invoke-virtual {v7, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_6
+
+    .line 700
+    invoke-virtual {v6}, Landroid/view/View;->getId()I
+
+    move-result v7
+
+    if-ne v7, p1, :cond_6
+
+    add-int/lit8 v1, v5, 0x1
+
+    .line 701
+    :cond_6
+    const-string v7, "materialButtonDivider"
+
+    invoke-virtual {v7, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_7
+
+    .line 702
+    invoke-virtual {v6}, Landroid/view/View;->getId()I
+
+    move-result v6
+
+    if-ne v6, v4, :cond_7
+
+    move v1, v5
+
+    .line 697
+    :cond_7
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_3
+
+    .line 704
+    :cond_8
+    if-gez v1, :cond_9
+
+    return-void
+
+    .line 705
+    :cond_9
+    invoke-static {v3}, Ljp/melodyfiles/app/PluginTrashSupport;->chromeDividerColor(Z)I
+
+    move-result p1
+
+    if-ne p3, p1, :cond_a
+
+    move v2, v3
+
+    .line 706
+    :cond_a
+    invoke-static {p0, p2, v2}, Ljp/melodyfiles/app/PluginTrashSupport;->chromeDivider(Landroid/app/Activity;Ljava/lang/String;Z)Landroid/view/View;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;I)V
+
+    .line 707
     return-void
 .end method
 
 .method private static findPanel(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;)Landroid/view/View;
     .locals 2
 
-    .line 580
+    .line 639
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -3117,7 +3006,7 @@
 
     move-result p0
 
-    .line 581
+    .line 640
     if-nez p0, :cond_0
 
     const/4 p0, 0x0
@@ -3207,11 +3096,15 @@
 
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p0, "/"
+    move-result-object p0
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v1, "/"
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
@@ -3348,7 +3241,7 @@
 .method public static navBackdrop(Landroid/app/Activity;Landroid/view/View;)V
     .locals 2
 
-    .line 948
+    .line 960
     :try_start_0
     const-string v0, "browseRoot"
 
@@ -3356,7 +3249,7 @@
 
     move-result-object v0
 
-    .line 949
+    .line 961
     instance-of v1, v0, Landroid/view/View;
 
     if-eqz v1, :cond_3
@@ -3365,21 +3258,21 @@
 
     goto :goto_1
 
-    .line 950
+    .line 962
     :cond_0
     check-cast v0, Landroid/view/View;
 
-    .line 952
+    .line 964
     invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
-    .line 953
+    .line 965
     instance-of v1, p1, Landroid/graphics/drawable/ColorDrawable;
 
     if-eqz v1, :cond_1
 
-    .line 954
+    .line 966
     check-cast p1, Landroid/graphics/drawable/ColorDrawable;
 
     invoke-virtual {p1}, Landroid/graphics/drawable/ColorDrawable;->getColor()I
@@ -3388,7 +3281,7 @@
 
     goto :goto_0
 
-    .line 956
+    .line 968
     :cond_1
     const-string p1, "darkMode"
 
@@ -3396,7 +3289,7 @@
 
     move-result-object p1
 
-    .line 957
+    .line 969
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v1, p1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
@@ -3405,7 +3298,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 958
+    .line 970
     const/high16 p1, -0x1000000
 
     goto :goto_0
@@ -3413,18 +3306,18 @@
     :cond_2
     const/4 p1, -0x1
 
-    .line 960
+    .line 972
     :goto_0
     invoke-virtual {v0, p1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 961
+    .line 973
     sget p1, Ljp/melodyfiles/app/PluginTrashSupport;->navBackdropGen:I
 
     add-int/lit8 p1, p1, 0x1
 
     sput p1, Ljp/melodyfiles/app/PluginTrashSupport;->navBackdropGen:I
 
-    .line 962
+    .line 974
     new-instance v1, Ljp/melodyfiles/app/PluginTrashSupport$7;
 
     invoke-direct {v1, p1, p0, v0}, Ljp/melodyfiles/app/PluginTrashSupport$7;-><init>(ILandroid/app/Activity;Landroid/view/View;)V
@@ -3435,19 +3328,19 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 971
+    .line 983
     goto :goto_2
 
-    .line 949
+    .line 961
     :cond_3
     :goto_1
     return-void
 
-    .line 970
+    .line 982
     :catchall_0
     move-exception p0
 
-    .line 972
+    .line 984
     :goto_2
     return-void
 .end method
@@ -3527,12 +3420,12 @@
 .method private static pinRow(Landroid/view/View;I)V
     .locals 3
 
-    .line 641
+    .line 713
     if-nez p0, :cond_0
 
     return-void
 
-    .line 642
+    .line 714
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
 
@@ -3546,24 +3439,24 @@
 
     invoke-virtual {p0, v0, v2, v1, v2}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 643
+    .line 715
     invoke-virtual {p0, p1}, Landroid/view/View;->setMinimumHeight(I)V
 
-    .line 644
+    .line 716
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
     if-eqz v0, :cond_2
 
-    .line 645
+    .line 717
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
     iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 646
+    .line 718
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object p1
@@ -3572,23 +3465,23 @@
 
     if-eqz p1, :cond_1
 
-    .line 648
+    .line 720
     nop
 
-    .line 650
+    .line 722
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object p1
 
     check-cast p1, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 651
+    .line 723
     iput v2, p1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 652
+    .line 724
     iput v2, p1, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 654
+    .line 726
     :cond_1
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -3596,7 +3489,7 @@
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 656
+    .line 728
     :cond_2
     return-void
 .end method
@@ -3910,7 +3803,7 @@
 
     .line 303
     :cond_9
-    const/4 v8, -0x1
+    move v8, v9
 
     :goto_0
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
@@ -4178,15 +4071,21 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    move-result-object v1
+
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    move-result-object v1
+
     const-string v2, "\u300d\u3092\u5b8c\u5168\u306b\u524a\u9664\u3057\u307e\u3059\u304b\uff1f"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
 
     .line 349
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
@@ -4204,6 +4103,8 @@
 
     :goto_0
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -4313,9 +4214,13 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
+    move-result-object v1
+
     const-string v2, "\u4ef6\u3092\u5b8c\u5168\u306b\u524a\u9664\u3057\u307e\u3059\u304b\uff1f\n\u30d5\u30a9\u30eb\u30c0\u306e\u5834\u5408\u306f\u4e2d\u8eab\u3082\u524a\u9664\u3055\u308c\u307e\u3059\u3002"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -4468,6 +4373,109 @@
     :cond_3
     :goto_1
     return-wide v0
+.end method
+
+.method public static styleDialogTitle(Landroid/widget/TextView;ZZ)V
+    .locals 3
+
+    .line 589
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 590
+    :cond_0
+    invoke-virtual {p0}, Landroid/widget/TextView;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
+
+    .line 591
+    const/high16 v1, 0x42300000    # 44.0f
+
+    mul-float/2addr v1, v0
+
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    .line 592
+    const/high16 v2, 0x41800000    # 16.0f
+
+    mul-float/2addr v0, v2
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    .line 593
+    const v2, 0x800013
+
+    invoke-virtual {p0, v2}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 594
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v2}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    .line 595
+    invoke-virtual {p0, v0, v2, v0, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 596
+    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setHeight(I)V
+
+    .line 597
+    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
+
+    .line 598
+    invoke-static {p2}, Ljp/melodyfiles/app/PluginTrashSupport;->chromeTextColor(Z)I
+
+    move-result p2
+
+    invoke-virtual {p0, p2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 599
+    if-eqz p1, :cond_1
+
+    const/high16 p2, 0x41900000    # 18.0f
+
+    goto :goto_0
+
+    .line 600
+    :cond_1
+    const/high16 p2, 0x41a00000    # 20.0f
+
+    .line 599
+    :goto_0
+    invoke-virtual {p0, p2}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 601
+    if-eqz p1, :cond_2
+
+    .line 602
+    const-string p1, "sans-serif-medium"
+
+    invoke-static {p1, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    goto :goto_1
+
+    .line 605
+    :cond_2
+    sget-object p1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    .line 601
+    :goto_1
+    invoke-virtual {p0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 606
+    return-void
 .end method
 
 .method public static trashDir(Landroid/app/Activity;)Ljava/io/File;
@@ -4650,17 +4658,27 @@
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    move-result-object v3
+
     const-string v4, " ("
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    move-result-object v3
+
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
 
     const-string v4, ")"
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    move-result-object v3
+
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
 
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

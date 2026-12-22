@@ -423,7 +423,7 @@ public final class PluginTrashSupport {
                                           final AlertDialog d) {
         try {
             float den = a.getResources().getDisplayMetrics().density;
-            int side = Math.round(16f * den);
+            int side = Math.round(CHROME_SIDE_DP * den);
             int id = a.getResources().getIdentifier(
                     "message", "id", "android");
             View m = id == 0 ? null : d.findViewById(id);
@@ -558,6 +558,65 @@ public final class PluginTrashSupport {
      * equal top/bottom margins, 16dp left edge everywhere, and
      * background/text colours following the colour mode.
      */
+    // Single source for popup chrome, taken from the settings
+    // popup (the reference, which does not move): title text,
+    // title row, side edge, divider and button row for every
+    // popup (settings, trash, delete, copy, sort) come from
+    // these values and helpers, never from per-popup overrides.
+    public static final float CHROME_TITLE_SP_MATERIAL = 18f;
+    public static final float CHROME_TITLE_SP_CURRENT = 20f;
+    public static final float CHROME_BUTTON_SP_MATERIAL = 16f;
+    public static final float CHROME_BUTTON_SP_CURRENT = 14f;
+    public static final float CHROME_ROW_DP = 44f;
+    public static final float CHROME_SIDE_DP = 16f;
+    public static final float CHROME_DIVIDER_DP = 1f;
+
+    public static int chromeDividerColor(boolean dark) {
+        return dark ? 0xFF4D4D4D : 0xFFE0E0E0;
+    }
+
+    public static int chromeTextColor(boolean dark) {
+        return dark ? 0xFFEEEEEE : 0xFF212121;
+    }
+
+    // Title text exactly as the settings title: same size,
+    // typeface, left edge and row height. Used for the
+    // AlertDialog title and for the copy popup's own title
+    // view, so both are decided here and nowhere else.
+    public static void styleDialogTitle(TextView tv,
+                                        boolean material,
+                                        boolean dark) {
+        if (tv == null) return;
+        float den = tv.getResources().getDisplayMetrics().density;
+        int row = Math.round(CHROME_ROW_DP * den);
+        int side = Math.round(CHROME_SIDE_DP * den);
+        tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        tv.setIncludeFontPadding(false);
+        tv.setPadding(side, 0, side, 0);
+        tv.setHeight(row);
+        tv.setMinimumHeight(row);
+        tv.setTextColor(chromeTextColor(dark));
+        tv.setTextSize(material ? CHROME_TITLE_SP_MATERIAL
+                : CHROME_TITLE_SP_CURRENT);
+        tv.setTypeface(material
+                ? android.graphics.Typeface.create(
+                        "sans-serif-medium",
+                        android.graphics.Typeface.NORMAL)
+                : android.graphics.Typeface.DEFAULT);
+    }
+
+    public static View chromeDivider(Activity a, String tag,
+                                     boolean dark) {
+        View divider = new View(a);
+        divider.setTag(tag);
+        divider.setBackgroundColor(chromeDividerColor(dark));
+        float den = a.getResources().getDisplayMetrics().density;
+        divider.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                Math.max(1, Math.round(CHROME_DIVIDER_DP * den))));
+        return divider;
+    }
+
     public static void alignDialogChrome(final Activity a,
                                          final AlertDialog d) {
         try {
@@ -583,7 +642,26 @@ public final class PluginTrashSupport {
 
     private static void ensureDivider(Activity a, View decor,
                                       String tag, int color) {
-        if (decor.findViewWithTag(tag) != null) return;
+        View existing = decor.findViewWithTag(tag);
+        if (existing != null) {
+            // A divider inserted earlier (for example by the
+            // generic shaping) must keep the shared form; an
+            // earlier run pinned the whole panel stack to one
+            // row height and squeezed this line out of sight.
+            existing.setBackgroundColor(color);
+            existing.setVisibility(View.VISIBLE);
+            if (existing.getLayoutParams() != null) {
+                float den = a.getResources()
+                        .getDisplayMetrics().density;
+                existing.getLayoutParams().width =
+                        ViewGroup.LayoutParams.MATCH_PARENT;
+                existing.getLayoutParams().height = Math.max(1,
+                        Math.round(CHROME_DIVIDER_DP * den));
+                existing.setLayoutParams(
+                        existing.getLayoutParams());
+            }
+            return;
+        }
         // parentPanel: vertical LinearLayout holding topPanel,
         // contentPanel and buttonPanel.
         LinearLayout panel = null;
@@ -624,14 +702,8 @@ public final class PluginTrashSupport {
                     && child.getId() == btnId) index = i;
         }
         if (index < 0) return;
-        View divider = new View(a);
-        divider.setTag(tag);
-        divider.setBackgroundColor(color);
-        float den = a.getResources().getDisplayMetrics().density;
-        panel.addView(divider, index,
-                new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        Math.max(1, Math.round(den))));
+        boolean dark = color == chromeDividerColor(true);
+        panel.addView(chromeDivider(a, tag, dark), index);
     }
 
     // Pin one row container to the settings row height: no themed
@@ -670,40 +742,40 @@ public final class PluginTrashSupport {
             boolean material = Boolean.TRUE.equals(
                     getField(a, "materialMode"));
             float den = a.getResources().getDisplayMetrics().density;
-            int row = Math.round(44f * den);
+            int row = Math.round(CHROME_ROW_DP * den);
             int side = Math.round(16f * den);
-            int textColor = dark ? 0xFFEEEEEE : 0xFF212121;
-            int dividerColor = dark ? 0xFF4D4D4D : 0xFFE0E0E0;
+            int textColor = chromeTextColor(dark);
+            int dividerColor = chromeDividerColor(dark);
             View title = findPanel(a, d, "alertTitle");
             if (title instanceof TextView) {
                 TextView tv = (TextView) title;
-                tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-                tv.setIncludeFontPadding(false);
-                tv.setPadding(side, 0, side, 0);
-                tv.setHeight(row);
-                tv.setMinimumHeight(row);
-                tv.setTextColor(textColor);
-                tv.setTextSize(material ? 18f : 20f);
-                tv.setTypeface(material
-                        ? android.graphics.Typeface.create(
-                                "sans-serif-medium",
-                                android.graphics.Typeface.NORMAL)
-                        : android.graphics.Typeface.DEFAULT);
+                styleDialogTitle(tv, material, dark);
                 if (tv.getLayoutParams() != null) {
                     tv.getLayoutParams().width =
                             ViewGroup.LayoutParams.MATCH_PARENT;
                     tv.getLayoutParams().height = row;
                     tv.setLayoutParams(tv.getLayoutParams());
                 }
-                // Title template and topPanel both carry themed
-                // minimum heights; pinning only the title left a
-                // tall blank band above and below the text.
+                // Pin only the title template/topPanel row.
+                // Its parent is the whole panel stack
+                // (top+content+button); pinning that to one
+                // row squeezed the title divider and content.
                 View parent = tv.getParent() instanceof View
                         ? (View) tv.getParent() : null;
                 pinRow(parent, row);
                 if (parent != null
-                        && parent.getParent() instanceof View)
-                    pinRow((View) parent.getParent(), row);
+                        && parent.getParent() instanceof View) {
+                    View stack = (View) parent.getParent();
+                    stack.setMinimumHeight(0);
+                    if (stack.getLayoutParams() != null
+                            && stack.getLayoutParams().height
+                                    == row) {
+                        stack.getLayoutParams().height =
+                                ViewGroup.LayoutParams.WRAP_CONTENT;
+                        stack.setLayoutParams(
+                                stack.getLayoutParams());
+                    }
+                }
             }
             View message = findPanel(a, d, "message");
             if (message instanceof TextView) {
@@ -781,6 +853,47 @@ public final class PluginTrashSupport {
                         || "topPanel".equals(panelName))
                     panel.setMinimumHeight(row);
             }
+            // The panel stack itself must not add themed
+            // padding around the 44dp title and button rows.
+            View parentPanel = findPanel(a, d, "parentPanel");
+            if (parentPanel != null) {
+                parentPanel.setPadding(0, 0, 0, 0);
+                parentPanel.setMinimumHeight(0);
+                if (parentPanel.getLayoutParams()
+                        instanceof ViewGroup.MarginLayoutParams) {
+                    ViewGroup.MarginLayoutParams mlp =
+                            (ViewGroup.MarginLayoutParams)
+                                    parentPanel.getLayoutParams();
+                    mlp.topMargin = 0;
+                    mlp.bottomMargin = 0;
+                    mlp.leftMargin = 0;
+                    mlp.rightMargin = 0;
+                    mlp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                    parentPanel.setLayoutParams(mlp);
+                }
+            }
+            // A custom-view dialog with its own title row (no
+            // alertTitle) must reach both edges like the
+            // settings dialog, so its title divider is not
+            // inset by the custom panel padding.
+            if (findPanel(a, d, "alertTitle") == null) {
+                View customPanel = findPanel(a, d, "customPanel");
+                if (customPanel != null) {
+                    customPanel.setPadding(0, 0, 0, 0);
+                    customPanel.setMinimumHeight(0);
+                    if (customPanel.getLayoutParams()
+                            instanceof ViewGroup.MarginLayoutParams) {
+                        ViewGroup.MarginLayoutParams mlp =
+                                (ViewGroup.MarginLayoutParams)
+                                        customPanel.getLayoutParams();
+                        mlp.topMargin = 0;
+                        mlp.bottomMargin = 0;
+                        mlp.leftMargin = 0;
+                        mlp.rightMargin = 0;
+                        customPanel.setLayoutParams(mlp);
+                    }
+                }
+            }
             int[] which = {DialogInterface.BUTTON_POSITIVE,
                     DialogInterface.BUTTON_NEUTRAL,
                     DialogInterface.BUTTON_NEGATIVE};
@@ -791,7 +904,8 @@ public final class PluginTrashSupport {
                 if (any == null) any = b;
                 b.setGravity(Gravity.CENTER);
                 b.setIncludeFontPadding(false);
-                b.setTextSize(material ? 16f : 14f);
+                b.setTextSize(material ? CHROME_BUTTON_SP_MATERIAL
+                        : CHROME_BUTTON_SP_CURRENT);
                 b.setTypeface(android.graphics.Typeface.DEFAULT);
                 b.setAllCaps(!material);
                 b.setPadding(side, 0, side, 0);
@@ -809,10 +923,19 @@ public final class PluginTrashSupport {
             if (any != null) {
                 View up = any.getParent() instanceof View
                         ? (View) any.getParent() : null;
-                for (int i = 0; i < 2 && up != null; i++) {
-                    pinRow(up, row);
-                    up = up.getParent() instanceof View
-                            ? (View) up.getParent() : null;
+                pinRow(up, row);
+                if (up != null
+                        && up.getParent() instanceof View) {
+                    View stack = (View) up.getParent();
+                    stack.setMinimumHeight(0);
+                    if (stack.getLayoutParams() != null
+                            && stack.getLayoutParams().height
+                                    == row) {
+                        stack.getLayoutParams().height =
+                                ViewGroup.LayoutParams.WRAP_CONTENT;
+                        stack.setLayoutParams(
+                                stack.getLayoutParams());
+                    }
                 }
             }
             ensureDivider(a, decor, "materialTitleDivider",
@@ -836,80 +959,10 @@ public final class PluginTrashSupport {
     }
 
     public static void alignTrashDialog(final Activity a, final AlertDialog d) {
+        // Title, dividers and button row come from the shared
+        // chrome only; no trash-only override here.
         alignDialogChrome(a, d);
         try {
-            boolean material = Boolean.TRUE.equals(
-                    getField(a, "materialMode"));
-            float den = a.getResources().getDisplayMetrics().density;
-            int row = Math.round(44f * den);
-            int side = Math.round(16f * den);
-            int id = a.getResources().getIdentifier(
-                    "alertTitle", "id", "android");
-            View t = d.findViewById(id);
-            if (t instanceof TextView) {
-                TextView tv = (TextView) t;
-                tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-                tv.setIncludeFontPadding(false);
-                tv.setPadding(side, 0, side, 0);
-                tv.setHeight(row);
-                tv.setMinimumHeight(row);
-            }
-            int[] which = {DialogInterface.BUTTON_POSITIVE,
-                    DialogInterface.BUTTON_NEUTRAL,
-                    DialogInterface.BUTTON_NEGATIVE};
-            for (int w : which) {
-                android.widget.Button b = d.getButton(w);
-                if (b == null) continue;
-                b.setGravity(Gravity.CENTER);
-                b.setIncludeFontPadding(false);
-                b.setTextSize(material ? 16f : 14f);
-                b.setTypeface(android.graphics.Typeface.DEFAULT);
-                b.setAllCaps(!material);
-                b.setPadding(side, 0, side, 0);
-                b.setMinimumHeight(row);
-                if (b.getLayoutParams() != null) {
-                    b.getLayoutParams().height = row;
-                    b.requestLayout();
-                }
-            }
-            // The button panel itself kept a taller themed height
-            // with the 44dp buttons sitting at its bottom, leaving
-            // a blank band above the button text. Size the panel
-            // to the same 44dp row as the other popups.
-            android.widget.Button any = d.getButton(
-                    DialogInterface.BUTTON_POSITIVE);
-            if (any == null) any = d.getButton(
-                    DialogInterface.BUTTON_NEGATIVE);
-            if (any != null && any.getParent() instanceof View) {
-                View panel = (View) any.getParent();
-                panel.setPadding(panel.getPaddingLeft(), 0,
-                        panel.getPaddingRight(), 0);
-                panel.setMinimumHeight(row);
-                if (panel.getLayoutParams() != null) {
-                    panel.getLayoutParams().height = row;
-                    panel.setLayoutParams(panel.getLayoutParams());
-                }
-                // No extra band between the divider and the
-                // button row either: the panel's parent carries
-                // no vertical padding or margin, so the row sits
-                // directly under the divider like the other
-                // popups instead of the text alone being moved.
-                if (panel.getParent() instanceof View) {
-                    View wrap = (View) panel.getParent();
-                    wrap.setPadding(wrap.getPaddingLeft(), 0,
-                            wrap.getPaddingRight(), 0);
-                    wrap.setMinimumHeight(0);
-                    if (wrap.getLayoutParams()
-                            instanceof ViewGroup.MarginLayoutParams) {
-                        ViewGroup.MarginLayoutParams mlp =
-                                (ViewGroup.MarginLayoutParams)
-                                        wrap.getLayoutParams();
-                        mlp.topMargin = 0;
-                        mlp.bottomMargin = 0;
-                        wrap.setLayoutParams(mlp);
-                    }
-                }
-            }
             alignTrashRows(a, d);
             // Rows may not be laid out yet at show time; restyle
             // once the list has its children.
