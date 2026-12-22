@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.4"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.5"
 
 .field private notificationPermissionRequested:Z
 
@@ -32199,6 +32199,86 @@
     return-void
 .end method
 
+.method private sheetPressedGlow(Landroid/view/View;I)V
+    .locals 6
+
+    :try_start_0
+    if-eqz p1, :cond_0
+
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->materialStateColor()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
+
+    if-eqz v1, :cond_radius
+
+    invoke-direct {p0, p2}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result p2
+
+    int-to-float v1, p2
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    :cond_radius
+    new-instance v1, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    new-instance v2, Landroid/graphics/drawable/StateListDrawable;
+
+    invoke-direct {v2}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+
+    const/4 v3, 0x1
+
+    new-array v3, v3, [I
+
+    const v4, 0x10100a7
+
+    const/4 v5, 0x0
+
+    aput v4, v3, v5
+
+    invoke-virtual {v2, v3, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    const/4 v3, 0x0
+
+    new-array v3, v3, [I
+
+    invoke-virtual {v2, v3, v1}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v3, 0x96
+
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
+    invoke-virtual {p1, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    :cond_0
+    return-void
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
 .method private materialStateColor()I
     .locals 1
 
@@ -53744,6 +53824,10 @@
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->guardWalk(Landroid/view/View;)V
 
+    const/16 v4, 0x10
+
+    invoke-direct {p0, v0, v4}, Ljp/melodyfiles/app/MainActivity;->sheetPressedGlow(Landroid/view/View;I)V
+
     return-object v0
 .end method
 
@@ -58312,6 +58396,14 @@
     return-void
 .end method
 
+.method public showSortDialogDelayed()V
+    .locals 0
+
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSortDialog()V
+
+    return-void
+.end method
+
 .method private showSortDialog()V
     .locals 12
 
@@ -58924,7 +59016,7 @@
 
     const/4 v2, 0x0
 
-    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+    invoke-direct {p0, v1, v2}, Ljp/melodyfiles/app/MainActivity;->sheetPressedGlow(Landroid/view/View;I)V
 
     const/high16 v2, 0x41700000    # 15.0f
 
@@ -71757,12 +71849,14 @@
 
     .line 174
     :goto_6
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v0
 
     .line 175
     invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->trashPubShape(Landroid/app/AlertDialog;)V
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
 
     .line 176
     invoke-virtual {p0, v0}, Ljp/melodyfiles/app/MainActivity;->trashPubDark(Landroid/app/AlertDialog;)V
@@ -87801,6 +87895,21 @@
 
     if-ne p1, v0, :cond_sort_btn_skip
 
+    iget-object v0, p0, Ljp/melodyfiles/app/MainActivity;->sheetRoot:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_sort_now
+
+    new-instance v1, Ljp/melodyfiles/app/MainActivity$SortGlowRunnable;
+
+    invoke-direct {v1, p0}, Ljp/melodyfiles/app/MainActivity$SortGlowRunnable;-><init>(Ljp/melodyfiles/app/MainActivity;)V
+
+    const-wide/16 v2, 0xc8
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+
+    :cond_sort_now
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->showSortDialog()V
 
     return-void
@@ -101442,10 +101551,23 @@
 .end method
 
 .method public trashPubShape(Landroid/app/AlertDialog;)V
-    .locals 0
+    .locals 2
 
     invoke-direct {p0, p1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    const v1, 0x7f050005
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :cond_0
     return-void
 .end method
 
