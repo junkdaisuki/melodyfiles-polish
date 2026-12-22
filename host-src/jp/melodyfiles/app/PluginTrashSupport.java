@@ -634,6 +634,27 @@ public final class PluginTrashSupport {
                         Math.max(1, Math.round(den))));
     }
 
+    // Pin one row container to the settings row height: no themed
+    // minimum height, padding or margin may add a blank band above
+    // or below the text, and no fixed shorter height may clip it.
+    private static void pinRow(View v, int row) {
+        if (v == null) return;
+        v.setPadding(v.getPaddingLeft(), 0, v.getPaddingRight(), 0);
+        v.setMinimumHeight(row);
+        if (v.getLayoutParams() != null) {
+            v.getLayoutParams().height = row;
+            if (v.getLayoutParams()
+                    instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams mlp =
+                        (ViewGroup.MarginLayoutParams)
+                                v.getLayoutParams();
+                mlp.topMargin = 0;
+                mlp.bottomMargin = 0;
+            }
+            v.setLayoutParams(v.getLayoutParams());
+        }
+    }
+
     private static void alignDialogChromeNow(Activity a,
                                              AlertDialog d) {
         try {
@@ -674,17 +695,15 @@ public final class PluginTrashSupport {
                     tv.getLayoutParams().height = row;
                     tv.setLayoutParams(tv.getLayoutParams());
                 }
+                // Title template and topPanel both carry themed
+                // minimum heights; pinning only the title left a
+                // tall blank band above and below the text.
                 View parent = tv.getParent() instanceof View
                         ? (View) tv.getParent() : null;
-                if (parent != null) {
-                    parent.setPadding(0, 0, 0, 0);
-                    parent.setMinimumHeight(row);
-                    if (parent.getLayoutParams() != null) {
-                        parent.getLayoutParams().height = row;
-                        parent.setLayoutParams(
-                                parent.getLayoutParams());
-                    }
-                }
+                pinRow(parent, row);
+                if (parent != null
+                        && parent.getParent() instanceof View)
+                    pinRow((View) parent.getParent(), row);
             }
             View message = findPanel(a, d, "message");
             if (message instanceof TextView) {
@@ -753,11 +772,13 @@ public final class PluginTrashSupport {
                     mlp.bottomMargin = 0;
                     mlp.leftMargin = 0;
                     mlp.rightMargin = 0;
-                    if ("buttonPanel".equals(panelName))
+                    if ("buttonPanel".equals(panelName)
+                            || "topPanel".equals(panelName))
                         mlp.height = row;
                     panel.setLayoutParams(mlp);
                 }
-                if ("buttonPanel".equals(panelName))
+                if ("buttonPanel".equals(panelName)
+                        || "topPanel".equals(panelName))
                     panel.setMinimumHeight(row);
             }
             int[] which = {DialogInterface.BUTTON_POSITIVE,
@@ -781,35 +802,34 @@ public final class PluginTrashSupport {
                     b.setLayoutParams(b.getLayoutParams());
                 }
             }
-            if (any != null && any.getParent() instanceof View) {
-                View panel = (View) any.getParent();
-                panel.setPadding(panel.getPaddingLeft(), 0,
-                        panel.getPaddingRight(), 0);
-                panel.setMinimumHeight(row);
-                if (panel.getLayoutParams() != null) {
-                    panel.getLayoutParams().height = row;
-                    panel.setLayoutParams(panel.getLayoutParams());
-                }
-                if (panel.getParent() instanceof View) {
-                    View wrap = (View) panel.getParent();
-                    wrap.setPadding(wrap.getPaddingLeft(), 0,
-                            wrap.getPaddingRight(), 0);
-                    wrap.setMinimumHeight(0);
-                    if (wrap.getLayoutParams()
-                            instanceof ViewGroup.MarginLayoutParams) {
-                        ViewGroup.MarginLayoutParams mlp =
-                                (ViewGroup.MarginLayoutParams)
-                                        wrap.getLayoutParams();
-                        mlp.topMargin = 0;
-                        mlp.bottomMargin = 0;
-                        wrap.setLayoutParams(mlp);
-                    }
+            // Every container between the buttons and the panel
+            // stack gets the same 44dp row as the settings close
+            // row, so the button text sits in the middle of its
+            // row and is not clipped at the popup bottom.
+            if (any != null) {
+                View up = any.getParent() instanceof View
+                        ? (View) any.getParent() : null;
+                for (int i = 0; i < 2 && up != null; i++) {
+                    pinRow(up, row);
+                    up = up.getParent() instanceof View
+                            ? (View) up.getParent() : null;
                 }
             }
             ensureDivider(a, decor, "materialTitleDivider",
                     dividerColor);
             ensureDivider(a, decor, "materialButtonDivider",
                     dividerColor);
+            // The window height may have been fixed before this
+            // shaping ran; let it wrap the shaped content so the
+            // button row is never cut off at the bottom.
+            WindowManager.LayoutParams attrs =
+                    d.getWindow().getAttributes();
+            if (attrs != null
+                    && attrs.height != WindowManager.LayoutParams
+                            .WRAP_CONTENT) {
+                d.getWindow().setLayout(attrs.width,
+                        WindowManager.LayoutParams.WRAP_CONTENT);
+            }
             decor.requestLayout();
         } catch (Throwable ignored) {
         }

@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 889
+    .line 962
     iput p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$gen:I
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$a:Landroid/app/Activity;
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 3
 
-    .line 891
+    .line 964
     iget v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$gen:I
 
     invoke-static {}, Ljp/melodyfiles/app/PluginTrashSupport;->access$300()I
@@ -62,7 +62,7 @@
 
     return-void
 
-    .line 892
+    .line 965
     :cond_0
     iget-object v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$a:Landroid/app/Activity;
 
@@ -72,7 +72,7 @@
 
     move-result-object v0
 
-    .line 893
+    .line 966
     iget-object v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$browseRoot:Landroid/view/View;
 
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
@@ -83,7 +83,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 894
+    .line 967
     const v0, -0xededee
 
     goto :goto_0
@@ -91,10 +91,10 @@
     :cond_1
     const v0, -0x80807
 
-    .line 893
+    .line 966
     :goto_0
     invoke-virtual {v1, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 895
+    .line 968
     return-void
 .end method

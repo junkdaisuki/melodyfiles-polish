@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.9"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.10"
 
 .field private notificationPermissionRequested:Z
 
@@ -14705,7 +14705,7 @@
 
     move-result v4
 
-    const/16 v6, 0x14
+    const/16 v6, 0xa
 
     invoke-direct {p0, v6}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
@@ -14858,7 +14858,7 @@
 
     invoke-direct {v3, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/16 v4, 0x6
+    const/16 v4, 0x2
 
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
