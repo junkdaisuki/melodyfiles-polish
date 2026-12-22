@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.5"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.6"
 
 .field private notificationPermissionRequested:Z
 
@@ -1630,8 +1630,9 @@
     :cond_0
     # Top-bar buttons: full-frame glow like the other buttons.
     # The inset icon-only glow at 0x2e black was invisible in
-    # white mode, so use a denser 0x59 black there; dark mode
-    # keeps the single 0x66 white layer.
+    # white mode, and 0x59 read as a dark grey block. Use 0x3d
+    # black there, visible but as light as other buttons; dark
+    # mode keeps the single 0x66 white layer.
     invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
 
     move-result v1
@@ -1643,7 +1644,7 @@
     goto :mf660_ab_color
 
     :mf660_ab_light
-    const v2, 0x59000000
+    const v2, 0x3d000000
 
     :mf660_ab_color
     invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -20803,9 +20804,10 @@
     invoke-direct {p0, v0, v1}, Ljp/melodyfiles/app/MainActivity;->ensureGlow(Landroid/view/View;I)V
 
     # Drawer tabs: the shared black glow at 0x2e was invisible on
-    # the white drawer in white mode. Use the same denser 0x59
-    # black as the top-bar buttons there; dark mode keeps the
-    # single 0x66 white layer and the same fade as other buttons.
+    # the white drawer in white mode, and 0x59 read as a dark grey
+    # block over the wide tab. Use 0x3d black there, visible but
+    # as light as other buttons; dark mode keeps the single 0x66
+    # white layer and the same fade as other buttons.
     invoke-virtual {v0}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v1
@@ -20822,7 +20824,7 @@
 
     check-cast v1, Landroid/graphics/drawable/RippleDrawable;
 
-    const v2, 0x59000000
+    const v2, 0x3d000000
 
     invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
