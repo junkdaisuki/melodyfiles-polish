@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v168.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v169"
 
 .field private notificationPermissionRequested:Z
 
@@ -6315,6 +6315,8 @@
 
     invoke-static {p0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->refreshHomeCaption(Landroid/app/Activity;)V
 
+    invoke-static {p0}, Ljp/melodyfiles/app/PluginTrashSupport;->refreshHomeTile(Landroid/app/Activity;)V
+
     const/4 v0, 0x2
 
     new-array v0, v0, [Ljava/lang/String;
@@ -8374,6 +8376,25 @@
 
     check-cast v4, Ljava/io/File;
 
+    invoke-virtual {v4}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v2, ".MelodyFilesTrash"
+
+    invoke-virtual {v2, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :bc_seg_not_trash
+
+    const-string v2, "ic_bc_trash"
+
+    const/4 v9, 0x1
+
+    goto :bc_seg_icon
+
+    :bc_seg_not_trash
     invoke-direct {p0, v4}, Ljp/melodyfiles/app/MainActivity;->downloadRootOf(Ljava/io/File;)Ljava/io/File;
 
     move-result-object v7
@@ -18850,6 +18871,17 @@
 
     move-result-object v0
 
+    invoke-static {p0}, Ljp/melodyfiles/app/PluginTrashSupport;->enabled(Landroid/app/Activity;)Z
+
+    move-result v1
+
+    if-nez v1, :trash_sel_on
+
+    invoke-static {p0, v0}, Ljp/melodyfiles/app/PluginTrashSupport;->showPermanentDeleteList(Landroid/app/Activity;Ljava/util/List;)V
+
+    return-void
+
+    :trash_sel_on
     .line 1952
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
@@ -24411,6 +24443,8 @@
     move-result v0
 
     invoke-static {p0}, Ljp/melodyfiles/app/PluginRemoteEntrySupport;->refreshHomeCaption(Landroid/app/Activity;)V
+
+    invoke-static {p0}, Ljp/melodyfiles/app/PluginTrashSupport;->refreshHomeTile(Landroid/app/Activity;)V
 
     return-void
 .end method
@@ -38986,6 +39020,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    invoke-static {p0}, Ljp/melodyfiles/app/PluginTrashSupport;->enabled(Landroid/app/Activity;)Z
+
+    move-result v1
+
+    if-eqz v1, :trash_drawer_off
+
     const-string v1, "\u3054\u307f\u7bb1"
 
     const/4 v5, 0x7
@@ -38998,6 +39038,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    :trash_drawer_off
     const-string v1, "\u30b9\u30c8\u30ec\u30fc\u30b8\u5206\u6790"
 
     const/16 v5, 0x8
@@ -54799,6 +54840,17 @@
 .method private showDeleteDialog(Ljava/io/File;)V
     .locals 8
 
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->usePermanentDialog(Landroid/app/Activity;Ljava/io/File;)Z
+
+    move-result v0
+
+    if-eqz v0, :trash_dlg_on
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->showPermanentDelete(Landroid/app/Activity;Ljava/io/File;)V
+
+    return-void
+
+    :trash_dlg_on
     invoke-static {p0, p1}, Ljp/melodyfiles/app/MainActivity;->trashArmSingle(Ljp/melodyfiles/app/MainActivity;Ljava/io/File;)V
 
     .line 2159
@@ -70616,6 +70668,25 @@
 
     .line 99
     :cond_0
+    invoke-static {p0}, Ljp/melodyfiles/app/PluginTrashSupport;->enabled(Landroid/app/Activity;)Z
+
+    move-result v1
+
+    if-eqz v1, :trash_plugin_off
+
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->deleteToTrash(Landroid/app/Activity;Ljava/io/File;)Z
+
+    move-result v1
+
+    return v1
+
+    :trash_plugin_off
+    invoke-virtual {p0, p1}, Ljp/melodyfiles/app/MainActivity;->trashPubDelete(Ljava/io/File;)Z
+
+    move-result v1
+
+    return v1
+
     :try_start_0
     invoke-static {p0}, Ljp/melodyfiles/app/MainActivity;->trashDir(Ljp/melodyfiles/app/MainActivity;)Ljava/io/File;
 
