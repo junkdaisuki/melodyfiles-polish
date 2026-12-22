@@ -628,6 +628,12 @@ public final class PluginTrashSupport {
                 decor.post(new Runnable() {
                     public void run() { alignDialogChromeNow(a, d); }
                 });
+                // Once more after the window has laid out, so
+                // shaping applied by the caller after show()
+                // cannot leave the button row stretched.
+                decor.postDelayed(new Runnable() {
+                    public void run() { alignDialogChromeNow(a, d); }
+                }, 80);
             }
             alignDialogChromeNow(a, d);
         } catch (Throwable ignored) {
@@ -723,7 +729,110 @@ public final class PluginTrashSupport {
                 mlp.topMargin = 0;
                 mlp.bottomMargin = 0;
             }
+            // A leftover layout weight stretches an exact-height
+            // row to fill any extra window height, leaving a
+            // blank band above the button text even though the
+            // row height itself is the settings row height.
+            if (v.getLayoutParams()
+                    instanceof LinearLayout.LayoutParams) {
+                ((LinearLayout.LayoutParams)
+                        v.getLayoutParams()).weight = 0f;
+            }
             v.setLayoutParams(v.getLayoutParams());
+        }
+    }
+
+    // Pin the whole button row, independently of the rest of
+    // the chrome shaping: every container between a button and
+    // the button panel, and the button panel itself, gets the
+    // settings close-row height with no padding, margin,
+    // minimum height or weight adding a blank band between
+    // the divider and the button text.
+    private static void pinButtonRow(Activity a, AlertDialog d) {
+        try {
+            boolean material = Boolean.TRUE.equals(
+                    getField(a, "materialMode"));
+            float den = a.getResources().getDisplayMetrics().density;
+            int row = Math.round(CHROME_ROW_DP * den);
+            int side = Math.round(CHROME_SIDE_DP * den);
+            int btnPanelId = a.getResources().getIdentifier(
+                    "buttonPanel", "id", "android");
+            int parentPanelId = a.getResources().getIdentifier(
+                    "parentPanel", "id", "android");
+            int[] which = {DialogInterface.BUTTON_POSITIVE,
+                    DialogInterface.BUTTON_NEUTRAL,
+                    DialogInterface.BUTTON_NEGATIVE};
+            for (int w : which) {
+                android.widget.Button b = d.getButton(w);
+                if (b == null) continue;
+                b.setGravity(Gravity.CENTER);
+                b.setIncludeFontPadding(false);
+                b.setTextSize(material ? CHROME_BUTTON_SP_MATERIAL
+                        : CHROME_BUTTON_SP_CURRENT);
+                b.setTypeface(android.graphics.Typeface.DEFAULT);
+                b.setAllCaps(!material);
+                b.setPadding(side, 0, side, 0);
+                b.setMinimumHeight(row);
+                b.setHeight(row);
+                if (b.getLayoutParams() != null) {
+                    b.getLayoutParams().height = row;
+                    if (b.getLayoutParams() instanceof
+                            ViewGroup.MarginLayoutParams) {
+                        ViewGroup.MarginLayoutParams mlp =
+                                (ViewGroup.MarginLayoutParams)
+                                        b.getLayoutParams();
+                        mlp.topMargin = 0;
+                        mlp.bottomMargin = 0;
+                    }
+                    if (b.getLayoutParams() instanceof
+                            LinearLayout.LayoutParams) {
+                        LinearLayout.LayoutParams llp =
+                                (LinearLayout.LayoutParams)
+                                        b.getLayoutParams();
+                        llp.weight = 0f;
+                        llp.gravity = Gravity.CENTER_VERTICAL;
+                    }
+                    b.setLayoutParams(b.getLayoutParams());
+                }
+                View up = b.getParent() instanceof View
+                        ? (View) b.getParent() : null;
+                while (up != null && up.getId() != parentPanelId) {
+                    pinRow(up, row);
+                    if (up instanceof LinearLayout
+                            && ((LinearLayout) up).getOrientation()
+                                    == LinearLayout.HORIZONTAL) {
+                        LinearLayout ll = (LinearLayout) up;
+                        ll.setGravity(Gravity.CENTER_VERTICAL
+                                | (ll.getGravity()
+                                        & Gravity.HORIZONTAL_GRAVITY_MASK));
+                    }
+                    if (up.getId() == btnPanelId) break;
+                    up = up.getParent() instanceof View
+                            ? (View) up.getParent() : null;
+                }
+            }
+            View buttonPanel = findPanel(a, d, "buttonPanel");
+            pinRow(buttonPanel, row);
+            View parentPanel = findPanel(a, d, "parentPanel");
+            if (parentPanel != null) {
+                parentPanel.setPadding(0, 0, 0, 0);
+                parentPanel.setMinimumHeight(0);
+                if (parentPanel.getLayoutParams() != null) {
+                    parentPanel.getLayoutParams().height =
+                            ViewGroup.LayoutParams.WRAP_CONTENT;
+                    parentPanel.setLayoutParams(
+                            parentPanel.getLayoutParams());
+                }
+            }
+            if (d.getWindow() != null) {
+                WindowManager.LayoutParams attrs =
+                        d.getWindow().getAttributes();
+                if (attrs != null) {
+                    d.getWindow().setLayout(attrs.width,
+                            WindowManager.LayoutParams.WRAP_CONTENT);
+                }
+            }
+        } catch (Throwable ignored) {
         }
     }
 
@@ -733,6 +842,9 @@ public final class PluginTrashSupport {
             if (d.getWindow() == null) return;
             View decor = d.getWindow().getDecorView();
             if (decor == null) return;
+            // Button row first, in its own guard, so it is
+            // pinned even if a later shaping step fails.
+            pinButtonRow(a, d);
             boolean dark = Boolean.TRUE.equals(getField(a, "darkMode"));
             // Same text form as the settings popup, which is the
             // reference: the generic shaping sets these sizes only
