@@ -762,6 +762,29 @@ public final class PluginTrashSupport {
             int[] which = {DialogInterface.BUTTON_POSITIVE,
                     DialogInterface.BUTTON_NEUTRAL,
                     DialogInterface.BUTTON_NEGATIVE};
+            // The platform button bar stacks its buttons
+            // vertically when their measured width does not
+            // fit, which put the trash item buttons in a
+            // column while the delete confirmation stayed in
+            // a row. Three long labels get narrow side
+            // padding and no themed minimum width, and the
+            // bar is told not to stack, so every three-button
+            // popup keeps the delete confirmation's row form
+            // (neutral, cancel, positive, left to right).
+            int visible = 0;
+            int textLen = 0;
+            for (int w : which) {
+                android.widget.Button b = d.getButton(w);
+                if (b == null
+                        || b.getVisibility() != View.VISIBLE)
+                    continue;
+                visible++;
+                if (b.getText() != null)
+                    textLen += b.getText().length();
+            }
+            int btnSide = side;
+            if (visible >= 3 && textLen > 13)
+                btnSide = Math.round(4f * den);
             for (int w : which) {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
@@ -771,8 +794,10 @@ public final class PluginTrashSupport {
                         : CHROME_BUTTON_SP_CURRENT);
                 b.setTypeface(android.graphics.Typeface.DEFAULT);
                 b.setAllCaps(!material);
-                b.setPadding(side, 0, side, 0);
-                b.setMinimumHeight(row);
+                b.setPadding(btnSide, 0, btnSide, 0);
+                b.setMinimumWidth(0);
+                b.setMinWidth(0);
+                b.setMinimumHeight(0);
                 b.setHeight(row);
                 if (b.getLayoutParams() != null) {
                     b.getLayoutParams().height = row;
@@ -798,10 +823,21 @@ public final class PluginTrashSupport {
                         ? (View) b.getParent() : null;
                 while (up != null && up.getId() != parentPanelId) {
                     pinRow(up, row);
-                    if (up instanceof LinearLayout
-                            && ((LinearLayout) up).getOrientation()
-                                    == LinearLayout.HORIZONTAL) {
+                    up.setMinimumHeight(0);
+                    if (up instanceof LinearLayout) {
                         LinearLayout ll = (LinearLayout) up;
+                        // Never a column: the button bar keeps
+                        // the horizontal row form.
+                        try {
+                            java.lang.reflect.Method m =
+                                    ll.getClass().getMethod(
+                                            "setAllowStacking",
+                                            boolean.class);
+                            m.invoke(ll, Boolean.FALSE);
+                        } catch (Throwable ignored2) {
+                        }
+                        ll.setOrientation(
+                                LinearLayout.HORIZONTAL);
                         ll.setGravity(Gravity.CENTER_VERTICAL
                                 | (ll.getGravity()
                                         & Gravity.HORIZONTAL_GRAVITY_MASK));
@@ -813,6 +849,29 @@ public final class PluginTrashSupport {
             }
             View buttonPanel = findPanel(a, d, "buttonPanel");
             pinRow(buttonPanel, row);
+            if (buttonPanel != null)
+                buttonPanel.setMinimumHeight(0);
+            // No themed padding or margin on any ancestor of
+            // the button panel may add a blank band below the
+            // divider or under the buttons.
+            View anc = buttonPanel;
+            while (anc != null) {
+                anc.setPadding(anc.getPaddingLeft(), 0,
+                        anc.getPaddingRight(), 0);
+                if (anc.getLayoutParams() instanceof
+                        ViewGroup.MarginLayoutParams) {
+                    ViewGroup.MarginLayoutParams mlp =
+                            (ViewGroup.MarginLayoutParams)
+                                    anc.getLayoutParams();
+                    if (anc != buttonPanel) {
+                        mlp.topMargin = 0;
+                        mlp.bottomMargin = 0;
+                    }
+                    anc.setLayoutParams(mlp);
+                }
+                anc = anc.getParent() instanceof View
+                        ? (View) anc.getParent() : null;
+            }
             View parentPanel = findPanel(a, d, "parentPanel");
             if (parentPanel != null) {
                 parentPanel.setPadding(0, 0, 0, 0);
@@ -831,6 +890,69 @@ public final class PluginTrashSupport {
                     d.getWindow().setLayout(attrs.width,
                             WindowManager.LayoutParams.WRAP_CONTENT);
                 }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // The platform button bar can measure taller than the
+    // exact row height it was given (the delete confirmation
+    // button row came out taller than the title row even with
+    // height, padding, margin, minimum height and weight all
+    // pinned). Measure the laid-out bar once and take the
+    // excess off its layout height, keeping that compensated
+    // height for this dialog, so the row that is drawn is
+    // exactly the title/settings row height.
+    private static void compensateButtonRow(Activity a,
+                                            AlertDialog d) {
+        try {
+            if (d.getWindow() == null) return;
+            View decor = d.getWindow().getDecorView();
+            View buttonPanel = findPanel(a, d, "buttonPanel");
+            if (decor == null || buttonPanel == null
+                    || buttonPanel.getLayoutParams() == null)
+                return;
+            float den = a.getResources()
+                    .getDisplayMetrics().density;
+            int row = Math.round(CHROME_ROW_DP * den);
+            Object saved = decor.getTag(0x6d663635);
+            int layoutHeight;
+            if (saved instanceof Integer) {
+                layoutHeight = ((Integer) saved).intValue();
+            } else {
+                int actual = buttonPanel.getHeight();
+                if (actual <= row) return;
+                layoutHeight = row - (actual - row);
+                if (layoutHeight < row / 2) return;
+                decor.setTag(0x6d663635,
+                        Integer.valueOf(layoutHeight));
+            }
+            // Every container between a button and the button
+            // panel gets the compensated height, so no inner
+            // frame keeps the excess either.
+            View up = null;
+            int[] which = {DialogInterface.BUTTON_POSITIVE,
+                    DialogInterface.BUTTON_NEUTRAL,
+                    DialogInterface.BUTTON_NEGATIVE};
+            for (int w : which) {
+                android.widget.Button b = d.getButton(w);
+                if (b != null && b.getParent() instanceof View) {
+                    up = (View) b.getParent();
+                    break;
+                }
+            }
+            if (up == null) up = buttonPanel;
+            while (up != null) {
+                up.setPadding(up.getPaddingLeft(), 0,
+                        up.getPaddingRight(), 0);
+                up.setMinimumHeight(0);
+                if (up.getLayoutParams() != null) {
+                    up.getLayoutParams().height = layoutHeight;
+                    up.setLayoutParams(up.getLayoutParams());
+                }
+                if (up == buttonPanel) break;
+                up = up.getParent() instanceof View
+                        ? (View) up.getParent() : null;
             }
         } catch (Throwable ignored) {
         }
@@ -1033,8 +1155,14 @@ public final class PluginTrashSupport {
                         : CHROME_BUTTON_SP_CURRENT);
                 b.setTypeface(android.graphics.Typeface.DEFAULT);
                 b.setAllCaps(!material);
-                b.setPadding(side, 0, side, 0);
-                b.setMinimumHeight(row);
+                // Keep the side padding pinButtonRow chose:
+                // three long labels need the narrow form to
+                // stay in one row.
+                b.setPadding(b.getPaddingLeft(), 0,
+                        b.getPaddingRight(), 0);
+                b.setMinimumWidth(0);
+                b.setMinWidth(0);
+                b.setMinimumHeight(0);
                 b.setHeight(row);
                 if (b.getLayoutParams() != null) {
                     b.getLayoutParams().height = row;
@@ -1078,6 +1206,7 @@ public final class PluginTrashSupport {
                 d.getWindow().setLayout(attrs.width,
                         WindowManager.LayoutParams.WRAP_CONTENT);
             }
+            compensateButtonRow(a, d);
             decor.requestLayout();
         } catch (Throwable ignored) {
         }
