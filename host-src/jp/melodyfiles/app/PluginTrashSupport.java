@@ -429,8 +429,13 @@ public final class PluginTrashSupport {
                     for (int j = 0; j < text.length(); j++)
                         if (text.charAt(j) == '\n') lines++;
                 }
-                int height = Math.round(
-                        Math.max(80f, lines * 26f + 28f) * den);
+                // Height follows the actual line count: two lines
+                // (name / size) 64dp, three lines (with the
+                // original place) 84dp, so no blank band is left
+                // above the text. Same form as the material row
+                // listener, which restyles these rows on layout.
+                float heightDp = lines <= 1 ? 44f : 24f + lines * 20f;
+                int height = Math.round(heightDp * den);
                 totalHeight += height + 1;
                 tv.setTextSize(16f);
                 tv.setSingleLine(false);

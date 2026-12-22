@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.2"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.3"
 
 .field private notificationPermissionRequested:Z
 
@@ -71545,6 +71545,12 @@
 
     .line 160
     if-eqz v12, :cond_4
+
+    invoke-virtual {v12}, Ljava/lang/String;->length()I
+
+    move-result v11
+
+    if-eqz v11, :cond_4
 
     new-instance v11, Ljava/lang/StringBuilder;
 

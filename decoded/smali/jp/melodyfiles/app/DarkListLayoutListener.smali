@@ -199,7 +199,7 @@
 
 # virtual methods
 .method public onGlobalLayout()V
-    .locals 12
+    .locals 14
 
     iget-object v0, p0, Ljp/melodyfiles/app/DarkListLayoutListener;->listView:Landroid/widget/ListView;
 
@@ -475,8 +475,9 @@
 
     :mf558_child_fg_ok
     # Multi-line rows (trash popup: name / size / original place)
-    # keep a taller row with the text block centred vertically,
-    # instead of being squeezed into the single-line 44dp row (106dp).
+    # keep a row as tall as their actual line count (two lines
+    # 64dp, three lines 84dp) with the text block centred
+    # vertically, instead of one fixed tall row for every item.
     instance-of v1, v8, Landroid/widget/TextView;
 
     if-eqz v1, :mf656_not_multiline
@@ -495,13 +496,46 @@
 
     move-result-object v1
 
-    const-string v10, "\n"
+    # Count lines: v12 = line count, v13 = scan index.
+    const/4 v12, 0x1
 
-    invoke-virtual {v1, v10}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    const/4 v13, 0x0
 
-    move-result v1
+    :mf660_count_loop
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
 
-    if-eqz v1, :mf656_not_multiline
+    move-result v10
+
+    if-ge v13, v10, :mf660_count_done
+
+    invoke-virtual {v1, v13}, Ljava/lang/String;->charAt(I)C
+
+    move-result v10
+
+    const/16 v1, 0xa
+
+    if-ne v10, v1, :mf660_count_next
+
+    add-int/lit8 v12, v12, 0x1
+
+    :mf660_count_next
+    add-int/lit8 v13, v13, 0x1
+
+    # Reload the string for the next length check.
+    invoke-virtual {v11}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :mf660_count_loop
+
+    :mf660_count_done
+    const/4 v10, 0x1
+
+    if-le v12, v10, :mf656_not_multiline
 
     invoke-virtual {v8}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
@@ -513,7 +547,12 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v10, 0x42d40000    # 106.0f
+    # height dp = 24 + lines * 20 (two lines 64, three lines 84)
+    mul-int/lit8 v12, v12, 0x14
+
+    add-int/lit8 v12, v12, 0x18
+
+    int-to-float v10, v12
 
     mul-float/2addr v10, v1
 
