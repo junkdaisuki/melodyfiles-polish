@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.12"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.13"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -1669,6 +1669,8 @@
     new-instance v1, Landroid/graphics/drawable/RippleDrawable;
 
     invoke-direct {v1, v2, v4, v3}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
@@ -33729,6 +33731,122 @@
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     :cond_7
+    invoke-direct {p0}, Ljp/melodyfiles/app/MainActivity;->isDarkUi()Z
+
+    move-result v1
+
+    if-eqz v1, :mf697_light
+
+    const v1, 0x66ffffff
+
+    goto :mf697_color
+
+    :mf697_light
+    const v1, 0x3d000000
+
+    :mf697_color
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v3, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    new-instance v2, Landroid/graphics/drawable/StateListDrawable;
+
+    invoke-direct {v2}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+
+    const/4 v1, 0x1
+
+    new-array v1, v1, [I
+
+    const v4, 0x10100a7
+
+    const/4 v7, 0x0
+
+    aput v4, v1, v7
+
+    invoke-virtual {v2, v1, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    new-array v1, v1, [I
+
+    invoke-virtual {v2, v1, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v2, v1}, Landroid/graphics/drawable/StateListDrawable;->setEnterFadeDuration(I)V
+
+    const/16 v1, 0x96
+
+    invoke-virtual {v2, v1}, Landroid/graphics/drawable/StateListDrawable;->setExitFadeDuration(I)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result v1
+
+    if-lez v1, :mf697_inset
+
+    const/4 v4, 0x0
+
+    aget-object v4, v5, v4
+
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
+
+    move-result v3
+
+    if-lez v3, :mf697_inset
+
+    sub-int v7, v1, v9
+
+    sub-int v7, v7, v11
+
+    sub-int v7, v7, v3
+
+    if-lez v7, :mf697_vert
+
+    div-int/lit8 v7, v7, 0x2
+
+    add-int v9, v9, v7
+
+    sub-int v11, v1, v9
+
+    sub-int v11, v11, v3
+
+    :mf697_vert
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    if-lez v1, :mf697_inset
+
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
+
+    move-result v3
+
+    if-lez v3, :mf697_inset
+
+    sub-int v7, v1, v10
+
+    sub-int v7, v7, v12
+
+    sub-int v7, v7, v3
+
+    if-lez v7, :mf697_inset
+
+    div-int/lit8 v7, v7, 0x2
+
+    add-int v10, v10, v7
+
+    sub-int v12, v1, v10
+
+    sub-int v12, v12, v3
+
+    :mf697_inset
     move-object v8, v2
 
     new-instance v7, Landroid/graphics/drawable/InsetDrawable;
@@ -33738,6 +33856,10 @@
     move-object v2, v7
 
     :cond_5
+    const/16 v1, 0x77
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setForegroundGravity(I)V
+
     invoke-virtual {p1, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     const/4 v1, 0x0
@@ -59966,7 +60088,7 @@
 .end method
 
 .method private showRepoAddDialog()V
-    .locals 4
+    .locals 6
 
     new-instance v0, Landroid/widget/EditText;
 
@@ -60012,13 +60134,51 @@
 
     move-result-object v1
 
-    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v1
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->create()V
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDialogShape(Landroid/app/AlertDialog;)V
 
     invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->applyDarkDialogFrame(Landroid/app/AlertDialog;)V
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v2
+
+    if-eqz v2, :mf697_repo_anim_done
+
+    const v3, 0x7f050006
+
+    invoke-virtual {v2, v3}, Landroid/view/Window;->setWindowAnimations(I)V
+
+    :mf697_repo_anim_done
+    const/4 v3, -0x1
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v3
+
+    if-eqz v3, :mf697_repo_show
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/widget/Button;->setEnabled(Z)V
+
+    const v4, 0x3eb33333    # 0.35f
+
+    invoke-virtual {v3, v4}, Landroid/widget/Button;->setAlpha(F)V
+
+    new-instance v4, Ljp/melodyfiles/app/MainActivity$RepoAddWatcher;
+
+    invoke-direct {v4, v0, v3}, Ljp/melodyfiles/app/MainActivity$RepoAddWatcher;-><init>(Landroid/widget/EditText;Landroid/widget/Button;)V
+
+    invoke-virtual {v0, v4}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    :mf697_repo_show
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
     return-void
 .end method
@@ -68874,6 +69034,16 @@
 
     invoke-virtual {v2, v1, v4, v3, v5}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
+    new-instance v1, Landroid/text/style/AlignmentSpan$Standard;
+
+    sget-object v4, Landroid/text/Layout$Alignment;->ALIGN_CENTER:Landroid/text/Layout$Alignment;
+
+    invoke-direct {v1, v4}, Landroid/text/style/AlignmentSpan$Standard;-><init>(Landroid/text/Layout$Alignment;)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v2, v1, v4, v3, v5}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
     return-object v2
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
@@ -69263,13 +69433,17 @@
 
     invoke-virtual {v9, v10, v11}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    invoke-virtual {v9}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {v9}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v9
+
+    invoke-virtual {v9}, Landroid/app/AlertDialog;->create()V
 
     invoke-virtual {p0, v9}, Ljp/melodyfiles/app/MainActivity;->trashPubShape(Landroid/app/AlertDialog;)V
 
     invoke-virtual {p0, v9}, Ljp/melodyfiles/app/MainActivity;->trashPubDark(Landroid/app/AlertDialog;)V
+
+    invoke-virtual {v9}, Landroid/app/AlertDialog;->show()V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
