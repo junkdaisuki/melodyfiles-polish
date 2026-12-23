@@ -28,6 +28,7 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
@@ -586,6 +587,13 @@ public class FtpSftpPlugin {
                                   String hint, String value, int inputType) {
         fieldLabel(a, p, parent, labelText);
         EditText e = new EditText(a);
+        e.setId(View.generateViewId());
+        e.setEnabled(true);
+        e.setFocusable(true);
+        e.setFocusableInTouchMode(true);
+        e.setClickable(true);
+        e.setLongClickable(true);
+        e.setCursorVisible(true);
         e.setText(value == null ? "" : value);
         e.setHint(hint);
         e.setHintTextColor(p.hint);
@@ -609,26 +617,46 @@ public class FtpSftpPlugin {
         } else {
             e.setPadding(0, dp(a, 8), 0, dp(a, 8));
         }
-        // Slight-swipe guard: moving past touch slop clears the pressed
-        // glow; the field itself keeps normal focus and cursor handling.
+        // Same tap-to-type form as the host SMB fields: a tap that
+        // does not move past touch slop takes focus and shows the
+        // keyboard explicitly. The earlier form cleared the glow
+        // with cancelPendingInputEvents on ACTION_UP, before the
+        // field itself handled the tap, which cancelled the pending
+        // focus/click handling and left the field untypable; the
+        // host SMB fields never did that. Moving past slop only
+        // clears the pressed state, without cancelling input.
         final int slop = ViewConfiguration.get(a).getScaledTouchSlop();
         final float[] down = new float[2];
+        final boolean[] moved = new boolean[1];
         e.setOnTouchListener(new View.OnTouchListener() {
             public boolean onTouch(View v, MotionEvent ev) {
                 switch (ev.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         down[0] = ev.getX(); down[1] = ev.getY();
+                        moved[0] = false;
                         break;
                     case MotionEvent.ACTION_MOVE:
                         if (Math.abs(ev.getX() - down[0]) > slop
                                 || Math.abs(ev.getY() - down[1]) > slop) {
-                            clearGlow(v);
+                            moved[0] = true;
+                            v.setPressed(false);
                         }
                         break;
                     case MotionEvent.ACTION_UP:
+                        v.setPressed(false);
+                        if (!moved[0]) {
+                            v.requestFocus();
+                            try {
+                                InputMethodManager imm =
+                                        (InputMethodManager) a.getSystemService(
+                                                Context.INPUT_METHOD_SERVICE);
+                                if (imm != null) imm.showSoftInput(v, 0);
+                            } catch (Throwable ignored) {}
+                        }
+                        break;
                     case MotionEvent.ACTION_CANCEL:
                     case MotionEvent.ACTION_OUTSIDE:
-                        clearGlow(v);
+                        v.setPressed(false);
                         break;
                 }
                 return false;
