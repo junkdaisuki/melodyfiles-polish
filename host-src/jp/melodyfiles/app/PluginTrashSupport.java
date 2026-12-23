@@ -6,17 +6,13 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.drawable.ColorDrawable;
-import android.content.res.ColorStateList;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.StateListDrawable;
 import android.os.Environment;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.Window;
-import android.view.inputmethod.InputMethodManager;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -691,8 +687,9 @@ public final class PluginTrashSupport {
         tv.setTextColor(chromeTextColor(dark));
         tv.setTextSize(material ? CHROME_TITLE_SP_MATERIAL
                 : CHROME_TITLE_SP_CURRENT);
-        // Keep the current typeface: the dialog unification
-        // must not replace the app/device font on titles.
+        tv.setTypeface(material
+                ? Typeface.create("sans-serif-medium", 0)
+                : Typeface.DEFAULT);
     }
 
     public static View chromeDivider(Activity a, String tag,
@@ -839,378 +836,19 @@ public final class PluginTrashSupport {
     // height then cuts off below.
     private static void styleDialogButton(
             android.widget.Button b, boolean material) {
-        styleDialogButton(b, material, true, false, false);
-    }
-
-    private static void styleDialogButton(
-            android.widget.Button b, boolean material,
-            boolean dark, boolean positiveSlot,
-            boolean multipleButtons) {
         float sp = material ? CHROME_BUTTON_SP_MATERIAL
                 : CHROME_BUTTON_SP_CURRENT;
         b.setGravity(Gravity.CENTER);
         b.setIncludeFontPadding(false);
         b.setTextSize(sp);
-        // Keep the current typeface and never force all caps:
-        // only the text colour is unified here. The existing
-        // single pressed-state glow layer is left untouched.
-        b.setAllCaps(false);
-        CharSequence cs = b.getText();
-        String label = cs == null ? "" : cs.toString().trim();
-        boolean closeOrCancel = "閉じる".equals(label)
-                || "キャンセル".equals(label)
-                || "いいえ".equals(label);
-        boolean destructive = label.contains("削除")
-                || label.contains("空にする");
-        int base = chromeTextColor(dark);
-        int accent = dark ? 0xFF00897B : 0xFF00796B;
-        int disabled = dark ? 0xFF666666 : 0xFFBDBDBD;
-        int active;
-        if (destructive && positiveSlot) {
-            active = 0xFFE57373;
-        } else if (closeOrCancel || !positiveSlot
-                || !multipleButtons) {
-            active = base;
-        } else {
-            active = accent;
-        }
-        b.setTextColor(new ColorStateList(
-                new int[][]{
-                        new int[]{-android.R.attr.state_enabled},
-                        new int[]{}},
-                new int[]{disabled, active}));
+        b.setTypeface(Typeface.DEFAULT);
+        b.setAllCaps(!material);
         b.setSingleLine(true);
         b.setMaxLines(1);
         b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setAutoSizeTextTypeUniformWithConfiguration(
                 10, Math.round(sp), 1,
                 android.util.TypedValue.COMPLEX_UNIT_SP);
-    }
-
-    private static ColorStateList tealControlTint(boolean dark) {
-        int active = dark ? 0xFF00897B : 0xFF00796B;
-        int normal = dark ? 0xFFAAAAAA : 0xFF757575;
-        int disabled = dark ? 0xFF555555 : 0xFFBDBDBD;
-        return new ColorStateList(
-                new int[][]{
-                        new int[]{-android.R.attr.state_enabled},
-                        new int[]{android.R.attr.state_checked},
-                        new int[]{android.R.attr.state_selected},
-                        new int[]{}},
-                new int[]{disabled, active, active, normal});
-    }
-
-    private static void applyEditBorder(
-            final android.widget.EditText et,
-            boolean focused, boolean dark, boolean material) {
-        float den = et.getResources()
-                .getDisplayMetrics().density;
-        GradientDrawable gd = new GradientDrawable();
-        gd.setShape(GradientDrawable.RECTANGLE);
-        gd.setCornerRadius(material
-                ? Math.round(8f * den) : 0f);
-        gd.setColor(dark ? 0xFF262626 : 0xFFFFFFFF);
-        int width = focused
-                ? Math.max(2, Math.round(1.4f * den))
-                : Math.max(1, Math.round(1f * den));
-        int color = focused
-                ? (dark ? 0xFF00897B : 0xFF00796B)
-                : chromeDividerColor(dark);
-        gd.setStroke(width, color);
-        et.setBackground(gd);
-    }
-
-    private static boolean hasEditText(View view) {
-        if (view == null) return false;
-        if (view instanceof android.widget.EditText)
-            return true;
-        if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++)
-                if (hasEditText(group.getChildAt(i)))
-                    return true;
-        }
-        return false;
-    }
-
-    // A dialog holding an input field must stay focusable
-    // and able to raise the keyboard. Clear only the flags
-    // and soft-input states that would stop that; dim,
-    // animation and layout are left untouched.
-    private static void restoreInputWindow(View decor,
-                                           AlertDialog d) {
-        try {
-            if (!hasEditText(decor)) return;
-            Window window = d.getWindow();
-            if (window == null) return;
-            window.clearFlags(
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                    | WindowManager.LayoutParams
-                            .FLAG_ALT_FOCUSABLE_IM);
-            WindowManager.LayoutParams attrs =
-                    window.getAttributes();
-            if (attrs != null) {
-                int state = attrs.softInputMode
-                        & WindowManager.LayoutParams
-                                .SOFT_INPUT_MASK_STATE;
-                if (state == WindowManager.LayoutParams
-                                .SOFT_INPUT_STATE_HIDDEN
-                        || state == WindowManager.LayoutParams
-                                .SOFT_INPUT_STATE_ALWAYS_HIDDEN) {
-                    window.setSoftInputMode(
-                            (attrs.softInputMode
-                            & ~WindowManager.LayoutParams
-                                    .SOFT_INPUT_MASK_STATE)
-                            | WindowManager.LayoutParams
-                                    .SOFT_INPUT_STATE_UNSPECIFIED);
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
-    // Input fields and choice controls inside a dialog get
-    // the settings tone (teal accent, subdued hint) without
-    // moving, resizing or re-padding anything, and without
-    // touching the pressed glow or the typeface.
-    private static void polishDialogControls(
-            View view, final boolean dark,
-            final boolean material) {
-        if (view == null) return;
-        if (view instanceof android.widget.EditText) {
-            final android.widget.EditText et =
-                    (android.widget.EditText) view;
-            // The tone pass must never leave a field unable
-            // to take input: restore every switch that lets
-            // a tap focus the field and raise the keyboard,
-            // and clear any ancestor that blocks descendant
-            // focus. Position, size and padding stay as set
-            // by the screen that built the field.
-            et.setEnabled(true);
-            et.setFocusable(true);
-            et.setFocusableInTouchMode(true);
-            et.setClickable(true);
-            et.setLongClickable(true);
-            et.setCursorVisible(true);
-            if (et.getInputType()
-                    == android.text.InputType.TYPE_NULL)
-                et.setInputType(
-                        android.text.InputType.TYPE_CLASS_TEXT);
-            ViewParent parent = et.getParent();
-            while (parent instanceof ViewGroup) {
-                ViewGroup group = (ViewGroup) parent;
-                if (group.getDescendantFocusability()
-                        == ViewGroup.FOCUS_BLOCK_DESCENDANTS)
-                    group.setDescendantFocusability(
-                            ViewGroup.FOCUS_AFTER_DESCENDANTS);
-                parent = group.getParent();
-            }
-            if (!et.hasOnClickListeners()) {
-                et.setOnClickListener(
-                        new View.OnClickListener() {
-                    public void onClick(View v) {
-                        v.requestFocus();
-                        InputMethodManager imm =
-                                (InputMethodManager)
-                                v.getContext().getSystemService(
-                                        Context.INPUT_METHOD_SERVICE);
-                        if (imm != null)
-                            imm.showSoftInput(v, 0);
-                    }
-                });
-            }
-            et.setTextColor(chromeTextColor(dark));
-            et.setHintTextColor(dark
-                    ? 0xFF808080 : 0xFF757575);
-            et.setBackgroundTintList(null);
-            applyEditBorder(et, et.hasFocus(), dark, material);
-            if (!Boolean.TRUE.equals(
-                    et.getTag(0x6d663684))) {
-                et.setTag(0x6d663684, Boolean.TRUE);
-                final View.OnFocusChangeListener prev =
-                        et.getOnFocusChangeListener();
-                et.setOnFocusChangeListener(
-                        new View.OnFocusChangeListener() {
-                    public void onFocusChange(
-                            View v, boolean hasFocus) {
-                        applyEditBorder(et, hasFocus,
-                                dark, material);
-                        if (prev != null)
-                            prev.onFocusChange(v, hasFocus);
-                    }
-                });
-            }
-        } else if (view instanceof android.widget.RadioButton) {
-            android.widget.RadioButton rb =
-                    (android.widget.RadioButton) view;
-            rb.setButtonTintList(tealControlTint(dark));
-            rb.setTextColor(chromeTextColor(dark));
-        } else if (view instanceof android.widget.CheckBox) {
-            android.widget.CheckBox cb =
-                    (android.widget.CheckBox) view;
-            cb.setButtonTintList(tealControlTint(dark));
-            cb.setTextColor(chromeTextColor(dark));
-        } else if (view instanceof android.widget.Switch) {
-            android.widget.Switch sw =
-                    (android.widget.Switch) view;
-            sw.setThumbTintList(tealControlTint(dark));
-            sw.setTrackTintList(tealControlTint(dark));
-        } else if (view instanceof
-                android.widget.CheckedTextView) {
-            android.widget.CheckedTextView ctv =
-                    (android.widget.CheckedTextView) view;
-            ctv.setTextColor(chromeTextColor(dark));
-            // The round selection mark itself keeps its
-            // settled form; only its colour follows.
-            Drawable mark = ctv.getCheckMarkDrawable();
-            if (mark != null) {
-                mark.setTintList(tealControlTint(dark));
-            }
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++)
-                polishDialogControls(group.getChildAt(i),
-                        dark, material);
-        }
-    }
-
-    // Single pressed-state glow for modal dialogs, applied
-    // last in the chrome pass. The dialog button glow used to
-    // arrive only through the earlier materialDialog ripple
-    // pass, and the later chrome/control shaping (button text
-    // colour, input tone, row pinning, plugin clear-glow
-    // touches after show) left every modal element with no
-    // visible pressed feedback at all. A plain pressed-state
-    // shape cannot be cleared by that shaping: it shows only
-    // while pressed, fades out over 150ms like the other
-    // buttons, and replaces any ripple/state layer so the
-    // glow stays a single layer at the shared density
-    // (dark white 0x66, light black 0x2e).
-    private static StateListDrawable modalGlow(
-            View view, boolean dark, boolean material,
-            float radiusDp) {
-        float den = view.getResources()
-                .getDisplayMetrics().density;
-        GradientDrawable pressed = new GradientDrawable();
-        pressed.setShape(GradientDrawable.RECTANGLE);
-        pressed.setCornerRadius(material
-                ? Math.round(radiusDp * den) : 0f);
-        pressed.setColor(dark ? 0x66FFFFFF : 0x2E000000);
-        GradientDrawable normal = new GradientDrawable();
-        normal.setShape(GradientDrawable.RECTANGLE);
-        normal.setCornerRadius(material
-                ? Math.round(radiusDp * den) : 0f);
-        normal.setColor(0x00000000);
-        StateListDrawable glow = new StateListDrawable();
-        glow.addState(new int[]{android.R.attr.state_pressed},
-                pressed);
-        glow.addState(new int[]{}, normal);
-        glow.setEnterFadeDuration(0);
-        glow.setExitFadeDuration(150);
-        return glow;
-    }
-
-    private static boolean hasClickableChild(ViewGroup group) {
-        for (int i = 0; i < group.getChildCount(); i++) {
-            View child = group.getChildAt(i);
-            if (child.hasOnClickListeners()
-                    || child.isClickable())
-                return true;
-        }
-        return false;
-    }
-
-    private static boolean insideList(View view) {
-        ViewParent parent = view.getParent();
-        while (parent instanceof View) {
-            if (parent instanceof android.widget.AbsListView)
-                return true;
-            parent = ((View) parent).getParent();
-        }
-        return false;
-    }
-
-    // Re-assert the pressed glow on every tappable element of
-    // a modal dialog after all other shaping: footer buttons,
-    // radio/check/switch rows, choice rows and input fields.
-    // Containers, labels, the title/message and list rows
-    // (which keep the list selector) are left alone, and no
-    // position, size, padding or text form is touched.
-    private static void applyModalGlow(
-            View view, boolean dark, boolean material) {
-        if (view == null) return;
-        try {
-            if (view instanceof android.widget.Button) {
-                android.widget.Button b =
-                        (android.widget.Button) view;
-                // One layer only: no default pressed
-                // background or elevation animator under the
-                // foreground glow.
-                b.setBackgroundColor(0);
-                b.setStateListAnimator(null);
-                b.setElevation(0f);
-                b.setForeground(modalGlow(b, dark, material, 8f));
-                b.setClipToOutline(false);
-            } else if (view instanceof android.widget.EditText) {
-                // The focus border stays as shaped; the
-                // pressed glow rides in the foreground like
-                // the plugin fields, replacing any earlier
-                // foreground layer so it stays single.
-                view.setForeground(
-                        modalGlow(view, dark, material, 8f));
-                view.setClipToOutline(false);
-            } else if (view instanceof
-                    android.widget.CompoundButton
-                    || view instanceof
-                    android.widget.CheckedTextView) {
-                if (!insideList(view)) {
-                    view.setForeground(
-                            modalGlow(view, dark, material, 8f));
-                    view.setClipToOutline(false);
-                }
-            } else if (!(view instanceof
-                    android.widget.AbsListView)
-                    && !(view instanceof android.widget.SeekBar)
-                    && !(view instanceof
-                    android.widget.ProgressBar)
-                    && !(view instanceof
-                    android.widget.ScrollView)
-                    && (view.hasOnClickListeners()
-                    || view.isClickable())
-                    && !(view instanceof ViewGroup
-                    && hasClickableChild((ViewGroup) view))
-                    && !insideList(view)) {
-                if (!view.isClickable())
-                    view.setClickable(true);
-                Drawable bg = view.getBackground();
-                if (bg instanceof StateListDrawable) {
-                    // Choice rows carry their pressed glow in
-                    // the background; renew that single layer
-                    // in place instead of stacking a second
-                    // foreground layer over it.
-                    view.setBackground(
-                            modalGlow(view, dark, material, 8f));
-                    Drawable fg = view.getForeground();
-                    if (fg instanceof StateListDrawable
-                            || fg instanceof android.graphics
-                                    .drawable.RippleDrawable)
-                        view.setForeground(null);
-                } else {
-                    view.setForeground(
-                            modalGlow(view, dark, material, 16f));
-                }
-                view.setClipToOutline(false);
-            }
-        } catch (Throwable ignored) {
-        }
-        if (view instanceof ViewGroup
-                && !(view instanceof android.widget.AbsListView)) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++)
-                applyModalGlow(group.getChildAt(i),
-                        dark, material);
-        }
     }
 
     // Pin the whole button row, independently of the rest of
@@ -1223,8 +861,6 @@ public final class PluginTrashSupport {
         try {
             boolean material = Boolean.TRUE.equals(
                     getField(a, "materialMode"));
-            boolean dark = Boolean.TRUE.equals(
-                    getField(a, "darkMode"));
             float den = a.getResources().getDisplayMetrics().density;
             int row = Math.round(CHROME_ROW_DP * den);
             int side = Math.round(CHROME_SIDE_DP * den);
@@ -1268,9 +904,7 @@ public final class PluginTrashSupport {
             for (int w : which) {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
-                styleDialogButton(b, material, dark,
-                        w == DialogInterface.BUTTON_POSITIVE,
-                        visible >= 2);
+                styleDialogButton(b, material);
                 b.setPadding(btnSide, 0, btnSide, 0);
                 b.setMinimumWidth(0);
                 b.setMinWidth(0);
@@ -1589,15 +1223,7 @@ public final class PluginTrashSupport {
                 tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
                 tv.setIncludeFontPadding(false);
                 tv.setPadding(side, 0, side, 0);
-                // Empty states (trash, playlist) share the
-                // subdued tone; row height stays as settled.
-                if (text != null
-                        && text.toString().contains("空です")) {
-                    tv.setTextColor(dark
-                            ? 0xFFAAAAAA : 0xFF757575);
-                } else {
-                    tv.setTextColor(textColor);
-                }
+                tv.setTextColor(textColor);
                 tv.setTextSize(material ? 14f : 16f);
                 tv.setMinimumHeight(row);
                 int lines = wrappedLines(a, d, tv, side);
@@ -1727,22 +1353,11 @@ public final class PluginTrashSupport {
                     DialogInterface.BUTTON_NEUTRAL,
                     DialogInterface.BUTTON_NEGATIVE};
             android.widget.Button any = null;
-            int visibleButtons = 0;
-            for (int w : which) {
-                android.widget.Button b = d.getButton(w);
-                if (b != null
-                        && b.getVisibility() == View.VISIBLE
-                        && b.getText() != null
-                        && b.getText().length() > 0)
-                    visibleButtons++;
-            }
             for (int w : which) {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
                 if (any == null) any = b;
-                styleDialogButton(b, material, dark,
-                        w == DialogInterface.BUTTON_POSITIVE,
-                        visibleButtons >= 2);
+                styleDialogButton(b, material);
                 // Keep the side padding pinButtonRow chose:
                 // three long labels need the narrow form to
                 // stay in one row.
@@ -1779,8 +1394,6 @@ public final class PluginTrashSupport {
                     }
                 }
             }
-            polishDialogControls(decor, dark, material);
-            restoreInputWindow(decor, d);
             ensureDivider(a, decor, "materialTitleDivider",
                     dividerColor);
             ensureDivider(a, decor, "materialButtonDivider",
@@ -1797,12 +1410,6 @@ public final class PluginTrashSupport {
                         WindowManager.LayoutParams.WRAP_CONTENT);
             }
             compensateButtonRow(a, d);
-            // Pressed glow last, after every shaping pass
-            // above, so nothing later in this pass can clear
-            // it. This runs again on the posted and 80ms
-            // passes, covering dialogs shaped before show()
-            // whose buttons and rows only exist afterwards.
-            applyModalGlow(decor, dark, material);
             decor.requestLayout();
         } catch (Throwable ignored) {
         }

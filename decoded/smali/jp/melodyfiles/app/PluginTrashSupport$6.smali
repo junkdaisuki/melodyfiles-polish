@@ -3,12 +3,12 @@
 .source "PluginTrashSupport.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ljp/melodyfiles/app/PluginTrashSupport;->polishDialogControls(Landroid/view/View;ZZ)V
+    value = Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,11 +17,26 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .locals 0
+# instance fields
+.field final synthetic val$a:Landroid/app/Activity;
 
-    .line 1010
+.field final synthetic val$d:Landroid/app/AlertDialog;
+
+
+# direct methods
+.method constructor <init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 1428
+    iput-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$a:Landroid/app/Activity;
+
+    iput-object p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$d:Landroid/app/AlertDialog;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,37 +44,15 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public run()V
     .locals 2
 
-    .line 1012
-    invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
+    .line 1429
+    iget-object v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$a:Landroid/app/Activity;
 
-    .line 1013
-    nop
+    iget-object v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$d:Landroid/app/AlertDialog;
 
-    .line 1015
-    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+    invoke-static {v0, v1}, Ljp/melodyfiles/app/PluginTrashSupport;->access$200(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
-    move-result-object v0
-
-    const-string v1, "input_method"
-
-    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/inputmethod/InputMethodManager;
-
-    .line 1017
-    if-eqz v0, :cond_0
-
-    .line 1018
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, p1, v1}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
-
-    .line 1019
-    :cond_0
     return-void
 .end method
