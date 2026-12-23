@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.13"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.14"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -33791,9 +33791,7 @@
 
     if-lez v1, :mf697_inset
 
-    const/4 v4, 0x0
-
-    aget-object v4, v5, v4
+    move-object v4, v5
 
     invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
 
