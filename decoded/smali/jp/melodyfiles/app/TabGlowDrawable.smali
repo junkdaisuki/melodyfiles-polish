@@ -2,28 +2,24 @@
 .super Landroid/graphics/drawable/Drawable;
 .source "TabGlowDrawable.java"
 
-# Pressed glow for the drawer tabs. The drawn width is
-# capped at the measured label width plus the normal
-# button padding, and the drawn height at the normal
-# button height, centered in whatever bounds the view
-# gives this drawable, so no inset or layer width
-# setting can stretch it wider or taller.
 
-.field private final paint:Landroid/graphics/Paint;
+# instance fields
+.field private alpha:I
 
 .field private final baseAlpha:I
 
-.field private final rgb:I
-
-.field private final radius:F
+.field private final maxHeight:I
 
 .field private final maxWidth:I
 
-.field private final maxHeight:I
+.field private final paint:Landroid/graphics/Paint;
 
-.field private alpha:I
+.field private final radius:F
+
+.field private final rgb:I
 
 
+# direct methods
 .method public constructor <init>(IFII)V
     .locals 2
 
@@ -61,6 +57,7 @@
 .end method
 
 
+# virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 9
 
@@ -76,11 +73,11 @@
 
     iget v4, p0, Ljp/melodyfiles/app/TabGlowDrawable;->maxWidth:I
 
-    if-le v4, v3, :mf681_width_capped
+    if-le v4, v3, :cond_0
 
     move v4, v3
 
-    :mf681_width_capped
+    :cond_0
     add-int v5, v1, v2
 
     sub-int v5, v5, v4
@@ -97,11 +94,11 @@
 
     iget v4, p0, Ljp/melodyfiles/app/TabGlowDrawable;->maxHeight:I
 
-    if-le v4, v3, :mf683_height_capped
+    if-le v4, v3, :cond_1
 
     move v4, v3
 
-    :mf683_height_capped
+    :cond_1
     add-int v7, v7, v8
 
     sub-int v7, v7, v4
@@ -151,6 +148,21 @@
     return-void
 .end method
 
+.method public getAlpha()I
+    .locals 1
+
+    iget v0, p0, Ljp/melodyfiles/app/TabGlowDrawable;->alpha:I
+
+    return v0
+.end method
+
+.method public getOpacity()I
+    .locals 1
+
+    const/4 v0, -0x3
+
+    return v0
+.end method
 
 .method public setAlpha(I)V
     .locals 0
@@ -162,16 +174,6 @@
     return-void
 .end method
 
-
-.method public getAlpha()I
-    .locals 1
-
-    iget v0, p0, Ljp/melodyfiles/app/TabGlowDrawable;->alpha:I
-
-    return v0
-.end method
-
-
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
@@ -182,13 +184,4 @@
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
 
     return-void
-.end method
-
-
-.method public getOpacity()I
-    .locals 1
-
-    const/4 v0, -0x3
-
-    return v0
 .end method

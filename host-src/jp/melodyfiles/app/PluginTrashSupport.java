@@ -829,6 +829,27 @@ public final class PluginTrashSupport {
         }
     }
 
+    // Shared button text form for every popup: the settings
+    // close row's size and typeface, one line like the title,
+    // shrinking instead of wrapping when three buttons share
+    // equal thirds and a long label does not fit its third.
+    private static void styleDialogButton(
+            android.widget.Button b, boolean material) {
+        float sp = material ? CHROME_BUTTON_SP_MATERIAL
+                : CHROME_BUTTON_SP_CURRENT;
+        b.setGravity(Gravity.CENTER);
+        b.setIncludeFontPadding(false);
+        b.setTextSize(sp);
+        b.setTypeface(Typeface.DEFAULT);
+        b.setAllCaps(!material);
+        b.setSingleLine(true);
+        b.setMaxLines(1);
+        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        b.setAutoSizeTextTypeUniformWithConfiguration(
+                10, Math.round(sp), 1,
+                android.util.TypedValue.COMPLEX_UNIT_SP);
+    }
+
     // Pin the whole button row, independently of the rest of
     // the chrome shaping: every container between a button and
     // the button panel, and the button panel itself, gets the
@@ -869,22 +890,17 @@ public final class PluginTrashSupport {
                 if (b.getText() != null)
                     textLen += b.getText().length();
             }
-            // Three long labels share equal thirds, so each
-            // label only gets a third of the row: narrow side
-            // padding when the labels are long in total.
+            // Three buttons share equal thirds, so each label
+            // only gets a third of the row: narrow side
+            // padding for every three-button popup, whatever
+            // the total label length, so no label wraps.
             int btnSide = side;
-            if (visible >= 3 && textLen > 13)
+            if (visible >= 3)
                 btnSide = Math.round(4f * den);
             for (int w : which) {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
-                b.setGravity(Gravity.CENTER);
-                b.setIncludeFontPadding(false);
-                b.setTextSize(material
-                        ? CHROME_BUTTON_SP_MATERIAL
-                        : CHROME_BUTTON_SP_CURRENT);
-                b.setTypeface(Typeface.DEFAULT);
-                b.setAllCaps(!material);
+                styleDialogButton(b, material);
                 b.setPadding(btnSide, 0, btnSide, 0);
                 b.setMinimumWidth(0);
                 b.setMinWidth(0);
@@ -929,6 +945,12 @@ public final class PluginTrashSupport {
                 while (up != null && up.getId() != parentPanelId) {
                     pinRow(up, row);
                     up.setMinimumHeight(0);
+                    // A compensated frame shorter than the
+                    // button itself must not clip the text.
+                    if (up instanceof ViewGroup) {
+                        ((ViewGroup) up).setClipChildren(false);
+                        ((ViewGroup) up).setClipToPadding(false);
+                    }
                     if (up instanceof LinearLayout) {
                         LinearLayout ll = (LinearLayout) up;
                         // Never a column: the button bar keeps
@@ -1057,7 +1079,11 @@ public final class PluginTrashSupport {
                 int actual = buttonPanel.getHeight();
                 if (actual <= row) return;
                 layoutHeight = row - (actual - row);
-                if (layoutHeight < row / 2) return;
+                // Never crush the row below three quarters of
+                // the exact height; past that the excess is
+                // not the bar's own measuring, and shrinking
+                // further would clip the button text.
+                if (layoutHeight < row * 3 / 4) return;
                 decor.setTag(0x6d663635,
                         Integer.valueOf(layoutHeight));
             }
@@ -1325,13 +1351,7 @@ public final class PluginTrashSupport {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
                 if (any == null) any = b;
-                b.setGravity(Gravity.CENTER);
-                b.setIncludeFontPadding(false);
-                b.setTextSize(material
-                        ? CHROME_BUTTON_SP_MATERIAL
-                        : CHROME_BUTTON_SP_CURRENT);
-                b.setTypeface(Typeface.DEFAULT);
-                b.setAllCaps(!material);
+                styleDialogButton(b, material);
                 // Keep the side padding pinButtonRow chose:
                 // three long labels need the narrow form to
                 // stay in one row.
