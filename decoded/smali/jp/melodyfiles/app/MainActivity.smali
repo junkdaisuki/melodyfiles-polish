@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.3"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.4"
 
 .field private notificationPermissionRequested:Z
 
@@ -20795,10 +20795,12 @@
     return-object v0
 .end method
 
+
+
 .method private static isDrawerTabGlowView(Landroid/view/View;)Z
     .locals 2
 
-    if-eqz p0, :mf682_not_tab
+    if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
@@ -20812,7 +20814,7 @@
 
     return v0
 
-    :mf682_not_tab
+    :cond_0
     const/4 v0, 0x0
 
     return v0
@@ -20821,7 +20823,7 @@
 .method private applyDrawerTabGlow(Landroid/widget/TextView;)V
     .locals 8
 
-    if-eqz p1, :mf683_glow_done
+    if-eqz p1, :cond_2
 
     const-string v1, "mfDrawerTabGlow"
 
@@ -20831,7 +20833,7 @@
 
     move-result-object v3
 
-    if-eqz v3, :mf683_glow_done
+    if-eqz v3, :cond_2
 
     invoke-interface {v3}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
@@ -20847,10 +20849,6 @@
 
     float-to-int v3, v3
 
-    # Glow width is the label width plus the normal
-    # button padding (24dp total); glow height is the
-    # normal button height (40dp), capped in the
-    # drawable so the face is not a tall narrow oval.
     const/16 v0, 0x18
 
     invoke-direct {p0, v0}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
@@ -20869,19 +20867,19 @@
 
     move-result v5
 
-    if-eqz v5, :mf683_tab_glow_light
+    if-eqz v5, :cond_0
 
     const v5, 0x66ffffff
 
-    goto :mf683_tab_glow_color
+    goto :goto_0
 
-    :mf683_tab_glow_light
-    const v5, 0x3d000000
+    :cond_0
+    const v5, 0x3d000000    # 0.03125f
 
-    :mf683_tab_glow_color
+    :goto_0
     iget-boolean v2, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-eqz v2, :mf683_tab_glow_square
+    if-eqz v2, :cond_1
 
     const/16 v2, 0x14
 
@@ -20891,14 +20889,14 @@
 
     int-to-float v2, v2
 
-    goto :mf683_tab_glow_radius
+    goto :goto_1
 
-    :mf683_tab_glow_square
+    :cond_1
     const/4 v2, 0x0
 
     int-to-float v2, v2
 
-    :mf683_tab_glow_radius
+    :goto_1
     new-instance v4, Ljp/melodyfiles/app/TabGlowDrawable;
 
     invoke-direct {v4, v5, v2, v3, v0}, Ljp/melodyfiles/app/TabGlowDrawable;-><init>(IFII)V
@@ -20955,7 +20953,7 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setClipToOutline(Z)V
 
-    :mf683_glow_done
+    :cond_2
     return-void
 .end method
 
@@ -21032,13 +21030,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    # Drawer tabs carry their own text-width glow. Tag the
-    # tab so the shared glow walks (ensureGlow,
-    # materialRipple, guardWalk, sheet/search glow) never
-    # lay a second full-width face over it, and apply the
-    # glow through one helper that refreshDrawer also
-    # reapplies to the retained tab row, clearing any
-    # background/foreground face another path may have set.
     const-string v1, "mfDrawerTabGlow"
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V

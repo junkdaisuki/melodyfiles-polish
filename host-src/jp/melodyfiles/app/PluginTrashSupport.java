@@ -830,10 +830,7 @@ public final class PluginTrashSupport {
     }
 
     // Button text exactly as the settings close row: same
-    // size and typeface, centred, and always one line. A
-    // label that does not fit its share of the row shrinks
-    // instead of wrapping to a second line that the row
-    // height then cuts off below.
+    // size and typeface, centred.
     private static void styleDialogButton(
             android.widget.Button b, boolean material) {
         float sp = material ? CHROME_BUTTON_SP_MATERIAL
@@ -843,12 +840,6 @@ public final class PluginTrashSupport {
         b.setTextSize(sp);
         b.setTypeface(Typeface.DEFAULT);
         b.setAllCaps(!material);
-        b.setSingleLine(true);
-        b.setMaxLines(1);
-        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        b.setAutoSizeTextTypeUniformWithConfiguration(
-                10, Math.round(sp), 1,
-                android.util.TypedValue.COMPLEX_UNIT_SP);
     }
 
     // Pin the whole button row, independently of the rest of
@@ -891,15 +882,11 @@ public final class PluginTrashSupport {
                 if (b.getText() != null)
                     textLen += b.getText().length();
             }
-            // Three buttons share equal thirds, so each label
-            // only gets a third of the row: the settings side
-            // padding left too little width and long labels
-            // (delete permanently, cancel) wrapped to a second
-            // line inside the row and were cut off below.
-            // Narrow side padding for every three-button row,
-            // whatever the total label length.
+            // Three long labels share equal thirds, so each
+            // label only gets a third of the row: narrow side
+            // padding when the labels are long in total.
             int btnSide = side;
-            if (visible >= 3)
+            if (visible >= 3 && textLen > 13)
                 btnSide = Math.round(4f * den);
             for (int w : which) {
                 android.widget.Button b = d.getButton(w);
@@ -949,13 +936,6 @@ public final class PluginTrashSupport {
                 while (up != null && up.getId() != parentPanelId) {
                     pinRow(up, row);
                     up.setMinimumHeight(0);
-                    // The compensated container can be shorter
-                    // than the button itself; never clip the
-                    // button text at the container edge.
-                    if (up instanceof ViewGroup) {
-                        ((ViewGroup) up).setClipChildren(false);
-                        ((ViewGroup) up).setClipToPadding(false);
-                    }
                     if (up instanceof LinearLayout) {
                         LinearLayout ll = (LinearLayout) up;
                         // Never a column: the button bar keeps
@@ -1084,12 +1064,7 @@ public final class PluginTrashSupport {
                 int actual = buttonPanel.getHeight();
                 if (actual <= row) return;
                 layoutHeight = row - (actual - row);
-                // A bar measuring far over the row means its
-                // content is not in the row form (for example
-                // a wrapped label); crushing the container
-                // then only cuts the buttons off below, so
-                // leave the exact row height in that case.
-                if (layoutHeight < row * 3 / 4) return;
+                if (layoutHeight < row / 2) return;
                 decor.setTag(0x6d663635,
                         Integer.valueOf(layoutHeight));
             }
