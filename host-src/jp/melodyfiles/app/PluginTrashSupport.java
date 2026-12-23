@@ -7,6 +7,7 @@ import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -1536,9 +1537,19 @@ public final class PluginTrashSupport {
             } else if (v instanceof android.widget.AbsListView) {
                 android.widget.AbsListView list =
                         (android.widget.AbsListView) v;
-                if (!(list.getSelector()
-                        instanceof StateListDrawable)) {
-                    list.setSelector(modalGlow(dark, material, 0f, den));
+                // The selector is the list rows' single glow
+                // layer. A themed selector or ripple selector
+                // fades its pressed layer in after the touch
+                // layer, which reads as the glow strengthening
+                // in a second step, so it is replaced with the
+                // plain pressed-state layer (once; the mark
+                // keeps later passes from restarting it).
+                Object mark = list.getTag(0x6d663637);
+                if (mark == null || mark != list.getSelector()) {
+                    StateListDrawable glow =
+                            modalGlow(dark, material, 0f, den);
+                    list.setSelector(glow);
+                    list.setTag(0x6d663637, glow);
                 }
                 list.setDrawSelectorOnTop(true);
                 return;
@@ -1548,23 +1559,37 @@ public final class PluginTrashSupport {
                 // No glow on the container itself; children below
                 // still get theirs.
             } else if (v.hasOnClickListeners() || v.isClickable()) {
-                boolean container = v instanceof ViewGroup
-                        && hasClickableChild((ViewGroup) v);
-                if (!container) {
-                    if (v.getBackground()
-                            instanceof StateListDrawable) {
-                        // A pressed-state background is already
-                        // the single glow layer; replace it with
-                        // the shared density and clear any
-                        // foreground so the two never stack.
-                        v.setBackground(modalGlow(dark, material,
-                                8f, den));
-                        v.setForeground(null);
-                        v.setTag(0x6d663635, null);
-                        v.refreshDrawableState();
-                    } else {
-                        setModalGlow(v, dark, material, den);
+                // A clickable row that also holds a clickable
+                // child (the extension rows hold their ON/OFF
+                // label) still carries its own pressed layer:
+                // construction gave it a foreground ripple, and
+                // skipping it here left that ripple in place.
+                // A ripple shows its touch layer first and its
+                // pressed layer after, so the glow strengthened
+                // in a second step while held. Every clickable
+                // view therefore gets exactly one plain
+                // pressed-state layer, container or not; a
+                // pressed child does not press its parent, so
+                // the two never light together.
+                if (v.getBackground() instanceof StateListDrawable
+                        || v.getBackground()
+                                instanceof RippleDrawable) {
+                    // A pressed-state or ripple background is
+                    // replaced with the shared density and any
+                    // foreground is cleared so the two never
+                    // stack.
+                    Object mark = v.getTag(0x6d663636);
+                    if (mark == null || mark != v.getBackground()) {
+                        StateListDrawable glow =
+                                modalGlow(dark, material, 8f, den);
+                        v.setBackground(glow);
+                        v.setTag(0x6d663636, glow);
                     }
+                    v.setForeground(null);
+                    v.setTag(0x6d663635, null);
+                    v.refreshDrawableState();
+                } else {
+                    setModalGlow(v, dark, material, den);
                 }
             }
         } catch (Throwable ignored) {

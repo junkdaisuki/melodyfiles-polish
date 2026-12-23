@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.10"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.11"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -33714,17 +33714,19 @@
 
     move-result v12
 
-    if-nez v10, :cond_7
+    iget-boolean v1, p0, Ljp/melodyfiles/app/MainActivity;->materialMode:Z
 
-    if-nez v12, :cond_7
+    if-eqz v1, :cond_7
 
-    const/16 v10, 0x4
+    const/16 v1, 0x8
 
-    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+    invoke-direct {p0, v1}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
 
-    move-result v10
+    move-result v1
 
-    move v12, v10
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     :cond_7
     move-object v8, v2
