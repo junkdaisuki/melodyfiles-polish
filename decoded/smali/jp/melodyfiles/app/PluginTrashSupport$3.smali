@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 380
+    .line 381
     iput-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$list:Ljava/util/List;
 
     iput-object p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 5
 
-    .line 382
+    .line 383
     iget-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$list:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -67,12 +67,12 @@
 
     move-result-object p2
 
-    .line 383
+    .line 384
     instance-of v1, p2, Ljava/io/File;
 
     if-eqz v1, :cond_0
 
-    .line 384
+    .line 385
     iget-object v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
 
     const/4 v2, 0x1
@@ -91,11 +91,11 @@
 
     invoke-static {v1, p2, v3, v2}, Ljp/melodyfiles/app/PluginTrashSupport;->access$000(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 385
+    .line 386
     :cond_0
     goto :goto_0
 
-    .line 386
+    .line 387
     :cond_1
     iget-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
 
@@ -107,7 +107,7 @@
 
     invoke-static {p1, v2, p2, v1}, Ljp/melodyfiles/app/PluginTrashSupport;->access$000(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 387
+    .line 388
     iget-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
 
     new-array p2, v0, [Ljava/lang/Class;
@@ -118,11 +118,11 @@
 
     invoke-static {p1, v1, p2, v0}, Ljp/melodyfiles/app/PluginTrashSupport;->access$000(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 388
+    .line 389
     iget-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$3;->val$a:Landroid/app/Activity;
 
     invoke-static {p1}, Ljp/melodyfiles/app/PluginTrashSupport;->refreshHomeTile(Landroid/app/Activity;)V
 
-    .line 389
+    .line 390
     return-void
 .end method

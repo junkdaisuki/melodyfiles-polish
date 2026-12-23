@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 1032
+    .line 1033
     iput-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$et:Landroid/widget/EditText;
 
     iput-boolean p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$dark:Z
@@ -55,7 +55,7 @@
 .method public onFocusChange(Landroid/view/View;Z)V
     .locals 3
 
-    .line 1035
+    .line 1036
     iget-object v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$et:Landroid/widget/EditText;
 
     iget-boolean v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$dark:Z
@@ -64,15 +64,15 @@
 
     invoke-static {v0, p2, v1, v2}, Ljp/melodyfiles/app/PluginTrashSupport;->access$200(Landroid/widget/EditText;ZZZ)V
 
-    .line 1037
+    .line 1038
     iget-object v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$7;->val$prev:Landroid/view/View$OnFocusChangeListener;
 
     if-eqz v0, :cond_0
 
-    .line 1038
+    .line 1039
     invoke-interface {v0, p1, p2}, Landroid/view/View$OnFocusChangeListener;->onFocusChange(Landroid/view/View;Z)V
 
-    .line 1039
+    .line 1040
     :cond_0
     return-void
 .end method

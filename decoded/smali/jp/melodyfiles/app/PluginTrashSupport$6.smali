@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 1009
+    .line 1010
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,13 +32,13 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1011
+    .line 1012
     invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
 
-    .line 1012
+    .line 1013
     nop
 
-    .line 1014
+    .line 1015
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -51,15 +51,15 @@
 
     check-cast v0, Landroid/view/inputmethod/InputMethodManager;
 
-    .line 1016
+    .line 1017
     if-eqz v0, :cond_0
 
-    .line 1017
+    .line 1018
     const/4 v1, 0x0
 
     invoke-virtual {v0, p1, v1}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
 
-    .line 1018
+    .line 1019
     :cond_0
     return-void
 .end method

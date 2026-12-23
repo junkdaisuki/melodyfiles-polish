@@ -9,6 +9,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Environment;
 import android.view.Gravity;
 import android.view.View;
@@ -1074,6 +1075,144 @@ public final class PluginTrashSupport {
         }
     }
 
+    // Single pressed-state glow for modal dialogs, applied
+    // last in the chrome pass. The dialog button glow used to
+    // arrive only through the earlier materialDialog ripple
+    // pass, and the later chrome/control shaping (button text
+    // colour, input tone, row pinning, plugin clear-glow
+    // touches after show) left every modal element with no
+    // visible pressed feedback at all. A plain pressed-state
+    // shape cannot be cleared by that shaping: it shows only
+    // while pressed, fades out over 150ms like the other
+    // buttons, and replaces any ripple/state layer so the
+    // glow stays a single layer at the shared density
+    // (dark white 0x66, light black 0x2e).
+    private static StateListDrawable modalGlow(
+            View view, boolean dark, boolean material,
+            float radiusDp) {
+        float den = view.getResources()
+                .getDisplayMetrics().density;
+        GradientDrawable pressed = new GradientDrawable();
+        pressed.setShape(GradientDrawable.RECTANGLE);
+        pressed.setCornerRadius(material
+                ? Math.round(radiusDp * den) : 0f);
+        pressed.setColor(dark ? 0x66FFFFFF : 0x2E000000);
+        GradientDrawable normal = new GradientDrawable();
+        normal.setShape(GradientDrawable.RECTANGLE);
+        normal.setCornerRadius(material
+                ? Math.round(radiusDp * den) : 0f);
+        normal.setColor(0x00000000);
+        StateListDrawable glow = new StateListDrawable();
+        glow.addState(new int[]{android.R.attr.state_pressed},
+                pressed);
+        glow.addState(new int[]{}, normal);
+        glow.setEnterFadeDuration(0);
+        glow.setExitFadeDuration(150);
+        return glow;
+    }
+
+    private static boolean hasClickableChild(ViewGroup group) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (child.hasOnClickListeners()
+                    || child.isClickable())
+                return true;
+        }
+        return false;
+    }
+
+    private static boolean insideList(View view) {
+        ViewParent parent = view.getParent();
+        while (parent instanceof View) {
+            if (parent instanceof android.widget.AbsListView)
+                return true;
+            parent = ((View) parent).getParent();
+        }
+        return false;
+    }
+
+    // Re-assert the pressed glow on every tappable element of
+    // a modal dialog after all other shaping: footer buttons,
+    // radio/check/switch rows, choice rows and input fields.
+    // Containers, labels, the title/message and list rows
+    // (which keep the list selector) are left alone, and no
+    // position, size, padding or text form is touched.
+    private static void applyModalGlow(
+            View view, boolean dark, boolean material) {
+        if (view == null) return;
+        try {
+            if (view instanceof android.widget.Button) {
+                android.widget.Button b =
+                        (android.widget.Button) view;
+                // One layer only: no default pressed
+                // background or elevation animator under the
+                // foreground glow.
+                b.setBackgroundColor(0);
+                b.setStateListAnimator(null);
+                b.setElevation(0f);
+                b.setForeground(modalGlow(b, dark, material, 8f));
+                b.setClipToOutline(false);
+            } else if (view instanceof android.widget.EditText) {
+                // The focus border stays as shaped; the
+                // pressed glow rides in the foreground like
+                // the plugin fields, replacing any earlier
+                // foreground layer so it stays single.
+                view.setForeground(
+                        modalGlow(view, dark, material, 8f));
+                view.setClipToOutline(false);
+            } else if (view instanceof
+                    android.widget.CompoundButton
+                    || view instanceof
+                    android.widget.CheckedTextView) {
+                if (!insideList(view)) {
+                    view.setForeground(
+                            modalGlow(view, dark, material, 8f));
+                    view.setClipToOutline(false);
+                }
+            } else if (!(view instanceof
+                    android.widget.AbsListView)
+                    && !(view instanceof android.widget.SeekBar)
+                    && !(view instanceof
+                    android.widget.ProgressBar)
+                    && !(view instanceof
+                    android.widget.ScrollView)
+                    && (view.hasOnClickListeners()
+                    || view.isClickable())
+                    && !(view instanceof ViewGroup
+                    && hasClickableChild((ViewGroup) view))
+                    && !insideList(view)) {
+                if (!view.isClickable())
+                    view.setClickable(true);
+                Drawable bg = view.getBackground();
+                if (bg instanceof StateListDrawable) {
+                    // Choice rows carry their pressed glow in
+                    // the background; renew that single layer
+                    // in place instead of stacking a second
+                    // foreground layer over it.
+                    view.setBackground(
+                            modalGlow(view, dark, material, 8f));
+                    Drawable fg = view.getForeground();
+                    if (fg instanceof StateListDrawable
+                            || fg instanceof android.graphics
+                                    .drawable.RippleDrawable)
+                        view.setForeground(null);
+                } else {
+                    view.setForeground(
+                            modalGlow(view, dark, material, 16f));
+                }
+                view.setClipToOutline(false);
+            }
+        } catch (Throwable ignored) {
+        }
+        if (view instanceof ViewGroup
+                && !(view instanceof android.widget.AbsListView)) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++)
+                applyModalGlow(group.getChildAt(i),
+                        dark, material);
+        }
+    }
+
     // Pin the whole button row, independently of the rest of
     // the chrome shaping: every container between a button and
     // the button panel, and the button panel itself, gets the
@@ -1658,6 +1797,12 @@ public final class PluginTrashSupport {
                         WindowManager.LayoutParams.WRAP_CONTENT);
             }
             compensateButtonRow(a, d);
+            // Pressed glow last, after every shaping pass
+            // above, so nothing later in this pass can clear
+            // it. This runs again on the posted and 80ms
+            // passes, covering dialogs shaped before show()
+            // whose buttons and rows only exist afterwards.
+            applyModalGlow(decor, dark, material);
             decor.requestLayout();
         } catch (Throwable ignored) {
         }
