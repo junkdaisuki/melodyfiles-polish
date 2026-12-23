@@ -829,19 +829,6 @@ public final class PluginTrashSupport {
         }
     }
 
-    // Button text exactly as the settings close row: same
-    // size and typeface, centred.
-    private static void styleDialogButton(
-            android.widget.Button b, boolean material) {
-        float sp = material ? CHROME_BUTTON_SP_MATERIAL
-                : CHROME_BUTTON_SP_CURRENT;
-        b.setGravity(Gravity.CENTER);
-        b.setIncludeFontPadding(false);
-        b.setTextSize(sp);
-        b.setTypeface(Typeface.DEFAULT);
-        b.setAllCaps(!material);
-    }
-
     // Pin the whole button row, independently of the rest of
     // the chrome shaping: every container between a button and
     // the button panel, and the button panel itself, gets the
@@ -891,7 +878,13 @@ public final class PluginTrashSupport {
             for (int w : which) {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
-                styleDialogButton(b, material);
+                b.setGravity(Gravity.CENTER);
+                b.setIncludeFontPadding(false);
+                b.setTextSize(material
+                        ? CHROME_BUTTON_SP_MATERIAL
+                        : CHROME_BUTTON_SP_CURRENT);
+                b.setTypeface(Typeface.DEFAULT);
+                b.setAllCaps(!material);
                 b.setPadding(btnSide, 0, btnSide, 0);
                 b.setMinimumWidth(0);
                 b.setMinWidth(0);
@@ -1332,7 +1325,13 @@ public final class PluginTrashSupport {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
                 if (any == null) any = b;
-                styleDialogButton(b, material);
+                b.setGravity(Gravity.CENTER);
+                b.setIncludeFontPadding(false);
+                b.setTextSize(material
+                        ? CHROME_BUTTON_SP_MATERIAL
+                        : CHROME_BUTTON_SP_CURRENT);
+                b.setTypeface(Typeface.DEFAULT);
+                b.setAllCaps(!material);
                 // Keep the side padding pinButtonRow chose:
                 // three long labels need the narrow form to
                 // stay in one row.
