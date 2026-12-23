@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.26"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27"
 
 .field private notificationPermissionRequested:Z
 
@@ -5863,6 +5863,11 @@
 
     :cond_b
     :goto_3
+    # Reassert the shared chrome last so button colours,
+    # input tone and any missing divider survive the dark
+    # frame pass, without changing dim, glow or layout.
+    invoke-static {p0, p1}, Ljp/melodyfiles/app/PluginTrashSupport;->alignDialogChrome(Landroid/app/Activity;Landroid/app/AlertDialog;)V
+
     return-void
 .end method
 
@@ -29823,25 +29828,11 @@
     :goto_1
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setTextSize(F)V
 
-    if-eqz v0, :cond_5
-
-    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
-
-    const/4 v2, 0x0
-
-    invoke-virtual {p1, v1, v2}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;I)V
-
-    goto :goto_2
-
+    # Keep the current typeface; only colour is unified by
+    # the shared chrome pass. Never force all caps.
     :cond_5
-    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
-
-    invoke-virtual {p1, v1}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
-
     :goto_2
-    const/4 v1, 0x1
-
-    xor-int/2addr v1, v0
+    const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/widget/Button;->setAllCaps(Z)V
 
@@ -65859,7 +65850,7 @@
     move v1, v3
 
     :cond_5
-    const v9, -0xc47d0a
+    const v9, -0xff7685
 
     invoke-virtual {v13, v9}, Landroid/graphics/Paint;->setColor(I)V
 

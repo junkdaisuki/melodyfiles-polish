@@ -6,7 +6,9 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.drawable.ColorDrawable;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Environment;
 import android.view.Gravity;
 import android.view.View;
@@ -685,11 +687,8 @@ public final class PluginTrashSupport {
         tv.setTextColor(chromeTextColor(dark));
         tv.setTextSize(material ? CHROME_TITLE_SP_MATERIAL
                 : CHROME_TITLE_SP_CURRENT);
-        tv.setTypeface(material
-                ? android.graphics.Typeface.create(
-                        "sans-serif-medium",
-                        android.graphics.Typeface.NORMAL)
-                : android.graphics.Typeface.DEFAULT);
+        // Keep the current typeface: the dialog unification
+        // must not replace the app/device font on titles.
     }
 
     public static View chromeDivider(Activity a, String tag,
@@ -836,19 +835,152 @@ public final class PluginTrashSupport {
     // height then cuts off below.
     private static void styleDialogButton(
             android.widget.Button b, boolean material) {
+        styleDialogButton(b, material, true, false, false);
+    }
+
+    private static void styleDialogButton(
+            android.widget.Button b, boolean material,
+            boolean dark, boolean positiveSlot,
+            boolean multipleButtons) {
         float sp = material ? CHROME_BUTTON_SP_MATERIAL
                 : CHROME_BUTTON_SP_CURRENT;
         b.setGravity(Gravity.CENTER);
         b.setIncludeFontPadding(false);
         b.setTextSize(sp);
-        b.setTypeface(android.graphics.Typeface.DEFAULT);
-        b.setAllCaps(!material);
+        // Keep the current typeface and never force all caps:
+        // only the text colour is unified here. The existing
+        // single pressed-state glow layer is left untouched.
+        b.setAllCaps(false);
+        CharSequence cs = b.getText();
+        String label = cs == null ? "" : cs.toString().trim();
+        boolean closeOrCancel = "閉じる".equals(label)
+                || "キャンセル".equals(label)
+                || "いいえ".equals(label);
+        boolean destructive = label.contains("削除")
+                || label.contains("空にする");
+        int base = chromeTextColor(dark);
+        int accent = dark ? 0xFF00897B : 0xFF00796B;
+        int disabled = dark ? 0xFF666666 : 0xFFBDBDBD;
+        int active;
+        if (destructive && positiveSlot) {
+            active = 0xFFE57373;
+        } else if (closeOrCancel || !positiveSlot
+                || !multipleButtons) {
+            active = base;
+        } else {
+            active = accent;
+        }
+        b.setTextColor(new ColorStateList(
+                new int[][]{
+                        new int[]{-android.R.attr.state_enabled},
+                        new int[]{}},
+                new int[]{disabled, active}));
         b.setSingleLine(true);
         b.setMaxLines(1);
         b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setAutoSizeTextTypeUniformWithConfiguration(
                 10, Math.round(sp), 1,
                 android.util.TypedValue.COMPLEX_UNIT_SP);
+    }
+
+    private static ColorStateList tealControlTint(boolean dark) {
+        int active = dark ? 0xFF00897B : 0xFF00796B;
+        int normal = dark ? 0xFFAAAAAA : 0xFF757575;
+        int disabled = dark ? 0xFF555555 : 0xFFBDBDBD;
+        return new ColorStateList(
+                new int[][]{
+                        new int[]{-android.R.attr.state_enabled},
+                        new int[]{android.R.attr.state_checked},
+                        new int[]{android.R.attr.state_selected},
+                        new int[]{}},
+                new int[]{disabled, active, active, normal});
+    }
+
+    private static void applyEditBorder(
+            final android.widget.EditText et,
+            boolean focused, boolean dark, boolean material) {
+        float den = et.getResources()
+                .getDisplayMetrics().density;
+        GradientDrawable gd = new GradientDrawable();
+        gd.setShape(GradientDrawable.RECTANGLE);
+        gd.setCornerRadius(material
+                ? Math.round(8f * den) : 0f);
+        gd.setColor(dark ? 0xFF262626 : 0xFFFFFFFF);
+        int width = focused
+                ? Math.max(2, Math.round(1.4f * den))
+                : Math.max(1, Math.round(1f * den));
+        int color = focused
+                ? (dark ? 0xFF00897B : 0xFF00796B)
+                : chromeDividerColor(dark);
+        gd.setStroke(width, color);
+        et.setBackground(gd);
+    }
+
+    // Input fields and choice controls inside a dialog get
+    // the settings tone (teal accent, subdued hint) without
+    // moving, resizing or re-padding anything, and without
+    // touching the pressed glow or the typeface.
+    private static void polishDialogControls(
+            View view, final boolean dark,
+            final boolean material) {
+        if (view == null) return;
+        if (view instanceof android.widget.EditText) {
+            final android.widget.EditText et =
+                    (android.widget.EditText) view;
+            et.setTextColor(chromeTextColor(dark));
+            et.setHintTextColor(dark
+                    ? 0xFF808080 : 0xFF757575);
+            et.setBackgroundTintList(null);
+            applyEditBorder(et, et.hasFocus(), dark, material);
+            if (!Boolean.TRUE.equals(
+                    et.getTag(0x6d663684))) {
+                et.setTag(0x6d663684, Boolean.TRUE);
+                final View.OnFocusChangeListener prev =
+                        et.getOnFocusChangeListener();
+                et.setOnFocusChangeListener(
+                        new View.OnFocusChangeListener() {
+                    public void onFocusChange(
+                            View v, boolean hasFocus) {
+                        applyEditBorder(et, hasFocus,
+                                dark, material);
+                        if (prev != null)
+                            prev.onFocusChange(v, hasFocus);
+                    }
+                });
+            }
+        } else if (view instanceof android.widget.RadioButton) {
+            android.widget.RadioButton rb =
+                    (android.widget.RadioButton) view;
+            rb.setButtonTintList(tealControlTint(dark));
+            rb.setTextColor(chromeTextColor(dark));
+        } else if (view instanceof android.widget.CheckBox) {
+            android.widget.CheckBox cb =
+                    (android.widget.CheckBox) view;
+            cb.setButtonTintList(tealControlTint(dark));
+            cb.setTextColor(chromeTextColor(dark));
+        } else if (view instanceof android.widget.Switch) {
+            android.widget.Switch sw =
+                    (android.widget.Switch) view;
+            sw.setThumbTintList(tealControlTint(dark));
+            sw.setTrackTintList(tealControlTint(dark));
+        } else if (view instanceof
+                android.widget.CheckedTextView) {
+            android.widget.CheckedTextView ctv =
+                    (android.widget.CheckedTextView) view;
+            ctv.setTextColor(chromeTextColor(dark));
+            // The round selection mark itself keeps its
+            // settled form; only its colour follows.
+            Drawable mark = ctv.getCheckMarkDrawable();
+            if (mark != null) {
+                mark.setTintList(tealControlTint(dark));
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++)
+                polishDialogControls(group.getChildAt(i),
+                        dark, material);
+        }
     }
 
     // Pin the whole button row, independently of the rest of
@@ -861,6 +993,8 @@ public final class PluginTrashSupport {
         try {
             boolean material = Boolean.TRUE.equals(
                     getField(a, "materialMode"));
+            boolean dark = Boolean.TRUE.equals(
+                    getField(a, "darkMode"));
             float den = a.getResources().getDisplayMetrics().density;
             int row = Math.round(CHROME_ROW_DP * den);
             int side = Math.round(CHROME_SIDE_DP * den);
@@ -904,7 +1038,9 @@ public final class PluginTrashSupport {
             for (int w : which) {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
-                styleDialogButton(b, material);
+                styleDialogButton(b, material, dark,
+                        w == DialogInterface.BUTTON_POSITIVE,
+                        visible >= 2);
                 b.setPadding(btnSide, 0, btnSide, 0);
                 b.setMinimumWidth(0);
                 b.setMinWidth(0);
@@ -1223,7 +1359,15 @@ public final class PluginTrashSupport {
                 tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
                 tv.setIncludeFontPadding(false);
                 tv.setPadding(side, 0, side, 0);
-                tv.setTextColor(textColor);
+                // Empty states (trash, playlist) share the
+                // subdued tone; row height stays as settled.
+                if (text != null
+                        && text.toString().contains("空です")) {
+                    tv.setTextColor(dark
+                            ? 0xFFAAAAAA : 0xFF757575);
+                } else {
+                    tv.setTextColor(textColor);
+                }
                 tv.setTextSize(material ? 14f : 16f);
                 tv.setMinimumHeight(row);
                 int lines = wrappedLines(a, d, tv, side);
@@ -1353,11 +1497,22 @@ public final class PluginTrashSupport {
                     DialogInterface.BUTTON_NEUTRAL,
                     DialogInterface.BUTTON_NEGATIVE};
             android.widget.Button any = null;
+            int visibleButtons = 0;
+            for (int w : which) {
+                android.widget.Button b = d.getButton(w);
+                if (b != null
+                        && b.getVisibility() == View.VISIBLE
+                        && b.getText() != null
+                        && b.getText().length() > 0)
+                    visibleButtons++;
+            }
             for (int w : which) {
                 android.widget.Button b = d.getButton(w);
                 if (b == null) continue;
                 if (any == null) any = b;
-                styleDialogButton(b, material);
+                styleDialogButton(b, material, dark,
+                        w == DialogInterface.BUTTON_POSITIVE,
+                        visibleButtons >= 2);
                 // Keep the side padding pinButtonRow chose:
                 // three long labels need the narrow form to
                 // stay in one row.
@@ -1394,6 +1549,7 @@ public final class PluginTrashSupport {
                     }
                 }
             }
+            polishDialogControls(decor, dark, material);
             ensureDivider(a, decor, "materialTitleDivider",
                     dividerColor);
             ensureDivider(a, decor, "materialButtonDivider",

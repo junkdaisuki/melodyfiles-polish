@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ljp/melodyfiles/app/PluginTrashSupport;->navBackdrop(Landroid/app/Activity;Landroid/view/View;)V
+    value = Ljp/melodyfiles/app/PluginTrashSupport;->alignTrashDialog(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,11 @@
 # instance fields
 .field final synthetic val$a:Landroid/app/Activity;
 
-.field final synthetic val$browseRoot:Landroid/view/View;
-
-.field final synthetic val$gen:I
+.field final synthetic val$d:Landroid/app/AlertDialog;
 
 
 # direct methods
-.method constructor <init>(ILandroid/app/Activity;Landroid/view/View;)V
+.method constructor <init>(Landroid/app/Activity;Landroid/app/AlertDialog;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -34,12 +32,10 @@
         }
     .end annotation
 
-    .line 1472
-    iput p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$gen:I
+    .line 1592
+    iput-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$a:Landroid/app/Activity;
 
-    iput-object p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$a:Landroid/app/Activity;
-
-    iput-object p3, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$browseRoot:Landroid/view/View;
+    iput-object p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$d:Landroid/app/AlertDialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -49,52 +45,14 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .locals 2
 
-    .line 1474
-    iget v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$gen:I
-
-    invoke-static {}, Ljp/melodyfiles/app/PluginTrashSupport;->access$300()I
-
-    move-result v1
-
-    if-eq v0, v1, :cond_0
-
-    return-void
-
-    .line 1475
-    :cond_0
+    .line 1593
     iget-object v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$a:Landroid/app/Activity;
 
-    const-string v1, "darkMode"
+    iget-object v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$d:Landroid/app/AlertDialog;
 
-    invoke-static {v0, v1}, Ljp/melodyfiles/app/PluginTrashSupport;->access$400(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    invoke-static {v0, v1}, Ljp/melodyfiles/app/PluginTrashSupport;->access$300(Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
-    move-result-object v0
-
-    .line 1476
-    iget-object v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$8;->val$browseRoot:Landroid/view/View;
-
-    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    invoke-virtual {v2, v0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    .line 1477
-    const v0, -0xededee
-
-    goto :goto_0
-
-    :cond_1
-    const v0, -0x80807
-
-    .line 1476
-    :goto_0
-    invoke-virtual {v1, v0}, Landroid/view/View;->setBackgroundColor(I)V
-
-    .line 1478
     return-void
 .end method
