@@ -3,7 +3,7 @@
 .source "PluginTrashSupport.java"
 
 # interfaces
-.implements Landroid/view/View$OnFocusChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -17,34 +17,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$dark:Z
-
-.field final synthetic val$et:Landroid/widget/EditText;
-
-.field final synthetic val$material:Z
-
-.field final synthetic val$prev:Landroid/view/View$OnFocusChangeListener;
-
-
 # direct methods
-.method constructor <init>(Landroid/widget/EditText;ZZLandroid/view/View$OnFocusChangeListener;)V
+.method constructor <init>()V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 941
-    iput-object p1, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$et:Landroid/widget/EditText;
-
-    iput-boolean p2, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$dark:Z
-
-    iput-boolean p3, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$material:Z
-
-    iput-object p4, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$prev:Landroid/view/View$OnFocusChangeListener;
-
+    .line 1009
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -52,27 +29,37 @@
 
 
 # virtual methods
-.method public onFocusChange(Landroid/view/View;Z)V
-    .locals 3
+.method public onClick(Landroid/view/View;)V
+    .locals 2
 
-    .line 944
-    iget-object v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$et:Landroid/widget/EditText;
+    .line 1011
+    invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
 
-    iget-boolean v1, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$dark:Z
+    .line 1012
+    nop
 
-    iget-boolean v2, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$material:Z
+    .line 1014
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    invoke-static {v0, p2, v1, v2}, Ljp/melodyfiles/app/PluginTrashSupport;->access$200(Landroid/widget/EditText;ZZZ)V
+    move-result-object v0
 
-    .line 946
-    iget-object v0, p0, Ljp/melodyfiles/app/PluginTrashSupport$6;->val$prev:Landroid/view/View$OnFocusChangeListener;
+    const-string v1, "input_method"
 
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/inputmethod/InputMethodManager;
+
+    .line 1016
     if-eqz v0, :cond_0
 
-    .line 947
-    invoke-interface {v0, p1, p2}, Landroid/view/View$OnFocusChangeListener;->onFocusChange(Landroid/view/View;Z)V
+    .line 1017
+    const/4 v1, 0x0
 
-    .line 948
+    invoke-virtual {v0, p1, v1}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
+
+    .line 1018
     :cond_0
     return-void
 .end method

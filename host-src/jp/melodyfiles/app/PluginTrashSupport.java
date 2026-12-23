@@ -13,6 +13,9 @@ import android.os.Environment;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -916,6 +919,55 @@ public final class PluginTrashSupport {
         et.setBackground(gd);
     }
 
+    private static boolean hasEditText(View view) {
+        if (view == null) return false;
+        if (view instanceof android.widget.EditText)
+            return true;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++)
+                if (hasEditText(group.getChildAt(i)))
+                    return true;
+        }
+        return false;
+    }
+
+    // A dialog holding an input field must stay focusable
+    // and able to raise the keyboard. Clear only the flags
+    // and soft-input states that would stop that; dim,
+    // animation and layout are left untouched.
+    private static void restoreInputWindow(View decor,
+                                           AlertDialog d) {
+        try {
+            if (!hasEditText(decor)) return;
+            Window window = d.getWindow();
+            if (window == null) return;
+            window.clearFlags(
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                    | WindowManager.LayoutParams
+                            .FLAG_ALT_FOCUSABLE_IM);
+            WindowManager.LayoutParams attrs =
+                    window.getAttributes();
+            if (attrs != null) {
+                int state = attrs.softInputMode
+                        & WindowManager.LayoutParams
+                                .SOFT_INPUT_MASK_STATE;
+                if (state == WindowManager.LayoutParams
+                                .SOFT_INPUT_STATE_HIDDEN
+                        || state == WindowManager.LayoutParams
+                                .SOFT_INPUT_STATE_ALWAYS_HIDDEN) {
+                    window.setSoftInputMode(
+                            (attrs.softInputMode
+                            & ~WindowManager.LayoutParams
+                                    .SOFT_INPUT_MASK_STATE)
+                            | WindowManager.LayoutParams
+                                    .SOFT_INPUT_STATE_UNSPECIFIED);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     // Input fields and choice controls inside a dialog get
     // the settings tone (teal accent, subdued hint) without
     // moving, resizing or re-padding anything, and without
@@ -927,6 +979,45 @@ public final class PluginTrashSupport {
         if (view instanceof android.widget.EditText) {
             final android.widget.EditText et =
                     (android.widget.EditText) view;
+            // The tone pass must never leave a field unable
+            // to take input: restore every switch that lets
+            // a tap focus the field and raise the keyboard,
+            // and clear any ancestor that blocks descendant
+            // focus. Position, size and padding stay as set
+            // by the screen that built the field.
+            et.setEnabled(true);
+            et.setFocusable(true);
+            et.setFocusableInTouchMode(true);
+            et.setClickable(true);
+            et.setLongClickable(true);
+            et.setCursorVisible(true);
+            if (et.getInputType()
+                    == android.text.InputType.TYPE_NULL)
+                et.setInputType(
+                        android.text.InputType.TYPE_CLASS_TEXT);
+            ViewParent parent = et.getParent();
+            while (parent instanceof ViewGroup) {
+                ViewGroup group = (ViewGroup) parent;
+                if (group.getDescendantFocusability()
+                        == ViewGroup.FOCUS_BLOCK_DESCENDANTS)
+                    group.setDescendantFocusability(
+                            ViewGroup.FOCUS_AFTER_DESCENDANTS);
+                parent = group.getParent();
+            }
+            if (!et.hasOnClickListeners()) {
+                et.setOnClickListener(
+                        new View.OnClickListener() {
+                    public void onClick(View v) {
+                        v.requestFocus();
+                        InputMethodManager imm =
+                                (InputMethodManager)
+                                v.getContext().getSystemService(
+                                        Context.INPUT_METHOD_SERVICE);
+                        if (imm != null)
+                            imm.showSoftInput(v, 0);
+                    }
+                });
+            }
             et.setTextColor(chromeTextColor(dark));
             et.setHintTextColor(dark
                     ? 0xFF808080 : 0xFF757575);
@@ -1550,6 +1641,7 @@ public final class PluginTrashSupport {
                 }
             }
             polishDialogControls(decor, dark, material);
+            restoreInputWindow(decor, d);
             ensureDivider(a, decor, "materialTitleDivider",
                     dividerColor);
             ensureDivider(a, decor, "materialButtonDivider",
