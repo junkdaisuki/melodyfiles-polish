@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.7"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.8"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -68825,7 +68825,7 @@
 
     move-result-object v2
 
-    const-string v3, "\n\u3000\ufffc"
+    const-string v3, "\n\ufffc"
 
     invoke-virtual {v2, v3}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
@@ -68927,6 +68927,22 @@
 
     invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    # Pad a two-character item name to three full-width
+    # characters, so the capacity text starts at the same
+    # position in every storage analysis row.
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    const/4 v4, 0x3
+
+    if-ge v3, v4, :mf692_name_padded
+
+    const-string v3, "\u3000"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :mf692_name_padded
     const-string v3, "\u3000\u5bb9\u91cf: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;

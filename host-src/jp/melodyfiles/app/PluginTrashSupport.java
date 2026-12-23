@@ -601,6 +601,10 @@ public final class PluginTrashSupport {
                 tv.setEllipsize(null);
                 tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
                 tv.setIncludeFontPadding(true);
+                // Same line spacing on every row, so the text
+                // line and the bar line sit at the same heights
+                // in every item (storage analysis rows included).
+                tv.setLineSpacing(0f, 1f);
                 tv.setPadding(side, padV, side, padV);
                 tv.setMinimumHeight(height);
                 ViewGroup.LayoutParams lp = tv.getLayoutParams();
@@ -1416,6 +1420,13 @@ public final class PluginTrashSupport {
             compensateButtonRow(a, d);
             capDialogContent(a, d, decor);
             applyModalGlow(decor, dark, material, den);
+            // The dialog's own buttons by name as well, so close,
+            // cancel and back get the glow even if the walk above
+            // could not reach them through the panel stack.
+            for (int w : which) {
+                android.widget.Button b = d.getButton(w);
+                if (b != null) applyModalGlow(b, dark, material, den);
+            }
             decor.requestLayout();
         } catch (Throwable ignored) {
         }
@@ -1436,7 +1447,11 @@ public final class PluginTrashSupport {
                                                float radiusDp,
                                                float den) {
         int pressed = dark ? 0x66FFFFFF : 0x2E000000;
-        float radius = material ? radiusDp * den : 0f;
+        // The frame these rows and buttons sit in is square in
+        // both designs (full-width rows between dividers, the
+        // 44dp button row), so the glow is square too. A rounded
+        // glow inside a square frame left the corners dark.
+        float radius = 0f;
         GradientDrawable on = new GradientDrawable();
         on.setShape(GradientDrawable.RECTANGLE);
         on.setColor(pressed);
@@ -1484,10 +1499,28 @@ public final class PluginTrashSupport {
         try {
             if (v instanceof android.widget.Button) {
                 android.widget.Button b = (android.widget.Button) v;
-                b.setBackgroundColor(0);
                 b.setStateListAnimator(null);
                 b.setElevation(0f);
-                setModalGlow(b, dark, material, den);
+                // Bottom buttons (close, cancel, back and the
+                // rest) carry the glow as their background, not
+                // as a foreground: the generic shaping replaces
+                // the button foreground with its ripple and later
+                // passes can clear it, which left these buttons
+                // with no pressed state at all. The background
+                // pressed layer is the single glow layer, square
+                // like the button row frame, and the foreground
+                // is cleared so the two never stack. Position,
+                // size, text and shape are untouched.
+                Object mark = b.getTag(0x6d663636);
+                if (mark == null || mark != b.getBackground()) {
+                    StateListDrawable glow =
+                            modalGlow(dark, material, 0f, den);
+                    b.setBackground(glow);
+                    b.setTag(0x6d663636, glow);
+                }
+                b.setForeground(null);
+                b.setTag(0x6d663635, null);
+                b.refreshDrawableState();
                 return;
             }
             if (v instanceof android.widget.EditText) {
