@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.8"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.9"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -9443,6 +9443,10 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
+    const/16 v4, 0x14
+
+    invoke-direct {p0, v3, v4}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
+
     const-string v3, "ic_ab_sort"
 
     invoke-direct {p0, v3}, Ljp/melodyfiles/app/MainActivity;->abIconBtn(Ljava/lang/String;)Landroid/widget/TextView;
@@ -9460,6 +9464,10 @@
     const/4 v4, 0x0
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
+
+    const/16 v4, 0x14
+
+    invoke-direct {p0, v3, v4}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     const-string v3, "ic_ab_overflow"
 
@@ -9520,6 +9528,10 @@
     invoke-direct {v4, p0}, Ljp/melodyfiles/app/MainActivity$$ExternalSyntheticLambda215;-><init>(Ljp/melodyfiles/app/MainActivity;)V
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/16 v4, 0x14
+
+    invoke-direct {p0, v3, v4}, Ljp/melodyfiles/app/MainActivity;->materialRipple(Landroid/view/View;I)V
 
     const-string v3, "ic_sel_range"
 
@@ -33702,6 +33714,19 @@
 
     move-result v12
 
+    if-nez v10, :cond_7
+
+    if-nez v12, :cond_7
+
+    const/16 v10, 0x4
+
+    invoke-direct {p0, v10}, Ljp/melodyfiles/app/MainActivity;->dp(I)I
+
+    move-result v10
+
+    move v12, v10
+
+    :cond_7
     move-object v8, v2
 
     new-instance v7, Landroid/graphics/drawable/InsetDrawable;
@@ -68724,7 +68749,9 @@
 
     sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
-    invoke-static {v2, v3, v4}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+    add-int v6, v3, v3
+
+    invoke-static {v2, v6, v4}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
 
     move-result-object v4
 
@@ -68761,11 +68788,13 @@
 
     const/4 v7, 0x0
 
-    const/4 v8, 0x0
+    int-to-float v8, v3
 
     int-to-float v9, v2
 
-    int-to-float v10, v3
+    add-int v10, v3, v3
+
+    int-to-float v10, v10
 
     int-to-float v11, v3
 
@@ -68809,11 +68838,13 @@
 
     const/4 v1, 0x0
 
-    invoke-virtual {v5, v1, v1, v2, v3}, Landroid/graphics/drawable/BitmapDrawable;->setBounds(IIII)V
+    add-int v4, v3, v3
+
+    invoke-virtual {v5, v1, v1, v2, v4}, Landroid/graphics/drawable/BitmapDrawable;->setBounds(IIII)V
 
     new-instance v1, Landroid/text/style/ImageSpan;
 
-    const/4 v2, 0x1
+    const/4 v2, 0x0
 
     invoke-direct {v1, v5, v2}, Landroid/text/style/ImageSpan;-><init>(Landroid/graphics/drawable/Drawable;I)V
 

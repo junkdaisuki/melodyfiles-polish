@@ -18,7 +18,9 @@ import android.net.Uri;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -338,7 +340,11 @@ public class FtpSftpPlugin {
             for (int id : ids) {
                 android.widget.Button btn = d.getButton(id);
                 if (btn != null) {
-                    btn.setTextColor(p.accent);
+                    // Cancel/close stay white in dark mode (readable
+                    // dark text in light mode); only the positive
+                    // action carries the accent colour.
+                    btn.setTextColor(id == DialogInterface.BUTTON_POSITIVE
+                            ? p.accent : p.text);
                     // Single glow layer: the host materialDialog
                     // pass already set the foreground glow, same
                     // density and shape as the other buttons. A
@@ -793,6 +799,17 @@ public class FtpSftpPlugin {
                 cur == null ? "必要な場合だけ" : "保存済みは空欄で維持",
                 "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
 
+        // Initial form snapshot: save stays grey and disabled until
+        // something actually changes (and the required fields are
+        // present), and goes back to grey when the form returns to
+        // its initial values. Same form as the SMB edit screen.
+        final String initialAuth = authValues[checkedAuth];
+        final String[] initial = new String[]{
+                text(name), text(host), text(port), text(share),
+                text(user), text(pass), text(key), text(phrase)};
+        final EditText[] formFields = new EditText[]{
+                name, host, port, share, user, pass, key, phrase};
+        final Runnable[] saveStateRef = new Runnable[1];
         final AlertDialog[] dlgRef = new AlertDialog[1];
         final ScrollView[] scrollRef = new ScrollView[1];
         final int[] fixedWindowH = new int[1];
@@ -826,6 +843,7 @@ public class FtpSftpPlugin {
                         fixedScrollHRef[0], fixedWindowH);
                 clearGlowTree(root);
                 if (dlgRef[0] != null) clearDialogGlow(dlgRef[0]);
+                if (saveStateRef[0] != null) saveStateRef[0].run();
                 root.requestLayout();
                 root.invalidate();
             }
@@ -894,6 +912,44 @@ public class FtpSftpPlugin {
                 }
             }
         });
+        final android.widget.Button saveBtn =
+                dlg.getButton(DialogInterface.BUTTON_POSITIVE);
+        final android.widget.Button cancelBtn =
+                dlg.getButton(DialogInterface.BUTTON_NEGATIVE);
+        if (cancelBtn != null) cancelBtn.setTextColor(p.text);
+        final Runnable updateSaveState = new Runnable() {
+            public void run() {
+                if (saveBtn == null) return;
+                boolean changed = !authValues[authSel[0]].equals(initialAuth);
+                for (int i = 0; i < formFields.length; i++) {
+                    if (!text(formFields[i]).equals(initial[i])) {
+                        changed = true;
+                        break;
+                    }
+                }
+                boolean valid = text(name).length() > 0
+                        && text(host).length() > 0
+                        && (!"key".equals(authValues[authSel[0]])
+                                || text(key).length() > 0);
+                boolean enabled = changed && valid;
+                saveBtn.setEnabled(enabled);
+                saveBtn.setTextColor(enabled ? p.accent
+                        : (p.dark ? 0xFF757575 : 0xFFBDBDBD));
+                saveBtn.setAlpha(enabled ? 1f : 0.6f);
+            }
+        };
+        saveStateRef[0] = updateSaveState;
+        TextWatcher watcher = new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int start,
+                                          int count, int after) {}
+            public void onTextChanged(CharSequence s, int start,
+                                      int before, int count) {}
+            public void afterTextChanged(Editable s) {
+                updateSaveState.run();
+            }
+        };
+        for (EditText f : formFields) f.addTextChangedListener(watcher);
+        updateSaveState.run();
     }
     // Kind choice from the plugin connection list, same row form as the
     // host choice screens; the edit screen itself has no kind switch.
