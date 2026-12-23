@@ -783,6 +783,37 @@
     goto :mf659_sum_loop
 
     :mf659_sum_done
+    # Cap the list height at the screen height minus the title
+    # row, the button row and the window margins, so a long
+    # list scrolls inside the dialog and the button row stays
+    # on screen instead of being pushed off the bottom.
+    invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v10
+
+    iget v11, v10, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    iget v10, v10, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v12, 0x42f00000    # 120.0f
+
+    mul-float/2addr v10, v12
+
+    float-to-int v10, v10
+
+    sub-int/2addr v11, v10
+
+    if-lez v11, :mf691_cap_done
+
+    if-le v1, v11, :mf691_cap_done
+
+    move v1, v11
+
+    :mf691_cap_done
     add-int/lit8 v7, v6, -0x1
 
     invoke-virtual {v0}, Landroid/widget/ListView;->getDividerHeight()I

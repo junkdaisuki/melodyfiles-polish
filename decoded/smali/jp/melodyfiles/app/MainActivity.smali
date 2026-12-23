@@ -86,7 +86,7 @@
 
 .field private static final KIND_PLAYLIST:I = 0x2
 
-.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.6"
+.field private static final POLISH_VERSION:Ljava/lang/String; = "v170.27.7"
 
 .field private static final REPEAT_ALL:I = 0x1
 
@@ -68927,7 +68927,7 @@
 
     invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "\n\u5bb9\u91cf: "
+    const-string v3, "\u3000\u5bb9\u91cf: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

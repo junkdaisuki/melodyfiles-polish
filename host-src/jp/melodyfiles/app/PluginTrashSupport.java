@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Environment;
@@ -611,6 +613,14 @@ public final class PluginTrashSupport {
             // 44dp row before these rows grew, which clipped the
             // size and original-place lines at the divider. Size
             // the list to the rows it actually holds.
+            // Cap at the screen height minus the title row, the
+            // button row and the window margins, so a long list
+            // scrolls inside the dialog and the button row stays
+            // on screen.
+            int maxHeight = a.getResources().getDisplayMetrics()
+                    .heightPixels - Math.round(120f * den);
+            if (maxHeight > 0 && totalHeight > maxHeight)
+                totalHeight = maxHeight;
             if (totalHeight > 0 && list.getLayoutParams() != null) {
                 list.getLayoutParams().height = totalHeight;
                 list.setLayoutParams(list.getLayoutParams());
@@ -1404,8 +1414,189 @@ public final class PluginTrashSupport {
                         WindowManager.LayoutParams.WRAP_CONTENT);
             }
             compensateButtonRow(a, d);
+            capDialogContent(a, d, decor);
+            applyModalGlow(decor, dark, material, den);
             decor.requestLayout();
         } catch (Throwable ignored) {
+        }
+    }
+
+
+    // Modal pressed glow, reasserted at the end of every chrome
+    // shaping pass. The generic shaping gives dialog buttons a
+    // foreground ripple, but later shaping (button row pinning,
+    // caller styling after show(), plugin styling) can leave the
+    // buttons with no visible pressed state at all. A plain
+    // pressed-state layer shows only while pressed, fades out in
+    // 150ms on release, never spreads like a ripple, and is a
+    // single layer: the background stays transparent and any
+    // earlier foreground is replaced, not stacked.
+    private static StateListDrawable modalGlow(boolean dark,
+                                               boolean material,
+                                               float radiusDp,
+                                               float den) {
+        int pressed = dark ? 0x66FFFFFF : 0x2E000000;
+        float radius = material ? radiusDp * den : 0f;
+        GradientDrawable on = new GradientDrawable();
+        on.setShape(GradientDrawable.RECTANGLE);
+        on.setColor(pressed);
+        on.setCornerRadius(radius);
+        GradientDrawable off = new GradientDrawable();
+        off.setShape(GradientDrawable.RECTANGLE);
+        off.setColor(0x00000000);
+        off.setCornerRadius(radius);
+        StateListDrawable d = new StateListDrawable();
+        d.addState(new int[]{android.R.attr.state_pressed}, on);
+        d.addState(new int[]{}, off);
+        d.setEnterFadeDuration(0);
+        d.setExitFadeDuration(150);
+        return d;
+    }
+
+    private static void setModalGlow(View v, boolean dark,
+                                     boolean material, float den) {
+        // Skip when the glow already on the view is the one this
+        // pass put there, so re-shaping while a finger is down
+        // does not restart the pressed state.
+        Object mark = v.getTag(0x6d663635);
+        if (mark != null && mark == v.getForeground()) return;
+        StateListDrawable glow = modalGlow(dark, material, 8f, den);
+        v.setForeground(glow);
+        v.setForegroundGravity(Gravity.FILL);
+        v.setClipToOutline(false);
+        v.setTag(0x6d663635, glow);
+        v.refreshDrawableState();
+    }
+
+    private static boolean hasClickableChild(ViewGroup g) {
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View c = g.getChildAt(i);
+            if (c.hasOnClickListeners() || c.isClickable()) return true;
+            if (c instanceof ViewGroup
+                    && hasClickableChild((ViewGroup) c)) return true;
+        }
+        return false;
+    }
+
+    private static void applyModalGlow(View v, boolean dark,
+                                       boolean material, float den) {
+        if (v == null) return;
+        try {
+            if (v instanceof android.widget.Button) {
+                android.widget.Button b = (android.widget.Button) v;
+                b.setBackgroundColor(0);
+                b.setStateListAnimator(null);
+                b.setElevation(0f);
+                setModalGlow(b, dark, material, den);
+                return;
+            }
+            if (v instanceof android.widget.EditText) {
+                // Pressed layer over the existing input frame;
+                // the frame, focus form and tap-to-type behaviour
+                // are left exactly as they are.
+                setModalGlow(v, dark, material, den);
+                return;
+            }
+            if (v instanceof android.widget.CompoundButton
+                    || v instanceof android.widget.CheckedTextView) {
+                setModalGlow(v, dark, material, den);
+            } else if (v instanceof android.widget.AbsListView) {
+                android.widget.AbsListView list =
+                        (android.widget.AbsListView) v;
+                if (!(list.getSelector()
+                        instanceof StateListDrawable)) {
+                    list.setSelector(modalGlow(dark, material, 0f, den));
+                }
+                list.setDrawSelectorOnTop(true);
+                return;
+            } else if (v instanceof android.widget.SeekBar
+                    || v instanceof android.widget.ProgressBar
+                    || v instanceof android.widget.ScrollView) {
+                // No glow on the container itself; children below
+                // still get theirs.
+            } else if (v.hasOnClickListeners() || v.isClickable()) {
+                boolean container = v instanceof ViewGroup
+                        && hasClickableChild((ViewGroup) v);
+                if (!container) {
+                    if (v.getBackground()
+                            instanceof StateListDrawable) {
+                        // A pressed-state background is already
+                        // the single glow layer; replace it with
+                        // the shared density and clear any
+                        // foreground so the two never stack.
+                        v.setBackground(modalGlow(dark, material,
+                                8f, den));
+                        v.setForeground(null);
+                        v.setTag(0x6d663635, null);
+                        v.refreshDrawableState();
+                    } else {
+                        setModalGlow(v, dark, material, den);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        if (v instanceof ViewGroup
+                && !(v instanceof android.widget.AbsListView)) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                applyModalGlow(g.getChildAt(i), dark, material, den);
+            }
+        }
+    }
+
+    // Content taller than the screen must scroll inside the
+    // dialog instead of pushing the title row or the button row
+    // off screen. Cap the list, any scroll area and a long
+    // message at the screen height minus the title row, the
+    // button row and the window margins; shorter content keeps
+    // its exact current height.
+    private static void capDialogContent(Activity a, AlertDialog d,
+                                         View decor) {
+        try {
+            float den = a.getResources().getDisplayMetrics().density;
+            int max = a.getResources().getDisplayMetrics().heightPixels
+                    - Math.round(120f * den);
+            if (max <= 0) return;
+            ListView list = d.getListView();
+            if (list != null && list.getLayoutParams() != null
+                    && list.getLayoutParams().height > max) {
+                list.getLayoutParams().height = max;
+                list.setLayoutParams(list.getLayoutParams());
+            }
+            capScrollAreas(decor, max);
+            View message = findPanel(a, d, "message");
+            if (message instanceof TextView) {
+                TextView tv = (TextView) message;
+                if (tv.getLayoutParams() != null
+                        && tv.getLayoutParams().height > max) {
+                    tv.getLayoutParams().height = max;
+                    tv.setLayoutParams(tv.getLayoutParams());
+                }
+                tv.setMaxHeight(max);
+                if (tv.getHeight() > max || tv.getLineCount() > 12) {
+                    tv.setMovementMethod(android.text.method
+                            .ScrollingMovementMethod.getInstance());
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void capScrollAreas(View v, int max) {
+        if (v == null) return;
+        if (v instanceof android.widget.ScrollView
+                && v.getLayoutParams() != null
+                && v.getLayoutParams().height > max) {
+            v.getLayoutParams().height = max;
+            v.setLayoutParams(v.getLayoutParams());
+        }
+        if (v instanceof ViewGroup
+                && !(v instanceof android.widget.AbsListView)) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                capScrollAreas(g.getChildAt(i), max);
+            }
         }
     }
 
