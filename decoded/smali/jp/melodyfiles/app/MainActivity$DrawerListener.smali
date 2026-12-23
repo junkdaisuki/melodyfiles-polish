@@ -636,16 +636,6 @@
 
     if-ne v0, v1, :cond_9
 
-    iput-object p1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowView:Landroid/view/View;
-
-    const/4 v1, 0x1
-
-    iput v1, p0, Ljp/melodyfiles/app/MainActivity$DrawerListener;->glowStage:I
-
-    const-wide/16 v0, 0x32
-
-    invoke-virtual {p1, p0, v0, v1}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
-
     :cond_9
     const/4 v0, 0x0
 
@@ -802,7 +792,7 @@
 
     const/4 v2, 0x1
 
-    if-ne v1, v2, :cond_mf566_clear
+    goto :cond_mf566_clear
 
     const/4 v1, 0x2
 
